@@ -24,7 +24,7 @@
 </div>
 
 @push('js')
-    <script>
+    <script @if (csp_nonce()) nonce="{{ csp_nonce() }}" @endif>
         (function() {
             const modal = document.getElementById('modalConfirLokasi');
             if (!modal) return;

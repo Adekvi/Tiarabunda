@@ -1,4 +1,4 @@
-@props(['items' => null])
+@props(['items' => []])
 
 @php
     if ($items instanceof \Illuminate\Support\Collection) {
@@ -63,7 +63,7 @@
         ],
     ];
 
-    $rawList = is_array($items) ? array_values($items) : $defaultTestimoni;
+    $rawList = !empty($items) ? array_values($items) : $defaultTestimoni;
 
     $resolvePhoto = function (?string $img) use ($avatars): string {
         $src = trim((string) $img);
@@ -95,7 +95,7 @@
             $kat = 'alumni';
         }
 
-        $fotoRaw = $row['img'] ?? ($row['foto'] ?? '');
+        $fotoRaw = $row['img'] ?? ($row['foto'] ?? ($avatars[$i % count($avatars)] ?? ''));
 
         $testimoniList[] = [
             'nama' => $nama,
@@ -149,19 +149,11 @@
                             <div class="testi-spot-avatar-wrap">
                                 <div class="testi-spot-ring" aria-hidden="true"></div>
                                 <div class="testi-spot-avatar">
-                                    @if ($featured['foto'] !== '')
-                                        <img src="{{ $featured['foto'] }}" alt="Foto {{ $featured['nama'] }}"
-                                            width="96" height="96" data-spot-img>
-                                        <span class="testi-spot-initials" data-spot-initials style="display: none;">
-                                            {{ $featured['initials'] }}
-                                        </span>
-                                    @else
-                                        <img src="" alt="" width="96" height="96" data-spot-img
-                                            style="display: none;">
-                                        <span class="testi-spot-initials" data-spot-initials>
-                                            {{ $featured['initials'] }}
-                                        </span>
-                                    @endif
+                                    <img src="{{ $featured['foto'] }}" alt="Foto {{ $featured['nama'] }}" width="96"
+                                        height="96" data-spot-img>
+                                    <span class="testi-spot-initials" data-spot-initials style="display: none;">
+                                        {{ $featured['initials'] }}
+                                    </span>
                                 </div>
                                 <span class="testi-verified-badge" title="Kisah Terverifikasi" aria-hidden="true">
                                     <svg width="13" height="13" viewBox="0 0 24 24" fill="none"
@@ -202,7 +194,6 @@
                                 “{{ $featured['kutipan'] }}”
                             </blockquote>
 
-                            {{-- Kontrol Navigasi Spotlight & Pemilih Avatar Cepat --}}
                             <div class="testi-spot-controls">
                                 <div class="testi-spot-avatars" role="tablist"
                                     aria-label="Pilih cerita mahasiswa atau alumni">
@@ -320,7 +311,7 @@
                                 @if ($t['foto'] !== '')
                                     <img src="{{ $t['foto'] }}" alt="Foto {{ $t['nama'] }}" width="52"
                                         height="52" loading="lazy" decoding="async"
-                                        onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';">
+                                        data-onerror="show-next-grid">
                                     <span class="testi-initials" style="display: none;"
                                         aria-hidden="true">{{ $t['initials'] }}</span>
                                 @else

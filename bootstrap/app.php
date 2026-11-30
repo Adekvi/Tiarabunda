@@ -22,7 +22,6 @@ return Application::configure(basePath: dirname(__DIR__))
         },
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        // Paling awal: tolak trafik yang tidak lewat Cloudflare (aktif bila ORIGIN_SECRET diisi)
         $middleware->prepend(RequireOriginSecret::class);
 
         $middleware->group('landing', [
@@ -32,6 +31,10 @@ return Application::configure(basePath: dirname(__DIR__))
         ]);
 
         $middleware->appendToGroup('web', HeaderSecurity::class);
+
+        $middleware->preventRequestForgery(except: [
+            'csp-report',
+        ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(

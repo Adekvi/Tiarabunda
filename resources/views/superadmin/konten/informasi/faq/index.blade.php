@@ -1,7 +1,6 @@
 <x-dashboard.layout.app title="FAQ" page-title="FAQ">
     <div class="g">
 
-        {{-- Flash --}}
         @if (session('success'))
             <div class="al" role="status" style="display: flex; align-items: center; gap: 10px;">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -13,7 +12,6 @@
             </div>
         @endif
 
-        {{-- Header --}}
         <div class="card">
             <div class="ch2">
                 <div>
@@ -32,7 +30,6 @@
                 </a>
             </div>
 
-            {{-- Filter --}}
             <form method="GET" action="{{ route('superadmin.faq.index') }}" class="faq-filter">
                 <div class="f" style="margin-bottom: 0;">
                     <label for="q">Cari</label>
@@ -78,7 +75,6 @@
             </form>
         </div>
 
-        {{-- Tabel --}}
         <div class="card">
             <div class="ch2">
                 <h2 style="margin: 0;">Daftar FAQ</h2>
@@ -197,7 +193,7 @@
 
                                             <form method="POST"
                                                 action="{{ route('superadmin.faq.destroy', $item) }}"
-                                                onsubmit="return confirm('Hapus FAQ ini?');">
+                                                data-confirm="Hapus FAQ ini?">
                                                 @csrf
                                                 @method('DELETE')
                                                 <button type="submit" class="ia ia-danger" title="Hapus"

@@ -36,7 +36,6 @@
          </div>
      </div>
 
-     {{-- 2. Aksi cepat --}}
      <div class="fac-card">
          <h3 class="fac-card__title">Aksi cepat</h3>
          <div class="fac-actions">
@@ -90,7 +89,6 @@
          </div>
      </div>
 
-     {{-- 3. Info ringkas --}}
      <div class="fac-card fac-card--info">
          <div class="fac-info">
              <span class="fac-info__ico" aria-hidden="true">
@@ -111,7 +109,6 @@
          </div>
      </div>
 
-     {{-- 4. Zona berbahaya — hanya di mode sampah --}}
      @if ($trashed && $stats['terhapus'] > 0)
          <div class="fac-card fac-card--danger">
              <h3 class="fac-card__title fac-card__title--danger">
@@ -128,7 +125,7 @@
                  Hapus permanen seluruh fakultas di sampah. Prodi terkait akan dilewati otomatis.
              </p>
              <form method="POST" action="{{ route('superadmin.fakultas.empty-trash') }}"
-                 onsubmit="return confirm('Kosongkan semua sampah fakultas? Tidak bisa dibatalkan.');">
+                 data-confirm="Kosongkan semua sampah fakultas? Tidak bisa dibatalkan.">
                  @csrf @method('DELETE')
                  <button type="submit" class="fac-btn-danger">Kosongkan sampah</button>
              </form>

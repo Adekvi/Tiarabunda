@@ -13,13 +13,10 @@ use Illuminate\Validation\ValidationException;
 
 class LoginController extends Controller
 {
-    /** Maks percobaan gagal per email+IP sebelum throttle keras */
     private const MAX_ATTEMPTS = 5;
 
-    /** Detik lockout setelah MAX_ATTEMPTS */
-    private const LOCKOUT_SECONDS = 900; // 15 menit
+    private const LOCKOUT_SECONDS = 900; 
 
-    /** Decay rate limit percobaan (detik) */
     private const DECAY_SECONDS = 60;
 
     public function index()
@@ -113,8 +110,6 @@ class LoginController extends Controller
             ]);
         }
 
-        // 8) Remember me: Laravel set cookie remember_token (DB).
-        //    Tambahan cache: tandai sesi “remember” untuk audit / force-logout nanti.
         if ($remember) {
             $this->markRememberedSession($user->id, $request);
         }
@@ -146,16 +141,17 @@ class LoginController extends Controller
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect()->route('login');
-    }
+        $response = redirect()->route('login');
 
-    // -------------------------------------------------------------------------
-    // Helpers keamanan
-    // -------------------------------------------------------------------------
+        if ($request->isSecure()) {
+            $response->headers->set('Clear-Site-Data', '"cache", "cookies", "storage"');
+        }
+
+        return $response;
+    }
 
     private function throttleKey(string $email, string $ip): string
     {
-        // Kunci gabungan: serangan tersebar IP tetap terbatas per email
         return Str::transliterate(Str::lower($email)) . '|' . $ip;
     }
 
@@ -200,13 +196,9 @@ class LoginController extends Controller
         );
     }
 
-    /**
-     * Catat “remember me” di cache (pelengkap remember_token di DB).
-     * Berguna untuk: audit, batasi durasi, atau force-logout massal.
-     */
     private function markRememberedSession(int $userId, Request $request): void
     {
-        $ttlDays = 14; // selaraskan dengan config session / auth remember
+        $ttlDays = 14; 
         $payload = [
             'user_id' => $userId,
             'ip' => $request->ip(),

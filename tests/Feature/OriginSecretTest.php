@@ -36,6 +36,29 @@ class OriginSecretTest extends TestCase
         $this->withHeaders([RequireOriginSecret::HEADER => 'salah'])->get('/up')->assertForbidden();
     }
 
+    public function test_hanya_host_terdaftar_yang_dikunci(): void
+    {
+        config([
+            'security.origin_secret'       => $this->secret,
+            'security.origin_secret_hosts' => 'terlindungi.test, Lain.test',
+        ]);
+
+        $this->get('http://terlindungi.test/up')->assertForbidden();
+        $this->get('http://LAIN.test/up')->assertForbidden();
+        $this->get('http://belum-lewat-cloudflare.test/up')->assertOk();
+    }
+
+    public function test_host_terdaftar_lolos_dengan_header_benar(): void
+    {
+        config([
+            'security.origin_secret'       => $this->secret,
+            'security.origin_secret_hosts' => 'terlindungi.test',
+        ]);
+
+        $this->withHeaders([RequireOriginSecret::HEADER => $this->secret])
+            ->get('http://terlindungi.test/up')->assertOk();
+    }
+
     public function test_lolos_dengan_header_benar(): void
     {
         config(['security.origin_secret' => $this->secret]);

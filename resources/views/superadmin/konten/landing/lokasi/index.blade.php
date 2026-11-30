@@ -1,12 +1,6 @@
-@props(['items' => null])
-
 @php
-    if ($items instanceof \Illuminate\Support\Collection) {
-        $items = $items->all();
-    }
-
-    $title = $isTrashed ? 'Data Sampah Lokasi' : 'Lokasi Kampus';
-    $pageTitle = $isTrashed ? 'Data Sampah — Lokasi Kampus' : 'Lokasi & Lingkungan Kampus';
+    $title = $isTrashed ? 'Daftar Sampah Lokasi' : 'Lokasi Kampus';
+    $pageTitle = $isTrashed ? 'Daftar Sampah — Lokasi Kampus' : 'Lokasi & Lingkungan Kampus';
 @endphp
 
 <x-dashboard.layout.app :title="$title" :page-title="$pageTitle">

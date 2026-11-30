@@ -5,7 +5,6 @@
 
 <x-dashboard.layout.app :title="$pageTitle" :page-title="$pageTitle">
     <div class="pim-form-page">
-        {{-- ===== Header ===== --}}
         <div class="card pim-form-hero">
             <div class="pim-form-hero__main">
                 <p class="pim-form-hero__crumb">
@@ -21,7 +20,6 @@
             <a href="{{ route('superadmin.pimpinan.index') }}" class="btn gh">← Kembali</a>
         </div>
 
-        {{-- ===== Error ===== --}}
         @if ($errors->any())
             <div class="al w" role="alert">
                 <strong style="display:block;margin-bottom:6px;">Periksa kembali isian:</strong>
@@ -34,7 +32,6 @@
         @endif
 
         <div class="pim-form-layout">
-            {{-- ===== Kolom Form ===== --}}
             <div class="card pim-form-card" style="min-width:0;">
                 <h2 style="margin-bottom:6px;">Detail Data</h2>
                 <p style="margin:0 0 22px;font-size:0.85rem;color:var(--mut);">
@@ -48,7 +45,6 @@
                         @method('PUT')
                     @endif
 
-                    {{-- Nama --}}
                     <div class="f">
                         <label for="jeneng">Nama Lengkap & Gelar <span style="color:var(--err)">*</span></label>
                         <input id="jeneng" name="jeneng" type="text" required maxlength="150"
@@ -59,7 +55,6 @@
                         @enderror
                     </div>
 
-                    {{-- Jabatan --}}
                     <div class="f">
                         <label for="kalungguhan">Jabatan <span style="color:var(--err)">*</span></label>
                         <input id="kalungguhan" name="kalungguhan" type="text" required maxlength="150"
@@ -70,12 +65,10 @@
                         @enderror
                     </div>
 
-                    {{-- FOTO (Drag & Drop Preview) --}}
                     <div class="f">
                         <label for="foto">Foto Profil</label>
                         <div class="pim-upload" id="uploadArea">
                             <div class="pim-upload__preview">
-                                {{-- Gunakan data attribute untuk menyimpan path foto lama --}}
                                 <img id="fotoPreview"
                                     src="{{ $isEdit && $item->path_foto ? asset('storage/' . $item->path_foto) : '' }}"
                                     alt="Preview"
@@ -102,9 +95,8 @@
                                     Klik atau seret gambar ke area ini. Format JPG/PNG maks 2MB. Rasio 1:1 disarankan.
                                 </span>
                                 <button type="button" class="btn gh" style="font-size:0.78rem; padding:6px 12px;"
-                                    onclick="document.getElementById('foto').click()">Pilih dari Perangkat</button>
+                                    data-click-target="foto">Pilih dari Perangkat</button>
 
-                                {{-- Input File disembunyikan --}}
                                 <input id="foto" name="foto" type="file" accept="image/*"
                                     style="display:none;" data-has-old="{{ $isEdit && $item->path_foto ? '1' : '0' }}">
                             </div>
@@ -114,7 +106,6 @@
                         @enderror
                     </div>
 
-                    {{-- Unen (RTE) --}}
                     @include('superadmin.konten.profil.pimpinan.partials.rte', [
                         'name' => 'unen',
                         'label' => 'Unen-unen / Sambutan',
@@ -124,13 +115,11 @@
                         'hint' => 'Maksimal 2000 karakter.',
                     ])
 
-                    {{-- Riwayat --}}
                     <div class="f">
                         <label for="riwayat">Riwayat Pendidikan / Karier</label>
                         <textarea id="riwayat" name="riwayat" rows="8" placeholder="Tuliskan riwayat secara kronologis…">{{ old('riwayat', $item->riwayat) }}</textarea>
                     </div>
 
-                    {{-- Urutan --}}
                     <div class="f" style="max-width:240px;">
                         <label for="urutan">Urutan hierarki</label>
                         <input id="urutan" type="number" name="urutan" min="0" max="9999"
@@ -138,7 +127,6 @@
                         <small style="color:var(--mut);">Semakin kecil angka, semakin atas posisinya.</small>
                     </div>
 
-                    {{-- Publikasi --}}
                     <div class="f">
                         <span class="f-label">Publikasi</span>
                         <label class="sw" for="urip">
@@ -155,7 +143,6 @@
                         </label>
                     </div>
 
-                    {{-- Aksi --}}
                     <div class="pim-form-actions">
                         <button type="submit" class="btn">
                             {{ $isEdit ? 'Simpan perubahan' : 'Simpan pimpinan' }}
@@ -165,9 +152,7 @@
                 </form>
             </div>
 
-            {{-- ===== Sidebar Kanan ===== --}}
             <aside class="pim-form-aside">
-                {{-- Ringkasan mode + progress --}}
                 <div class="card pim-side-summary">
                     <div class="pim-side-summary__head">
                         <span class="pim-side-badge {{ $isEdit ? 'is-edit' : 'is-new' }}">
@@ -191,7 +176,6 @@
                     </div>
                 </div>
 
-                {{-- Status publikasi --}}
                 <div class="card pim-side-pub">
                     <h3 style="margin-bottom:10px;">Status publikasi</h3>
                     <div class="pim-pub-row">
@@ -203,7 +187,6 @@
                     </p>
                 </div>
 
-                {{-- Panduan --}}
                 <div class="card">
                     <h3 style="margin-bottom:10px;">Panduan</h3>
                     <ul class="pim-tips">

@@ -6,7 +6,6 @@
 <x-dashboard.layout.app :title="$pageTitle" :page-title="$pageTitle">
     <div class="g">
 
-        {{-- Breadcrumb aksi atas --}}
         <div class="card" style="padding: 14px 22px;">
             <div class="ch2" style="margin-bottom: 0;">
                 <div>
@@ -34,10 +33,8 @@
             </div>
         @endif
 
-        {{-- Konten utama: form full + sidebar --}}
         <div class="g g2" style="align-items: start;">
 
-            {{-- Kolom form --}}
             <div class="card" style="min-width: 0;">
                 <h2 style="margin-bottom: 6px;">Detail FAQ</h2>
                 <p style="margin: 0 0 20px; font-size: 0.85rem; color: var(--mut);">
@@ -122,7 +119,6 @@
                 </form>
             </div>
 
-            {{-- Sidebar kanan: panduan + meta --}}
             <div class="g" style="gap: 16px;">
                 <div class="card">
                     <h3 style="margin-bottom: 12px;">Panduan singkat</h3>
@@ -172,7 +168,7 @@
                             Menghapus akan soft-delete data. Tidak tampil di landing maupun daftar aktif.
                         </p>
                         <form method="POST" action="{{ route('superadmin.faq.destroy', $item) }}"
-                            onsubmit="return confirm('Yakin hapus FAQ ini?');">
+                            data-confirm="Yakin hapus FAQ ini?">
                             @csrf
                             @method('DELETE')
                             <button type="submit" class="btn sm" style="background: var(--err); width: 100%;">
@@ -186,7 +182,7 @@
     </div>
 
     @push('js')
-        <script>
+        <script @if (csp_nonce()) nonce="{{ csp_nonce() }}" @endif>
             (function() {
                 const input = document.getElementById('pitakon');
                 const counter = document.querySelector('[data-count-for="pitakon"]');

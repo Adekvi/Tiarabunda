@@ -87,7 +87,7 @@
                                 @if (!empty($slide['gambar']))
                                     <div class="wpop__slide-media">
                                         <img src="{{ $slide['gambar'] }}" alt="{{ $slide['judul'] }}" loading="lazy"
-                                            onerror="this.parentElement.style.display='none'">
+                                            data-onerror="hide-parent">
                                     </div>
                                 @endif
                             </div>

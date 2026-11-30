@@ -78,7 +78,7 @@
                             </form>
 
                             <form method="POST" action="{{ route('superadmin.beasiswa.destroy', $item) }}"
-                                onsubmit="return confirm('Hapus beasiswa ini?');">
+                                data-confirm="Hapus beasiswa ini?">
                                 @csrf @method('DELETE')
                                 <button type="button" class="ia ia-danger" data-modal-open
                                     data-modal-action="{{ route('superadmin.beasiswa.destroy', $item) }}"

@@ -11,7 +11,7 @@
  * Ini HANYA untuk lokal; jangan arahkan ke situs produksi.
  */
 
-$base   = rtrim($argv[1] ?? 'http://127.0.0.1:8000', '/');
+$base   = rtrim($argv[1] ?? 'http://tiarabunda.test', '/');
 $secret = $argv[2] ?? '';
 
 $pass = 0;

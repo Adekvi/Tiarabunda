@@ -6,7 +6,6 @@
 
         <div class="g kegiatan-layout">
 
-            {{-- ===== KONTEN UTAMA (KIRI) ===== --}}
             <div class="g kegiatan-main">
 
                 <div class="card">
@@ -59,7 +58,6 @@
                 </div>
 
                 <div class="card nw-list">
-                    {{-- Header daftar --}}
                     <div class="nw-list__header">
 
                         <div class="nw-list__heading">
@@ -98,7 +96,6 @@
 
                         <div class="nw-list__toolbar">
 
-                            {{-- Total data --}}
                             <div class="nw-total">
                                 <div class="nw-total__icon">
                                     <svg width="17" height="17" viewBox="0 0 24 24" fill="none"
@@ -117,10 +114,8 @@
                                 </div>
                             </div>
 
-                            {{-- Separator --}}
                             <span class="nw-toolbar__divider" aria-hidden="true"></span>
 
-                            {{-- Per page --}}
                             <form method="GET" action="{{ route('superadmin.kegiatan.index') }}" class="nw-page-size">
                                 @if (request()->filled('q'))
                                     <input type="hidden" name="q" value="{{ request('q') }}">
@@ -134,8 +129,8 @@
                                     Baris
                                 </label>
 
-                                <select id="per_page" name="per_page" class="nw-page-size__select"
-                                    onchange="this.form.submit()" aria-label="Jumlah data per halaman">
+                                <select id="per_page" name="per_page" class="nw-page-size__select" data-autosubmit
+                                    aria-label="Jumlah data per halaman">
                                     @foreach ([10, 25, 50, 100] as $n)
                                         <option value="{{ $n }}" @selected((int) $perPage === $n)>
                                             {{ $n }}
@@ -150,7 +145,6 @@
                         </div>
                     </div>
 
-                    {{-- Table --}}
                     <div class="nw-list__body">
                         @include('superadmin.konten.informasi.kegiatan.partials.table', [
                             'items' => $items,
@@ -159,16 +153,14 @@
                         ])
                     </div>
 
-                    {{-- Pagination --}}
                     @include('superadmin.konten.informasi.kegiatan.partials.paginate', [
                         'items' => $items,
                     ])
 
                 </div>
 
-            </div>{{-- /.kegiatan-main --}}
+            </div>
 
-            {{-- ===== SIDEBAR (KANAN) ===== --}}
             <aside class="g kegiatan-aside">
 
                 <section class="card side-panel">

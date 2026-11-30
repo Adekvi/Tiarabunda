@@ -3,7 +3,6 @@
 @php
     $items = collect($program);
 
-    // Helper untuk mengambil URL foto dari berbagai kemungkinan nama kolom di database
     $resolveImage = function ($item) {
         foreach (['gambar', 'foto', 'sampul', 'image', 'thumbnail', 'banner', 'img'] as $field) {
             $val = data_get($item, $field);
@@ -29,7 +28,6 @@
         return null;
     };
 
-    // Normalisasi key fakultas & cek apakah URL sedang memilih fakultas (?fakultas=...)
     $requestedFak = trim((string) request()->query('fakultas', ''));
     $activeFakKey = null;
 
@@ -43,7 +41,6 @@
         }
     }
 
-    // Cari info fakultas induk jika sedang membuka halaman detail prodi ($selectedProdi)
     $parentFakKey = null;
     $parentFakName = data_get($selectedProdi, 'fakultas_jeneng');
     if ($selectedProdi && $items->isNotEmpty()) {
@@ -72,9 +69,6 @@
 <section class="prog" id="prog-root">
     <div class="wrap prog__wrap">
 
-        {{-- ========================================================== --}}
-        {{-- TAHAP 3: DETAIL PROGRAM STUDI (Saat kartu prodi diklik)     --}}
-        {{-- ========================================================== --}}
         @if ($selectedProdi)
             @php
                 $prodiImg = $resolveImage($selectedProdi);
@@ -104,7 +98,7 @@
                 @if ($prodiImg)
                     <div class="prog__detail-media">
                         <img src="{{ $prodiImg }}" alt="{{ data_get($selectedProdi, 'jeneng') }}"
-                            onerror="this.parentElement.style.display='none'">
+                            data-onerror="hide-parent">
                     </div>
                 @endif
 
@@ -136,12 +130,7 @@
                     @endif
                 </div>
             </div>
-
-            {{-- ========================================================== --}}
-            {{-- TAHAP 1 & 2: DAFTAR FAKULTAS -> DETAIL FAKULTAS & PRODI    --}}
-            {{-- ========================================================== --}}
         @else
-            {{-- TAHAP 1: TAMPILAN SELURUH FAKULTAS & SEKOLAH --}}
             <div id="prog-fakultas-list" @if ($activeFakKey !== null) hidden @endif>
                 <div class="prog__intro rv">
                     <p class="prog__eyebrow">Pendidikan</p>
@@ -169,7 +158,7 @@
                                 <div class="prog__fak-media {{ $fakImg ? '' : 'is-placeholder' }}">
                                     @if ($fakImg)
                                         <img src="{{ $fakImg }}" alt="{{ $fakName }}" loading="lazy"
-                                            onerror="this.style.display='none'; this.parentElement.classList.add('is-placeholder');">
+                                            data-onerror="placeholder">
                                     @endif
 
                                     <div class="prog__fak-fallback" aria-hidden="true">
@@ -214,7 +203,6 @@
                 @endif
             </div>
 
-            {{-- TAHAP 2: TAMPILAN FAKULTAS (Kiri: Deskripsi, Kanan: Foto, Bawah: Pilihan Prodi) --}}
             @foreach ($items as $idx => $fak)
                 @php
                     $prodis = collect(data_get($fak, 'activeProdis', data_get($fak, 'prodis', [])));
@@ -228,7 +216,6 @@
 
                 <div class="prog__fak-view" data-fakultas-panel="{{ $fakKey }}"
                     @if (!$isCurrentFak) hidden @endif>
-                    {{-- Navigasi Kembali & Breadcrumb --}}
                     <div class="prog__nav-top">
                         <a href="/pendidikan/program-pendidikan" class="prog__back" data-back-fakultas>
                             <span aria-hidden="true">&larr;</span>
@@ -242,7 +229,6 @@
                         </nav>
                     </div>
 
-                    {{-- Bagian Atas: Kiri Deskripsi Fakultas, Kanan Foto Fakultas --}}
                     <div class="prog__fak-hero">
                         <div class="prog__fak-hero-info">
                             <div class="prog__fak-hero-meta">
@@ -267,8 +253,7 @@
 
                         <div class="prog__fak-hero-media {{ $fakImg ? '' : 'is-placeholder' }}">
                             @if ($fakImg)
-                                <img src="{{ $fakImg }}" alt="{{ $fakName }}"
-                                    onerror="this.style.display='none'; this.parentElement.classList.add('is-placeholder');">
+                                <img src="{{ $fakImg }}" alt="{{ $fakName }}" data-onerror="placeholder">
                             @endif
 
                             <div class="prog__fak-fallback" aria-hidden="true">
@@ -282,7 +267,6 @@
                         </div>
                     </div>
 
-                    {{-- Bagian Bawah: Pilihan Program Studi (Klik langsung ke Detail Prodi) --}}
                     <div class="prog__prodi-section">
                         <div class="prog__prodi-head">
                             <div>
@@ -344,7 +328,7 @@
 </section>
 
 @if (!$selectedProdi && $items->isNotEmpty())
-    <script>
+    <script @if (csp_nonce()) nonce="{{ csp_nonce() }}" @endif>
         (() => {
             const root = document.getElementById('prog-root');
             const listView = document.getElementById('prog-fakultas-list');

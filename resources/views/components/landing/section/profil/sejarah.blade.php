@@ -96,7 +96,6 @@
 
 <section class="sej" id="sejarah">
     <div class="wrap sej__wrap">
-        {{-- 1. Sampul Sejarah --}}
         @if ($sampulUrl)
             <figure class="sej__cover rv">
                 <img src="{{ $sampulUrl }}" alt="{{ $judhul ?: 'Sampul sejarah' }}" width="1200" height="520"
@@ -105,7 +104,6 @@
             </figure>
         @endif
 
-        {{-- 2. Narasi Sejarah --}}
         <div class="sej__intro rv">
             @if ($judhul)
                 <h2 class="sej__title">{{ $judhul }}</h2>
@@ -121,7 +119,6 @@
             </div>
         </div>
 
-        {{-- 3. Kronologi Perjalanan --}}
         @if (count($kronologi) > 0)
             <div class="sej__kron rv">
                 <div class="sej__kron-head">
@@ -156,7 +153,6 @@
             </div>
         @endif
 
-        {{-- 4. Bagian Market Terintegrasi (Nilai, Statistik & Kepercayaan) --}}
         <div class="sej__mkt rv" id="tentang" data-market-section>
             <div class="sej__mkt-head">
                 <p class="sej__eyebrow">Dampak &amp; Keunggulan</p>
@@ -229,7 +225,8 @@
                             <div class="sej__mkt-frame">
                                 <img src="{{ $gambarMarketUrl }}"
                                     alt="Suasana kampus {{ data_get($site, 'nama', '') }}" loading="lazy"
-                                    decoding="async" onerror="this.closest('.sej__mkt-aside').style.display='none'">
+                                    decoding="async" data-onerror="hide-closest"
+                                    data-onerror-selector=".sej__mkt-aside">
                                 <div class="sej__mkt-shine"></div>
                             </div>
                             <figcaption class="sej__mkt-badge">

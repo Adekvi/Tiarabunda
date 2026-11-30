@@ -388,7 +388,7 @@
         <link rel="stylesheet" href="{{ asset('admin/landing/informasi/berita/berita.css') }}">
     @endpush
     @push('js')
-        <script>
+        <script @if (csp_nonce()) nonce="{{ csp_nonce() }}" @endif>
             const beritaPage = document.getElementById('beritaPage');
             beritaPage.dataset.isEdit = @json($isEdit);
             beritaPage.dataset.itemId = @json($item->id);

@@ -2,7 +2,6 @@
 
 @if (count($items))
     <section class="sec fasilitas-sec bg-band-h" id="fasilitas" aria-labelledby="fasilitas-title">
-        {{-- Ornamen Background (mengikuti pola why-bg pada alasan) --}}
         <div class="fas-bg" aria-hidden="true">
             <div class="fas-bg-grid"></div>
             <div class="fas-bg-glow"></div>
@@ -31,7 +30,7 @@
                                 @if (!empty($f['img']))
                                     <img src="{{ $f['img'] }}" alt="{{ $dup ? '' : $f['nama'] ?? 'Fasilitas' }}"
                                         width="640" height="420" loading="lazy" decoding="async"
-                                        onerror="this.parentElement.classList.add('is-empty')">
+                                        data-onerror="empty">
                                 @else
                                     <div class="fas-placeholder" aria-hidden="true"></div>
                                 @endif

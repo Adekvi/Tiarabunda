@@ -64,6 +64,7 @@
     </div>
 
     <x-dashboard.include.js />
+    <script src="{{ asset('js/csp-safe.js') }}" defer></script>
     @stack('js')
 
 </body>

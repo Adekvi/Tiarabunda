@@ -51,14 +51,19 @@
                 <b style="display: block; font-size: 13px;">{{ $user->name ?? 'Admin' }}</b>
                 <small style="color: var(--mut);">{{ $user->email ?? '' }}</small>
             </div>
+            <style>
+                .tb-menu-item:hover {
+                    background: var(--hov)
+                }
+            </style>
             <a href="#"
                 style="display: block; padding: 10px 12px; border-radius: 8px; font-size: 13px; font-weight: 600;"
-                onmouseover="this.style.background='var(--hov)'" onmouseout="this.style.background='transparent'">
+                class="tb-menu-item">
                 Profil & akun
             </a>
             <a href="#"
                 style="display: block; padding: 10px 12px; border-radius: 8px; font-size: 13px; font-weight: 600;"
-                onmouseover="this.style.background='var(--hov)'" onmouseout="this.style.background='transparent'">
+                class="tb-menu-item">
                 Pengaturan
             </a>
             <button type="button" data-logout-open

@@ -81,6 +81,12 @@ class Preflight extends Command
             'Pakai minimal 32 karakter: openssl rand -hex 32'
         );
         $this->check(
+            $secret === '' || blank(config('security.origin_secret_hosts')),
+            'ORIGIN_SECRET_HOSTS kosong (semua domain dikunci)',
+            'Hanya domain ini yang dikunci: ' . config('security.origin_secret_hosts') . '. Kosongkan setelah SEMUA domain lewat Cloudflare',
+            'warn'
+        );
+        $this->check(
             blank($proxies) || $secret !== '',
             'TRUSTED_PROXIES hanya dengan ORIGIN_SECRET',
             'TRUSTED_PROXIES terisi tapi origin belum dikunci: X-Forwarded-For bisa dipalsukan untuk menghindari rate limit'

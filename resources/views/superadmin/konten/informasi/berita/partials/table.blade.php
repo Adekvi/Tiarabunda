@@ -127,8 +127,7 @@
                                         class="ia-form">
                                         @csrf
                                         <button type="submit" class="ia ia-ok" title="Pulihkan"
-                                            aria-label="Pulihkan berita"
-                                            onclick="return confirm('Pulihkan berita ini?')">
+                                            aria-label="Pulihkan berita" data-confirm="Pulihkan berita ini?">
                                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
                                                 stroke="currentColor" stroke-width="2" stroke-linecap="round"
                                                 stroke-linejoin="round" aria-hidden="true">
@@ -140,8 +139,7 @@
 
                                     <form method="POST"
                                         action="{{ route('superadmin.berita.force-destroy', $item->id) }}"
-                                        class="ia-form"
-                                        onsubmit="return confirm('Hapus permanen? Tidak bisa dikembalikan.');">
+                                        class="ia-form" data-confirm="Hapus permanen? Tidak bisa dikembalikan.">
                                         @csrf
                                         @method('DELETE')
                                         <button type="submit" class="ia ia-danger" title="Hapus permanen"
@@ -200,7 +198,7 @@
                                         </button>
                                     </form>
                                     <form method="POST" action="{{ route('superadmin.berita.destroy', $item) }}"
-                                        onsubmit="return confirm('Hapus berita ini?');">
+                                        data-confirm="Hapus berita ini?">
                                         @csrf @method('DELETE')
                                         <button type="submit" class="ia ia-danger" title="Hapus">
                                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none"

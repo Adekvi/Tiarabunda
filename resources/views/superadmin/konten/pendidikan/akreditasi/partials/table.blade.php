@@ -18,11 +18,10 @@
 
                     <td>
                         <div style="display: flex; align-items: center; gap: 12px;">
-                            {{-- Bagian Gambar --}}
                             <div class="akr-img" style="flex-shrink: 0;">
                                 @if ($item->gambar_url)
                                     <img src="{{ $item->gambar_url }}" alt="{{ $item->jeneng }}" loading="lazy"
-                                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                        data-onerror="show-next-flex">
 
                                     <span class="akr-img__placeholder" style="display:none;">
                                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
@@ -44,7 +43,6 @@
                                 @endif
                             </div>
 
-                            {{-- Bagian Judul --}}
                             <div class="akr-title" style="line-height: 1.4;">
                                 <div style="font-weight: 700; color: var(--ink); font-size: 0.9rem;">
                                     {{ $item->jeneng }}

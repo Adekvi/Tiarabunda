@@ -64,9 +64,8 @@
                                 </button>
                             </form>
 
-                            {{-- Soft delete nanti: ganti ke data-modal-open --}}
                             <form method="POST" action="{{ route('superadmin.prodi.destroy', $item) }}"
-                                onsubmit="return confirm('Hapus program studi ini?');">
+                                data-confirm="Hapus program studi ini?">
                                 @csrf
                                 @method('DELETE')
                                 <button type="button" class="ia ia-danger" title="Hapus"

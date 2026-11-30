@@ -9,7 +9,7 @@
     <title>@yield('title', 'Dashboard') — Tiara Bunda Admin</title>
     <meta name="description" content="Panel administrasi Universitas Tiara Bunda.">
     <link rel="stylesheet" href="{{ asset('css/admin.css') }}">
-    <script>
+    <script @if (csp_nonce()) nonce="{{ csp_nonce() }}" @endif>
         try {
             document.documentElement.dataset.theme = localStorage.getItem('ptb-theme') || 'light'
         } catch (e) {}
@@ -95,6 +95,7 @@
         </main>
     </div>
     <script src="{{ asset('js/admin.js') }}" defer></script>
+    <script src="{{ asset('js/csp-safe.js') }}" defer></script>
     @stack('scripts')
 </body>
 

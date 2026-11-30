@@ -29,6 +29,7 @@
     {{ $slot }}
     <x-landing.section.welcome-popup :data="$welcomePopup ?? null" />
     <x-landing.part.js />
+    <script src="{{ asset('js/csp-safe.js') }}" defer></script>
     @stack('js')
 </body>
 

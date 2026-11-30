@@ -136,7 +136,7 @@
                                 <div class="mitra-logo" title="{{ $logo['alt'] }}">
                                     <img src="{{ $logo['src'] }}" alt="{{ $loopIndex === 0 ? $logo['alt'] : '' }}"
                                         width="120" height="46" loading="lazy" decoding="async"
-                                        onerror="this.closest('.mitra-logo').style.display='none'">
+                                        data-onerror="hide-closest" data-onerror-selector=".mitra-logo">
                                 </div>
                             @endforeach
                         </div>

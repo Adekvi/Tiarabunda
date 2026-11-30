@@ -60,7 +60,7 @@
             @endforeach
 
             <label for="per_page" class="nw-page-size__label">Baris</label>
-            <select id="per_page" name="per_page" class="nw-page-size__select" onchange="this.form.submit()"
+            <select id="per_page" name="per_page" class="nw-page-size__select" data-autosubmit
                 aria-label="Jumlah data per halaman">
                 @foreach ([10, 12, 25, 50, 100] as $n)
                     <option value="{{ $n }}" @selected((int) request('per_page', 12) === $n)>{{ $n }}</option>

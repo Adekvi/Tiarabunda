@@ -66,8 +66,8 @@
     </div>
 </div>
 
-@push('js')
-    <script>
+@push('scripts')
+    <script @if (csp_nonce()) nonce="{{ csp_nonce() }}" @endif>
         document.addEventListener('DOMContentLoaded', function() {
             const lightboxLinks = document.querySelectorAll('.fsl-lightbox');
             const modal = document.getElementById('fsl-lightbox');
@@ -79,28 +79,26 @@
                 link.addEventListener('click', function(e) {
                     e.preventDefault();
                     modal.style.display = "flex";
-                    // Set src ke gambar asli (resolusi penuh)
+
                     modalImg.src = this.getAttribute('href');
                     captionText.innerHTML = this.getAttribute('data-caption');
-                    document.body.style.overflow = 'hidden'; // Disable scroll
+                    document.body.style.overflow = 'hidden';
                 });
             });
 
             function closeModal() {
                 modal.style.display = "none";
-                document.body.style.overflow = 'auto'; // Enable scroll
+                document.body.style.overflow = 'auto';
             }
 
             closeBtn.addEventListener('click', closeModal);
 
-            // Tutup jika klik di luar gambar
             modal.addEventListener('click', function(e) {
                 if (e.target === modal) {
                     closeModal();
                 }
             });
 
-            // Tutup dengan tombol ESC
             document.addEventListener('keydown', function(e) {
                 if (e.key === 'Escape' && modal.style.display === "flex") {
                     closeModal();

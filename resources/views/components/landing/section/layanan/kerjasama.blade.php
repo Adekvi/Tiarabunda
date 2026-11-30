@@ -14,7 +14,6 @@
 
     $allDbItems = $mitraList->concat($penawaranList)->values();
 
-    // Daftar logo mitra bawaan (landing/assets/img/webp)
     $defaultUniversitas = [
         'ui.webp' => 'Universitas Indonesia (UI)',
         'unpad.webp' => 'Universitas Padjadjaran (UNPAD)',
@@ -67,7 +66,6 @@
     $prefix = trim($basePath, '/');
     $logoGallery = [];
 
-    // 1) Logo mitra dari Superadmin (tampil paling awal)
     foreach ($mitraList as $dbMitra) {
         if (!empty($dbMitra->logo_url)) {
             $isUniv = \Illuminate\Support\Str::contains(strtolower((string) ($dbMitra->kategori ?? '')), [
@@ -85,7 +83,6 @@
         }
     }
 
-    // 2) Logo bawaan Universitas
     foreach ($defaultUniversitas as $file => $label) {
         $logoGallery[] = [
             'src' => asset($prefix . '/' . ltrim($file, '/')),
@@ -96,7 +93,6 @@
         ];
     }
 
-    // 3) Logo bawaan Kesehatan, Instansi & Industri
     foreach ($defaultLainnya as $file => $label) {
         $logoGallery[] = [
             'src' => asset($prefix . '/' . ltrim($file, '/')),
@@ -152,7 +148,6 @@
                     ->values();
             @endphp
 
-            {{-- ==================== TAMPILAN DETAIL KERJASAMA ==================== --}}
             <div class="ks-detail-wrap rv">
                 <div class="ks-breadcrumb">
                     <a href="{{ url('/layanan/kerjasama') }}" class="ks-back-link">
@@ -277,7 +272,6 @@
                 @endif
             </div>
         @else
-            {{-- ==================== BANNER RINGKAS & METRIK ==================== --}}
             <div class="ks-hero-banner rv">
                 <div class="ks-hero-content">
                     <span class="ks-kicker ks-kicker--light">Kemitraan &amp; Kolaborasi Strategis</span>
@@ -313,7 +307,6 @@
                 </div>
             </div>
 
-            {{-- ==================== SHOWCASE LOGO MITRA (1 BARIS RAMPING) ==================== --}}
             @if (count($logoGallery) > 0)
                 <div class="ks-block ks-block--logos rv" id="galeri-mitra">
                     <div class="ks-block-head ks-block-head--tight">
@@ -340,7 +333,7 @@
                                                 <img src="{{ $logo['src'] }}"
                                                     alt="{{ $pass === 0 ? 'Logo ' . $logo['nama'] : '' }}"
                                                     width="112" height="42" loading="lazy" decoding="async"
-                                                    onerror="this.closest('.ks-marquee-pill').style.display='none'">
+                                                    data-onerror="hide-closest" data-onerror-selector=".ks-marquee-pill">
                                             </div>
                                         @endforeach
                                     </div>
@@ -351,7 +344,6 @@
                 </div>
             @endif
 
-            {{-- ==================== DOKUMEN & INFORMASI KERJASAMA (PAGINATED / LOAD MORE) ==================== --}}
             @if ($allDbItems->isNotEmpty())
                 <div class="ks-block rv" id="daftar-mitra" data-ks-paginated data-ks-step="6">
                     <div class="ks-block-head">
@@ -498,7 +490,6 @@
                         @endforeach
                     </div>
 
-                    {{-- Bar Kontrol Muat Lebih Banyak / Ringkas --}}
                     <div class="ks-load-bar" data-ks-load-bar @if ($allDbItems->count() <= 6) hidden @endif>
                         <span class="ks-load-info" data-ks-load-info>
                             Menampilkan {{ min(6, $allDbItems->count()) }} dari {{ $allDbItems->count() }} data
@@ -601,7 +592,6 @@
             </div>
         @endif
 
-        {{-- ==================== NOMOR & KONTAK YANG DAPAT DIHUBUNGI ==================== --}}
         <div class="ks-contact-panel rv" id="kontak-kerjasama">
             <div class="ks-contact-info">
                 <span class="ks-kicker ks-kicker--light">Layanan Kemitraan Resmi</span>
@@ -657,7 +647,6 @@
         </div>
     </div>
 
-    {{-- ==================== MODAL DIREKTORI SEMUA MITRA ==================== --}}
     @if (!$selected && count($logoGallery) > 0)
         <div class="ks-modal" data-ks-dir-modal hidden aria-hidden="true" role="dialog" aria-modal="true"
             aria-labelledby="ksDirModalTitle">
@@ -700,7 +689,7 @@
                                 <div class="ks-logo-img-wrap">
                                     <img src="{{ $logo['src'] }}" alt="Logo {{ $logo['nama'] }}" width="120"
                                         height="48" loading="lazy" decoding="async"
-                                        onerror="this.closest('.ks-logo-card').style.display='none'">
+                                        data-onerror="hide-closest" data-onerror-selector=".ks-logo-card">
                                 </div>
                                 <span class="ks-logo-name">{{ $logo['nama'] }}</span>
                                 <span class="ks-logo-tag">{{ $logo['label'] }}</span>
@@ -712,7 +701,6 @@
         </div>
     @endif
 
-    {{-- ==================== MODAL PRATINJAU CEPAT DOKUMEN ==================== --}}
     <div class="ks-modal" data-ks-modal hidden aria-hidden="true" role="dialog" aria-modal="true"
         aria-labelledby="ksModalTitle">
         <div class="ks-modal-backdrop" data-ks-modal-close></div>

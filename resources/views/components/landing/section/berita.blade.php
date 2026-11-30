@@ -58,7 +58,7 @@
                                 @if (!empty($b['img']))
                                     <img src="{{ $b['img'] }}" alt="{{ $dup ? '' : $b['t'] ?? 'Berita kampus' }}"
                                         width="640" height="420" loading="lazy" decoding="async"
-                                        onerror="this.parentElement.classList.add('is-empty'); this.remove();">
+                                        data-onerror="empty-remove">
                                 @else
                                     <div class="berita-placeholder" aria-hidden="true"></div>
                                 @endif

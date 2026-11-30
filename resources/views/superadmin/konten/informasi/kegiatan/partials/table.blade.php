@@ -124,7 +124,7 @@
                                      </button>
                                  </form>
                                  <form method="POST" action="{{ route('superadmin.kegiatan.destroy', $item) }}"
-                                     onsubmit="return confirm('Hapus kegiatan ini?');">
+                                     data-confirm="Hapus kegiatan ini?">
                                      @csrf @method('DELETE')
                                      <button type="submit" class="ia ia-danger" title="Hapus">
                                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
