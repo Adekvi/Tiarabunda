@@ -3,8 +3,9 @@
         <thead>
             <tr>
                 <th class="is-num">#</th>
-                <th>Judul</th>
-                <th>Ringkasan</th>
+                <th class="is-cover">Sampul</th>
+                <th class="is-title">Judul</th>
+                <th class="is-summary">Ringkasan</th>
                 <th class="is-ord">Urutan</th>
                 <th class="is-status">Status</th>
                 <th class="is-actions">Aksi</th>
@@ -12,20 +13,59 @@
         </thead>
         <tbody>
             @foreach ($items as $item)
+                @php
+                    $sampulUrl = $item->sampul_url;
+                    $jmlKronologi = is_array($item->kronologi) ? count($item->kronologi) : 0;
+                    $ringkasan = trim(preg_replace('/\s+/', ' ', strip_tags((string) $item->isi)));
+                @endphp
                 <tr>
                     <td class="is-num">{{ $items->firstItem() + $loop->index }}</td>
 
-                    <td>
+                    <td class="is-cover">
+                        @if ($sampulUrl)
+                            <div class="sej-cover-thumb">
+                                <img src="{{ $sampulUrl }}" alt="Sampul {{ $item->judhul ?? 'Sejarah' }}"
+                                    loading="lazy">
+                            </div>
+                        @else
+                            <div class="sej-cover-empty" title="Belum ada gambar sampul">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
+                                    stroke-linejoin="round" aria-hidden="true">
+                                    <rect x="3" y="3" width="18" height="18" rx="3" />
+                                    <circle cx="8.5" cy="8.5" r="1.5" />
+                                    <polyline points="21 15 16 10 5 21" />
+                                </svg>
+                                <span>Kosong</span>
+                            </div>
+                        @endif
+                    </td>
+
+                    <td class="is-title">
                         <div class="sej-name">
                             <span class="sej-name__main">{{ $item->judhul ?? 'Tanpa Judul' }}</span>
-                            @if ($item->path_sampul)
-                                <span class="sej-tag sej-tag--open">Gambar</span>
-                            @endif
+                            <div class="sej-name__tags">
+                                @if ($sampulUrl)
+                                    <span class="sej-tag sej-tag--open">Ada Gambar</span>
+                                @else
+                                    <span class="sej-tag sej-tag--soon">Tanpa Gambar</span>
+                                @endif
+
+                                @if ($jmlKronologi > 0)
+                                    <span class="sej-tag sej-tag--info">{{ $jmlKronologi }} Kronologi</span>
+                                @endif
+                            </div>
                         </div>
                     </td>
 
-                    <td style="color:var(--mut);white-space:normal;max-width:320px;">
-                        {{ \Illuminate\Support\Str::limit(strip_tags($item->isi), 90) }}
+                    <td class="is-summary">
+                        @if ($ringkasan !== '')
+                            <p class="sej-summary-text" title="{{ \Illuminate\Support\Str::limit($ringkasan, 240) }}">
+                                {{ $ringkasan }}
+                            </p>
+                        @else
+                            <span class="sej-summary-empty">Belum ada ringkasan isi</span>
+                        @endif
                     </td>
 
                     <td class="is-ord">{{ $item->urutan }}</td>
@@ -39,18 +79,6 @@
 
                     <td class="is-actions">
                         <div class="sej-actions" role="group" aria-label="Aksi untuk {{ $item->judhul }}">
-                            {{-- Edit --}}
-                            <a href="{{ route('superadmin.sejarah.edit', $item) }}" class="sej-act" title="Edit"
-                                aria-label="Edit {{ $item->judhul }}">
-                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
-                                    stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                    stroke-linejoin="round" aria-hidden="true">
-                                    <path d="M12 20h9" />
-                                    <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5z" />
-                                </svg>
-                            </a>
-
-                            {{-- Toggle --}}
                             <form method="POST" action="{{ route('superadmin.sejarah.toggle', $item) }}">
                                 @csrf @method('PATCH')
                                 <button type="submit" class="sej-act {{ $item->urip ? 'is-mute' : 'is-ok' }}"
@@ -78,7 +106,16 @@
                                 </button>
                             </form>
 
-                            {{-- Hapus (Soft Delete) --}}
+                            <a href="{{ route('superadmin.sejarah.edit', $item) }}" class="sej-act" title="Edit"
+                                aria-label="Edit {{ $item->judhul }}">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M12 20h9" />
+                                    <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5z" />
+                                </svg>
+                            </a>
+
                             <button type="button" class="sej-act is-danger" title="Hapus"
                                 aria-label="Hapus {{ $item->judhul }}" data-modal-open
                                 data-modal-action="{{ route('superadmin.sejarah.destroy', $item) }}"

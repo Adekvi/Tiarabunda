@@ -32,20 +32,10 @@
                     </td>
                     <td>
                         <div class="row-actions" role="group" aria-label="Aksi fakultas">
-                            <a href="{{ route('superadmin.fakultas.edit', $item) }}" class="ia" title="Edit">
-                                {{-- ikon edit --}}
-                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
-                                    stroke="currentColor" stroke-width="2">
-                                    <path d="M12 20h9" />
-                                    <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5z" />
-                                </svg>
-                            </a>
-
                             <form method="POST" action="{{ route('superadmin.fakultas.toggle', $item) }}">
                                 @csrf @method('PATCH')
                                 <button type="submit" class="ia {{ $item->urip ? 'ia-mute' : 'ia-ok' }}"
                                     title="{{ $item->urip ? 'Nonaktifkan' : 'Aktifkan' }}">
-                                    {{-- ikon eye --}}
                                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
                                         stroke="currentColor" stroke-width="2">
                                         <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z" />
@@ -54,7 +44,14 @@
                                 </button>
                             </form>
 
-                            {{-- HAPUS → modal --}}
+                            <a href="{{ route('superadmin.fakultas.edit', $item) }}" class="ia" title="Edit">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2">
+                                    <path d="M12 20h9" />
+                                    <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5z" />
+                                </svg>
+                            </a>
+
                             <button type="button" class="ia ia-danger" title="Hapus" data-modal-open
                                 data-modal-type="danger" data-modal-title="Pindahkan ke sampah?"
                                 data-modal-message="&quot;{{ e($item->jeneng) }}&quot; akan dipindahkan ke sampah. Bisa dipulihkan kapan saja."

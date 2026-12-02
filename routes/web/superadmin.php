@@ -69,6 +69,24 @@ Route::middleware(['auth', 'can:access-superadmin', SanitizeAdminInput::class])
             Route::patch('/{lokasi}/toggle', [LokasiController::class, 'toggle'])->name('toggle');
         });
 
+        Route::prefix('struktur')->name('struktur.')->group(function () {
+            Route::get('/',               [StrukturController::class, 'index'])->name('index');
+            Route::get('/sampah',         [StrukturController::class, 'trashed'])->name('trashed');
+            Route::get('/create',         [StrukturController::class, 'create'])->name('create');
+            Route::get('/{struktur}/edit', [StrukturController::class, 'edit'])->name('edit');
+
+            Route::middleware('throttle:30,1')->group(function () {
+                Route::post('/',                   [StrukturController::class, 'store'])->name('store');
+                Route::put('/{struktur}',          [StrukturController::class, 'update'])->name('update');
+                Route::delete('/{struktur}',       [StrukturController::class, 'destroy'])->name('destroy');
+                Route::patch('/{struktur}/toggle', [StrukturController::class, 'toggle'])->name('toggle');
+
+                Route::delete('/sampah/kosongkan',   [StrukturController::class, 'emptyTrash'])->name('empty-trash');
+                Route::patch('/sampah/{id}/restore', [StrukturController::class, 'restore'])->name('restore');
+                Route::delete('/sampah/{id}/force',  [StrukturController::class, 'forceDelete'])->name('force-delete');
+            });
+        });
+
         Route::resource('testimoni', TestiController::class)->except(['show']);
         Route::patch('testimoni/{testimoni}/toggle', [TestiController::class, 'toggle'])
             ->name('testimoni.toggle');

@@ -42,7 +42,7 @@
                                 teroptimasi untuk halaman utama.</p>
                         </div>
                         <a href="{{ route('superadmin.popup.index') }}" class="btn pop-btn-ghost">
-                            &larr; Kembali ke Daftar
+                            &larr; Kembali
                         </a>
                     </div>
 
@@ -124,7 +124,7 @@
                                                 title="Daftar Poin">
                                                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
                                                     stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
-                                                    stroke-linejoin="round">
+                                                    stroke-linejoin="round" aria-hidden="true">
                                                     <line x1="8" y1="6" x2="21" y2="6" />
                                                     <line x1="8" y1="12" x2="21"
                                                         y2="12" />
@@ -142,7 +142,8 @@
                                                 title="Daftar Bernomor">
                                                 <svg width="14" height="14" viewBox="0 0 24 24"
                                                     fill="none" stroke="currentColor" stroke-width="2.2"
-                                                    stroke-linecap="round" stroke-linejoin="round">
+                                                    stroke-linecap="round" stroke-linejoin="round"
+                                                    aria-hidden="true">
                                                     <line x1="10" y1="6" x2="21"
                                                         y2="6" />
                                                     <line x1="10" y1="12" x2="21"
@@ -161,7 +162,8 @@
                                                 title="Sisipkan Tautan">
                                                 <svg width="14" height="14" viewBox="0 0 24 24"
                                                     fill="none" stroke="currentColor" stroke-width="2.2"
-                                                    stroke-linecap="round" stroke-linejoin="round">
+                                                    stroke-linecap="round" stroke-linejoin="round"
+                                                    aria-hidden="true">
                                                     <path
                                                         d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
                                                     <path
@@ -172,7 +174,8 @@
                                                 title="Hapus Format">
                                                 <svg width="14" height="14" viewBox="0 0 24 24"
                                                     fill="none" stroke="currentColor" stroke-width="2.2"
-                                                    stroke-linecap="round" stroke-linejoin="round">
+                                                    stroke-linecap="round" stroke-linejoin="round"
+                                                    aria-hidden="true">
                                                     <path d="M4 7V4h16v3" />
                                                     <path d="M9 20h6" />
                                                     <path d="M12 4v16" />
@@ -208,7 +211,7 @@
                                 <button type="button" class="pop-media-tab is-active" data-media-tab="upload">
                                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
                                         stroke="currentColor" stroke-width="2.1" stroke-linecap="round"
-                                        stroke-linejoin="round">
+                                        stroke-linejoin="round" aria-hidden="true">
                                         <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
                                         <polyline points="17 8 12 3 7 8" />
                                         <line x1="12" y1="3" x2="12" y2="15" />
@@ -218,7 +221,7 @@
                                 <button type="button" class="pop-media-tab" data-media-tab="studio">
                                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
                                         stroke="currentColor" stroke-width="2.1" stroke-linecap="round"
-                                        stroke-linejoin="round">
+                                        stroke-linejoin="round" aria-hidden="true">
                                         <path
                                             d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6z" />
                                     </svg>
@@ -235,7 +238,7 @@
                                     <div class="pop-dropzone__ico">
                                         <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
                                             stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                            stroke-linejoin="round">
+                                            stroke-linejoin="round" aria-hidden="true">
                                             <rect x="3" y="3" width="18" height="18" rx="3" />
                                             <circle cx="8.5" cy="8.5" r="1.5" />
                                             <polyline points="21 15 16 10 5 21" />
@@ -277,13 +280,13 @@
                                     </div>
                                 </div>
                                 <button type="button" class="pop-asset-card__reset" id="popAssetReset"
-                                    title="Batalkan pilihan gambar baru">
+                                    title="Batalkan pilihan gambar baru" aria-label="Batalkan pilihan gambar">
                                     &times;
                                 </button>
                             </div>
 
                             @if ($isEdit && !empty($popup->gambar))
-                                <div style="margin-top: 10px;">
+                                <div class="pop-del-check-wrap">
                                     <label class="pop-check">
                                         <input type="checkbox" id="hapusGambarCheck" name="hapus_gambar"
                                             value="1">
@@ -294,7 +297,7 @@
                         </div>
 
                         {{-- STEP 3: TOMBOL CTA & PUBLIKASI --}}
-                        <div class="pop-section" style="margin-bottom: 0; padding-bottom: 0; border-bottom: 0;">
+                        <div class="pop-section is-last">
                             <div class="pop-section__head">
                                 <span class="pop-step">3</span>
                                 <div>
@@ -334,22 +337,28 @@
 
                                 <div class="f pop-col-6">
                                     <label class="pop-switch-box">
-                                        <input type="checkbox" name="buka_tab_baru" value="1"
-                                            @checked(old('buka_tab_baru', $popup->buka_tab_baru))>
-                                        <span>
+                                        <span class="pop-switch-box__text">
                                             <strong>Buka URL utama di tab baru</strong>
                                             <small>Ideal untuk tautan eksternal seperti portal pendaftaran PMB.</small>
+                                        </span>
+                                        <span class="pop-toggle">
+                                            <input type="checkbox" class="pop-toggle__input" name="buka_tab_baru"
+                                                value="1" @checked(old('buka_tab_baru', $popup->buka_tab_baru))>
+                                            <span class="pop-toggle__track" aria-hidden="true"></span>
                                         </span>
                                     </label>
                                 </div>
 
                                 <div class="f pop-col-6">
                                     <label class="pop-switch-box">
-                                        <input type="checkbox" name="is_active" value="1"
-                                            @checked(old('is_active', $popup->is_active))>
-                                        <span>
+                                        <span class="pop-switch-box__text">
                                             <strong>Tampilkan slide di landing utama</strong>
                                             <small>Slide aktif akan masuk dalam antrean Welcome Pop-up beranda.</small>
+                                        </span>
+                                        <span class="pop-toggle">
+                                            <input type="checkbox" class="pop-toggle__input" name="is_active"
+                                                value="1" @checked(old('is_active', $popup->is_active))>
+                                            <span class="pop-toggle__track" aria-hidden="true"></span>
                                         </span>
                                     </label>
                                 </div>
@@ -429,6 +438,6 @@
     </div>
 
     @push('js')
-        <script src="{{ asset('admin/landing/popup/form.js') }}}" defer></script>
+        <script src="{{ asset('admin/landing/popup/form.js') }}" defer></script>
     @endpush
 </x-dashboard.layout.app>

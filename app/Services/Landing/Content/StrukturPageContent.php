@@ -2,183 +2,138 @@
 
 namespace App\Services\Landing\Content;
 
-use App\Models\Profil\Struktur;
 use App\Services\Landing\Contracts\PageContentInterface;
-use Illuminate\Support\Facades\Cache;
-use Illuminate\Support\Facades\Schema;
+use App\Services\Landing\Profil\StrukturService;
 
 class StrukturPageContent implements PageContentInterface
 {
-    public const CACHE_KEY = 'landing.profil.struktur';
-    private const CACHE_TTL = 600;
+    public function __construct(private readonly StrukturService $strukturService) {}
 
     public function getData(?string $prodiSlug = null): array
     {
-        $rows = Cache::remember(self::CACHE_KEY, self::CACHE_TTL, function () {
-            if (! class_exists(Struktur::class) || ! Schema::hasTable('strukturs')) {
-                return [];
-            }
-
-            return Struktur::query()
-                ->where('urip', true)
-                ->orderBy('urutan', 'asc')
-                ->orderBy('id', 'asc')
-                ->get(['id', 'parent_id', 'judhul', 'jeneng', 'kunci_induk', 'path_foto', 'urutan'])
-                ->map(function ($item) {
-                    $cleanPath = $item->path_foto
-                        ? preg_replace('/^(storage|public)\//', '', $item->path_foto)
-                        : null;
-
-                    return [
-                        'id'          => $item->id,
-                        'parent_id'   => $item->parent_id,
-                        'judhul'      => $item->judhul,
-                        'jeneng'      => $item->jeneng,
-                        'kunci_induk' => $item->kunci_induk,
-                        'foto_url'    => $cleanPath ? asset('storage/' . $cleanPath) : null,
-                        'urutan'      => $item->urutan,
-                    ];
-                })
-                ->values()
-                ->all();
-        });
-
-        if (! is_array($rows)) {
-            Cache::forget(self::CACHE_KEY);
-            $rows = [];
-        }
-
+        $tree = $this->strukturService->getTree();
         $isDummy = false;
 
-        // Gunakan data dummy jika tabel strukturs belum diisi
-        if ($rows === []) {
-            $rows = $this->dummyData();
+        if ($tree === []) {
+            $tree = $this->dummyTree();
             $isDummy = true;
         }
 
         return [
-            'struktur'        => $this->buildTree($rows),
+            'struktur'        => $tree,
             'isDummyStruktur' => $isDummy,
         ];
     }
 
     /**
-     * Susun array flat (parent_id) menjadi pohon hierarki bersarang.
+     * Fallback pohon hierarki saat tabel strukturs belum diisi.
+     *
+     * @return array<int, array<string, mixed>>
      */
-    private function buildTree(array $items, ?int $parentId = null): array
-    {
-        $branch = [];
-
-        foreach ($items as $item) {
-            if (($item['parent_id'] ?? null) === $parentId) {
-                $item['children'] = $this->buildTree($items, $item['id']);
-                $branch[] = $item;
-            }
-        }
-
-        return $branch;
-    }
-
-    /**
-     * Data dummy yang strukturnya identik dengan kolom tabel `strukturs`.
-     */
-    private function dummyData(): array
+    private function dummyTree(): array
     {
         return [
-            // Level 1: Pimpinan Tertinggi (Root)
             [
                 'id'          => 1,
                 'parent_id'   => null,
-                'judhul'      => 'Rektor',
-                'jeneng'      => 'Dr. Bdn. Lusy Pratiwi, S.Tr.Keb., M.K.M.',
+                'judhul'      => 'Rektor Universitas Tiara Bunda',
+                'jeneng'      => config('landing.home.rektor.nama', 'Dr. Bdn. Lusy Pratiwi, S.Tr.Keb., M.K.M.'),
                 'kunci_induk' => 'rektor',
                 'foto_url'    => null,
                 'urutan'      => 1,
-            ],
-
-            // Level 2: Wakil Rektor
-            [
-                'id'          => 2,
-                'parent_id'   => 1,
-                'judhul'      => 'Wakil Rektor I Bidang Akademik',
-                'jeneng'      => 'Dr. Ahmad Fauzi, M.Pd.',
-                'kunci_induk' => 'warek-1',
-                'foto_url'    => null,
-                'urutan'      => 1,
-            ],
-            [
-                'id'          => 3,
-                'parent_id'   => 1,
-                'judhul'      => 'Wakil Rektor II Bidang Administrasi & Keuangan',
-                'jeneng'      => 'Rina Marlina, S.E., M.M.',
-                'kunci_induk' => 'warek-2',
-                'foto_url'    => null,
-                'urutan'      => 2,
-            ],
-            [
-                'id'          => 4,
-                'parent_id'   => 1,
-                'judhul'      => 'Wakil Rektor III Bidang Kemahasiswaan & Kerja Sama',
-                'jeneng'      => 'Hendra Wijaya, S.Kom., M.T.I.',
-                'kunci_induk' => 'warek-3',
-                'foto_url'    => null,
-                'urutan'      => 3,
-            ],
-
-            // Level 3: Pimpinan Fakultas & Lembaga (di bawah Wakil Rektor I)
-            [
-                'id'          => 5,
-                'parent_id'   => 2,
-                'judhul'      => 'Dekan Fakultas Ilmu Kesehatan',
-                'jeneng'      => 'Ns. Siti Rahmawati, S.Kep., M.Kep.',
-                'kunci_induk' => 'dekan-fik',
-                'foto_url'    => null,
-                'urutan'      => 1,
-            ],
-            [
-                'id'          => 6,
-                'parent_id'   => 2,
-                'judhul'      => 'Dekan Fakultas Keguruan dan Ilmu Pendidikan',
-                'jeneng'      => 'Dr. Bambang Sutrisno, M.Pd.',
-                'kunci_induk' => 'dekan-fkip',
-                'foto_url'    => null,
-                'urutan'      => 2,
-            ],
-            [
-                'id'          => 7,
-                'parent_id'   => 2,
-                'judhul'      => 'Dekan Fakultas Ilmu Komputer',
-                'jeneng'      => 'Dimas Pratama, S.Kom., M.Kom.',
-                'kunci_induk' => 'dekan-fikom',
-                'foto_url'    => null,
-                'urutan'      => 3,
-            ],
-            [
-                'id'          => 8,
-                'parent_id'   => 2,
-                'judhul'      => 'Dekan Fakultas Ekonomi Bisnis',
-                'jeneng'      => 'Nadia Kusuma, S.E., M.Ak.',
-                'kunci_induk' => 'dekan-feb',
-                'foto_url'    => null,
-                'urutan'      => 4,
-            ],
-            [
-                'id'          => 9,
-                'parent_id'   => 2,
-                'judhul'      => 'Kepala LPPM',
-                'jeneng'      => 'Dr. Ratna Dewi, M.Si.',
-                'kunci_induk' => 'kepala-lppm',
-                'foto_url'    => null,
-                'urutan'      => 5,
-            ],
-            [
-                'id'          => 10,
-                'parent_id'   => 2,
-                'judhul'      => 'Kepala LPMI (Penjaminan Mutu)',
-                'jeneng'      => 'apt. Reza Mahendra, M.Farm.',
-                'kunci_induk' => 'kepala-lpmi',
-                'foto_url'    => null,
-                'urutan'      => 6,
+                'children'    => [
+                    [
+                        'id'          => 2,
+                        'parent_id'   => 1,
+                        'judhul'      => 'Wakil Rektor I Bidang Akademik & Kemahasiswaan',
+                        'jeneng'      => 'Ns. Rahmawati Putri, S.Kep., M.Kep.',
+                        'kunci_induk' => 'warek_1',
+                        'foto_url'    => null,
+                        'urutan'      => 1,
+                        'children'    => [
+                            [
+                                'id'          => 5,
+                                'parent_id'   => 2,
+                                'judhul'      => 'Dekan Fakultas Ilmu Kesehatan',
+                                'jeneng'      => 'Bdn. Siti Nurhaliza, S.Tr.Keb., M.Keb.',
+                                'kunci_induk' => 'dekan_fikes',
+                                'foto_url'    => null,
+                                'urutan'      => 1,
+                                'children'    => [],
+                            ],
+                            [
+                                'id'          => 6,
+                                'parent_id'   => 2,
+                                'judhul'      => 'Dekan Fakultas Keguruan & Ilmu Pendidikan',
+                                'jeneng'      => 'Dr. Rina Marlina, M.Pd.',
+                                'kunci_induk' => 'dekan_fkip',
+                                'foto_url'    => null,
+                                'urutan'      => 2,
+                                'children'    => [],
+                            ],
+                            [
+                                'id'          => 7,
+                                'parent_id'   => 2,
+                                'judhul'      => 'Dekan Fakultas Ilmu Komputer',
+                                'jeneng'      => 'Ahmad Fauzi, S.Kom., M.T.I.',
+                                'kunci_induk' => 'dekan_fikom',
+                                'foto_url'    => null,
+                                'urutan'      => 3,
+                                'children'    => [],
+                            ],
+                            [
+                                'id'          => 8,
+                                'parent_id'   => 2,
+                                'judhul'      => 'Dekan Fakultas Ekonomi Bisnis',
+                                'jeneng'      => 'Nadia Kusuma, S.E., M.Ak.',
+                                'kunci_induk' => 'dekan_feb',
+                                'foto_url'    => null,
+                                'urutan'      => 4,
+                                'children'    => [],
+                            ],
+                            [
+                                'id'          => 9,
+                                'parent_id'   => 2,
+                                'judhul'      => 'Kepala LPPM',
+                                'jeneng'      => 'Dr. apt. Yudha Saputra, M.Farm.',
+                                'kunci_induk' => 'kepala_lppm',
+                                'foto_url'    => null,
+                                'urutan'      => 5,
+                                'children'    => [],
+                            ],
+                            [
+                                'id'          => 10,
+                                'parent_id'   => 2,
+                                'judhul'      => 'Kepala LPM',
+                                'jeneng'      => 'Ratna Dewi, S.K.M., M.Kes.',
+                                'kunci_induk' => 'kepala_lpm',
+                                'foto_url'    => null,
+                                'urutan'      => 6,
+                                'children'    => [],
+                            ],
+                        ],
+                    ],
+                    [
+                        'id'          => 3,
+                        'parent_id'   => 1,
+                        'judhul'      => 'Wakil Rektor II Bidang Administrasi Umum & Keuangan',
+                        'jeneng'      => 'Hendra Wijaya, S.E., M.M.',
+                        'kunci_induk' => 'warek_2',
+                        'foto_url'    => null,
+                        'urutan'      => 2,
+                        'children'    => [],
+                    ],
+                    [
+                        'id'          => 4,
+                        'parent_id'   => 1,
+                        'judhul'      => 'Wakil Rektor III Bidang Kerjasama & Inovasi',
+                        'jeneng'      => 'Dr. Ir. Dimas Pratama, M.Kom.',
+                        'kunci_induk' => 'warek_3',
+                        'foto_url'    => null,
+                        'urutan'      => 3,
+                        'children'    => [],
+                    ],
+                ],
             ],
         ];
     }

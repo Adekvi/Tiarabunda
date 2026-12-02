@@ -22,6 +22,10 @@ return new class extends Migration
             $table->boolean('urip')->default(true);
             $table->softDeletes();
             $table->timestamps();
+
+            $table->index(['urip', 'urutan', 'id'], 'strukturs_urip_urutan_idx');
+            $table->index(['parent_id', 'urutan'], 'strukturs_parent_urutan_idx');
+            $table->index('kunci_induk', 'strukturs_kunci_induk_idx');
         });
     }
 
@@ -30,6 +34,10 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('strukturs');
+        Schema::table('strukturs', function (Blueprint $table) {
+            $table->dropIndex('strukturs_urip_urutan_idx');
+            $table->dropIndex('strukturs_parent_urutan_idx');
+            $table->dropIndex('strukturs_kunci_induk_idx');
+        });
     }
 };

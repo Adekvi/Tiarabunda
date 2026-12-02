@@ -15,6 +15,7 @@ use App\Models\Pendidikan\Program\Fakultas;
 use App\Models\Pendidikan\Program\Prodi;
 use App\Models\Profil\Pimpinan;
 use App\Services\Landing\Layanan\PerpusService;
+use App\Services\Landing\Profil\StrukturService;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Cache;
 
@@ -562,6 +563,11 @@ class LandingHomeService
     public function forgetPimpinan(): void
     {
         Cache::forget('landing.home.pimpinan');
+    }
+
+    public function forgetStruktur(): void
+    {
+        Cache::forget(StrukturService::CACHE_KEY);
     }
 
     public function forgetFakultasProdi(): void

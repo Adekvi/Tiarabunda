@@ -139,7 +139,7 @@
    ============================================================ */
 .tst-layout--right-sidebar {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 295px;
+    grid-template-columns: minmax(0, 1fr) 305px;
     gap: 20px;
     align-items: start;
 }
@@ -151,10 +151,40 @@
 
 .tst-sidebar {
     position: sticky;
-    top: 20px;
+    top: 84px;
+    max-height: calc(100vh - 104px);
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+    padding-right: 6px;
+    padding-bottom: 12px;
     display: flex;
     flex-direction: column;
     gap: 14px;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(23, 59, 102, 0.28) transparent;
+}
+
+/* Custom Scrollbar Ramping (Chrome, Edge, Safari) */
+.tst-sidebar::-webkit-scrollbar {
+    width: 5px;
+}
+
+.tst-sidebar::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.tst-sidebar::-webkit-scrollbar-thumb {
+    background: rgba(23, 59, 102, 0.22);
+    border-radius: 999px;
+}
+
+.tst-sidebar:hover::-webkit-scrollbar-thumb {
+    background: rgba(23, 59, 102, 0.45);
+}
+
+.tst-sidebar > .card {
+    flex-shrink: 0;
 }
 
 @media (max-width: 1080px) {
@@ -164,6 +194,9 @@
 
     .tst-sidebar {
         position: static;
+        max-height: none;
+        overflow-y: visible;
+        padding-right: 0;
     }
 }
 
@@ -752,10 +785,93 @@
     justify-content: center;
 }
 
+/* ============================================================
+   EMPTY STATE (TONG SAMPAH, HASIL FILTER & DATA KOSONG)
+   ============================================================ */
 .tst-empty {
-    padding: 46px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
     text-align: center;
+    padding: 64px 28px;
+    background:
+        radial-gradient(
+            circle at 50% 0%,
+            rgba(23, 59, 102, 0.045) 0%,
+            transparent 65%
+        ),
+        linear-gradient(180deg, rgba(248, 250, 252, 0.5) 0%, transparent 100%);
+}
+
+.tst-empty-ico {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 18px;
+    border-radius: 18px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(145deg, #0f2744 0%, #1c487a 100%);
+    border: 1.5px solid rgba(212, 162, 74, 0.5);
+    color: #f6d58e;
+    box-shadow: 0 12px 24px -10px rgba(15, 39, 68, 0.35);
+}
+
+.tst-empty-ico > svg {
+    display: block;
+    width: 26px !important;
+    height: 26px !important;
+}
+
+.tst-empty-ico--search {
+    background: linear-gradient(145deg, #eef4fb 0%, #dce7f7 100%);
+    border-color: rgba(23, 59, 102, 0.16);
+    color: #173b66;
+    box-shadow: 0 10px 20px -12px rgba(23, 59, 102, 0.25);
+}
+
+.tst-empty-ico--trash {
+    background: linear-gradient(145deg, #fef2f2 0%, #fee2e2 100%);
+    border-color: rgba(220, 38, 38, 0.22);
+    color: #dc2626;
+    box-shadow: 0 10px 20px -12px rgba(220, 38, 38, 0.22);
+}
+
+.tst-empty-title {
+    margin: 0 0 8px;
+    font-size: 16.5px;
+    font-weight: 800;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+}
+
+.tst-empty-desc {
+    margin: 0 auto;
+    max-width: 44ch;
+    font-size: 13px;
+    line-height: 1.6;
     color: var(--mut);
+}
+
+.tst-empty-actions {
+    margin-top: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.tst-empty-actions .lok-btn {
+    min-height: 40px;
+    padding: 0 18px;
+    border-radius: 11px;
+    font-size: 13px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
 }
 
 /* Pagination */

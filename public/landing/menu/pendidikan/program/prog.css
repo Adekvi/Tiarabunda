@@ -1,6 +1,6 @@
 /* =========================================================
    PROGRAM PENDIDIKAN — scoped di bawah .prog
-   Tahap 1: Grid Kartu Fakultas & Sekolah
+   Tahap 1: Grid Kartu Fakultas
    Tahap 2: Profil Fakultas (Kiri Deskripsi, Kanan Foto) + Pilihan Prodi
    Tahap 3: Detail Program Studi
    ========================================================= */
@@ -118,7 +118,7 @@
 }
 
 /* =========================================================
-   TAHAP 1: GRID KARTU FAKULTAS & SEKOLAH
+   TAHAP 1: GRID KARTU FAKULTAS
    ========================================================= */
 .prog__fak-grid {
     display: grid;

@@ -22,6 +22,7 @@ use Database\Seeders\Landing\Pendidikan\ProdiSeeder;
 use Database\Seeders\Landing\PopupSeeder;
 use Database\Seeders\Landing\Profil\PimpinanSeeder;
 use Database\Seeders\Landing\Profil\SejarahSeeder;
+use Database\Seeders\Landing\Profil\StrukturSeeder;
 use Database\Seeders\Landing\Profil\VisiSeeder;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
@@ -44,6 +45,7 @@ class DatabaseSeeder extends Seeder
             SejarahSeeder::class,
             VisiSeeder::class,
             PimpinanSeeder::class,
+            StrukturSeeder::class,
 
             // Landing Pendidikan
             FakultasSeeder::class,

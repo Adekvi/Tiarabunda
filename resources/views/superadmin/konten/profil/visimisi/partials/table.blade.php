@@ -46,21 +46,9 @@
                     </td>
 
                     <td class="is-actions">
-                        {{-- Tambahkan div wrapper ini --}}
                         <div class="vis-actions-wrap">
                             <div class="vis-actions" role="group" aria-label="Aksi untuk {{ $item->judhul }}">
-                                {{-- Edit --}}
-                                <a href="{{ route('superadmin.visimisi.edit', $item) }}" class="vis-act" title="Edit"
-                                    aria-label="Edit {{ $item->judhul }}">
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
-                                        stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                        stroke-linejoin="round" aria-hidden="true">
-                                        <path d="M12 20h9" />
-                                        <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5z" />
-                                    </svg>
-                                </a>
 
-                                {{-- Toggle --}}
                                 <form method="POST" action="{{ route('superadmin.visimisi.toggle', $item) }}">
                                     @csrf @method('PATCH')
                                     <button type="submit" class="vis-act {{ $item->urip ? 'is-mute' : 'is-ok' }}"
@@ -88,7 +76,16 @@
                                     </button>
                                 </form>
 
-                                {{-- Hapus (Soft Delete) --}}
+                                <a href="{{ route('superadmin.visimisi.edit', $item) }}" class="vis-act" title="Edit"
+                                    aria-label="Edit {{ $item->judhul }}">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                                        stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M12 20h9" />
+                                        <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5z" />
+                                    </svg>
+                                </a>
+
                                 <button type="button" class="vis-act is-danger" title="Hapus"
                                     aria-label="Hapus {{ $item->judhul }}" data-modal-open
                                     data-modal-action="{{ route('superadmin.visimisi.destroy', $item) }}"

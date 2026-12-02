@@ -108,7 +108,7 @@
 
                     @include('superadmin.konten.profil.pimpinan.partials.rte', [
                         'name' => 'unen',
-                        'label' => 'Unen-unen / Sambutan',
+                        'label' => 'Sambutan',
                         'value' => old('unen', $item->unen),
                         'rows' => 5,
                         'placeholder' => 'Tulis sambutan singkat pimpinan…',

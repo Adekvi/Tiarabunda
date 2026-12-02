@@ -50,15 +50,6 @@
                     {{-- Kolom Aksi --}}
                     <td class="is-actions">
                         <div class="pim-actions" role="group" aria-label="Aksi untuk {{ $item->jeneng }}">
-                            <a href="{{ route('superadmin.pimpinan.edit', $item) }}" class="pim-act" title="Edit">
-                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
-                                    stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                    stroke-linejoin="round" aria-hidden="true">
-                                    <path d="M12 20h9" />
-                                    <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5z" />
-                                </svg>
-                            </a>
-
                             <form method="POST" action="{{ route('superadmin.pimpinan.toggle', $item) }}">
                                 @csrf @method('PATCH')
                                 <button type="submit" class="pim-act {{ $item->urip ? 'is-mute' : 'is-ok' }}"
@@ -84,6 +75,15 @@
                                     @endif
                                 </button>
                             </form>
+
+                            <a href="{{ route('superadmin.pimpinan.edit', $item) }}" class="pim-act" title="Edit">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M12 20h9" />
+                                    <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5z" />
+                                </svg>
+                            </a>
 
                             <button type="button" class="pim-act is-danger" title="Hapus" data-modal-open
                                 data-modal-action="{{ route('superadmin.pimpinan.destroy', $item) }}"

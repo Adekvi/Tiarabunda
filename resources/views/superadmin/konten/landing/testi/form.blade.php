@@ -1,15 +1,19 @@
-<div>
-    <!-- Be present above all else. - Naval Ravikant -->
-</div>
 @php
     $isEdit = $testimoni !== null;
     $title = $isEdit ? 'Edit Testimoni — ' . ($testimoni->nama ?: '#' . $testimoni->id) : 'Tambah Testimoni Baru';
     $existingFoto = $testimoni?->foto_url ?? '';
+    $isPublished = (bool) old('urip', $testimoni->urip ?? true);
+    $cspNonce = request()->attributes->get('csp_nonce');
 @endphp
 
 <x-dashboard.layout.app :title="$title" :page-title="$title">
 
-    <div id="testimoniFormApp" data-existing-foto="{{ $existingFoto }}">
+    @push('css')
+        <link rel="stylesheet" href="{{ asset('admin/landing/testi/form.css') }}">
+    @endpush
+
+    <div id="testimoniFormApp" data-existing-foto="{{ $existingFoto }}"
+        data-existing-inisial="{{ $testimoni?->inisial ?? 'TB' }}">
         <div class="lok-head">
             <div>
                 <nav class="lok-crumb" aria-label="Breadcrumb">
@@ -131,8 +135,8 @@
                         <div class="lok-frow lok-frow--2">
                             <div class="lok-fgroup">
                                 <label class="lok-flabel" for="sorotan">Judul Sorotan (Highlight)</label>
-                                <input type="text" id="sorotan" name="sorotan" maxlength="200" class="lok-finput"
-                                    placeholder="Siap praktik sejak hari pertama di rumah sakit"
+                                <input type="text" id="sorotan" name="sorotan" maxlength="200"
+                                    class="lok-finput" placeholder="Siap praktik sejak hari pertama di rumah sakit"
                                     value="{{ old('sorotan', $testimoni->sorotan ?? '') }}">
                             </div>
 
@@ -231,10 +235,10 @@
                         </div>
 
                         <div id="tstPaneUpload">
-                            <div class="lok-dropzone" id="tstDropzone" tabindex="0" role="button"
+                            <label for="inputFotoTestimoni" class="lok-dropzone" id="tstDropzone" tabindex="0"
                                 aria-label="Klik atau seret foto profil">
                                 <input type="file" name="foto" id="inputFotoTestimoni"
-                                    accept="image/jpeg,image/png,image/webp" hidden>
+                                    accept="image/jpeg,image/png,image/webp" class="tst-sr-only">
 
                                 <div class="lok-dropzone__ico">
                                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
@@ -248,7 +252,7 @@
                                 <div class="lok-dropzone__title">Klik atau seret foto profil</div>
                                 <div class="lok-dropzone__sub">JPG, PNG, WEBP &bull; Auto-konversi <strong>WebP
                                         (400×400px)</strong></div>
-                            </div>
+                            </label>
                         </div>
 
                         <div id="tstPaneStudio" hidden>
@@ -290,14 +294,30 @@
                     </div>
 
                     <div class="card lok-fcard" style="margin-bottom: 0;">
-                        <h2 class="lok-fcard-title" style="margin-bottom: 12px;">Status Publikasi</h2>
+                        <div class="tst-pub-head">
+                            <h2 class="lok-fcard-title" style="margin: 0;">Status Publikasi</h2>
+                            <span class="tst-pub-pill {{ $isPublished ? 'is-on' : 'is-off' }}" id="tstPubStatusPill">
+                                {{ $isPublished ? 'Aktif Tayang' : 'Draft / Nonaktif' }}
+                            </span>
+                        </div>
 
-                        <label class="lok-switch-row">
-                            <input type="checkbox" name="urip" value="1"
-                                {{ old('urip', $testimoni->urip ?? true) ? 'checked' : '' }}>
-                            <span>
+                        <label class="tst-toggle-card {{ $isPublished ? 'is-checked' : '' }}" id="tstToggleCard"
+                            for="uripToggle">
+                            <div class="tst-toggle-info">
                                 <strong>Tampilkan di Halaman Beranda</strong>
-                                <small>Nonaktifkan jika testimoni belum siap dipublikasikan.</small>
+                                <small id="tstPubStatusDesc">
+                                    {{ $isPublished
+                                        ? 'Testimoni akan langsung tampil di bagian #testimoni beranda.'
+                                        : 'Testimoni disimpan sebagai draf dan tidak ditampilkan di beranda.' }}
+                                </small>
+                            </div>
+
+                            <span class="tst-toggle">
+                                <input type="checkbox" id="uripToggle" name="urip" value="1"
+                                    {{ $isPublished ? 'checked' : '' }}>
+                                <span class="tst-toggle-track">
+                                    <span class="tst-toggle-thumb"></span>
+                                </span>
                             </span>
                         </label>
 
@@ -317,7 +337,8 @@
     </div>
 
     @push('js')
-        <script src="{{ asset('admin/landing/testi/form.js') }}" defer></script>
+        <script src="{{ asset('admin/landing/testi/form.js') }}"
+            @if ($cspNonce) nonce="{{ $cspNonce }}" @endif defer></script>
     @endpush
 
 </x-dashboard.layout.app>

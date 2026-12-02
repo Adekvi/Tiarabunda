@@ -81,11 +81,11 @@
                 <div class="prog__nav-top">
                     <a href="{{ $backToFakUrl }}" class="prog__back">
                         <span aria-hidden="true">&larr;</span>
-                        <span>Kembali ke {{ $parentFakName ?: 'Fakultas & Sekolah' }}</span>
+                        <span>Kembali ke {{ $parentFakName ?: 'Fakultas' }}</span>
                     </a>
 
                     <nav class="prog__crumb" aria-label="Breadcrumb">
-                        <a href="/pendidikan/program-pendidikan">Fakultas &amp; Sekolah</a>
+                        <a href="/pendidikan/program-pendidikan">Fakultas</a>
                         @if ($parentFakName)
                             <span>/</span>
                             <a href="{{ $backToFakUrl }}">{{ $parentFakName }}</a>
@@ -134,9 +134,9 @@
             <div id="prog-fakultas-list" @if ($activeFakKey !== null) hidden @endif>
                 <div class="prog__intro rv">
                     <p class="prog__eyebrow">Pendidikan</p>
-                    <h2 class="prog__title">Fakultas &amp; Sekolah</h2>
+                    <h2 class="prog__title">Fakultas</h2>
                     <p class="prog__lead">
-                        Pilih fakultas atau sekolah di bawah ini untuk melihat profil fakultas beserta daftar program
+                        Pilih fakultas di bawah ini untuk melihat profil fakultas beserta daftar program
                         studi yang tersedia.
                     </p>
                 </div>
@@ -219,11 +219,11 @@
                     <div class="prog__nav-top">
                         <a href="/pendidikan/program-pendidikan" class="prog__back" data-back-fakultas>
                             <span aria-hidden="true">&larr;</span>
-                            <span>Kembali ke Semua Fakultas &amp; Sekolah</span>
+                            <span>Kembali ke Semua Fakultas</span>
                         </a>
 
                         <nav class="prog__crumb" aria-label="Breadcrumb">
-                            <a href="/pendidikan/program-pendidikan" data-back-fakultas>Fakultas &amp; Sekolah</a>
+                            <a href="/pendidikan/program-pendidikan" data-back-fakultas>Fakultas</a>
                             <span>/</span>
                             <span class="is-current">{{ $fakName }}</span>
                         </nav>

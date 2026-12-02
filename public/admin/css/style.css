@@ -8,7 +8,6 @@
 
 /* 2. Beranda & Komponen Global (relatif dari public/admin/css/ ke public/admin/landing/) */
 @import url("../landing/popup/popup.css");
-@import url("../landing/popup/form.css");
 
 @import url("../landing/hero/hero.css");
 @import url("../landing/hero/form.css");

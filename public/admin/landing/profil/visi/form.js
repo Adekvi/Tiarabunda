@@ -1,122 +1,230 @@
-;(() => {
-    // ============================================================
-    //  RICH TEXT EDITOR (Mendukung multiple instance di 1 halaman)
-    // ============================================================
-    document.querySelectorAll('[data-rte]').forEach((rte) => {
-        // Cari fallback textarea tepat sebelum RTE ini
-        const fallback = rte.previousElementSibling
-        const area = rte.querySelector('[data-rte-area]')
-        const counter = rte.querySelector('[data-rte-count]')
+(function () {
+    function initVisimisiForm() {
+        const form = document.getElementById("visimisiForm");
+        if (!form || form.dataset.initialized === "1") return;
+        form.dataset.initialized = "1";
 
-        if (fallback && area) {
-            // Inisialisasi
-            fallback.style.display = 'none'
-            rte.hidden = false
-            area.innerHTML = fallback.value || ''
+        const bageanSelect = document.getElementById("bagean");
+        const judhulInput = document.getElementById("judhul");
+        const isiTextarea = document.getElementById("isi");
+        const dhaptarTextarea = document.getElementById("dhaptar_text");
+        const uripCheckbox = document.getElementById("urip");
 
-            const updateMeta = () => {
-                const text = area.innerText.trim()
-                area.toggleAttribute('data-empty', text.length === 0)
-                if (counter) {
-                    const words = text.length
-                        ? text.split(/\s+/).filter(Boolean).length
-                        : 0
-                    counter.textContent = words + ' kata'
-                }
-            }
-            updateMeta()
-            area.addEventListener('input', updateMeta)
+        const sideStatusBadge = document.getElementById("sideStatusBadge");
+        const sideBageanVal = document.getElementById("sideBageanVal");
+        const sideCharVal = document.getElementById("sideCharVal");
+        const sideWordVal = document.getElementById("sideWordVal");
+        const sidePoinVal = document.getElementById("sidePoinVal");
 
-            // Toolbar
-            rte.querySelectorAll('[data-cmd]').forEach((btn) => {
-                btn.addEventListener('mousedown', (e) => e.preventDefault())
-                btn.addEventListener('click', () => {
-                    const cmd = btn.dataset.cmd
-                    const val = btn.dataset.val
-                    document.execCommand(cmd, false, val ?? null)
-                    area.focus()
-                    updateMeta()
-                })
-            })
+        const checkJudhul = document.querySelector('[data-check="judhul"]');
+        const checkIsi = document.querySelector('[data-check="isi"]');
+        const checkDhaptar = document.querySelector('[data-check="dhaptar"]');
 
-            // Shortcut Ctrl+B/I/U
-            area.addEventListener('keydown', (e) => {
-                if (!(e.ctrlKey || e.metaKey)) return
-                const k = e.key.toLowerCase()
-                if (k === 'b' || k === 'i' || k === 'u') {
-                    e.preventDefault()
-                    document.execCommand(
-                        { b: 'bold', i: 'italic', u: 'underline' }[k]
-                    )
-                    updateMeta()
-                }
-            })
-
-            // Paste bersih (Plain text)
-            area.addEventListener('paste', (e) => {
-                e.preventDefault()
-                const text = (e.clipboardData || window.clipboardData).getData(
-                    'text/plain'
-                )
-                document.execCommand('insertText', false, text)
-                updateMeta()
-            })
+        function escapeHtml(str) {
+            return str
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
         }
-    })
 
-    // ============================================================
-    //  SINKRONISASI SAAT SUBMIT
-    // ============================================================
-    const form = document.getElementById('visimisiForm')
-    form?.addEventListener('submit', () => {
-        document.querySelectorAll('[data-rte]').forEach((rte) => {
-            const fallback = rte.previousElementSibling
-            const area = rte.querySelector('[data-rte-area]')
-            if (fallback && area) {
-                fallback.value = area.innerHTML.trim()
+        function extractPlainText(html) {
+            const tmp = document.createElement("div");
+            tmp.innerHTML = html || "";
+            return (tmp.textContent || tmp.innerText || "").trim();
+        }
+
+        function extractListLines(areaEl) {
+            const liNodes = areaEl.querySelectorAll("li");
+            if (liNodes.length > 0) {
+                return Array.from(liNodes)
+                    .map((li) => (li.textContent || "").trim())
+                    .filter(Boolean);
             }
-        })
-    })
+            const raw = (areaEl.innerText || "").trim();
+            if (!raw) return [];
+            return raw
+                .split(/\r?\n+/)
+                .map((line) => line.replace(/^[-•*]\s*/, "").trim())
+                .filter(Boolean);
+        }
 
-    // ============================================================
-    //  CHECKLIST KUALITAS (Live Update)
-    // ============================================================
-    const check = (name, ok) => {
-        const li = document.querySelector(`[data-check="${name}"]`)
-        if (li) li.classList.toggle('is-ok', !!ok)
-    }
+        function updateSidebarStats() {
+            const isiPlain = extractPlainText(isiTextarea?.value || "");
+            const charLen = isiPlain.length;
+            const wordLen =
+                charLen > 0 ? isiPlain.split(/\s+/).filter(Boolean).length : 0;
 
-    const judhulInput = document.getElementById('judhul')
-    const isiArea = document
-        .querySelector('textarea[name="isi"]')
-        ?.nextElementSibling?.querySelector('[data-rte-area]')
-    const dhaptarArea = document
-        .querySelector('textarea[name="dhaptar_text"]')
-        ?.nextElementSibling?.querySelector('[data-rte-area]')
+            const poinLines = (dhaptarTextarea?.value || "")
+                .split(/\r?\n+/)
+                .map((s) => s.trim())
+                .filter(Boolean);
+            const poinLen = poinLines.length;
 
-    const updateChecks = () => {
-        check('judhul', judhulInput?.value.trim().length >= 3)
-        check('isi', (isiArea?.innerText.trim().length ?? 0) > 10)
-        check('dhaptar', (dhaptarArea?.innerText.trim().length ?? 0) > 10)
-    }
+            if (sideCharVal) {
+                sideCharVal.textContent = `${charLen.toLocaleString("id-ID")} karakter`;
+            }
+            if (sideWordVal) {
+                sideWordVal.textContent = `${wordLen.toLocaleString("id-ID")} kata`;
+            }
+            if (sidePoinVal) {
+                sidePoinVal.textContent = `${poinLen} poin`;
+            }
 
-    judhulInput?.addEventListener('input', updateChecks)
-    isiArea?.addEventListener('input', updateChecks)
-    dhaptarArea?.addEventListener('input', updateChecks)
+            if (sideBageanVal && bageanSelect) {
+                const labelMap = { visi: "Visi", misi: "Misi", nilai: "Nilai" };
+                sideBageanVal.textContent =
+                    labelMap[bageanSelect.value] || "Visi";
+            }
 
-    // Run once on load
-    setTimeout(updateChecks, 100)
+            if (sideStatusBadge && uripCheckbox) {
+                const isOn = uripCheckbox.checked;
+                sideStatusBadge.textContent = isOn ? "Aktif" : "Nonaktif";
+                sideStatusBadge.classList.toggle("ok", isOn);
+                sideStatusBadge.classList.toggle("err", !isOn);
+            }
 
-    // ============================================================
-    //  KONFIRMASI HAPUS (Fallback jika modal global tak terdeteksi)
-    // ============================================================
-    document.querySelectorAll('[data-confirm-form]').forEach((f) => {
-        f.addEventListener('submit', (e) => {
-            if (!window.__hasGlobalConfirmModal) {
-                if (!confirm(f.dataset.confirmMessage || 'Yakin hapus?')) {
-                    e.preventDefault()
+            checkJudhul?.classList.toggle(
+                "is-ok",
+                (judhulInput?.value || "").trim().length >= 3,
+            );
+            checkIsi?.classList.toggle("is-ok", charLen > 0);
+            checkDhaptar?.classList.toggle("is-ok", poinLen > 0);
+        }
+
+        // Inisialisasi setiap instance Rich Text Editor
+        document.querySelectorAll("[data-rte-wrap]").forEach((wrap) => {
+            const textarea = wrap.querySelector("textarea[data-rte-fallback]");
+            const rteBox = wrap.querySelector("[data-rte]");
+            const area = wrap.querySelector("[data-rte-area]");
+            const countEl = wrap.querySelector("[data-rte-count]");
+            const toolbarBtns = wrap.querySelectorAll(".rb[data-cmd]");
+            const mode = wrap.getAttribute("data-rte-mode") || "rich";
+
+            if (!textarea || !rteBox || !area) return;
+
+            rteBox.hidden = false;
+
+            // Muat konten awal dari textarea ke editor
+            const initialVal = (textarea.value || "").trim();
+            if (initialVal !== "") {
+                if (mode === "list") {
+                    const lines = initialVal
+                        .split(/\r?\n+/)
+                        .map((l) => l.trim())
+                        .filter(Boolean);
+                    if (lines.length > 0) {
+                        area.innerHTML =
+                            "<ul>" +
+                            lines
+                                .map((line) => `<li>${escapeHtml(line)}</li>`)
+                                .join("") +
+                            "</ul>";
+                    }
+                } else {
+                    const hasTags = /<[a-z][\s\S]*>/i.test(initialVal);
+                    area.innerHTML = hasTags
+                        ? initialVal
+                        : initialVal
+                              .split(/\r?\n+/)
+                              .map((p) => `<p>${escapeHtml(p)}</p>`)
+                              .join("");
                 }
             }
-        })
-    })
-})()
+
+            function syncFromEditor() {
+                const plain = extractPlainText(area.innerHTML);
+                const isEmpty = plain.length === 0;
+                area.classList.toggle("is-empty", isEmpty);
+
+                if (mode === "list") {
+                    const lines = extractListLines(area);
+                    textarea.value = lines.join("\n");
+                    if (countEl) {
+                        countEl.textContent = `${lines.length} poin`;
+                    }
+                } else {
+                    textarea.value = isEmpty ? "" : area.innerHTML.trim();
+                    const words = isEmpty
+                        ? 0
+                        : plain.split(/\s+/).filter(Boolean).length;
+                    if (countEl) {
+                        countEl.textContent = `${words} kata`;
+                    }
+                }
+
+                updateSidebarStats();
+            }
+
+            function updateToolbarState() {
+                toolbarBtns.forEach((btn) => {
+                    const cmd = btn.getAttribute("data-cmd");
+                    if (!cmd || cmd === "removeFormat") return;
+                    try {
+                        const active = document.queryCommandState(cmd);
+                        btn.classList.toggle("is-active", active);
+                    } catch (_) {
+                        // Abaikan jika browser tidak mendukung queryCommandState pada command tertentu
+                    }
+                });
+            }
+
+            toolbarBtns.forEach((btn) => {
+                btn.addEventListener("mousedown", (e) => {
+                    // Mencegah hilangnya seleksi teks saat tombol toolbar diklik
+                    e.preventDefault();
+                });
+
+                btn.addEventListener("click", () => {
+                    const cmd = btn.getAttribute("data-cmd");
+                    if (!cmd) return;
+                    area.focus();
+                    document.execCommand(cmd, false, null);
+                    syncFromEditor();
+                    updateToolbarState();
+                });
+            });
+
+            area.addEventListener("input", () => {
+                syncFromEditor();
+                updateToolbarState();
+            });
+
+            area.addEventListener("keyup", updateToolbarState);
+            area.addEventListener("mouseup", updateToolbarState);
+            area.addEventListener("focus", updateToolbarState);
+
+            // Pastikan paste berupa teks bersih agar gaya tema gelap tidak rusak
+            area.addEventListener("paste", (e) => {
+                e.preventDefault();
+                const text = e.clipboardData?.getData("text/plain") || "";
+                document.execCommand("insertText", false, text);
+                syncFromEditor();
+            });
+
+            // Simpan fungsi sinkronisasi di elemen untuk dipanggil saat submit
+            wrap._syncRte = syncFromEditor;
+            syncFromEditor();
+        });
+
+        judhulInput?.addEventListener("input", updateSidebarStats);
+        bageanSelect?.addEventListener("change", updateSidebarStats);
+        uripCheckbox?.addEventListener("change", updateSidebarStats);
+
+        form.addEventListener("submit", () => {
+            document.querySelectorAll("[data-rte-wrap]").forEach((wrap) => {
+                if (typeof wrap._syncRte === "function") {
+                    wrap._syncRte();
+                }
+            });
+        });
+
+        updateSidebarStats();
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initVisimisiForm);
+    } else {
+        initVisimisiForm();
+    }
+})();

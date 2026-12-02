@@ -1,279 +1,348 @@
-document.addEventListener('DOMContentLoaded', () => {
-    /* ---------- Elemen ---------- */
-    const form = document.getElementById('prodiForm')
-    const nama = document.getElementById('jeneng')
-    const slug = document.getElementById('tandha')
-    const fakultas = document.getElementById('fakultas_id')
-    const undhak = document.getElementById('undhak')
-    const akred = document.getElementById('akred')
-    const katrangan = document.getElementById('katrangan')
-    const preview = document.getElementById('slugPreview')
-    const progressBar = document.getElementById('progressBar')
-    const progressText = document.getElementById('progressText')
-    const fakultasCard = document.getElementById('fakultasCard')
-    const fakNama = document.getElementById('fakNama')
-    const checklist = document.querySelectorAll('#checklist li')
-    const lockBtn = document.getElementById('tandhaLock')
+(() => {
+    const form = document.getElementById("prodiForm");
+    if (!form) return;
 
-    if (!form) return // guard: form tidak ada, hentikan
+    const fakultasSelect = document.getElementById("fakultas_id");
+    const jenengInput = document.getElementById("jeneng");
+    const undhakSelect = document.getElementById("undhak");
+    const akredSelect = document.getElementById("akreditasi_id");
+    const tandhaInput = document.getElementById("tandha");
+    const tandhaLockBtn = document.getElementById("tandhaLock");
+    const uripCheckbox = document.getElementById("urip");
 
-    /* ---------- Utilitas ---------- */
-    const slugify = (str = '') =>
-        String(str)
+    const slugPreview = document.getElementById("slugPreview");
+    const previewJenjang = document.getElementById("previewJenjang");
+    const previewAkred = document.getElementById("previewAkred");
+    const previewTitle = document.getElementById("previewTitle");
+    const previewFakultas = document.getElementById("previewFakultas");
+    const previewDesc = document.getElementById("previewDesc");
+    const previewStatus = document.getElementById("previewStatus");
+    const progressBar = document.getElementById("progressBar");
+    const progressText = document.getElementById("progressText");
+
+    const rteBox = document.getElementById("katranganRte");
+    const editor = document.getElementById("katranganEditor");
+    const hiddenInput = document.getElementById("katrangan");
+    const blockSelect = document.getElementById("rteBlockFormat");
+    const wordCountEl = document.getElementById("rteWordCount");
+
+    const toSlug = (text) => {
+        return (text || "")
+            .toString()
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "")
             .toLowerCase()
-            .normalize('NFD')
-            .replace(/[\u0300-\u036f]/g, '')
-            .replace(/[^a-z0-9\s-]/g, '')
             .trim()
-            .replace(/\s+/g, '-')
-            .replace(/-+/g, '-')
-            .replace(/^-+|-+$/g, '') // buang strip di ujung
+            .replace(/[^a-z0-9\s-]/g, "")
+            .replace(/[\s_-]+/g, "-")
+            .replace(/^-+|-+$/g, "");
+    };
 
-    const updatePreview = () => {
-        if (!preview) return
-        preview.textContent = '/prodi/' + (slug?.value.trim() || '…')
-    }
+    const csWrapper = document.getElementById("cs-akreditasi");
+    if (csWrapper && akredSelect) {
+        const trigger = csWrapper.querySelector(".cs-trigger");
+        const valueLabel = csWrapper.querySelector(".cs-value");
+        const searchInput = csWrapper.querySelector(".cs-search");
+        const options = Array.from(csWrapper.querySelectorAll(".cs-option"));
+        const emptyMsg = csWrapper.querySelector(".cs-empty");
 
-    /* ---------- Sinkron slug dari nama ---------- */
-    const syncSlugFromName = () => {
-        if (!slug) return
-        if (slug.dataset.manual === '1') return
-        slug.value = slugify(nama?.value || '')
-        updatePreview()
-    }
-
-    /* ---------- Progress ---------- */
-    const fields = {
-        fakultas_id: () => (fakultas?.value || '') !== '',
-        jeneng: () => (nama?.value || '').trim() !== '',
-        undhak: () => (undhak?.value || '') !== '',
-        akred: () => (akred?.value || '').trim() !== '',
-        katrangan: () => (katrangan?.value || '').trim() !== ''
-    }
-
-    const updateProgress = () => {
-        if (!checklist.length) return
-        let done = 0
-        checklist.forEach((li) => {
-            const key = li.dataset.check
-            const ok = fields[key] ? fields[key]() : false
-            li.classList.toggle('done', ok)
-            if (ok) done++
-        })
-        const pct = Math.round((done / checklist.length) * 100)
-        if (progressBar) progressBar.style.width = pct + '%'
-        if (progressText) progressText.textContent = pct
-    }
-
-    /* ---------- Init state manual/otomatis ---------- */
-    if (slug) {
-        const hasOld = slug.value.trim() !== ''
-        const isEdit = slug.dataset.edit === '1' // opsional: set di blade utk mode edit
-
-        if (isEdit && hasOld) {
-            // mode edit & slug lama ada → anggap manual
-            slug.dataset.manual = '1'
-        } else if (hasOld) {
-            // mode create tapi old() ada (validasi gagal) → pertahankan old
-            slug.dataset.manual = '1'
-        } else {
-            // slug kosong → otomatis, isi dari nama
-            slug.dataset.manual = '0'
-            syncSlugFromName()
-        }
-    }
-
-    /* ---------- Listener: nama → slug ---------- */
-    let slugTimer = null
-    nama?.addEventListener('input', () => {
-        clearTimeout(slugTimer)
-        slugTimer = setTimeout(() => {
-            syncSlugFromName()
-            updateProgress()
-        }, 120)
-    })
-
-    /* ---------- Listener: toggle manual ---------- */
-    if (lockBtn && slug) {
-        lockBtn.addEventListener('click', () => {
-            const isManual = slug.dataset.manual === '1'
-            if (isManual) {
-                // kembali otomatis
-                slug.dataset.manual = '0'
-                slug.readOnly = true
-                lockBtn.textContent = 'ubah manual'
-                syncSlugFromName()
-            } else {
-                // aktifkan manual
-                slug.dataset.manual = '1'
-                slug.readOnly = false
-                lockBtn.textContent = 'kembali otomatis'
-                slug.focus()
-                slug.select()
+        const syncSelectedText = () => {
+            const selectedOpt = options.find(
+                (o) => o.dataset.value === akredSelect.value,
+            );
+            if (valueLabel) {
+                valueLabel.textContent = selectedOpt
+                    ? selectedOpt.textContent.trim()
+                    : "— Pilih Sertifikat —";
             }
-        })
+            options.forEach((o) => {
+                o.dataset.selected =
+                    o.dataset.value === akredSelect.value ? "true" : "false";
+            });
+        };
 
-        // Bersihkan input user saat mengetik manual
-        slug.addEventListener('input', () => {
-            slug.value = slugify(slug.value)
-            updatePreview()
-        })
+        syncSelectedText();
 
-        // Sanitasi akhir saat blur
-        slug.addEventListener('blur', () => {
-            slug.value = slugify(slug.value)
-            updatePreview()
-        })
-    }
-
-    /* ---------- Listener: fakultas ---------- */
-    fakultas?.addEventListener('change', () => {
-        const opt = fakultas.options[fakultas.selectedIndex]
-        if (fakultas.value && opt) {
-            if (fakultasCard) fakultasCard.hidden = false
-            if (fakNama) fakNama.textContent = opt.textContent.trim()
-        } else {
-            if (fakultasCard) fakultasCard.hidden = true
-            if (fakNama) fakNama.textContent = '—'
-        }
-        updateProgress()
-    })
-
-    /* ---------- Listener: semua field utk progress ---------- */
-    form.querySelectorAll('input, select, textarea').forEach((el) => {
-        el.addEventListener('input', updateProgress)
-        el.addEventListener('change', updateProgress)
-    })
-
-    /* ---------- Guard: slug kosong saat submit ---------- */
-    form.addEventListener('submit', () => {
-        // fallback: kalau slug kosong, coba isi dari nama
-        if (slug && slug.value.trim() === '') {
-            slug.value = slugify(nama?.value || '')
-        }
-    })
-
-    /* ---------- Sync fakultas di init ---------- */
-    if (fakultas?.value) {
-        if (fakultasCard) fakultasCard.hidden = false
-        if (fakNama)
-            fakNama.textContent =
-                fakultas.options[fakultas.selectedIndex].textContent.trim()
-    } else if (fakultasCard) {
-        fakultasCard.hidden = true
-    }
-
-    /* ---------- Run awal ---------- */
-    updatePreview()
-    updateProgress()
-})
-;(() => {
-    const wrappers = document.querySelectorAll('.cs-wrapper')
-
-    wrappers.forEach((wrapper) => {
-        const trigger = wrapper.querySelector('.cs-trigger')
-        const valueDisplay = wrapper.querySelector('.cs-value')
-        const searchInput = wrapper.querySelector('.cs-search')
-        const optionsContainer = wrapper.querySelector('.cs-options')
-        const options = wrapper.querySelectorAll('.cs-option')
-        const emptyState = wrapper.querySelector('.cs-empty')
-        const nativeSelect = wrapper.querySelector('select')
-
-        // --- PERBAIKAN DI SINI ---
-        // 1. Set tampilan awal berdasarkan nilai dari <select> asli
-        const currentValue = nativeSelect.value
-        if (currentValue) {
-            const selectedOpt = Array.from(options).find(
-                (opt) => opt.dataset.value === currentValue
-            )
-            if (selectedOpt) {
-                valueDisplay.textContent = selectedOpt.textContent.trim()
-                selectedOpt.dataset.selected = 'true' // Tandai sebagai terpilih
+        trigger?.addEventListener("click", () => {
+            const isOpen = csWrapper.classList.toggle("is-open");
+            if (isOpen && searchInput) {
+                searchInput.value = "";
+                options.forEach((o) => (o.style.display = ""));
+                if (emptyMsg) emptyMsg.style.display = "none";
+                setTimeout(() => searchInput.focus(), 20);
             }
-        }
-        // -------------------------
+        });
 
-        // 2. Buka/Tutup Dropdown
-        trigger.addEventListener('click', (e) => {
-            // Cegah event bubbling agar tidak langsung tertutup oleh document click
-            e.stopPropagation()
+        searchInput?.addEventListener("input", () => {
+            const q = searchInput.value.toLowerCase().trim();
+            let visibleCount = 0;
 
-            wrapper.classList.toggle('is-open')
-            if (wrapper.classList.contains('is-open')) {
-                searchInput.value = '' // Reset pencarian
-                filterOptions('') // Tampilkan semua
-                setTimeout(() => searchInput.focus(), 50) // Fokus ke input search
-            }
-        })
-
-        // Tutup jika klik di luar area
-        document.addEventListener('click', (e) => {
-            if (!wrapper.contains(e.target)) {
-                wrapper.classList.remove('is-open')
-            }
-        })
-
-        // 3. Fitur Pencarian
-        searchInput.addEventListener('input', (e) => {
-            const keyword = e.target.value.toLowerCase()
-            filterOptions(keyword)
-        })
-
-        function filterOptions(keyword) {
-            let hasVisible = false
             options.forEach((opt) => {
-                const text = opt.textContent.toLowerCase()
-                const searchData = (opt.dataset.search || text).toLowerCase()
+                const hay = (
+                    opt.dataset.search || opt.textContent
+                ).toLowerCase();
+                const match = q === "" || hay.includes(q);
+                opt.style.display = match ? "" : "none";
+                if (match) visibleCount++;
+            });
 
-                if (text.includes(keyword) || searchData.includes(keyword)) {
-                    opt.style.display = 'block'
-                    hasVisible = true
-                } else {
-                    opt.style.display = 'none'
+            if (emptyMsg) {
+                emptyMsg.style.display = visibleCount === 0 ? "block" : "none";
+            }
+        });
+
+        options.forEach((opt) => {
+            opt.addEventListener("click", () => {
+                akredSelect.value = opt.dataset.value || "";
+                syncSelectedText();
+                csWrapper.classList.remove("is-open");
+                akredSelect.dispatchEvent(new Event("change"));
+            });
+        });
+
+        document.addEventListener("click", (e) => {
+            if (!csWrapper.contains(e.target)) {
+                csWrapper.classList.remove("is-open");
+            }
+        });
+    }
+
+    const syncSlug = () => {
+        if (!tandhaInput) return;
+        if (tandhaInput.dataset.auto === "1") {
+            const prefix = undhakSelect?.value ? `${undhakSelect.value} ` : "";
+            tandhaInput.value = toSlug(prefix + (jenengInput?.value || ""));
+        }
+        if (slugPreview) {
+            slugPreview.textContent = tandhaInput.value
+                ? `/prodi/${tandhaInput.value}`
+                : "/prodi/…";
+        }
+    };
+
+    tandhaLockBtn?.addEventListener("click", () => {
+        if (!tandhaInput) return;
+        const isLocked = tandhaInput.hasAttribute("readonly");
+        if (isLocked) {
+            tandhaInput.removeAttribute("readonly");
+            tandhaInput.dataset.auto = "0";
+            tandhaInput.focus();
+            tandhaLockBtn.textContent = "kunci otomatis";
+        } else {
+            tandhaInput.setAttribute("readonly", "readonly");
+            tandhaInput.dataset.auto = "1";
+            tandhaLockBtn.textContent = "ubah manual";
+            syncSlug();
+        }
+    });
+
+    tandhaInput?.addEventListener("input", () => {
+        if (slugPreview) {
+            slugPreview.textContent = tandhaInput.value
+                ? `/prodi/${tandhaInput.value}`
+                : "/prodi/…";
+        }
+    });
+
+    const getPlainDesc = () => {
+        if (!editor) return "";
+        return (editor.innerText || "").replace(/\s+/g, " ").trim();
+    };
+
+    const syncEditor = () => {
+        if (editor && hiddenInput) {
+            hiddenInput.value = editor.innerHTML.trim();
+        }
+        const plain = getPlainDesc();
+        if (wordCountEl) {
+            const chars = plain.length;
+            const words = plain === "" ? 0 : plain.split(" ").length;
+            wordCountEl.textContent = `${words} kata · ${chars} karakter`;
+        }
+        updateSidebar();
+    };
+
+    const updateToolbarState = () => {
+        if (!rteBox) return;
+        rteBox.querySelectorAll("[data-cmd]").forEach((btn) => {
+            try {
+                btn.classList.toggle(
+                    "is-active",
+                    document.queryCommandState(btn.dataset.cmd),
+                );
+            } catch (_) {
+                btn.classList.remove("is-active");
+            }
+        });
+
+        if (blockSelect) {
+            try {
+                const val = (document.queryCommandValue("formatBlock") || "")
+                    .toUpperCase()
+                    .replace(/[<>]/g, "");
+                blockSelect.value = ["P", "H3", "H4", "BLOCKQUOTE"].includes(
+                    val,
+                )
+                    ? val
+                    : "P";
+            } catch (_) {
+                blockSelect.value = "P";
+            }
+        }
+    };
+
+    if (rteBox && editor) {
+        blockSelect?.addEventListener("change", () => {
+            editor.focus();
+            document.execCommand(
+                "formatBlock",
+                false,
+                `<${blockSelect.value}>`,
+            );
+            syncEditor();
+            updateToolbarState();
+        });
+
+        rteBox.querySelectorAll("[data-cmd]").forEach((btn) => {
+            btn.addEventListener("mousedown", (e) => e.preventDefault());
+            btn.addEventListener("click", () => {
+                editor.focus();
+                document.execCommand(btn.dataset.cmd, false, null);
+                syncEditor();
+                updateToolbarState();
+            });
+        });
+
+        rteBox
+            .querySelector('[data-action="link"]')
+            ?.addEventListener("mousedown", (e) => e.preventDefault());
+        rteBox
+            .querySelector('[data-action="link"]')
+            ?.addEventListener("click", () => {
+                editor.focus();
+                const selection = window.getSelection();
+                if (!selection || selection.isCollapsed) {
+                    alert(
+                        "Blok terlebih dahulu teks yang ingin diberi tautan.",
+                    );
+                    return;
                 }
-            })
-            emptyState.style.display = hasVisible ? 'none' : 'block'
+                const url = prompt(
+                    "Masukkan URL tautan (contoh: https://tiarabunda.ac.id):",
+                    "https://",
+                );
+                if (url && /^https?:\/\//i.test(url.trim())) {
+                    document.execCommand("createLink", false, url.trim());
+                    syncEditor();
+                }
+            });
+
+        rteBox
+            .querySelector('[data-action="clear"]')
+            ?.addEventListener("mousedown", (e) => e.preventDefault());
+        rteBox
+            .querySelector('[data-action="clear"]')
+            ?.addEventListener("click", () => {
+                editor.focus();
+                document.execCommand("removeFormat", false, null);
+                document.execCommand("formatBlock", false, "<P>");
+                syncEditor();
+                updateToolbarState();
+            });
+
+        editor.addEventListener("paste", (e) => {
+            e.preventDefault();
+            const text = (e.clipboardData || window.clipboardData).getData(
+                "text/plain",
+            );
+            document.execCommand("insertText", false, text);
+            syncEditor();
+        });
+
+        editor.addEventListener("input", syncEditor);
+        editor.addEventListener("keyup", updateToolbarState);
+        editor.addEventListener("mouseup", updateToolbarState);
+    }
+
+    const updateSidebar = () => {
+        const fakText = fakultasSelect?.value
+            ? fakultasSelect.options[fakultasSelect.selectedIndex]?.text?.trim()
+            : "";
+        const namaVal = (jenengInput?.value || "").trim();
+        const jenjangVal = (undhakSelect?.value || "").trim();
+        const akredVal = akredSelect?.value || "";
+        const akredText = akredVal
+            ? akredSelect.options[akredSelect.selectedIndex]?.text?.trim()
+            : "";
+        const descPlain = getPlainDesc();
+
+        if (previewJenjang)
+            previewJenjang.textContent = jenjangVal || "JENJANG";
+        if (previewAkred)
+            previewAkred.textContent = akredText || "Belum terakreditasi";
+        if (previewTitle)
+            previewTitle.textContent = namaVal || "Nama Program Studi";
+        if (previewFakultas)
+            previewFakultas.textContent = fakText || "Fakultas belum dipilih";
+        if (previewDesc) {
+            previewDesc.textContent =
+                descPlain ||
+                "Ringkasan program studi akan tampil di sini secara otomatis saat Anda mengetik.";
         }
 
-        // 4. Pilih Opsi
-        options.forEach((opt) => {
-            opt.addEventListener('click', () => {
-                const val = opt.dataset.value
+        if (previewStatus && uripCheckbox) {
+            const isOn = uripCheckbox.checked;
+            previewStatus.textContent = isOn ? "Tampil" : "Disembunyikan";
+            previewStatus.classList.toggle("is-hidden-state", !isOn);
+        }
 
-                // Update tampilan visual
-                valueDisplay.textContent = opt.textContent.trim()
-                wrapper.classList.remove('is-open')
+        const checks = {
+            fakultas_id: Boolean(fakultasSelect?.value),
+            jeneng: namaVal.length > 0,
+            undhak: jenjangVal.length > 0,
+            akred: Boolean(akredVal),
+            katrangan: descPlain.length > 0,
+        };
 
-                // Hapus status terpilih sebelumnya
-                options.forEach((o) => delete o.dataset.selected)
-                opt.dataset.selected = 'true'
+        let doneCount = 0;
+        const total = Object.keys(checks).length;
 
-                // Sinkronisasi ke select asli
-                nativeSelect.value = val
+        Object.entries(checks).forEach(([key, isDone]) => {
+            if (isDone) doneCount++;
+            const li = document.querySelector(
+                `#checklist [data-check="${key}"]`,
+            );
+            li?.classList.toggle("done", isDone);
+        });
 
-                // Trigger event change agar validasi/form lain mendeteksinya
-                // (Penting: agar progress bar di form Prodi ikut update)
-                nativeSelect.dispatchEvent(new Event('change'))
-            })
-        })
+        const pct = Math.round((doneCount / total) * 100);
+        if (progressBar) progressBar.style.width = `${pct}%`;
+        if (progressText) progressText.textContent = String(pct);
+    };
 
-        // 5. Navigasi Keyboard Sederhana
-        searchInput.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') {
-                wrapper.classList.remove('is-open')
-                trigger.focus()
-            }
+    fakultasSelect?.addEventListener("change", updateSidebar);
+    jenengInput?.addEventListener("input", () => {
+        syncSlug();
+        updateSidebar();
+    });
+    undhakSelect?.addEventListener("change", () => {
+        syncSlug();
+        updateSidebar();
+    });
+    akredSelect?.addEventListener("change", updateSidebar);
+    uripCheckbox?.addEventListener("change", updateSidebar);
 
-            // Fitur Enter untuk memilih opsi pertama yang terlihat (opsional)
-            if (e.key === 'Enter') {
-                e.preventDefault()
-                const visibleOptions = Array.from(options).filter(
-                    (opt) => opt.style.display !== 'none'
-                )
-                if (visibleOptions.length > 0) {
-                    visibleOptions[0].click()
-                }
-            }
-        })
-    })
-})()
+    form.addEventListener("submit", () => {
+        syncEditor();
+        const btn = form.querySelector('button[type="submit"]');
+        if (btn) {
+            btn.disabled = true;
+            btn.textContent = "Menyimpan...";
+        }
+    });
+
+    // Inisialisasi awal
+    syncSlug();
+    syncEditor();
+    updateSidebar();
+})();

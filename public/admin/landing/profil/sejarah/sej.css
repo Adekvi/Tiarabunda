@@ -114,14 +114,14 @@
 
 .sej-table {
     width: 100%;
-    min-width: 800px; /* Minimal agar tanggal dan aksi tidak berdesakan */
+    min-width: 900px;
     border-collapse: collapse;
-    table-layout: auto; /* Ganti ke auto agar kolom bisa melebar fleksibel */
+    table-layout: auto;
 }
 
 .sej-table th,
 .sej-table td {
-    padding: 14px 16px; /* Spasi yang cukup antar sel */
+    padding: 14px 16px;
     border-bottom: 1px solid var(--line);
     vertical-align: middle;
     text-align: left;
@@ -134,7 +134,7 @@
     text-transform: uppercase;
     color: var(--mut);
     background: color-mix(in srgb, var(--bg) 80%, var(--card));
-    white-space: nowrap; /* Judul tabel tetap 1 baris */
+    white-space: nowrap;
 }
 
 .sej-table tbody tr:last-child td {
@@ -145,6 +145,286 @@
     background: color-mix(in srgb, var(--pri) 4%, transparent);
 }
 
+/* --- Pengaturan Lebar & Proporsi Kolom --- */
+.sej-table .is-num {
+    width: 48px;
+    text-align: center;
+    color: var(--mut);
+    font-variant-numeric: tabular-nums;
+}
+
+.sej-table .is-cover {
+    width: 96px;
+}
+
+.sej-table .is-title {
+    min-width: 210px;
+    max-width: 260px;
+    white-space: normal;
+    word-break: break-word;
+}
+
+.sej-table .is-summary {
+    min-width: 260px;
+    max-width: 340px;
+    white-space: normal;
+}
+
+.sej-table .is-date {
+    width: 110px;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+.sej-table .is-ord {
+    width: 72px;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+
+.sej-table .is-status {
+    width: 105px;
+    white-space: nowrap;
+}
+
+.sej-table .is-actions {
+    width: 132px;
+    text-align: right;
+    white-space: nowrap;
+}
+
+/* --- Thumbnail Sampul di Tabel --- */
+.sej-cover-thumb {
+    width: 76px;
+    height: 52px;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    background: color-mix(in srgb, var(--bg) 75%, var(--card));
+    box-shadow: 0 4px 12px -6px rgba(15, 23, 42, 0.35);
+}
+
+.sej-cover-thumb img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.25s ease;
+}
+
+.sej-table tbody tr:hover .sej-cover-thumb img {
+    transform: scale(1.06);
+}
+
+.sej-cover-empty {
+    width: 76px;
+    height: 52px;
+    border-radius: 10px;
+    border: 1px dashed color-mix(in srgb, var(--mut) 35%, var(--line));
+    background: color-mix(in srgb, var(--bg) 60%, transparent);
+    color: var(--mut);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    font-size: 0.64rem;
+    font-weight: 600;
+    user-select: none;
+}
+
+.sej-cover-empty svg {
+    opacity: 0.72;
+}
+
+/* --- Elemen Judul & Badge di dalam tabel --- */
+.sej-name {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+}
+
+.sej-name__main {
+    font-weight: 700;
+    font-size: 0.88rem;
+    color: var(--ink);
+    line-height: 1.4;
+}
+
+.sej-name__tags {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.sej-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    border-radius: 99px;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+}
+
+.sej-tag--open {
+    background: var(--ok-t);
+    color: var(--ok);
+}
+
+.sej-tag--soon {
+    background: var(--acc-t);
+    color: #c05f0a;
+}
+
+.sej-tag--info {
+    background: color-mix(in srgb, var(--pri) 14%, transparent);
+    color: var(--pri);
+}
+
+[data-theme="dark"] .sej-tag--soon {
+    color: var(--acc);
+}
+
+/* --- Teks Ringkasan Terpotong Rapi 3 Baris --- */
+.sej-summary-text {
+    margin: 0;
+    font-size: 0.82rem;
+    line-height: 1.55;
+    color: var(--mut);
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.sej-summary-empty {
+    font-size: 0.78rem;
+    font-style: italic;
+    color: var(--mut);
+    opacity: 0.65;
+}
+
+.sej-code {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-family: ui-monospace, monospace;
+    font-size: 0.76rem;
+    background: color-mix(in srgb, var(--pri) 12%, transparent);
+    color: var(--pri);
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.sej-time--soon {
+    color: #c05f0a;
+    font-weight: 700;
+}
+
+[data-theme="dark"] .sej-time--soon {
+    color: var(--acc);
+}
+
+.sej-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 10px;
+    border-radius: 99px;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.sej-badge i {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+}
+
+.sej-badge.is-on {
+    background: var(--ok-t);
+    color: var(--ok);
+}
+
+.sej-badge.is-on i {
+    background: var(--ok);
+}
+
+.sej-badge.is-off {
+    background: var(--err-t);
+    color: var(--err);
+}
+
+.sej-badge.is-off i {
+    background: var(--err);
+}
+
+.sej-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.sej-act {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--ink);
+    cursor: pointer;
+    transition:
+        background 0.15s,
+        color 0.15s,
+        border-color 0.15s;
+}
+
+.sej-act:hover {
+    background: color-mix(in srgb, var(--pri) 8%, transparent);
+    border-color: color-mix(in srgb, var(--pri) 24%, var(--line));
+    color: var(--pri);
+}
+
+.sej-act.is-ok {
+    color: var(--ok);
+    background: color-mix(in srgb, var(--ok) 10%, transparent);
+}
+
+.sej-act.is-ok:hover {
+    background: var(--ok);
+    color: #fff;
+}
+
+.sej-act.is-mute {
+    color: var(--mut);
+    background: color-mix(in srgb, var(--mut) 10%, transparent);
+}
+
+.sej-act.is-mute:hover {
+    background: var(--mut);
+    color: #fff;
+}
+
+.sej-act.is-danger {
+    color: var(--err);
+    background: color-mix(in srgb, var(--err) 10%, transparent);
+}
+
+.sej-act.is-danger:hover {
+    background: var(--err);
+    color: #fff;
+}
+
 /* --- Pengaturan Kolom --- */
 .sej-table .is-num {
     width: 50px;
@@ -153,9 +433,13 @@
     font-variant-numeric: tabular-nums;
 }
 
-/* Kolom nama jalur dibuat fleksibel dan teksnya bisa turun baris */
-.sej-table td:nth-child(2) {
-    min-width: 200px;
+.sej-table .is-cover {
+    width: 96px;
+}
+
+/* Kolom judul dibuat fleksibel dan teksnya bisa turun baris */
+.sej-table td:nth-child(3) {
+    min-width: 210px;
     white-space: normal;
     word-break: break-word;
 }
@@ -163,10 +447,9 @@
 .sej-table .is-slug {
     width: 150px;
     white-space: normal;
-    word-break: break-all; /* Agar slug panjang turun baris */
+    word-break: break-all;
 }
 
-/* Tanggal, urutan, status, dan aksi tetap 1 baris agar rapi */
 .sej-table .is-date {
     width: 110px;
     white-space: nowrap;
@@ -180,7 +463,7 @@
 }
 
 .sej-table .is-status {
-    width: 100px;
+    width: 105px;
 }
 
 .sej-table .is-actions {
@@ -188,10 +471,105 @@
     text-align: right;
 }
 
+/* --- Thumbnail Sampul di Tabel --- */
+.sej-cover-thumb {
+    width: 76px;
+    height: 52px;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    background: color-mix(in srgb, var(--bg) 75%, var(--card));
+    box-shadow: 0 4px 12px -6px rgba(15, 23, 42, 0.35);
+}
+
+.sej-cover-thumb img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.25s ease;
+}
+
+.sej-table tbody tr:hover .sej-cover-thumb img {
+    transform: scale(1.06);
+}
+
+.sej-cover-empty {
+    width: 76px;
+    height: 52px;
+    border-radius: 10px;
+    border: 1px dashed color-mix(in srgb, var(--mut) 35%, var(--line));
+    background: color-mix(in srgb, var(--bg) 60%, transparent);
+    color: var(--mut);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    font-size: 0.64rem;
+    font-weight: 600;
+    user-select: none;
+}
+
+.sej-cover-empty svg {
+    opacity: 0.72;
+}
+
+/* --- Elemen Judul & Badge di dalam tabel --- */
+.sej-name {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+}
+
+.sej-name__main {
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.4;
+}
+
+.sej-name__tags {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.sej-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    border-radius: 99px;
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+}
+
+.sej-tag--open {
+    background: var(--ok-t);
+    color: var(--ok);
+}
+
+.sej-tag--soon {
+    background: var(--acc-t);
+    color: #c05f0a;
+}
+
+.sej-tag--info {
+    background: color-mix(in srgb, var(--pri) 14%, transparent);
+    color: var(--pri);
+}
+
+[data-theme="dark"] .sej-tag--soon {
+    color: var(--acc);
+}
+
 /* --- Elemen di dalam tabel --- */
 .sej-name {
     display: flex;
-    flex-direction: column; /* Ubah ke vertikal agar badge tidak mendorong teks */
+    flex-direction: column;
     align-items: flex-start;
     gap: 6px;
 }
@@ -236,7 +614,6 @@
     background: color-mix(in srgb, var(--pri) 12%, transparent);
     color: var(--pri);
     max-width: 100%;
-    /* overflow dihapus agar text-overflow tidak memotong */
 }
 
 .sej-time--soon {

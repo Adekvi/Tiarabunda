@@ -4,8 +4,11 @@ namespace App\Http\Controllers\Superadmin\Konten\Pendidikan\Program;
 
 use App\Http\Controllers\Controller;
 use App\Models\Pendidikan\Program\Fakultas;
+use App\Models\Pendidikan\Program\Prodi;
+use App\Services\Media\ImageOptimizer;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
@@ -13,6 +16,10 @@ use Illuminate\View\View;
 
 class FakultasController extends Controller
 {
+    public function __construct(
+        private readonly ImageOptimizer $optimizer
+    ) {}
+
     public function index(Request $request): View
     {
         return $this->renderList($request, trashed: false);
@@ -37,6 +44,7 @@ class FakultasController extends Controller
                 'tandha',
                 'kodhe',
                 'katrangan',
+                'path_foto',
                 'urutan',
                 'urip',
                 'updated_at',
@@ -59,7 +67,7 @@ class FakultasController extends Controller
             'total'    => Fakultas::query()->count(),
             'aktif'    => Fakultas::query()->active()->count(),
             'nonaktif' => Fakultas::query()->inactive()->count(),
-            'prodi'    => \App\Models\Pendidikan\Program\Prodi::query()->count(),
+            'prodi'    => Prodi::query()->count(),
             'terhapus' => Fakultas::onlyTrashed()->count(),
         ];
 
@@ -73,17 +81,32 @@ class FakultasController extends Controller
 
     public function create(): View
     {
+        $nextUrutan = ((int) Fakultas::query()->max('urutan')) + 1;
+
         return view('superadmin.konten.pendidikan.program.fakultas.form', [
-            'item' => new Fakultas(['urutan' => 0, 'urip' => true]),
+            'item' => new Fakultas(['urutan' => $nextUrutan, 'urip' => true]),
         ]);
     }
 
     public function store(Request $request): RedirectResponse
     {
         $data = $this->validated($request);
-        $data['tandha'] = $this->uniqueTandha($data['tandha'] ?? null, $data['jeneng']);
+        $data['tandha'] = $this->uniqueTandha(null, $data['jeneng']);
+        $uploadedPath = null;
 
-        Fakultas::query()->create($data);
+        try {
+            if ($request->hasFile('foto')) {
+                $stored = $this->optimizer->store($request->file('foto'), 'pendidikan/fakultas');
+                $uploadedPath = $stored['path'];
+                $data['path_foto'] = $uploadedPath;
+            }
+
+            DB::transaction(fn() => Fakultas::query()->create($data));
+            $this->flushCache();
+        } catch (\Throwable $e) {
+            $this->deleteStoredFoto($uploadedPath);
+            throw $e;
+        }
 
         return redirect()
             ->route('superadmin.fakultas.index')
@@ -99,10 +122,31 @@ class FakultasController extends Controller
 
     public function update(Request $request, Fakultas $fakultas): RedirectResponse
     {
-        $data = $this->validated($request, $fakultas->id);
-        $data['tandha'] = $this->uniqueTandha($data['tandha'] ?? null, $data['jeneng'], $fakultas->id);
+        $data = $this->validated($request);
+        $data['tandha'] = $this->uniqueTandha(null, $data['jeneng'], $fakultas->id);
+        $oldFoto = $fakultas->path_foto;
+        $newFoto = null;
 
-        $fakultas->update($data);
+        try {
+            if ($request->hasFile('foto')) {
+                $stored = $this->optimizer->store($request->file('foto'), 'pendidikan/fakultas');
+                $newFoto = $stored['path'];
+                $data['path_foto'] = $newFoto;
+            } elseif ($request->boolean('hapus_foto')) {
+                $data['path_foto'] = null;
+            }
+
+            DB::transaction(fn() => $fakultas->update($data));
+
+            if ($newFoto !== null || $request->boolean('hapus_foto')) {
+                $this->deleteStoredFoto($oldFoto);
+            }
+
+            $this->flushCache();
+        } catch (\Throwable $e) {
+            $this->deleteStoredFoto($newFoto);
+            throw $e;
+        }
 
         return redirect()
             ->route('superadmin.fakultas.index')
@@ -116,6 +160,7 @@ class FakultasController extends Controller
         }
 
         $fakultas->delete();
+        $this->flushCache();
 
         return back()->with('success', 'Fakultas dipindahkan ke sampah.');
     }
@@ -124,6 +169,7 @@ class FakultasController extends Controller
     {
         $item = Fakultas::onlyTrashed()->findOrFail($id);
         $item->restore();
+        $this->flushCache();
 
         return redirect()
             ->route('superadmin.fakultas.trashed')
@@ -134,13 +180,16 @@ class FakultasController extends Controller
     {
         $item = Fakultas::onlyTrashed()->findOrFail($id);
 
-        // Guard: cegah hapus permanen jika masih ada prodi aktif
         if ($item->prodis()->exists()) {
             return back()->with('error', 'Tidak bisa hapus permanen: masih ada prodi terkait. Hapus prodi dulu.');
         }
 
+        $fotoPath = $item->path_foto;
+
         try {
             DB::transaction(fn() => $item->forceDelete());
+            $this->deleteStoredFoto($fotoPath);
+            $this->flushCache();
         } catch (\Throwable $e) {
             Log::error('Gagal force delete fakultas', ['id' => $id, 'error' => $e->getMessage()]);
             return back()->with('error', 'Gagal hapus permanen. Coba lagi.');
@@ -155,17 +204,27 @@ class FakultasController extends Controller
     {
         $count = 0;
         $skipped = 0;
+        $pathsToDelete = [];
 
-        DB::transaction(function () use (&$count, &$skipped) {
-            Fakultas::onlyTrashed()->get()->each(function ($item) use (&$count, &$skipped) {
+        DB::transaction(function () use (&$count, &$skipped, &$pathsToDelete) {
+            Fakultas::onlyTrashed()->get()->each(function (Fakultas $item) use (&$count, &$skipped, &$pathsToDelete) {
                 if ($item->prodis()->exists()) {
                     $skipped++;
                     return;
+                }
+                if ($item->path_foto) {
+                    $pathsToDelete[] = $item->path_foto;
                 }
                 $item->forceDelete();
                 $count++;
             });
         });
+
+        foreach ($pathsToDelete as $path) {
+            $this->deleteStoredFoto($path);
+        }
+
+        $this->flushCache();
 
         $msg = "{$count} fakultas dihapus permanen.";
         if ($skipped > 0) {
@@ -180,6 +239,7 @@ class FakultasController extends Controller
     public function toggle(Fakultas $fakultas): RedirectResponse
     {
         $fakultas->toggleUrip();
+        $this->flushCache();
 
         return back()->with(
             'success',
@@ -187,26 +247,48 @@ class FakultasController extends Controller
         );
     }
 
-    private function validated(Request $request, ?int $id = null): array
+    private function validated(Request $request): array
     {
         $data = $request->validate([
-            'jeneng'    => ['required', 'string', 'max:150'],
-            'tandha'    => ['nullable', 'string', 'max:150', 'alpha_dash', 'unique:fakultas,tandha' . ($id ? ",$id" : '')],
-            'kodhe'     => ['nullable', 'string', 'max:20'],
-            'katrangan' => ['nullable', 'string', 'max:5000'],
-            'urutan'    => ['nullable', 'integer', 'min:0', 'max:9999'],
-            'urip'      => ['nullable', 'boolean'],
+            'jeneng'     => ['required', 'string', 'max:150'],
+            'kodhe'      => ['nullable', 'string', 'max:20'],
+            'katrangan'  => ['nullable', 'string', 'max:10000'],
+            'foto'       => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:3072'],
+            'hapus_foto' => ['nullable', 'boolean'],
+            'urutan'     => ['nullable', 'integer', 'min:0', 'max:9999'],
+            'urip'       => ['nullable', 'boolean'],
+        ], [
+            'jeneng.required' => 'Nama fakultas wajib diisi.',
+            'foto.image'      => 'File foto harus berupa gambar (JPG, PNG, atau WEBP).',
+            'foto.max'        => 'Ukuran foto maksimal 3 MB.',
         ]);
 
+        unset($data['foto'], $data['hapus_foto']);
         $data['urip']   = $request->boolean('urip', true);
         $data['urutan'] = $data['urutan'] ?? 0;
+
+        $plain = trim(strip_tags((string) ($data['katrangan'] ?? '')));
+        if ($plain === '') {
+            $data['katrangan'] = null;
+        }
 
         return $data;
     }
 
-    /**
-     * Buat slug unik: kalau slug sudah dipakai, tambah suffix -1, -2, dst.
-     */
+    private function deleteStoredFoto(?string $path): void
+    {
+        if (! $path || str_starts_with($path, 'seed/')) {
+            return;
+        }
+
+        $this->optimizer->delete($path);
+    }
+
+    private function flushCache(): void
+    {
+        Cache::forget('landing.home.fakultas_prodi');
+    }
+
     private function uniqueTandha(?string $tandha, string $jeneng, ?int $ignoreId = null): string
     {
         $base = Str::slug($tandha ?: $jeneng) ?: 'fakultas';

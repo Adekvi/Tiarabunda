@@ -5,6 +5,7 @@ namespace App\Models\Pendidikan\Program;
 use App\Models\Concerns\HasTandha;
 use App\Models\Concerns\HasUripState;
 use App\Models\Concerns\HasUrutan;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -18,6 +19,7 @@ class Fakultas extends Model
         'tandha',
         'kodhe',
         'katrangan',
+        'path_foto',
         'urutan',
         'urip',
     ];
@@ -28,6 +30,26 @@ class Fakultas extends Model
             'urip' => 'boolean',
             'urutan' => 'integer',
         ];
+    }
+
+    protected function fotoUrl(): Attribute
+    {
+        return Attribute::get(function (): ?string {
+            $path = trim((string) $this->path_foto);
+            if ($path === '') {
+                return null;
+            }
+
+            if (str_starts_with($path, 'http://') || str_starts_with($path, 'https://') || str_starts_with($path, '/')) {
+                return $path;
+            }
+
+            if (file_exists(public_path($path))) {
+                return asset($path);
+            }
+
+            return asset('storage/' . ltrim($path, '/'));
+        });
     }
 
     public function prodis(): HasMany
