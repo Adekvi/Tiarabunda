@@ -298,8 +298,13 @@
                                         <path d="M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3l3 2.7" />
                                     </svg>
                                 </button>
-                                <button type="button" class="rte-btn" data-action="clear" title="Bersihkan Format">
-                                    Bersihkan
+                                <button type="button" class="rte-btn" data-action="clear-format"
+                                    title="Hapus semua gaya teks (Bold, Italic, Heading, List) menjadi teks biasa">
+                                    Reset Format
+                                </button>
+                                <button type="button" class="rte-btn" data-action="clear-all"
+                                    title="Hapus seluruh isi deskripsi" style="color:var(--err);">
+                                    Kosongkan
                                 </button>
                             </div>
 

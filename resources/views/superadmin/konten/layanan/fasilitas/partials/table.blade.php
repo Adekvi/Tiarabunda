@@ -52,7 +52,6 @@
                         <td class="fas-cell-no">
                             {{ $items->firstItem() + $loop->index }}
                         </td>
-                        {{-- Thumbnail --}}
                         <td class="fas-cell-thumb">
                             <div class="fas-thumb">
                                 @if ($item->thumb_url)
@@ -72,7 +71,6 @@
                             </div>
                         </td>
 
-                        {{-- Nama + slug --}}
                         <td class="fas-cell-main">
                             <div class="fas-cell-main__body">
                                 <a href="{{ route('superadmin.fasilitas.edit', $item) }}"
@@ -85,7 +83,6 @@
                             </div>
                         </td>
 
-                        {{-- Status --}}
                         <td class="fas-cell-status">
                             <span class="fas-status fas-status--{{ $item->urip ? 'ok' : 'off' }}">
                                 <span class="fas-status__dot" aria-hidden="true"></span>
@@ -93,12 +90,10 @@
                             </span>
                         </td>
 
-                        {{-- Urutan --}}
                         <td class="fas-cell-order is-num">
                             <span class="fas-order">#{{ $item->urutan }}</span>
                         </td>
 
-                        {{-- Waktu update --}}
                         <td class="fas-cell-updated">
                             @if ($item->updated_at)
                                 <span class="fas-time"
@@ -110,19 +105,8 @@
                             @endif
                         </td>
 
-                        {{-- Aksi --}}
                         <td class="fas-cell-actions">
                             <div class="fas-actions" role="group" aria-label="Aksi untuk {{ $item->jeneng }}">
-                                <a href="{{ route('superadmin.fasilitas.edit', $item) }}" class="fa-btn"
-                                    title="Edit fasilitas" aria-label="Edit {{ $item->jeneng }}">
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
-                                        stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                        stroke-linejoin="round">
-                                        <path d="M12 20h9" />
-                                        <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5z" />
-                                    </svg>
-                                </a>
-
                                 <form method="POST" action="{{ route('superadmin.fasilitas.toggle', $item) }}">
                                     @csrf @method('PATCH')
                                     <button type="submit"
@@ -150,6 +134,16 @@
                                         @endif
                                     </button>
                                 </form>
+
+                                <a href="{{ route('superadmin.fasilitas.edit', $item) }}" class="fa-btn"
+                                    title="Edit fasilitas" aria-label="Edit {{ $item->jeneng }}">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                                        stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round">
+                                        <path d="M12 20h9" />
+                                        <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5z" />
+                                    </svg>
+                                </a>
 
                                 <form method="POST" action="{{ route('superadmin.fasilitas.destroy', $item) }}"
                                     data-confirm data-confirm-title="Pindahkan ke sampah?"

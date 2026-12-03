@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Superadmin\Konten\Informasi;
 
 use App\Http\Controllers\Controller;
 use App\Models\Informasi\Faq;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -12,32 +13,64 @@ class FaqController extends Controller
 {
     public function index(Request $request): View
     {
-        $items = Faq::query()
-            ->select(['id', 'pitakon', 'wangsulan', 'urutan', 'urip', 'updated_at'])
-            ->when(
-                $request->status === 'active',
-                fn($q) => $q->active()
-            )
-            ->when(
-                $request->status === 'inactive',
-                fn($q) => $q->inactive()
-            )
-            ->when(
-                $request->filled('q'),
-                function ($q) use ($request) {
-                    $term = '%' . str_replace(['%', '_'], ['\%', '\_'], $request->string('q')->trim()) . '%';
+        $isTrash = $request->boolean('trash');
 
-                    $q->where(function ($inner) use ($term) {
-                        $inner->where('pitakon', 'like', $term)
-                            ->orWhere('wangsulan', 'like', $term);
-                    });
-                }
-            )
+        $query = $isTrash
+            ? Faq::onlyTrashed()->select([
+                'id',
+                'pitakon',
+                'wangsulan',
+                'urutan',
+                'urip',
+                'deleted_at',
+                'updated_at'
+            ])
+            : Faq::query()->select([
+                'id',
+                'pitakon',
+                'wangsulan',
+                'urutan',
+                'urip',
+                'updated_at'
+            ]);
+
+        $items = $this->applyFilters($query, $request, allowStatus: !$isTrash)
             ->ordered()
             ->paginate(15)
             ->withQueryString();
 
-        return view('superadmin.konten.informasi.faq.index', compact('items'));
+        $trashedCount = Faq::onlyTrashed()->count();
+        $totalAktif = Faq::query()->active()->count();
+        $totalNonaktif = Faq::query()->inactive()->count();
+
+        return view('superadmin.konten.informasi.faq.index', [
+            'items' => $items,
+            'isTrash' => $isTrash,
+            'trashedCount' => $trashedCount,
+            'totalAktif' => $totalAktif,
+            'totalNonaktif' => $totalNonaktif,
+        ]);
+    }
+
+    public function trash(Request $request): View
+    {
+        $items = $this->applyFilters(
+            Faq::onlyTrashed()->select([
+                'id', 'pitakon', 'wangsulan', 'urutan', 'urip', 'deleted_at', 'updated_at']),
+            $request,
+            allowStatus: false
+        )
+            ->latest('deleted_at')
+            ->paginate(15)
+            ->withQueryString();
+
+        return view('superadmin.konten.informasi.faq.index', [
+            'items' => $items,
+            'isTrash' => true,
+            'trashedCount' => $items->total(),
+            'totalAktif' => Faq::query()->active()->count(),
+            'totalNonaktif' => Faq::query()->inactive()->count(),
+        ]);
     }
 
     public function create(): View
@@ -87,7 +120,23 @@ class FaqController extends Controller
     {
         $faq->delete();
 
-        return back()->with('success', 'FAQ berhasil dihapus.');
+        return back()->with('success', 'FAQ berhasil dipindahkan ke sampah.');
+    }
+
+    public function restore(int $id): RedirectResponse
+    {
+        $faq = Faq::onlyTrashed()->findOrFail($id);
+        $faq->restore();
+
+        return back()->with('success', 'FAQ berhasil dipulihkan.');
+    }
+
+    public function forceDelete(int $id): RedirectResponse
+    {
+        $faq = Faq::onlyTrashed()->findOrFail($id);
+        $faq->forceDelete();
+
+        return back()->with('success', 'FAQ berhasil dihapus permanen.');
     }
 
     public function toggle(Faq $faq): RedirectResponse
@@ -98,6 +147,30 @@ class FaqController extends Controller
             'success',
             $faq->urip ? 'FAQ diaktifkan.' : 'FAQ dinonaktifkan.'
         );
+    }
+
+    private function applyFilters(Builder $query, Request $request, bool $allowStatus = true): Builder
+    {
+        return $query
+            ->when(
+                $allowStatus && $request->status === 'active',
+                fn(Builder $q) => $q->active()
+            )
+            ->when(
+                $allowStatus && $request->status === 'inactive',
+                fn(Builder $q) => $q->inactive()
+            )
+            ->when(
+                $request->filled('q'),
+                function (Builder $q) use ($request) {
+                    $term = '%' . str_replace(['%', '_'], ['\%', '\_'], $request->string('q')->trim()) . '%';
+
+                    $q->where(function (Builder $inner) use ($term) {
+                        $inner->where('pitakon', 'like', $term)
+                            ->orWhere('wangsulan', 'like', $term);
+                    });
+                }
+            );
     }
 
     /**
@@ -111,7 +184,6 @@ class FaqController extends Controller
             'pitakon' => ['required', 'string', 'max:255'],
             'wangsulan' => ['required', 'string', 'max:5000'],
             'urutan' => ['nullable', 'integer', 'min:0', 'max:9999'],
-            // urip di-handle lewat boolean(), tidak wajib di rules
         ], [
             'pitakon.required' => 'Pertanyaan wajib diisi.',
             'wangsulan.required' => 'Jawaban wajib diisi.',

@@ -1,3 +1,8 @@
+/* ============================================================
+   FASILITAS — FORM
+   ============================================================ */
+
+/* ---------- Dropzone gambar fasilitas ---------- */
 .f .dz {
     position: relative;
     display: flex;
@@ -23,7 +28,7 @@
     box-shadow: 0 0 0 3px var(--pri-t);
 }
 
-.f .dz input[type='file'] {
+.f .dz input[type="file"] {
     position: absolute;
     inset: 0;
     width: 100%;
@@ -65,6 +70,7 @@
 .dz-ok {
     color: var(--ok);
 }
+
 .dz-ok[hidden],
 .dz-ico[hidden] {
     display: none;
@@ -146,6 +152,7 @@
     }
 }
 
+/* ---------- Switch publikasi ---------- */
 .f .f-label {
     font-weight: 600;
     font-size: 0.85rem;
@@ -193,7 +200,7 @@
 }
 
 .sw-track::after {
-    content: '';
+    content: "";
     position: absolute;
     top: 3px;
     left: 3px;
@@ -261,7 +268,7 @@
     display: none;
 }
 
-/* ===== Sidebar form: info & status ===== */
+/* ---------- Sidebar form: info & status ---------- */
 .side-info {
     display: flex;
     align-items: flex-start;
@@ -296,6 +303,8 @@
     flex-direction: column;
     gap: 12px;
     list-style: none;
+    margin: 0;
+    padding: 0;
 }
 
 .side-tips li {
@@ -318,7 +327,6 @@
     font-weight: 600;
 }
 
-/* Baris ringkasan status */
 .side-rows {
     display: flex;
     flex-direction: column;
@@ -347,7 +355,6 @@
     border-top: 1px dashed var(--line);
 }
 
-/* Breadcrumb mini posisi submenu */
 .side-path {
     display: flex;
     flex-wrap: wrap;
@@ -375,7 +382,6 @@
     font-style: normal;
 }
 
-/* Catatan sinkron ke landing */
 .side-sync {
     display: flex;
     gap: 10px;
@@ -399,128 +405,140 @@
 }
 
 /* ---------- Rich text editor ---------- */
-.rte {
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    background: var(--card);
-    transition:
-        border-color 0.2s,
-        box-shadow 0.2s;
-}
-
-.rte[hidden] {
+.rte-box[hidden] {
     display: none;
 }
 
-.rte:focus-within {
-    border-color: var(--pri);
-    box-shadow: 0 0 0 3px var(--pri-t);
-}
-
-.rte-bar {
-    position: sticky;
-    top: var(--top);
-    z-index: 5;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 2px;
-    padding: 6px 8px;
+.rte-box {
+    border: 1px solid var(--line);
+    border-radius: 12px;
     background: var(--bg);
+    overflow: hidden;
+    transition: border-color 0.2s ease;
+}
+
+.rte-box:focus-within {
+    border-color: var(--pri);
+}
+
+.rte-toolbar {
+    position: static !important;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px;
+    padding: 8px 10px;
     border-bottom: 1px solid var(--line);
-    border-radius: 10px 10px 0 0;
+    background: color-mix(in srgb, var(--card) 75%, var(--bg));
 }
 
-.rb {
-    display: inline-grid;
-    place-items: center;
-    min-width: 32px;
-    height: 32px;
-    padding: 0 8px;
-    border-radius: 8px;
-    color: var(--mut);
-    font-size: 0.82rem;
-    font-weight: 700;
-    transition:
-        background 0.15s,
-        color 0.15s;
-}
-
-.rb svg {
-    width: 16px;
-    height: 16px;
-}
-
-.rb:hover {
-    background: var(--hov);
+.f .rte-toolbar select.rte-select,
+.rte-select {
+    width: auto !important;
+    min-width: 138px;
+    max-width: 175px;
+    height: 30px !important;
+    padding: 0 26px 0 9px !important;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    background-color: var(--bg);
     color: var(--ink);
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    flex: none;
 }
 
-.rb.on {
-    background: var(--pri-t);
+.rte-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 30px;
+    height: 30px;
+    padding: 0 8px;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    background: transparent;
+    color: var(--ink);
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+        background-color 0.15s ease,
+        color 0.15s ease;
+}
+
+.rte-btn:hover,
+.rte-btn.is-active,
+.rte-btn.on {
+    background: color-mix(in srgb, var(--pri) 14%, transparent);
     color: var(--pri);
 }
 
 .rte-sep {
     width: 1px;
-    height: 20px;
-    margin: 0 6px;
+    height: 18px;
+    margin: 0 4px;
     background: var(--line);
 }
 
-.rte-area {
-    min-height: 300px;
-    max-height: 640px;
+#katranganEditor.rte-editor {
+    min-height: 220px;
+    max-height: 480px;
     overflow-y: auto;
-    padding: 16px 18px;
-    font-size: 0.95rem;
-    line-height: 1.75;
+    padding: 14px 16px;
+    font-size: 0.92rem;
+    line-height: 1.7;
     color: var(--ink);
-    outline: 0;
+    outline: none;
     word-wrap: break-word;
 }
 
-.rte-area[data-empty]::before {
+#katranganEditor.rte-editor[data-empty]::before {
     content: attr(data-placeholder);
     color: var(--mut);
     pointer-events: none;
-    position: absolute;
 }
 
-.rte-area > * + * {
-    margin-top: 0.8em;
+#katranganEditor.rte-editor > * + * {
+    margin-top: 0.75em;
 }
 
-.rte-area h2 {
-    font-size: 1.35rem;
+#katranganEditor.rte-editor h2 {
+    font-size: 1.3rem;
+    font-weight: 800;
 }
 
-.rte-area h3 {
-    font-size: 1.12rem;
+#katranganEditor.rte-editor h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
 }
 
-.rte-area ul,
-.rte-area ol {
+#katranganEditor.rte-editor ul,
+#katranganEditor.rte-editor ol {
     padding-left: 1.5em;
 }
 
-.rte-area blockquote {
-    border-left: 4px solid var(--acc);
-    background: var(--acc-t);
+#katranganEditor.rte-editor blockquote {
+    border-left: 3px solid var(--pri);
+    background: color-mix(in srgb, var(--pri) 7%, transparent);
     padding: 8px 14px;
     border-radius: 0 8px 8px 0;
+    color: var(--mut);
 }
 
-.rte-area a {
+#katranganEditor.rte-editor a {
     color: var(--pri);
     text-decoration: underline;
 }
 
-.rte-foot {
+.rte-footer {
     display: flex;
     justify-content: flex-end;
     padding: 6px 12px;
     border-top: 1px solid var(--line);
+    background: color-mix(in srgb, var(--card) 75%, var(--bg));
+    font-size: 0.75rem;
     color: var(--mut);
-    font-size: 0.76rem;
+    font-variant-numeric: tabular-nums;
 }

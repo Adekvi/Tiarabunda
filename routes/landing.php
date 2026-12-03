@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\LandingController;
+use App\Http\Controllers\Superadmin\Analytics\TrackController;
 use Illuminate\Support\Facades\Route;
 
 $menus = 'profil|pendidikan|layanan|lembaga|informasi';
@@ -14,6 +15,9 @@ Route::get('/layanan/akademik/unduh/{tandha}', [LandingController::class, 'downl
     ->where('tandha', '[A-Za-z0-9_-]+')
     ->middleware('throttle:30,1,unduh')
     ->name('landing.akademik.download');
+
+Route::post('/t', TrackController::class)
+    ->middleware('throttle:90,1,track')->name('track');
 
 Route::get('/{menu}/{sub}/{prodi}', [LandingController::class, 'page'])
     ->where(['menu' => $menus, 'sub' => '[^/]+', 'prodi' => '.*'])

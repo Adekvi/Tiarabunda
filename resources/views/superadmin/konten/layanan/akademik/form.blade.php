@@ -2,6 +2,13 @@
     $isEdit = $akademik->exists;
     $pageTitle = $isEdit ? 'Edit Dokumen Akademik' : 'Tambah Dokumen Akademik';
     $formAction = $isEdit ? route('superadmin.akademik.update', $akademik) : route('superadmin.akademik.store');
+
+    $currentKategori = old('kategori', $akademik->kategori ?: 'Umum');
+    $kategoriOptions = collect($categories ?? ['Umum'])
+        ->push($currentKategori)
+        ->filter()
+        ->unique()
+        ->values();
 @endphp
 
 <x-dashboard.layout.app :title="$pageTitle" :pageTitle="$pageTitle">
@@ -18,7 +25,7 @@
                 </p>
             </div>
 
-            <form method="POST" action="{{ $formAction }}" enctype="multipart/form-data">
+            <form method="POST" action="{{ $formAction }}" enctype="multipart/form-data" id="akaForm">
                 @csrf
                 @if ($isEdit)
                     @method('PUT')
@@ -36,12 +43,11 @@
                     </div>
 
                     <div class="aka-field">
-                        <label for="tandha">Slug URL Unduhan (Tandha) <span
-                                style="color: var(--err);">*</span></label>
-                        <input type="text" id="tandha" name="tandha"
-                            value="{{ old('tandha', $akademik->tandha) }}"
-                            placeholder="formulir-pengajuan-cuti-akademik" required>
-                        <span class="aka-help">Endpoint: <code>/layanan/akademik/unduh/&lt;tandha&gt;</code></span>
+                        <label for="tandha">Slug URL Unduhan (Otomatis)</label>
+                        <input type="text" id="tandha" name="tandha" class="aka-readonly"
+                            value="{{ old('tandha', $akademik->tandha) }}" placeholder="Otomatis dari nama dokumen"
+                            readonly tabindex="-1">
+                        <span class="aka-help">Endpoint: <code>/layanan/akademik/unduh/&lt;slug&gt;</code></span>
                         @error('tandha')
                             <span class="aka-err">{{ $message }}</span>
                         @enderror
@@ -49,14 +55,14 @@
 
                     <div class="aka-field">
                         <label for="kategori">Kategori Dokumen <span style="color: var(--err);">*</span></label>
-                        <input type="text" id="kategori" name="kategori" list="akaKategoriList"
-                            value="{{ old('kategori', $akademik->kategori ?: 'Umum') }}" required>
-                        <datalist id="akaKategoriList">
-                            @foreach ($categories as $cat)
-                                <option value="{{ $cat }}">
+                        <select id="kategori" name="kategori" required>
+                            @foreach ($kategoriOptions as $cat)
+                                <option value="{{ $cat }}" @selected($currentKategori === $cat)>
+                                    {{ $cat }}
+                                </option>
                             @endforeach
-                        </datalist>
-                        <span class="aka-help">Pilih dari daftar atau ketik kategori baru.</span>
+                        </select>
+                        <span class="aka-help">Kelompokkan dokumen agar mudah difilter mahasiswa.</span>
                         @error('kategori')
                             <span class="aka-err">{{ $message }}</span>
                         @enderror
@@ -85,49 +91,116 @@
                         <label for="file">
                             Berkas Unduhan
                             @if ($isEdit)
-                                <span style="font-weight: 400; color: var(--mut);">(Kosongkan jika tidak ingin mengganti
-                                    berkas)</span>
+                                <span style="font-weight: 400; color: var(--mut);">(Opsional — unggah jika ingin
+                                    mengganti berkas)</span>
                             @else
                                 <span style="color: var(--err);">*</span>
                             @endif
                         </label>
 
-                        <div class="aka-drop">
-                            <input type="file" id="file" name="file"
+                        <div class="aka-dropzone" id="akaDropzone">
+                            <input type="file" id="file" name="file" class="aka-dropzone__input"
                                 accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.zip" {{ $isEdit ? '' : 'required' }}>
-                            <span class="aka-help">Format yang diizinkan: PDF, DOC/DOCX, XLS/XLSX, PPT/PPTX, ZIP (Maks.
-                                10 MB).</span>
+
+                            <div class="aka-dropzone__body" id="akaDropIdle">
+                                <div class="aka-dropzone__icon" aria-hidden="true">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                        stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round">
+                                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                                        <polyline points="17 8 12 3 7 8" />
+                                        <line x1="12" y1="3" x2="12" y2="15" />
+                                    </svg>
+                                </div>
+                                <div class="aka-dropzone__text">
+                                    <strong>Klik untuk memilih berkas atau seret ke area ini</strong>
+                                    <span>Mendukung PDF, DOC/DOCX, XLS/XLSX, PPT/PPTX, ZIP · Maksimal 10 MB</span>
+                                </div>
+                                <span class="aka-dropzone__cta">Pilih Berkas</span>
+                            </div>
+
+                            <div class="aka-dropzone__selected is-hidden" id="akaDropSelected">
+                                <div class="aka-file-badge" id="akaSelectedExt">FILE</div>
+                                <div class="aka-file-info">
+                                    <strong id="akaSelectedName">nama-berkas.pdf</strong>
+                                    <span id="akaSelectedMeta">0 KB · Siap diunggah</span>
+                                </div>
+                                <button type="button" class="aka-file-clear" id="akaClearFile"
+                                    title="Batalkan berkas yang baru dipilih">
+                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none"
+                                        stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                                        <line x1="18" y1="6" x2="6" y2="18" />
+                                        <line x1="6" y1="6" x2="18" y2="18" />
+                                    </svg>
+                                    Batal
+                                </button>
+                            </div>
                         </div>
 
                         @if ($isEdit && $akademik->path_file)
-                            <div class="aka-file-now">
-                                <span>
-                                    Berkas aktif:
-                                    <b>{{ $akademik->nama_file_asli ?: basename($akademik->path_file) }}</b>
-                                    @if ($akademik->file_exists)
-                                        <span style="color: var(--mut);">({{ $akademik->file_extension }} &middot;
-                                            {{ $akademik->file_size }})</span>
-                                    @endif
-                                </span>
+                            @php
+                                $ext = strtoupper(
+                                    $akademik->file_extension ?:
+                                    pathinfo($akademik->path_file, PATHINFO_EXTENSION) ?:
+                                    'FILE',
+                                );
+                            @endphp
+                            <div class="aka-file-card">
+                                <div class="aka-file-card__left">
+                                    <span class="aka-file-badge is-active"
+                                        data-ext="{{ $ext }}">{{ $ext }}</span>
+                                    <div class="aka-file-info">
+                                        <div class="aka-file-status">
+                                            <span class="aka-status-dot"></span>
+                                            Berkas terpasang saat ini
+                                        </div>
+                                        <strong
+                                            title="{{ $akademik->nama_file_asli ?: basename($akademik->path_file) }}">
+                                            {{ $akademik->nama_file_asli ?: basename($akademik->path_file) }}
+                                        </strong>
+                                        @if ($akademik->file_exists)
+                                            <span>Ukuran: {{ $akademik->file_size }}</span>
+                                        @else
+                                            <span style="color: var(--err);">Berkas fisik tidak ditemukan di
+                                                server</span>
+                                        @endif
+                                    </div>
+                                </div>
+
                                 @if ($akademik->file_exists)
                                     <a href="{{ route('landing.akademik.download', $akademik->tandha) }}"
-                                        target="_blank" rel="noopener" class="aka-btn-ghost"
-                                        style="padding: 4px 10px; font-size: 12px;">
+                                        target="_blank" rel="noopener" class="aka-btn-download">
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                                            stroke-linejoin="round">
+                                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                                            <polyline points="7 10 12 15 17 10" />
+                                            <line x1="12" y1="15" x2="12" y2="3" />
+                                        </svg>
                                         Unduh Berkas
                                     </a>
                                 @endif
                             </div>
                         @endif
+
                         @error('file')
                             <span class="aka-err">{{ $message }}</span>
                         @enderror
                     </div>
 
                     <div class="aka-field full">
-                        <label style="display: inline-flex; align-items: center; gap: 8px; cursor: pointer;">
-                            <input type="checkbox" id="urip" name="urip" value="1"
-                                @checked(old('urip', $akademik->urip ?? true))>
-                            <span>Publikasikan dokumen ini di halaman Layanan Akademik</span>
+                        <span class="aka-label">Publikasi</span>
+                        <label class="aka-switch" for="urip">
+                            <input type="hidden" name="urip" value="0">
+                            <input id="urip" class="aka-switch__in" type="checkbox" name="urip"
+                                value="1" @checked(old('urip', $akademik->urip ?? true))>
+                            <span class="aka-switch__track" aria-hidden="true"></span>
+                            <span class="aka-switch__text">
+                                <strong>Publikasikan dokumen ini di halaman Layanan Akademik</strong>
+                                <small>Nonaktif = tersimpan sebagai arsip, tidak tampil di situs publik.</small>
+                            </span>
+                            <span class="aka-switch__state is-on">Tampil</span>
+                            <span class="aka-switch__state is-off">Disembunyikan</span>
                         </label>
                     </div>
                 </div>
@@ -146,8 +219,7 @@
             <div class="card aka-side-box">
                 <h3 class="aka-side-lbl">Pratinjau Kartu Publik</h3>
                 <div class="aka-preview-card">
-                    <span class="aka-preview-tag"
-                        id="prevKategori">{{ old('kategori', $akademik->kategori ?: 'Umum') }}</span>
+                    <span class="aka-preview-tag" id="prevKategori">{{ $currentKategori }}</span>
                     <b style="font-size: 14px; color: var(--ink);" id="prevJeneng">
                         {{ old('jeneng', $akademik->jeneng ?: 'Judul Dokumen Akademik') }}
                     </b>
@@ -155,7 +227,7 @@
                         {{ old('katrangan', $akademik->katrangan ?: 'Keterangan singkat dokumen akan tampil di bagian ini.') }}
                     </p>
                     <div
-                        style="font-size: 11.5px; color: var(--mut); padding-top: 6px; border-top: 1px dashed var(--line);">
+                        style="font-size: 11.5px; color: var(--mut); padding-top: 6px; border-top: 1px dashed var(--line); word-break: break-all;">
                         URL: <code
                             id="prevSlug">/layanan/akademik/unduh/{{ old('tandha', $akademik->tandha ?: 'slug-dokumen') }}</code>
                     </div>
@@ -165,11 +237,10 @@
             <div class="card aka-side-box">
                 <h3 class="aka-side-lbl">Panduan Layanan Akademik</h3>
                 <ul class="aka-guide-list">
-                    <li><b>Slug (Tandha)</b> harus unik karena dipakai sebagai tautan unduhan langsung mahasiswa.</li>
-                    <li>Kelompokkan dokumen berdasarkan <b>Kategori</b> (mis. <i>KRS &amp; Nilai</i>, <i>Tugas
-                            Akhir</i>, <i>Wisuda</i>) agar mudah difilter di halaman publik.</li>
-                    <li>Saat berkas baru diunggah pada mode edit, berkas lama di server otomatis dibersihkan agar tidak
-                        membebani penyimpanan.</li>
+                    <li><b>Slug URL</b> dibuat otomatis dari nama dokumen dan dipakai sebagai tautan unduhan langsung
+                        mahasiswa.</li>
+                    <li>Kelompokkan dokumen berdasarkan <b>Kategori</b> agar mudah difilter di halaman publik.</li>
+                    <li>Saat berkas baru diunggah pada mode edit, berkas lama di server otomatis dibersihkan.</li>
                     <li>Cache halaman publik otomatis diperbarui begitu dokumen disimpan.</li>
                 </ul>
             </div>

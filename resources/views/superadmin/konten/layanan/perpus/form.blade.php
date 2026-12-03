@@ -7,7 +7,6 @@
 <x-dashboard.layout.app :title="$pageTitle" :page-title="$pageTitle">
     <div class="prp-page">
 
-        {{-- 1. HERO SECTION (Menggantikan Card Breadcrumb) --}}
         <div class="card prp-hero" style="margin-bottom: 20px;">
             <div>
                 <div class="prp-hero__crumb">
@@ -42,10 +41,8 @@
             </div>
         @endif
 
-        {{-- 2. LAYOUT GRID (Form + Sidebar) --}}
         <div class="prp-layout">
 
-            {{-- KOLOM KIRI: FORM UTAMA --}}
             <div class="prp-main">
                 <div class="card" style="padding: 24px;">
                     <h2 style="margin:0 0 6px; font-size:1.1rem;">Detail Konten</h2>
@@ -68,8 +65,156 @@
                         </div>
 
                         <div class="f">
-                            <label for="isi">Deskripsi</label>
-                            <textarea id="isi" name="isi" rows="6" placeholder="Profil singkat, koleksi, fasilitas…">{{ old('isi', $item->isi) }}</textarea>
+                            <label for="isiEditor">Deskripsi</label>
+                            <div class="rte-box" id="isiRte">
+                                <div class="rte-toolbar" role="toolbar" aria-label="Format teks deskripsi">
+                                    <select class="rte-select" id="rteBlockFormat" title="Gaya Paragraf"
+                                        aria-label="Gaya Paragraf">
+                                        <option value="P">Paragraf</option>
+                                        <option value="H3">Subjudul Besar (H3)</option>
+                                        <option value="H4">Subjudul Kecil (H4)</option>
+                                        <option value="BLOCKQUOTE">Kutipan</option>
+                                    </select>
+
+                                    <span class="rte-sep" aria-hidden="true"></span>
+
+                                    <button type="button" class="rte-btn" data-cmd="bold" title="Tebal (Ctrl+B)">
+                                        <strong>B</strong>
+                                    </button>
+                                    <button type="button" class="rte-btn" data-cmd="italic" title="Miring (Ctrl+I)">
+                                        <em>I</em>
+                                    </button>
+                                    <button type="button" class="rte-btn" data-cmd="underline"
+                                        title="Garis bawah (Ctrl+U)">
+                                        <u>U</u>
+                                    </button>
+                                    <button type="button" class="rte-btn" data-cmd="strikeThrough" title="Coret">
+                                        <s>S</s>
+                                    </button>
+
+                                    <span class="rte-sep" aria-hidden="true"></span>
+
+                                    <button type="button" class="rte-btn" data-cmd="justifyLeft" title="Rata Kiri"
+                                        aria-label="Rata Kiri">
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                                            <line x1="3" y1="6" x2="21" y2="6" />
+                                            <line x1="3" y1="12" x2="15" y2="12" />
+                                            <line x1="3" y1="18" x2="18" y2="18" />
+                                        </svg>
+                                    </button>
+                                    <button type="button" class="rte-btn" data-cmd="justifyCenter"
+                                        title="Rata Tengah" aria-label="Rata Tengah">
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                                            <line x1="3" y1="6" x2="21" y2="6" />
+                                            <line x1="6" y1="12" x2="18" y2="12" />
+                                            <line x1="4" y1="18" x2="20" y2="18" />
+                                        </svg>
+                                    </button>
+                                    <button type="button" class="rte-btn" data-cmd="justifyRight"
+                                        title="Rata Kanan" aria-label="Rata Kanan">
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                                            <line x1="3" y1="6" x2="21" y2="6" />
+                                            <line x1="9" y1="12" x2="21" y2="12" />
+                                            <line x1="6" y1="18" x2="21" y2="18" />
+                                        </svg>
+                                    </button>
+
+                                    <span class="rte-sep" aria-hidden="true"></span>
+
+                                    <button type="button" class="rte-btn" data-cmd="insertUnorderedList"
+                                        title="Daftar Poin" aria-label="Daftar Poin">
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                                            <line x1="9" y1="6" x2="20" y2="6" />
+                                            <line x1="9" y1="12" x2="20" y2="12" />
+                                            <line x1="9" y1="18" x2="20" y2="18" />
+                                            <circle cx="4" cy="6" r="1.5" fill="currentColor" />
+                                            <circle cx="4" cy="12" r="1.5" fill="currentColor" />
+                                            <circle cx="4" cy="18" r="1.5" fill="currentColor" />
+                                        </svg>
+                                    </button>
+                                    <button type="button" class="rte-btn" data-cmd="insertOrderedList"
+                                        title="Daftar Bernomor" aria-label="Daftar Bernomor">
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                                            <line x1="10" y1="6" x2="21" y2="6" />
+                                            <line x1="10" y1="12" x2="21" y2="12" />
+                                            <line x1="10" y1="18" x2="21" y2="18" />
+                                            <path d="M4 6h1v4" />
+                                            <path d="M4 10h2" />
+                                            <path d="M6 18H4c0-1 2-2 2-3s-1-1.5-2-1" />
+                                        </svg>
+                                    </button>
+
+                                    <span class="rte-sep" aria-hidden="true"></span>
+
+                                    <button type="button" class="rte-btn" data-action="link"
+                                        title="Sisipkan Tautan" aria-label="Sisipkan Tautan">
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                                            stroke-linejoin="round">
+                                            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+                                            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+                                        </svg>
+                                    </button>
+                                    <button type="button" class="rte-btn" data-cmd="unlink" title="Hapus Tautan"
+                                        aria-label="Hapus Tautan">
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                                            stroke-linejoin="round">
+                                            <path
+                                                d="m18.84 12.25 1.72-1.71h-.02a5.004 5.004 0 0 0-.12-7.07 5.006 5.006 0 0 0-6.95 0l-1.72 1.71" />
+                                            <path
+                                                d="m5.17 11.75-1.71 1.71a5.004 5.004 0 0 0 .12 7.07 5.006 5.006 0 0 0 6.95 0l1.71-1.71" />
+                                            <line x1="2" y1="2" x2="22" y2="22" />
+                                        </svg>
+                                    </button>
+
+                                    <span class="rte-sep" aria-hidden="true"></span>
+
+                                    <button type="button" class="rte-btn" data-cmd="undo" title="Urungkan (Ctrl+Z)"
+                                        aria-label="Urungkan">
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                                            stroke-linejoin="round">
+                                            <path d="M3 7v6h6" />
+                                            <path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13" />
+                                        </svg>
+                                    </button>
+                                    <button type="button" class="rte-btn" data-cmd="redo" title="Ulangi (Ctrl+Y)"
+                                        aria-label="Ulangi">
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                                            stroke-linejoin="round">
+                                            <path d="M21 7v6h-6" />
+                                            <path d="M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3l3 2.7" />
+                                        </svg>
+                                    </button>
+                                    <button type="button" class="rte-btn" data-action="clear-format"
+                                        title="Hapus semua gaya teks (Bold, Italic, Heading, List) menjadi teks biasa">
+                                        Reset Format
+                                    </button>
+                                    <button type="button" class="rte-btn" data-action="clear-all"
+                                        title="Hapus seluruh isi deskripsi" style="color:var(--err);">
+                                        Kosongkan
+                                    </button>
+                                </div>
+
+                                <div id="isiEditor" class="rte-editor" contenteditable="true"
+                                    data-placeholder="Profil singkat, koleksi unggulan, dan fasilitas perpustakaan…">
+                                    {!! old('isi', $item->isi) !!}</div>
+
+                                <div class="rte-footer">
+                                    <span id="rteWordCount">0 kata · 0 karakter</span>
+                                </div>
+                            </div>
+                            <textarea id="isi" name="isi" class="is-hidden">{{ old('isi', $item->isi) }}</textarea>
+                            @error('isi')
+                                <small style="color:var(--err);">{{ $message }}</small>
+                            @enderror
                         </div>
 
                         <div class="f">
@@ -103,7 +248,8 @@
                         <div class="f">
                             <label for="email">Email</label>
                             <input id="email" name="email" type="email" maxlength="150"
-                                value="{{ old('email', data_get($meta, 'email')) }}" placeholder="perpus@kampus.ac.id">
+                                value="{{ old('email', data_get($meta, 'email')) }}"
+                                placeholder="perpus@kampus.ac.id">
                         </div>
 
                         <div class="g g2" style="gap:16px;">
@@ -140,11 +286,8 @@
                 </div>
             </div>
 
-            {{-- KOLOM KANAN: SIDEBAR --}}
-            {{-- KOLOM KANAN: SIDEBAR --}}
             <div class="prp-aside">
 
-                {{-- Card: Status & Ringkasan --}}
                 <div class="card prp-side-card">
                     <div class="prp-side-head">
                         <span class="prp-side-badge {{ $isEdit ? 'is-edit' : 'is-new' }}">
@@ -191,7 +334,6 @@
                     @endif
                 </div>
 
-                {{-- Card: Status Publikasi --}}
                 <div class="card prp-side-card">
                     <h3 class="prp-side-title">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -215,7 +357,6 @@
                     </p>
                 </div>
 
-                {{-- Card: Portal Perpustakaan --}}
                 <div class="card prp-side-card">
                     <h3 class="prp-side-title">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -242,7 +383,6 @@
                     </div>
                 </div>
 
-                {{-- Card: Tips --}}
                 <div class="card prp-side-card">
                     <h3 class="prp-side-title">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"

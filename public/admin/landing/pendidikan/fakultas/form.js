@@ -33,9 +33,14 @@
     const blockSelect = document.getElementById("rteBlockFormat");
     const wordCountEl = document.getElementById("rteWordCount");
 
+    const getPlainDesc = () => {
+        if (!editor) return (hiddenInput?.value || "").trim();
+        return (editor.innerText || "").replace(/\s+/g, " ").trim();
+    };
+
     const updateStats = () => {
         if (!editor || !wordCountEl) return;
-        const plain = (editor.innerText || "").replace(/\s+/g, " ").trim();
+        const plain = getPlainDesc();
         const chars = plain.length;
         const words = plain === "" ? 0 : plain.split(" ").length;
         wordCountEl.textContent = `${words} kata · ${chars} karakter`;
@@ -43,7 +48,8 @@
 
     const syncEditor = () => {
         if (editor && hiddenInput) {
-            hiddenInput.value = editor.innerHTML.trim();
+            const plain = getPlainDesc();
+            hiddenInput.value = plain === "" ? "" : editor.innerHTML.trim();
             updateStats();
         }
     };
@@ -67,11 +73,11 @@
                 const val = (document.queryCommandValue("formatBlock") || "")
                     .toUpperCase()
                     .replace(/[<>]/g, "");
-                if (["P", "H3", "H4", "BLOCKQUOTE"].includes(val)) {
-                    blockSelect.value = val;
-                } else {
-                    blockSelect.value = "P";
-                }
+                blockSelect.value = ["P", "H3", "H4", "BLOCKQUOTE"].includes(
+                    val,
+                )
+                    ? val
+                    : "P";
             } catch (_) {
                 blockSelect.value = "P";
             }
@@ -124,18 +130,62 @@
                 }
             });
 
-        rteBox
-            .querySelector('[data-action="clear"]')
-            ?.addEventListener("mousedown", (e) => e.preventDefault());
-        rteBox
-            .querySelector('[data-action="clear"]')
-            ?.addEventListener("click", () => {
+        const clearFormatBtn = rteBox.querySelector(
+            '[data-action="clear-format"]',
+        );
+        clearFormatBtn?.addEventListener("mousedown", (e) =>
+            e.preventDefault(),
+        );
+        clearFormatBtn?.addEventListener("click", () => {
+            editor.focus();
+            const selection = window.getSelection();
+            const hasSelection =
+                selection &&
+                selection.rangeCount > 0 &&
+                !selection.isCollapsed &&
+                selection.toString().trim() !== "";
+
+            if (hasSelection) {
+                const selectedText = selection.toString();
+                const range = selection.getRangeAt(0);
+                range.deleteContents();
+                const textNode = document.createTextNode(selectedText);
+                range.insertNode(textNode);
+
+                range.setStartAfter(textNode);
+                range.collapse(true);
+                selection.removeAllRanges();
+                selection.addRange(range);
+            } else {
+                const plainText = (editor.innerText || "").trim();
+                if (!plainText) return;
+
+                const paragraphs = plainText
+                    .split(/\n+/)
+                    .map((line) => line.trim())
+                    .filter(Boolean)
+                    .map(
+                        (line) =>
+                            `<p>${line.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")}</p>`,
+                    )
+                    .join("");
+                editor.innerHTML = paragraphs;
+            }
+
+            syncEditor();
+            updateToolbarState();
+        });
+
+        const clearAllBtn = rteBox.querySelector('[data-action="clear-all"]');
+        clearAllBtn?.addEventListener("click", () => {
+            if (!getPlainDesc()) return;
+            if (confirm("Hapus seluruh teks pada kolom deskripsi?")) {
+                editor.innerHTML = "";
                 editor.focus();
-                document.execCommand("removeFormat", false, null);
-                document.execCommand("formatBlock", false, "<P>");
                 syncEditor();
                 updateToolbarState();
-            });
+            }
+        });
 
         editor.addEventListener("paste", (e) => {
             e.preventDefault();
@@ -217,9 +267,10 @@
             resetNewBtn.classList.add("is-hidden");
             if (initialSrc && !hapusCheck?.checked) {
                 showImage(initialSrc);
-                if (metaText)
+                if (metaText) {
                     metaText.textContent =
                         "Klik area foto untuk mengganti gambar.";
+                }
             } else {
                 showPlaceholder();
                 if (metaText) metaText.textContent = "Belum ada foto dipilih.";
@@ -231,14 +282,16 @@
                 fotoInput.value = "";
                 resetNewBtn?.classList.add("is-hidden");
                 showPlaceholder();
-                if (metaText)
+                if (metaText) {
                     metaText.textContent =
                         "Foto lama akan dihapus saat disimpan.";
+                }
             } else if (initialSrc) {
                 showImage(initialSrc);
-                if (metaText)
+                if (metaText) {
                     metaText.textContent =
                         "Klik area foto untuk mengganti gambar.";
+                }
             }
         });
     }

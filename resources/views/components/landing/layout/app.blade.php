@@ -27,9 +27,14 @@
 <body>
     <a class="skip" href="#main">Lewati ke konten utama</a>
     {{ $slot }}
+    
     <x-landing.section.welcome-popup :data="$welcomePopup ?? null" />
+
     <x-landing.part.js />
+
     <script src="{{ asset('js/csp-safe.js') }}" defer></script>
+
+    @include('landing.partials.tracker')
     @stack('js')
 </body>
 

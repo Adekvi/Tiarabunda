@@ -8,8 +8,8 @@
         <table class="pop-table">
             <thead>
                 <tr>
-                    <th class="is-num">Urutan</th>
-                    <th class="is-thumb">Gambar</th>
+                    <th class="is-num">#</th>
+                    <th class="is-thumb">Foto</th>
                     <th>Kategori &amp; Badge</th>
                     <th>Judul &amp; Deskripsi</th>
                     <th>Tombol CTA</th>

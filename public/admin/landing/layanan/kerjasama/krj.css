@@ -1,15 +1,21 @@
+/* ============================================================
+   KERJASAMA — Index & Form
+   ============================================================ */
+
 .kjs-shell {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 310px;
     gap: 20px;
     align-items: start;
 }
+
 .kjs-main {
     display: flex;
     flex-direction: column;
     gap: 16px;
     min-width: 0;
 }
+
 .kjs-side {
     display: flex;
     flex-direction: column;
@@ -25,17 +31,20 @@
     align-items: center;
     justify-content: space-between;
 }
+
 .kjs-head-title {
     margin: 0;
     font-size: 1.15rem;
     font-weight: 800;
     color: var(--ink);
 }
+
 .kjs-head-sub {
     margin: 4px 0 0;
     font-size: 13px;
     color: var(--mut);
 }
+
 .kjs-head-acts {
     display: flex;
     flex-wrap: wrap;
@@ -46,20 +55,27 @@
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    padding: 8px 14px;
+    padding: 9px 15px;
     border: 1px solid var(--line);
-    border-radius: 9px;
+    border-radius: 10px;
     background: transparent;
     color: var(--ink);
     font-size: 13px;
     font-weight: 600;
     text-decoration: none;
     cursor: pointer;
+    transition:
+        border-color 0.2s ease,
+        color 0.2s ease,
+        background-color 0.2s ease;
 }
+
 .kjs-btn-ghost:hover {
-    border-color: #1f5fbf;
-    color: #1f5fbf;
+    border-color: var(--pri);
+    color: var(--pri);
+    background: var(--hov);
 }
+
 .kjs-btn-danger {
     background: var(--err);
     color: #fff;
@@ -72,6 +88,7 @@
     gap: 10px;
     padding: 14px;
 }
+
 .kjs-input {
     padding: 8px 12px;
     border: 1px solid var(--line);
@@ -85,11 +102,13 @@
 .kjs-table-wrap {
     overflow-x: auto;
 }
+
 .kjs-table {
     width: 100%;
     border-collapse: collapse;
     font-size: 13.5px;
 }
+
 .kjs-table th,
 .kjs-table td {
     padding: 12px 14px;
@@ -97,6 +116,7 @@
     text-align: left;
     vertical-align: middle;
 }
+
 .kjs-table th {
     font-size: 11.5px;
     text-transform: uppercase;
@@ -104,6 +124,7 @@
     color: var(--mut);
     font-weight: 700;
 }
+
 .kjs-table tbody tr:last-child td {
     border-bottom: 0;
 }
@@ -113,6 +134,7 @@
     align-items: flex-start;
     gap: 12px;
 }
+
 .kjs-logo {
     width: 44px;
     height: 44px;
@@ -123,6 +145,7 @@
     padding: 4px;
     flex-shrink: 0;
 }
+
 .kjs-logo-fallback {
     width: 44px;
     height: 44px;
@@ -133,8 +156,8 @@
     justify-content: center;
     font-size: 13px;
     font-weight: 800;
-    color: #1f5fbf;
-    background: rgba(31, 95, 191, 0.08);
+    color: var(--pri);
+    background: var(--pri-t);
     flex-shrink: 0;
 }
 
@@ -150,21 +173,25 @@
     background: transparent;
     color: var(--ink);
 }
+
 .kjs-badge.mitra {
-    background: rgba(31, 95, 191, 0.1);
-    color: #1f5fbf;
-    border-color: rgba(31, 95, 191, 0.28);
+    background: var(--pri-t);
+    color: var(--pri);
+    border-color: color-mix(in srgb, var(--pri) 28%, transparent);
 }
+
 .kjs-badge.penawaran {
-    background: rgba(217, 119, 6, 0.1);
-    color: #b45309;
-    border-color: rgba(217, 119, 6, 0.28);
+    background: var(--acc-t);
+    color: var(--acc);
+    border-color: color-mix(in srgb, var(--acc) 28%, transparent);
 }
+
 .kjs-badge.ok {
-    background: rgba(22, 163, 74, 0.1);
-    color: #15803d;
-    border-color: rgba(22, 163, 74, 0.28);
+    background: var(--ok-t);
+    color: var(--ok);
+    border-color: color-mix(in srgb, var(--ok) 28%, transparent);
 }
+
 .kjs-badge.off {
     background: rgba(100, 116, 139, 0.1);
     color: var(--mut);
@@ -176,6 +203,7 @@
     gap: 6px;
     align-items: center;
 }
+
 .kjs-act {
     display: inline-flex;
     align-items: center;
@@ -194,6 +222,7 @@
         color 0.15s ease,
         background-color 0.15s ease;
 }
+
 .kjs-act.icon {
     width: 32px;
     height: 32px;
@@ -201,45 +230,52 @@
     justify-content: center;
     flex-shrink: 0;
 }
+
 .kjs-act:hover {
-    border-color: #1f5fbf;
-    color: #1f5fbf;
-    background: rgba(31, 95, 191, 0.06);
+    border-color: var(--pri);
+    color: var(--pri);
+    background: var(--pri-t);
 }
+
 .kjs-act.danger:hover {
     border-color: var(--err);
     color: var(--err);
-    background: rgba(220, 38, 38, 0.06);
+    background: var(--err-t);
 }
 
 /* Sidebar */
 .kjs-side-card {
-    padding: 16px;
+    padding: 18px;
 }
+
 .kjs-side-title {
     margin: 0 0 12px;
-    font-size: 12.5px;
+    font-size: 12px;
     font-weight: 800;
     text-transform: uppercase;
     letter-spacing: 0.04em;
     color: var(--mut);
 }
+
 .kjs-stat-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
 }
+
 .kjs-stat-box {
     padding: 10px 12px;
     border: 1px solid var(--line);
     border-radius: 10px;
 }
+
 .kjs-stat-box small {
     display: block;
     font-size: 11.5px;
     color: var(--mut);
     margin-bottom: 2px;
 }
+
 .kjs-stat-box b {
     font-size: 1.2rem;
     color: var(--ink);
@@ -253,6 +289,7 @@
     flex-direction: column;
     gap: 8px;
 }
+
 .kjs-cat-list li {
     display: flex;
     justify-content: space-between;
@@ -261,10 +298,12 @@
     padding-bottom: 8px;
     border-bottom: 1px dashed var(--line);
 }
+
 .kjs-cat-list li:last-child {
     border-bottom: 0;
     padding-bottom: 0;
 }
+
 .kjs-guide {
     margin: 0;
     padding-left: 16px;
@@ -273,92 +312,522 @@
     gap: 8px;
     font-size: 12.5px;
     color: var(--mut);
-    line-height: 1.5;
+    line-height: 1.55;
 }
 
-/* Form Layout */
+.kjs-guide b {
+    color: var(--ink);
+}
+
+/* ============================================================
+   FORM LAYOUT & FIELDS
+   ============================================================ */
 .kjs-form-shell {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 320px;
     gap: 20px;
     align-items: start;
 }
+
 .kjs-form-card {
-    padding: 22px;
+    padding: 24px;
+    min-width: 0;
 }
+
 .kjs-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 16px;
 }
+
 .kjs-field {
     display: flex;
     flex-direction: column;
     gap: 6px;
+    min-width: 0;
 }
+
 .kjs-field.full {
     grid-column: 1 / -1;
 }
-.kjs-field label {
+
+.kjs-field > label,
+.kjs-field > .kjs-label {
     font-size: 13px;
     font-weight: 700;
     color: var(--ink);
 }
+
 .kjs-field input[type="text"],
 .kjs-field input[type="url"],
 .kjs-field input[type="number"],
 .kjs-field select,
 .kjs-field textarea {
-    padding: 10px 12px;
+    padding: 10px 13px;
     border: 1px solid var(--line);
-    border-radius: 9px;
+    border-radius: 10px;
     font-size: 13.5px;
     color: var(--ink);
-    background: transparent;
+    background: var(--card);
     width: 100%;
+    line-height: 1.5;
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        background-color 0.2s ease;
 }
+
+.kjs-field textarea {
+    resize: vertical;
+    min-height: 88px;
+}
+
 .kjs-field input:focus,
 .kjs-field select:focus,
 .kjs-field textarea:focus {
     outline: none;
-    border-color: #1f5fbf;
+    border-color: var(--pri);
+    box-shadow: 0 0 0 3px var(--pri-t);
 }
+
+/* Slug Readonly Otomatis */
+.kjs-field input.kjs-readonly {
+    background: color-mix(in srgb, var(--line) 42%, var(--bg));
+    color: var(--mut);
+    font-family:
+        ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 12.5px;
+    cursor: not-allowed;
+    user-select: all;
+}
+
+.kjs-field input.kjs-readonly:focus {
+    border-color: var(--line);
+    box-shadow: none;
+}
+
 .kjs-help {
     font-size: 12px;
     color: var(--mut);
+    line-height: 1.45;
 }
+
 .kjs-err {
     font-size: 12px;
     color: var(--err);
     font-weight: 600;
 }
+
+.is-hidden {
+    display: none !important;
+}
+
 .kjs-jenis-switch {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
 }
+
 .kjs-jenis-opt {
     display: flex;
     align-items: flex-start;
     gap: 10px;
-    padding: 12px;
+    padding: 13px 14px;
     border: 1.5px solid var(--line);
-    border-radius: 10px;
+    border-radius: 12px;
+    background: var(--bg);
     cursor: pointer;
+    transition:
+        border-color 0.2s ease,
+        background-color 0.2s ease;
 }
+
+.kjs-jenis-opt:hover {
+    border-color: color-mix(in srgb, var(--pri) 45%, var(--line));
+}
+
 .kjs-jenis-opt:has(input:checked) {
-    border-color: #1f5fbf;
-    background: rgba(31, 95, 191, 0.05);
+    border-color: var(--pri);
+    background: color-mix(in srgb, var(--pri) 7%, var(--bg));
 }
-.kjs-drop {
-    border: 1.5px dashed var(--line);
-    border-radius: 10px;
-    padding: 14px;
+
+.kjs-jenis-opt input[type="radio"] {
+    margin-top: 2px;
+    accent-color: var(--pri);
+    flex: none;
+}
+
+/* ============================================================
+   DROPZONE LOGO & BERKAS PROPOSAL
+   ============================================================ */
+.kjs-dropzone {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    border: 1.5px dashed color-mix(in srgb, var(--pri) 38%, var(--line));
+    border-radius: 12px;
+    padding: 16px 18px;
+    background: color-mix(in srgb, var(--pri) 3%, var(--bg));
+    cursor: pointer;
+    transition:
+        border-color 0.2s ease,
+        background-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.kjs-dropzone:hover,
+.kjs-dropzone.is-dragover {
+    border-color: var(--pri);
+    background: color-mix(in srgb, var(--pri) 8%, var(--bg));
+    box-shadow: 0 0 0 3px var(--pri-t);
+}
+
+.kjs-dropzone:focus-within {
+    border-color: var(--pri);
+    box-shadow: 0 0 0 3px var(--pri-t);
+}
+
+.kjs-dropzone__input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+    z-index: 1;
+}
+
+.kjs-dropzone__body,
+.kjs-dropzone__selected {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    min-width: 0;
+}
+
+.kjs-dropzone__selected {
+    position: relative;
+    z-index: 2;
+}
+
+/* Pratinjau Logo Instansi */
+.kjs-logo-preview {
+    position: relative;
+    flex: none;
+    width: 68px;
+    height: 68px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--mut);
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    padding: 6px;
+}
+
+.kjs-logo-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.kjs-dropzone__icon {
+    flex: none;
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: var(--pri-t);
+    color: var(--pri);
+    display: grid;
+    place-items: center;
+    transition: transform 0.2s ease;
+}
+
+.kjs-dropzone:hover .kjs-dropzone__icon {
+    transform: translateY(-2px);
+}
+
+.kjs-dropzone__text {
+    flex: 1;
+    min-width: 0;
     display: flex;
     flex-direction: column;
-    gap: 6px;
-    background: rgba(31, 95, 191, 0.02);
+    gap: 3px;
 }
+
+.kjs-dropzone__text strong {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.kjs-dropzone__text span {
+    font-size: 12px;
+    color: var(--mut);
+}
+
+.kjs-dropzone__cta {
+    flex: none;
+    padding: 7px 14px;
+    border-radius: 9px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--pri);
+    transition:
+        border-color 0.2s ease,
+        background-color 0.2s ease;
+}
+
+.kjs-dropzone:hover .kjs-dropzone__cta {
+    border-color: var(--pri);
+    background: var(--pri-t);
+}
+
+.kjs-file-clear {
+    position: relative;
+    z-index: 2;
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    border-radius: 8px;
+    border: 1px solid color-mix(in srgb, var(--err) 35%, var(--line));
+    background: var(--err-t);
+    color: var(--err);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: filter 0.15s ease;
+}
+
+.kjs-file-clear:hover {
+    filter: brightness(0.95);
+}
+
+/* Kartu Berkas Proposal Aktif (Mode Edit) */
+.kjs-file-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin-top: 8px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+}
+
+.kjs-file-card__left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    flex: 1;
+}
+
+.kjs-file-badge {
+    flex: none;
+    min-width: 48px;
+    height: 48px;
+    padding: 0 8px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    background: var(--pri-t);
+    color: var(--pri);
+    border: 1px solid color-mix(in srgb, var(--pri) 22%, transparent);
+}
+
+.kjs-file-badge[data-ext="PDF"] {
+    background: var(--err-t);
+    color: var(--err);
+    border-color: color-mix(in srgb, var(--err) 25%, transparent);
+}
+
+.kjs-file-badge[data-ext="PPT"],
+.kjs-file-badge[data-ext="PPTX"],
+.kjs-file-badge[data-ext="ZIP"] {
+    background: var(--acc-t);
+    color: var(--acc);
+    border-color: color-mix(in srgb, var(--acc) 25%, transparent);
+}
+
+.kjs-file-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+    flex: 1;
+}
+
+.kjs-file-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--ok);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+.kjs-status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--ok);
+}
+
+.kjs-file-info strong {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.kjs-file-info span {
+    font-size: 12px;
+    color: var(--mut);
+}
+
+/* ============================================================
+   TOGGLE SWITCH PUBLIKASI
+   ============================================================ */
+.kjs-switch {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--bg);
+    font-weight: 400;
+    cursor: pointer;
+    user-select: none;
+    transition:
+        border-color 0.2s ease,
+        background-color 0.2s ease;
+}
+
+.kjs-switch:hover {
+    border-color: var(--pri);
+}
+
+.kjs-switch:has(.kjs-switch__in:checked) {
+    border-color: color-mix(in srgb, var(--ok) 40%, var(--line));
+    background: color-mix(in srgb, var(--ok) 4%, var(--bg));
+}
+
+.kjs-switch__in {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    border: 0;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.kjs-switch__track {
+    position: relative;
+    flex: none;
+    width: 44px;
+    height: 24px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--mut) 35%, var(--line));
+    transition: background-color 0.25s ease;
+}
+
+.kjs-switch__track::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 1px 3px rgba(16, 24, 40, 0.32);
+    transition: transform 0.25s var(--ease);
+}
+
+.kjs-switch__in:checked ~ .kjs-switch__track {
+    background: var(--ok);
+}
+
+.kjs-switch__in:checked ~ .kjs-switch__track::after {
+    transform: translateX(20px);
+}
+
+.kjs-switch__in:focus-visible ~ .kjs-switch__track {
+    outline: 2px solid var(--pri);
+    outline-offset: 2px;
+}
+
+.kjs-switch__text {
+    flex: 1;
+    min-width: 0;
+    line-height: 1.4;
+}
+
+.kjs-switch__text strong {
+    display: block;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--ink);
+}
+
+.kjs-switch__text small {
+    display: block;
+    font-size: 12px;
+    color: var(--mut);
+    margin-top: 2px;
+}
+
+.kjs-switch__state {
+    flex: none;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
+
+.kjs-switch__state.is-on {
+    display: none;
+    background: var(--ok-t);
+    color: var(--ok);
+}
+
+.kjs-switch__state.is-off {
+    display: inline-block;
+    background: var(--err-t);
+    color: var(--err);
+}
+
+.kjs-switch__in:checked ~ .kjs-switch__state.is-on {
+    display: inline-block;
+}
+
+.kjs-switch__in:checked ~ .kjs-switch__state.is-off {
+    display: none;
+}
+
 .kjs-form-foot {
     display: flex;
     flex-wrap: wrap;
@@ -368,10 +837,12 @@
     padding-top: 16px;
     border-top: 1px solid var(--line);
 }
+
 .kjs-preview-card {
     border: 1px solid var(--line);
     border-radius: 12px;
     padding: 14px;
+    background: var(--bg);
     display: flex;
     flex-direction: column;
     gap: 8px;
@@ -382,13 +853,27 @@
     .kjs-form-shell {
         grid-template-columns: 1fr;
     }
+
     .kjs-side {
         position: static;
     }
 }
+
 @media (max-width: 640px) {
+    .kjs-form-card {
+        padding: 18px;
+    }
+
     .kjs-grid,
     .kjs-jenis-switch {
         grid-template-columns: 1fr;
+    }
+
+    .kjs-switch {
+        flex-wrap: wrap;
+    }
+
+    .kjs-dropzone__cta {
+        display: none;
     }
 }

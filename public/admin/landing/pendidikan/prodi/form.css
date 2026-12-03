@@ -1135,7 +1135,6 @@
     color: var(--mut);
 }
 
-/* ---------- Responsif (Turun ke bawah hanya di layar <= 960px) ---------- */
 @media (max-width: 960px) {
     .prd-layout {
         grid-template-columns: 1fr;

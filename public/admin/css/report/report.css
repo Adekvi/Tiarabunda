@@ -1,0 +1,840 @@
+/* ==========================================================================
+   REPORT & INSIGHT — STYLESHEET MANDIRI
+   ========================================================================== */
+
+.rpt-wrap {
+    display: grid;
+    gap: 18px;
+    min-width: 0;
+}
+
+.rpt-card {
+    margin: 0;
+    min-width: 0;
+}
+
+.rpt-eyebrow {
+    display: block;
+    color: var(--pri);
+    font-size: 0.65rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+/* ---------- Header & Jangka Waktu ---------- */
+.rpt-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.rpt-header h2 {
+    margin: 4px 0 6px;
+    font-size: 1.12rem;
+    font-weight: 780;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+}
+
+.rpt-header p {
+    margin: 0;
+    font-size: 0.84rem;
+    color: var(--mut);
+    line-height: 1.5;
+}
+
+.rpt-header__actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.rpt-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    height: 36px;
+    padding: 0 12px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--mut);
+    font-size: 0.74rem;
+    font-weight: 700;
+}
+
+.rpt-chip__dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--pri);
+}
+
+.rpt-periods {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+}
+
+.rpt-period-btn {
+    height: 36px;
+    padding: 0 14px;
+    font-size: 0.8rem;
+    border-radius: 10px;
+    transition:
+        transform 0.15s ease,
+        background-color 0.15s ease,
+        border-color 0.15s ease,
+        opacity 0.15s ease;
+}
+
+.rpt-period-btn:hover {
+    transform: translateY(-1px);
+}
+
+.rpt-period-btn.is-current {
+    box-shadow: 0 4px 12px color-mix(in srgb, var(--pri) 26%, transparent);
+}
+
+.rpt-period-btn.is-loading {
+    opacity: 0.65;
+    pointer-events: none;
+}
+
+/* ---------- Kartu KPI ---------- */
+.rpt-kpis {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.rpt-kpi {
+    margin: 0;
+    padding: 18px;
+    border-radius: 14px;
+    transition:
+        transform 0.18s ease,
+        border-color 0.18s ease;
+}
+
+.rpt-kpi:hover {
+    transform: translateY(-2px);
+    border-color: color-mix(in srgb, var(--pri) 35%, var(--line));
+}
+
+.rpt-kpi__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.rpt-kpi__tag {
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--pri-t);
+    color: var(--pri);
+    font-size: 0.66rem;
+    font-weight: 700;
+}
+
+.rpt-kpi__tag.is-ok {
+    background: var(--ok-t);
+    color: var(--ok);
+}
+
+.rpt-kpi__tag.is-warn {
+    background: var(--err-t);
+    color: var(--err);
+}
+
+.rpt-kpi__value {
+    margin-top: 10px;
+    font-size: 1.55rem;
+    font-weight: 800;
+    color: var(--ink);
+    line-height: 1.15;
+    font-variant-numeric: tabular-nums;
+}
+
+.rpt-kpi__sub {
+    margin: 6px 0 0;
+    font-size: 0.75rem;
+    color: var(--mut);
+}
+
+/* ---------- Highlight Insight ---------- */
+.rpt-highlights {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.rpt-highlight {
+    padding: 16px 18px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background:
+        linear-gradient(135deg, var(--pri-t), transparent 70%), var(--card);
+    box-shadow: var(--sh);
+}
+
+.rpt-highlight__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.rpt-highlight__pill {
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    color: var(--pri);
+    font-size: 0.68rem;
+    font-weight: 700;
+}
+
+.rpt-highlight__pill.is-ok {
+    color: var(--ok);
+}
+
+.rpt-highlight strong {
+    display: block;
+    margin: 6px 0 4px;
+    font-size: 0.96rem;
+    font-weight: 780;
+    color: var(--ink);
+    word-break: break-all;
+}
+
+.rpt-highlight p {
+    margin: 0;
+    font-size: 0.8rem;
+    color: var(--mut);
+}
+
+/* ---------- Layout Utama + Sidebar Breakdown ---------- */
+.rpt-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 310px;
+    align-items: start;
+    gap: 20px;
+    min-width: 0;
+}
+
+.rpt-main {
+    display: grid;
+    align-content: start;
+    gap: 18px;
+    min-width: 0;
+}
+
+.rpt-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--mut);
+    font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Grafik Interaktif ---------- */
+.rpt-chart-head {
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.rpt-chart-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.rpt-seg {
+    display: inline-flex;
+    padding: 3px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    gap: 2px;
+}
+
+.rpt-seg__btn,
+.rpt-type__btn {
+    border: 0;
+    background: transparent;
+    color: var(--mut);
+    padding: 6px 12px;
+    border-radius: 8px;
+    font: inherit;
+    font-size: 0.76rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition:
+        background-color 0.15s ease,
+        color 0.15s ease;
+}
+
+.rpt-seg__btn:hover,
+.rpt-type__btn:hover {
+    color: var(--ink);
+}
+
+.rpt-seg__btn.is-active,
+.rpt-type__btn.is-active {
+    background: var(--card);
+    color: var(--pri);
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
+}
+
+.rpt-chart-box {
+    position: relative;
+    margin-top: 14px;
+    padding: 12px 10px 6px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--bg);
+}
+
+.rpt-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+}
+
+.rpt-svg-grid {
+    stroke: var(--line);
+    stroke-dasharray: 3 3;
+    stroke-width: 1;
+}
+
+.rpt-svg-axis {
+    fill: var(--mut);
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.rpt-svg-guide {
+    stroke: color-mix(in srgb, var(--pri) 45%, transparent);
+    stroke-width: 1.2;
+    stroke-dasharray: 3 3;
+    opacity: 0;
+    transition: opacity 0.15s ease;
+}
+
+.rpt-svg-point-group:hover .rpt-svg-guide {
+    opacity: 1;
+}
+
+.rpt-svg-line {
+    stroke: var(--pri);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.rpt-svg-bar {
+    fill: color-mix(in srgb, var(--pri) 82%, transparent);
+    transition: fill 0.15s ease;
+}
+
+.rpt-svg-point-group:hover .rpt-svg-bar {
+    fill: var(--pri);
+}
+
+.rpt-svg-dot {
+    fill: var(--card);
+    stroke: var(--pri);
+    stroke-width: 2.2;
+    transition:
+        r 0.15s ease,
+        fill 0.15s ease;
+}
+
+.rpt-svg-point-group:hover .rpt-svg-dot {
+    r: 6;
+    fill: var(--pri);
+}
+
+.rpt-tooltip {
+    position: absolute;
+    z-index: 10;
+    transform: translate(-50%, -100%);
+    pointer-events: none;
+    padding: 8px 11px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--ink);
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.18);
+    font-size: 0.74rem;
+    line-height: 1.45;
+    white-space: nowrap;
+}
+
+.rpt-tooltip strong {
+    display: block;
+    color: var(--pri);
+    font-size: 0.75rem;
+}
+
+.rpt-tooltip small {
+    color: var(--mut);
+    font-size: 0.69rem;
+}
+
+/* ---------- Toolbar Filter Tabel & Tabel ---------- */
+.rpt-table-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+}
+
+.rpt-search-wrap {
+    flex: 1 1 240px;
+    min-width: 0;
+}
+
+.rpt-input,
+.rpt-select {
+    width: 100%;
+    height: 38px;
+    padding: 0 12px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--bg);
+    color: var(--ink);
+    font: inherit;
+    font-size: 0.82rem;
+    transition:
+        border-color 0.15s ease,
+        box-shadow 0.15s ease;
+}
+
+.rpt-select {
+    flex: 0 0 185px;
+}
+
+.rpt-reset-btn {
+    height: 38px;
+    padding: 0 14px;
+    font-size: 0.8rem;
+}
+
+.rpt-input:focus,
+.rpt-select:focus {
+    outline: none;
+    border-color: var(--pri);
+    box-shadow: 0 0 0 3px var(--pri-t);
+}
+
+.rpt-sort-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.rpt-sort-btn:hover,
+.rpt-sort-btn.is-active {
+    color: var(--pri);
+}
+
+.rpt-sort-ind {
+    font-size: 0.72rem;
+    opacity: 0.8;
+}
+
+.rpt-tw {
+    overflow-x: auto;
+    border-radius: 10px;
+}
+
+.rpt-tw table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.rpt-tw tbody tr {
+    transition: background-color 0.15s ease;
+}
+
+.rpt-tw tbody tr:hover {
+    background: color-mix(in srgb, var(--pri) 3%, transparent);
+}
+
+.rpt-tw td {
+    vertical-align: middle;
+    font-variant-numeric: tabular-nums;
+}
+
+.rpt-menu-name {
+    font-weight: 700;
+    text-transform: capitalize;
+    color: var(--ink);
+}
+
+.rpt-path {
+    font-size: 0.8rem;
+    color: var(--mut);
+    font-family:
+        ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.rpt-muted {
+    color: var(--mut);
+    font-size: 0.82rem;
+}
+
+.rpt-bar-track {
+    height: 7px;
+    border-radius: 999px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    overflow: hidden;
+}
+
+.rpt-bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: var(--pri);
+    transition: width 0.25s ease;
+}
+
+.rpt-bar-fill.is-accent {
+    background: var(--ok, var(--pri));
+}
+
+.rpt-empty {
+    padding: 36px 16px;
+    text-align: center;
+}
+
+.rpt-empty__title {
+    margin: 0 0 4px;
+    font-size: 0.98rem;
+    font-weight: 750;
+    color: var(--ink);
+}
+
+.rpt-empty__desc {
+    margin: 0;
+    font-size: 0.83rem;
+    color: var(--mut);
+}
+
+/* ---------- Sidebar Breakdown Perangkat & Sumber ---------- */
+.rpt-aside {
+    position: sticky;
+    top: calc(var(--top, 64px) + 20px);
+    display: grid;
+    align-content: start;
+    gap: 16px;
+    min-width: 0;
+}
+
+.rpt-panel {
+    display: grid;
+    gap: 14px;
+    margin: 0;
+    padding: 18px;
+}
+
+.rpt-panel__head h3 {
+    margin: 4px 0 2px;
+    font-size: 0.94rem;
+    font-weight: 750;
+    color: var(--ink);
+}
+
+.rpt-panel__head p {
+    margin: 0;
+    font-size: 0.74rem;
+    color: var(--mut);
+}
+
+.rpt-breakdown-list {
+    display: grid;
+    gap: 10px;
+}
+
+.rpt-breakdown-item {
+    display: grid;
+    gap: 6px;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--bg);
+}
+
+.rpt-breakdown-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.rpt-breakdown-row__label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: capitalize;
+    color: var(--ink);
+}
+
+.rpt-breakdown-row__val {
+    font-size: 0.88rem;
+    font-weight: 800;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+}
+
+.rpt-breakdown-row__val small {
+    font-weight: 600;
+    color: var(--mut);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1180px) {
+    .rpt-kpis {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .rpt-layout {
+        grid-template-columns: minmax(0, 1fr) 280px;
+    }
+}
+
+@media (max-width: 900px) {
+    .rpt-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .rpt-aside {
+        position: static;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 640px) {
+    .rpt-kpis,
+    .rpt-highlights,
+    .rpt-aside {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .rpt-select,
+    .rpt-reset-btn {
+        flex: 1 1 100%;
+    }
+}
+
+/* ---------- Badge Dummy & Meta Bar Grafik ---------- */
+.rpt-dummy-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: color-mix(in srgb, #f59e0b 14%, transparent);
+    border: 1px solid color-mix(in srgb, #f59e0b 35%, transparent);
+    color: #b45309;
+    font-size: 0.68rem;
+    font-weight: 750;
+    letter-spacing: 0.02em;
+}
+
+.rpt-chart-meta {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 14px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+}
+
+.rpt-chart-meta__item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.rpt-chart-meta__item span {
+    font-size: 0.7rem;
+    font-weight: 650;
+    color: var(--mut);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.rpt-chart-meta__item strong {
+    font-size: 0.96rem;
+    font-weight: 800;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Kanvas Grafik Modern ---------- */
+.rpt-chart-box {
+    position: relative;
+    margin-top: 12px;
+    padding: 16px 14px 10px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background:
+        radial-gradient(
+            circle at top right,
+            color-mix(in srgb, var(--pri) 6%, transparent),
+            transparent 55%
+        ),
+        var(--bg);
+}
+
+.rpt-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+}
+
+.rpt-svg-grid {
+    stroke: var(--line);
+    stroke-dasharray: 4 4;
+    stroke-width: 1;
+}
+
+.rpt-svg-axis {
+    fill: var(--mut);
+    font-size: 10.5px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.rpt-svg-guide {
+    stroke: color-mix(in srgb, var(--pri) 50%, transparent);
+    stroke-width: 1.4;
+    stroke-dasharray: 3 3;
+    opacity: 0;
+    transition: opacity 0.16s ease;
+}
+
+.rpt-svg-point-group:hover .rpt-svg-guide,
+.rpt-svg-point-group.is-hovered .rpt-svg-guide {
+    opacity: 1;
+}
+
+.rpt-svg-line {
+    stroke: var(--pri);
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    filter: drop-shadow(
+        0 4px 8px color-mix(in srgb, var(--pri) 25%, transparent)
+    );
+}
+
+.rpt-svg-bar-bg {
+    fill: color-mix(in srgb, var(--line) 45%, transparent);
+}
+
+.rpt-svg-bar {
+    transition:
+        opacity 0.16s ease,
+        transform 0.16s ease;
+    transform-box: fill-box;
+    transform-origin: bottom;
+}
+
+.rpt-svg-point-group:hover .rpt-svg-bar {
+    filter: brightness(1.08);
+    transform: scaleY(1.015);
+}
+
+.rpt-svg-dot-halo {
+    fill: var(--pri);
+    opacity: 0;
+    transition:
+        opacity 0.16s ease,
+        r 0.16s ease;
+}
+
+.rpt-svg-point-group:hover .rpt-svg-dot-halo {
+    opacity: 0.18;
+    r: 11;
+}
+
+.rpt-svg-dot {
+    fill: var(--card);
+    stroke: var(--pri);
+    stroke-width: 2.5;
+    transition:
+        r 0.16s ease,
+        fill 0.16s ease;
+}
+
+.rpt-svg-point-group:hover .rpt-svg-dot {
+    r: 6;
+    fill: var(--pri);
+}
+
+.rpt-tooltip {
+    position: absolute;
+    z-index: 20;
+    transform: translate(-50%, -100%);
+    pointer-events: none;
+    padding: 10px 13px;
+    border-radius: 12px;
+    border: 1px solid color-mix(in srgb, var(--pri) 28%, var(--line));
+    background: var(--card);
+    color: var(--ink);
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.18);
+    font-size: 0.76rem;
+    line-height: 1.5;
+    white-space: nowrap;
+}
+
+.rpt-tooltip strong {
+    display: block;
+    color: var(--pri);
+    font-size: 0.78rem;
+    margin-bottom: 2px;
+}
+
+.rpt-tooltip small {
+    display: block;
+    color: var(--mut);
+    font-size: 0.7rem;
+    margin-top: 2px;
+}
+
+@media (max-width: 640px) {
+    .rpt-chart-meta {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

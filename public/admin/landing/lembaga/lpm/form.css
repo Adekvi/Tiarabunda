@@ -1,86 +1,609 @@
+/* ============================================================
+   LEMBAGA — LPM FORM
+   ============================================================ */
+
 .lpm-form-shell {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 320px;
     gap: 20px;
     align-items: start;
 }
+
 .lpm-form-card {
-    padding: 22px;
+    padding: 24px;
+    min-width: 0;
 }
+
 .lpm-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 16px;
 }
+
 .lpm-field {
     display: flex;
     flex-direction: column;
     gap: 6px;
+    min-width: 0;
 }
+
 .lpm-field.full {
     grid-column: 1 / -1;
 }
-.lpm-field label {
+
+.lpm-field > label,
+.lpm-field > .lpm-label {
     font-size: 13px;
     font-weight: 700;
     color: var(--ink);
 }
+
 .lpm-field input[type="text"],
 .lpm-field input[type="url"],
 .lpm-field input[type="number"],
-.lpm-field select,
+.lpm-field select:not(.rte-select),
 .lpm-field textarea {
-    padding: 10px 12px;
+    padding: 10px 13px;
     border: 1px solid var(--line);
-    border-radius: 9px;
+    border-radius: 10px;
     font-size: 13.5px;
     color: var(--ink);
-    background: transparent;
+    background: var(--card);
     width: 100%;
     box-sizing: border-box;
-    transition: border-color 0.15s ease;
+    line-height: 1.5;
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
 }
+
 .lpm-field input:focus,
-.lpm-field select:focus,
+.lpm-field select:not(.rte-select):focus,
 .lpm-field textarea:focus {
     outline: none;
-    border-color: #1f5fbf;
+    border-color: var(--pri);
+    box-shadow: 0 0 0 3px var(--pri-t);
 }
+
+/* Slug Readonly Otomatis */
+.lpm-field input.lpm-readonly {
+    background: color-mix(in srgb, var(--line) 42%, var(--bg));
+    color: var(--mut);
+    font-family:
+        ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 12.5px;
+    cursor: not-allowed;
+    user-select: all;
+}
+
+.lpm-field input.lpm-readonly:focus {
+    border-color: var(--line);
+    box-shadow: none;
+}
+
 .lpm-help {
     font-size: 12px;
     color: var(--mut);
+    line-height: 1.45;
 }
+
 .lpm-err {
     font-size: 12px;
     color: var(--err);
     font-weight: 600;
 }
 
+.is-hidden {
+    display: none !important;
+}
+
+/* ============================================================
+   RICH TEXT EDITOR
+   ============================================================ */
+.rte-box {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--bg);
+    overflow: hidden;
+    transition: border-color 0.2s ease;
+}
+
+.rte-box:focus-within {
+    border-color: var(--pri);
+}
+
+.rte-toolbar {
+    position: static !important;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px;
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--line);
+    background: color-mix(in srgb, var(--card) 75%, var(--bg));
+}
+
+.lpm-field .rte-toolbar select.rte-select,
+.rte-select {
+    width: auto !important;
+    min-width: 138px;
+    max-width: 175px;
+    height: 30px !important;
+    padding: 0 26px 0 9px !important;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    background-color: var(--bg);
+    color: var(--ink);
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    flex: none;
+}
+
+.rte-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 30px;
+    height: 30px;
+    padding: 0 8px;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    background: transparent;
+    color: var(--ink);
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+        background-color 0.15s ease,
+        color 0.15s ease;
+}
+
+.rte-btn:hover,
+.rte-btn.is-active {
+    background: color-mix(in srgb, var(--pri) 14%, transparent);
+    color: var(--pri);
+}
+
+.rte-sep {
+    width: 1px;
+    height: 18px;
+    margin: 0 4px;
+    background: var(--line);
+}
+
+.rte-editor {
+    min-height: 185px;
+    max-height: 420px;
+    overflow-y: auto;
+    padding: 12px 14px;
+    font-size: 0.9rem;
+    line-height: 1.68;
+    color: var(--ink);
+    outline: none;
+    word-wrap: break-word;
+}
+
+.rte-editor:empty::before {
+    content: attr(data-placeholder);
+    color: var(--mut);
+    pointer-events: none;
+}
+
+.rte-editor p {
+    margin: 0 0 8px;
+}
+
+.rte-editor ul,
+.rte-editor ol {
+    margin: 0 0 8px;
+    padding-left: 20px;
+}
+
+.rte-editor h2 {
+    margin: 0 0 8px;
+    font-size: 1.18rem;
+    font-weight: 800;
+}
+
+.rte-editor h3 {
+    margin: 0 0 6px;
+    font-size: 1.02rem;
+    font-weight: 700;
+}
+
+.rte-editor blockquote {
+    margin: 0 0 10px;
+    padding: 8px 14px;
+    border-left: 3px solid var(--pri);
+    background: color-mix(in srgb, var(--pri) 7%, transparent);
+    border-radius: 0 8px 8px 0;
+    color: var(--mut);
+}
+
+.rte-editor a {
+    color: var(--pri);
+    text-decoration: underline;
+}
+
+.rte-footer {
+    display: flex;
+    justify-content: flex-end;
+    padding: 6px 12px;
+    border-top: 1px solid var(--line);
+    background: color-mix(in srgb, var(--card) 75%, var(--bg));
+    font-size: 0.73rem;
+    color: var(--mut);
+    font-variant-numeric: tabular-nums;
+}
+
+/* ============================================================
+   DROPZONE LAMPIRAN DOKUMEN MUTU / SK
+   ============================================================ */
+.lpm-dropzone {
+    position: relative;
+    border: 1.5px dashed color-mix(in srgb, var(--pri) 38%, var(--line));
+    border-radius: 12px;
+    padding: 16px 18px;
+    background: color-mix(in srgb, var(--pri) 3%, var(--bg));
+    cursor: pointer;
+    transition:
+        border-color 0.2s ease,
+        background-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.lpm-dropzone:hover,
+.lpm-dropzone.is-dragover {
+    border-color: var(--pri);
+    background: color-mix(in srgb, var(--pri) 8%, var(--bg));
+    box-shadow: 0 0 0 3px var(--pri-t);
+}
+
+.lpm-dropzone:focus-within {
+    border-color: var(--pri);
+    box-shadow: 0 0 0 3px var(--pri-t);
+}
+
+.lpm-dropzone__input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+    z-index: 1;
+}
+
+.lpm-dropzone__body,
+.lpm-dropzone__selected {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    min-width: 0;
+}
+
+.lpm-dropzone__selected {
+    position: relative;
+    z-index: 2;
+}
+
+.lpm-dropzone__icon {
+    flex: none;
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: var(--pri-t);
+    color: var(--pri);
+    display: grid;
+    place-items: center;
+    transition: transform 0.2s ease;
+}
+
+.lpm-dropzone:hover .lpm-dropzone__icon {
+    transform: translateY(-2px);
+}
+
+.lpm-dropzone__text {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.lpm-dropzone__text strong {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.lpm-dropzone__text span {
+    font-size: 12px;
+    color: var(--mut);
+}
+
+.lpm-dropzone__cta {
+    flex: none;
+    padding: 7px 14px;
+    border-radius: 9px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--pri);
+    transition:
+        border-color 0.2s ease,
+        background-color 0.2s ease;
+}
+
+.lpm-dropzone:hover .lpm-dropzone__cta {
+    border-color: var(--pri);
+    background: var(--pri-t);
+}
+
+.lpm-file-clear {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    border-radius: 8px;
+    border: 1px solid color-mix(in srgb, var(--err) 35%, var(--line));
+    background: var(--err-t);
+    color: var(--err);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: filter 0.15s ease;
+}
+
+.lpm-file-clear:hover {
+    filter: brightness(0.95);
+}
+
+/* Kartu Berkas Aktif (Mode Edit) */
+.lpm-file-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin-top: 8px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+}
+
+.lpm-file-card__left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    flex: 1;
+}
+
+.lpm-file-badge {
+    flex: none;
+    min-width: 48px;
+    height: 48px;
+    padding: 0 8px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    background: var(--pri-t);
+    color: var(--pri);
+    border: 1px solid color-mix(in srgb, var(--pri) 22%, transparent);
+}
+
+.lpm-file-badge[data-ext="PDF"] {
+    background: var(--err-t);
+    color: var(--err);
+    border-color: color-mix(in srgb, var(--err) 25%, transparent);
+}
+
+.lpm-file-badge[data-ext="XLS"],
+.lpm-file-badge[data-ext="XLSX"] {
+    background: var(--ok-t);
+    color: var(--ok);
+    border-color: color-mix(in srgb, var(--ok) 25%, transparent);
+}
+
+.lpm-file-badge[data-ext="ZIP"] {
+    background: var(--acc-t);
+    color: var(--acc);
+    border-color: color-mix(in srgb, var(--acc) 25%, transparent);
+}
+
+.lpm-file-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+    flex: 1;
+}
+
+.lpm-file-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--ok);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+.lpm-status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--ok);
+}
+
+.lpm-file-info strong {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.lpm-file-info span {
+    font-size: 12px;
+    color: var(--mut);
+}
+
+/* Kotak Metadata JSON (data_tambahan) */
 .lpm-meta-box {
     border: 1px solid var(--line);
     border-radius: 12px;
     padding: 16px;
-    background: rgba(31, 95, 191, 0.02);
+    background: color-mix(in srgb, var(--pri) 2.5%, var(--bg));
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 14px;
 }
+
 .lpm-meta-box-head {
     grid-column: 1 / -1;
     border-bottom: 1px dashed var(--line);
     padding-bottom: 8px;
 }
 
-.lpm-drop {
-    border: 1.5px dashed var(--line);
-    border-radius: 10px;
-    padding: 14px;
+/* ============================================================
+   TOGGLE SWITCH PUBLIKASI
+   ============================================================ */
+.lpm-switch {
+    position: relative;
     display: flex;
-    flex-direction: column;
-    gap: 6px;
-    background: rgba(31, 95, 191, 0.02);
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--bg);
+    font-weight: 400;
+    cursor: pointer;
+    user-select: none;
+    transition:
+        border-color 0.2s ease,
+        background-color 0.2s ease;
 }
 
+.lpm-switch:hover {
+    border-color: var(--pri);
+}
+
+.lpm-switch:has(.lpm-switch__in:checked) {
+    border-color: color-mix(in srgb, var(--ok) 40%, var(--line));
+    background: color-mix(in srgb, var(--ok) 4%, var(--bg));
+}
+
+.lpm-switch__in {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    border: 0;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.lpm-switch__track {
+    position: relative;
+    flex: none;
+    width: 44px;
+    height: 24px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--mut) 35%, var(--line));
+    transition: background-color 0.25s ease;
+}
+
+.lpm-switch__track::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 1px 3px rgba(16, 24, 40, 0.32);
+    transition: transform 0.25s var(--ease, ease);
+}
+
+.lpm-switch__in:checked ~ .lpm-switch__track {
+    background: var(--ok);
+}
+
+.lpm-switch__in:checked ~ .lpm-switch__track::after {
+    transform: translateX(20px);
+}
+
+.lpm-switch__in:focus-visible ~ .lpm-switch__track {
+    outline: 2px solid var(--pri);
+    outline-offset: 2px;
+}
+
+.lpm-switch__text {
+    flex: 1;
+    min-width: 0;
+    line-height: 1.4;
+}
+
+.lpm-switch__text strong {
+    display: block;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--ink);
+}
+
+.lpm-switch__text small {
+    display: block;
+    font-size: 12px;
+    color: var(--mut);
+    margin-top: 2px;
+}
+
+.lpm-switch__state {
+    flex: none;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
+
+.lpm-switch__state.is-on {
+    display: none;
+    background: var(--ok-t);
+    color: var(--ok);
+}
+
+.lpm-switch__state.is-off {
+    display: inline-block;
+    background: var(--err-t);
+    color: var(--err);
+}
+
+.lpm-switch__in:checked ~ .lpm-switch__state.is-on {
+    display: inline-block;
+}
+
+.lpm-switch__in:checked ~ .lpm-switch__state.is-off {
+    display: none;
+}
+
+/* Footer Tombol Form & Kartu Pratinjau Sidebar */
 .lpm-form-foot {
     display: flex;
     flex-wrap: wrap;
@@ -90,10 +613,12 @@
     padding-top: 16px;
     border-top: 1px solid var(--line);
 }
+
 .lpm-preview-card {
     border: 1px solid var(--line);
     border-radius: 12px;
     padding: 14px;
+    background: var(--bg);
     display: flex;
     flex-direction: column;
     gap: 8px;
@@ -104,9 +629,22 @@
         grid-template-columns: 1fr;
     }
 }
+
 @media (max-width: 640px) {
+    .lpm-form-card {
+        padding: 18px;
+    }
+
     .lpm-grid,
     .lpm-meta-box {
         grid-template-columns: 1fr;
+    }
+
+    .lpm-switch {
+        flex-wrap: wrap;
+    }
+
+    .lpm-dropzone__cta {
+        display: none;
     }
 }

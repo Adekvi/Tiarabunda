@@ -3,7 +3,6 @@
    ===================================================== */
 
 /* ---------- Layout ---------- */
-
 .kegiatan-layout {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 310px;
@@ -64,9 +63,9 @@
     letter-spacing: -0.01em;
 }
 
-.kegiatan-main .f input:not([type='checkbox']):not([type='file']),
+.kegiatan-main .f input:not([type="checkbox"]):not([type="file"]),
 .kegiatan-main .f textarea,
-.kegiatan-main .f select {
+.kegiatan-main .f select:not(.rte-select) {
     width: 100%;
     min-width: 0;
     padding: 11px 13px;
@@ -96,13 +95,13 @@
 
 .kegiatan-main .f input:hover,
 .kegiatan-main .f textarea:hover,
-.kegiatan-main .f select:hover {
+.kegiatan-main .f select:not(.rte-select):hover {
     border-color: var(--pri);
 }
 
 .kegiatan-main .f input:focus,
 .kegiatan-main .f textarea:focus,
-.kegiatan-main .f select:focus {
+.kegiatan-main .f select:not(.rte-select):focus {
     outline: none;
     border-color: var(--pri);
     box-shadow: 0 0 0 3px var(--pri-t);
@@ -114,7 +113,6 @@
 }
 
 /* Field readonly (slug otomatis) */
-
 .kegiatan-main .f input[readonly] {
     background: var(--bg);
     color: var(--mut);
@@ -138,130 +136,142 @@
 }
 
 /* ---------- Rich text editor ---------- */
-.rte {
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    background: var(--card);
-    transition:
-        border-color 0.2s,
-        box-shadow 0.2s;
-}
-
-.rte[hidden] {
+.rte-box[hidden] {
     display: none;
 }
 
-.rte:focus-within {
-    border-color: var(--pri);
-    box-shadow: 0 0 0 3px var(--pri-t);
-}
-
-.rte-bar {
-    position: sticky;
-    top: var(--top);
-    z-index: 5;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 2px;
-    padding: 6px 8px;
+.rte-box {
+    border: 1px solid var(--line);
+    border-radius: 12px;
     background: var(--bg);
+    overflow: hidden;
+    transition: border-color 0.2s ease;
+}
+
+.rte-box:focus-within {
+    border-color: var(--pri);
+}
+
+.rte-toolbar {
+    position: static !important;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px;
+    padding: 8px 10px;
     border-bottom: 1px solid var(--line);
-    border-radius: 10px 10px 0 0;
+    background: color-mix(in srgb, var(--card) 75%, var(--bg));
 }
 
-.rb {
-    display: inline-grid;
-    place-items: center;
-    min-width: 32px;
-    height: 32px;
-    padding: 0 8px;
-    border-radius: 8px;
-    color: var(--mut);
-    font-size: 0.82rem;
-    font-weight: 700;
-    transition:
-        background 0.15s,
-        color 0.15s;
-}
-
-.rb svg {
-    width: 16px;
-    height: 16px;
-}
-
-.rb:hover {
-    background: var(--hov);
+.kegiatan-main .f .rte-toolbar select.rte-select,
+.rte-select {
+    width: auto !important;
+    min-width: 138px;
+    max-width: 175px;
+    height: 30px !important;
+    padding: 0 26px 0 9px !important;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    background-color: var(--bg);
     color: var(--ink);
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    flex: none;
 }
 
-.rb.on {
-    background: var(--pri-t);
+.rte-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 30px;
+    height: 30px;
+    padding: 0 8px;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    background: transparent;
+    color: var(--ink);
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+        background-color 0.15s ease,
+        color 0.15s ease;
+}
+
+.rte-btn:hover,
+.rte-btn.is-active,
+.rte-btn.on {
+    background: color-mix(in srgb, var(--pri) 14%, transparent);
     color: var(--pri);
 }
 
 .rte-sep {
     width: 1px;
-    height: 20px;
-    margin: 0 6px;
+    height: 18px;
+    margin: 0 4px;
     background: var(--line);
 }
 
-.rte-area {
-    min-height: 300px;
-    max-height: 640px;
+#katranganEditor.rte-editor {
+    min-height: 230px;
+    max-height: 520px;
     overflow-y: auto;
-    padding: 16px 18px;
-    font-size: 0.95rem;
-    line-height: 1.75;
+    padding: 14px 16px;
+    font-size: 0.92rem;
+    line-height: 1.7;
     color: var(--ink);
-    outline: 0;
+    outline: none;
     word-wrap: break-word;
 }
 
-.rte-area[data-empty]::before {
+#katranganEditor.rte-editor[data-empty]::before {
     content: attr(data-placeholder);
     color: var(--mut);
     pointer-events: none;
-    position: absolute;
 }
 
-.rte-area > * + * {
-    margin-top: 0.8em;
+#katranganEditor.rte-editor > * + * {
+    margin-top: 0.75em;
 }
 
-.rte-area h2 {
-    font-size: 1.35rem;
+#katranganEditor.rte-editor h2 {
+    font-size: 1.3rem;
+    font-weight: 800;
 }
 
-.rte-area h3 {
-    font-size: 1.12rem;
+#katranganEditor.rte-editor h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
 }
 
-.rte-area ul,
-.rte-area ol {
+#katranganEditor.rte-editor ul,
+#katranganEditor.rte-editor ol {
     padding-left: 1.5em;
 }
 
-.rte-area blockquote {
-    border-left: 4px solid var(--acc);
-    background: var(--acc-t);
+#katranganEditor.rte-editor blockquote {
+    border-left: 3px solid var(--pri);
+    background: color-mix(in srgb, var(--pri) 7%, transparent);
     padding: 8px 14px;
     border-radius: 0 8px 8px 0;
+    color: var(--mut);
 }
 
-.rte-area a {
+#katranganEditor.rte-editor a {
     color: var(--pri);
     text-decoration: underline;
 }
 
-.rte-foot {
+.rte-footer {
     display: flex;
     justify-content: flex-end;
     padding: 6px 12px;
     border-top: 1px solid var(--line);
+    background: color-mix(in srgb, var(--card) 75%, var(--bg));
+    font-size: 0.75rem;
     color: var(--mut);
-    font-size: 0.76rem;
+    font-variant-numeric: tabular-nums;
 }
 
 /* ---------- Sidebar kanan ---------- */
@@ -382,7 +392,7 @@
 }
 
 .ck li.done i::after {
-    content: '';
+    content: "";
     position: absolute;
     left: 5px;
     top: 2px;
@@ -502,7 +512,7 @@
     box-shadow: 0 0 0 3px var(--pri-t);
 }
 
-.f .dz input[type='file'] {
+.f .dz input[type="file"] {
     position: absolute;
     inset: 0;
     width: 100%;
@@ -692,7 +702,7 @@ input[readonly] {
 }
 
 .sw-track::after {
-    content: '';
+    content: "";
     position: absolute;
     top: 3px;
     left: 3px;
@@ -763,7 +773,6 @@ input[readonly] {
 /* =====================================================
    SIDEBAR - CONTEXTUAL INFORMATION
    ===================================================== */
-
 .kegiatan-form-aside {
     position: sticky;
     top: calc(var(--top) + 20px);
@@ -800,7 +809,6 @@ input[readonly] {
 }
 
 /* ---------- Module identity ---------- */
-
 .activity-module {
     position: relative;
     overflow: hidden;
@@ -813,7 +821,7 @@ input[readonly] {
 }
 
 .activity-module::after {
-    content: '';
+    content: "";
     position: absolute;
     top: -42px;
     right: -42px;
@@ -893,7 +901,6 @@ input[readonly] {
 }
 
 /* ---------- Sidebar cards ---------- */
-
 .activity-panel {
     display: grid;
     gap: 18px;
@@ -951,7 +958,6 @@ input[readonly] {
 }
 
 /* ---------- Informasi data ---------- */
-
 .activity-info-list {
     display: grid;
 }
@@ -987,7 +993,6 @@ input[readonly] {
 }
 
 /* Status */
-
 .activity-status {
     display: inline-flex;
     align-items: center;
@@ -1023,7 +1028,6 @@ input[readonly] {
 }
 
 /* Callout */
-
 .activity-callout {
     display: flex;
     align-items: flex-start;
@@ -1049,7 +1053,6 @@ input[readonly] {
 }
 
 /* ---------- Checklist ---------- */
-
 .activity-checklist {
     display: grid;
     gap: 17px;
@@ -1091,7 +1094,6 @@ input[readonly] {
 }
 
 /* ---------- Workflow ---------- */
-
 .activity-workflow {
     display: grid;
     gap: 0;
@@ -1110,7 +1112,7 @@ input[readonly] {
 }
 
 .activity-workflow__step:not(:last-child)::after {
-    content: '';
+    content: "";
     position: absolute;
     top: 35px;
     left: 16px;
@@ -1154,7 +1156,6 @@ input[readonly] {
 }
 
 /* ---------- Sidebar footer ---------- */
-
 .activity-sidebar-footer {
     display: flex;
     align-items: flex-start;
@@ -1196,7 +1197,6 @@ input[readonly] {
 }
 
 /* ---------- Responsive ---------- */
-
 @media (max-width: 1100px) {
     .kegiatan-layout {
         grid-template-columns: minmax(0, 1fr) 280px;
@@ -1262,7 +1262,6 @@ input[readonly] {
 }
 
 /* ---------- Reduced motion ---------- */
-
 @media (prefers-reduced-motion: reduce) {
     .kegiatan-main *,
     .kegiatan-form-aside * {

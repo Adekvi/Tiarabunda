@@ -177,6 +177,16 @@ return [
             ],
         ],
 
+        ['type' => 'sep', 'label' => 'Analitik'],
+
+        [
+            'type' => 'link',
+            'label' => 'Report & Insight',
+            'icon' => 'chart',
+            'route' => 'superadmin.report.index',
+            'active' => 'superadmin.report.*',
+        ],
+
         ['type' => 'sep', 'label' => 'Sistem'],
 
         [

@@ -75,3 +75,7 @@
 
 @import url("../landing/informasi/kegiatan/keg.css");
 @import url("../landing/informasi/kegiatan/index.css");
+
+@import url("../landing/informasi/faq/faq.css");
+
+@import url("./report/report.css");

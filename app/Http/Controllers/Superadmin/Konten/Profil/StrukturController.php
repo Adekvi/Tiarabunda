@@ -260,7 +260,7 @@ class StrukturController extends Controller
                 ->orderBy('urutan')
                 ->orderBy('judhul')
                 ->get()
-                ->map(fn(Struktur $s) => [
+                ->map(fn($s) => [
                     'id'        => (int) $s->id,
                     'parent_id' => $s->parent_id !== null ? (int) $s->parent_id : null,
                     'judhul'    => (string) ($s->judhul ?? ''),

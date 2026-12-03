@@ -24,6 +24,7 @@ use App\Http\Controllers\Superadmin\Konten\Profil\SejarahController;
 use App\Http\Controllers\Superadmin\Konten\Profil\StrukturController;
 use App\Http\Controllers\Superadmin\Konten\Profil\VisimisiController;
 use App\Http\Controllers\Superadmin\Popup\PopupController;
+use App\Http\Controllers\Superadmin\Report\ReportController;
 use App\Http\Middleware\Security\SanitizeAdminInput;
 use Illuminate\Support\Facades\Route;
 
@@ -406,9 +407,23 @@ Route::middleware(['auth', 'can:access-superadmin', SanitizeAdminInput::class])
             ->whereNumber('id')
             ->name('force-delete');
 
+        // Faq
+        Route::get('faq/trash', [FaqController::class, 'trash'])
+            ->name('faq.trash');
+        Route::patch('faq/{id}/restore', [FaqController::class, 'restore'])
+            ->name('faq.restore');
+        Route::delete('faq/{id}/force-delete', [FaqController::class, 'forceDelete'])
+            ->name('faq.force-delete');
+
         Route::resource('faq', FaqController::class)->except(['show']);
         Route::patch('faq/{faq}/toggle', [FaqController::class, 'toggle'])
             ->name('faq.toggle');
+
+        // Report
+        Route::prefix('report')->name('report.')->group(function () {
+            Route::get('/', [ReportController::class, 'index'])->name('index');
+            Route::get('/export', [ReportController::class, 'export'])->middleware('throttle:10,1')->name('export');
+        });
 
         /*
         | Sistem (placeholder view — pastikan file blade ada)

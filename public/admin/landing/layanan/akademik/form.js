@@ -1,45 +1,141 @@
-(function() {
-                const jeneng = document.getElementById('jeneng');
-                const tandha = document.getElementById('tandha');
-                const kategori = document.getElementById('kategori');
-                const katrangan = document.getElementById('katrangan');
+(function () {
+    const form = document.getElementById("akaForm");
+    const jeneng = document.getElementById("jeneng");
+    const tandha = document.getElementById("tandha");
+    const kategori = document.getElementById("kategori");
+    const katrangan = document.getElementById("katrangan");
 
-                const prevJeneng = document.getElementById('prevJeneng');
-                const prevSlug = document.getElementById('prevSlug');
-                const prevKategori = document.getElementById('prevKategori');
-                const prevKatrangan = document.getElementById('prevKatrangan');
+    const prevJeneng = document.getElementById("prevJeneng");
+    const prevSlug = document.getElementById("prevSlug");
+    const prevKategori = document.getElementById("prevKategori");
+    const prevKatrangan = document.getElementById("prevKatrangan");
 
-                if (!jeneng || !tandha) return;
+    const toSlug = (text) => {
+        return (text || "")
+            .toString()
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .toLowerCase()
+            .trim()
+            .replace(/[^a-z0-9\s-]/g, "")
+            .replace(/[\s_-]+/g, "-")
+            .replace(/^-+|-+$/g, "");
+    };
 
-                let manualSlug = tandha.value.trim().length > 0;
-                tandha.addEventListener('input', function() {
-                    manualSlug = tandha.value.trim().length > 0;
-                    prevSlug.textContent = '/layanan/akademik/unduh/' + (tandha.value.trim() || 'slug-dokumen');
-                });
+    const syncSlugAndTitle = () => {
+        if (!jeneng || !tandha) return;
+        const val = jeneng.value.trim();
+        const generated = toSlug(val);
 
-                jeneng.addEventListener('input', function() {
-                    const val = jeneng.value.trim();
-                    prevJeneng.textContent = val || 'Judul Dokumen Akademik';
-                    if (!manualSlug) {
-                        const generated = val.toLowerCase()
-                            .replace(/[^a-z0-9\s-]/g, '')
-                            .replace(/\s+/g, '-')
-                            .replace(/-+/g, '-');
-                        tandha.value = generated;
-                        prevSlug.textContent = '/layanan/akademik/unduh/' + (generated || 'slug-dokumen');
-                    }
-                });
+        tandha.value = generated;
+        if (prevJeneng) {
+            prevJeneng.textContent = val || "Judul Dokumen Akademik";
+        }
+        if (prevSlug) {
+            prevSlug.textContent =
+                "/layanan/akademik/unduh/" + (generated || "slug-dokumen");
+        }
+    };
 
-                if (kategori && prevKategori) {
-                    kategori.addEventListener('input', function() {
-                        prevKategori.textContent = kategori.value.trim() || 'Umum';
-                    });
-                }
+    if (jeneng && tandha) {
+        jeneng.addEventListener("input", syncSlugAndTitle);
+        syncSlugAndTitle();
+    }
 
-                if (katrangan && prevKatrangan) {
-                    katrangan.addEventListener('input', function() {
-                        prevKatrangan.textContent = katrangan.value.trim() ||
-                            'Keterangan singkat dokumen akan tampil di bagian ini.';
-                    });
-                }
-            })();
+    if (kategori && prevKategori) {
+        const syncKategori = () => {
+            prevKategori.textContent = kategori.value.trim() || "Umum";
+        };
+        kategori.addEventListener("change", syncKategori);
+        syncKategori();
+    }
+
+    if (katrangan && prevKatrangan) {
+        katrangan.addEventListener("input", () => {
+            prevKatrangan.textContent =
+                katrangan.value.trim() ||
+                "Keterangan singkat dokumen akan tampil di bagian ini.";
+        });
+    }
+
+    /* ---------- Interaksi Dropzone Berkas Unduhan ---------- */
+    const dropzone = document.getElementById("akaDropzone");
+    const fileInput = document.getElementById("file");
+    const dropIdle = document.getElementById("akaDropIdle");
+    const dropSelected = document.getElementById("akaDropSelected");
+    const selectedExt = document.getElementById("akaSelectedExt");
+    const selectedName = document.getElementById("akaSelectedName");
+    const selectedMeta = document.getElementById("akaSelectedMeta");
+    const clearFileBtn = document.getElementById("akaClearFile");
+
+    const MAX_BYTES = 10 * 1024 * 1024; // 10 MB
+
+    const formatBytes = (bytes) => {
+        if (bytes < 1024) return bytes + " B";
+        if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + " KB";
+        return (bytes / (1024 * 1024)).toFixed(2) + " MB";
+    };
+
+    const resetFileSelection = () => {
+        if (!fileInput) return;
+        fileInput.value = "";
+        dropIdle?.classList.remove("is-hidden");
+        dropSelected?.classList.add("is-hidden");
+    };
+
+    if (dropzone && fileInput) {
+        ["dragenter", "dragover"].forEach((evt) => {
+            dropzone.addEventListener(evt, (e) => {
+                e.preventDefault();
+                dropzone.classList.add("is-dragover");
+            });
+        });
+
+        ["dragleave", "drop"].forEach((evt) => {
+            dropzone.addEventListener(evt, () => {
+                dropzone.classList.remove("is-dragover");
+            });
+        });
+
+        fileInput.addEventListener("change", () => {
+            const f = fileInput.files?.[0];
+            if (!f) {
+                resetFileSelection();
+                return;
+            }
+
+            if (f.size > MAX_BYTES) {
+                alert("Ukuran berkas melebihi batas maksimal 10 MB.");
+                resetFileSelection();
+                return;
+            }
+
+            const ext = (f.name.split(".").pop() || "FILE").toUpperCase();
+            if (selectedExt) {
+                selectedExt.textContent = ext;
+                selectedExt.dataset.ext = ext;
+            }
+            if (selectedName) selectedName.textContent = f.name;
+            if (selectedMeta) {
+                selectedMeta.textContent = `${formatBytes(f.size)} · Siap diunggah`;
+            }
+
+            dropIdle?.classList.add("is-hidden");
+            dropSelected?.classList.remove("is-hidden");
+        });
+
+        clearFileBtn?.addEventListener("click", (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            resetFileSelection();
+        });
+    }
+
+    form?.addEventListener("submit", () => {
+        const btn = form.querySelector('button[type="submit"]');
+        if (btn) {
+            btn.disabled = true;
+            btn.textContent = "Menyimpan...";
+        }
+    });
+})();

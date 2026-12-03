@@ -1,12 +1,19 @@
+/* ============================================================
+   AKADEMIK — Form (Tambah & Edit Dokumen Unduhan)
+   ============================================================ */
+
 .aka-form-shell {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 320px;
     gap: 20px;
     align-items: start;
+    width: 100%;
+    max-width: 100%;
 }
 
 .aka-form-card {
-    padding: 22px;
+    padding: 24px;
+    min-width: 0;
 }
 
 .aka-grid {
@@ -19,13 +26,15 @@
     display: flex;
     flex-direction: column;
     gap: 6px;
+    min-width: 0;
 }
 
 .aka-field.full {
     grid-column: 1 / -1;
 }
 
-.aka-field label {
+.aka-field > label,
+.aka-field > .aka-label {
     font-size: 13px;
     font-weight: 700;
     color: var(--ink);
@@ -33,55 +42,452 @@
 
 .aka-field input[type="text"],
 .aka-field input[type="number"],
+.aka-field select,
 .aka-field textarea {
-    padding: 10px 12px;
-    border: 1px solid var(--line);
-    border-radius: 9px;
-    font-size: 13.5px;
-    color: var(--ink);
-    background: transparent;
     width: 100%;
+    padding: 10px 13px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--card);
+    color: var(--ink);
+    font-size: 13.5px;
+    line-height: 1.5;
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        background-color 0.2s ease;
+}
+
+.aka-field textarea {
+    resize: vertical;
+    min-height: 88px;
 }
 
 .aka-field input:focus,
+.aka-field select:focus,
 .aka-field textarea:focus {
     outline: none;
-    border-color: #1f5fbf;
+    border-color: var(--pri);
+    box-shadow: 0 0 0 3px var(--pri-t);
+}
+
+/* Input Slug (Readonly Otomatis) */
+.aka-field input.aka-readonly {
+    background: color-mix(in srgb, var(--line) 42%, var(--bg));
+    color: var(--mut);
+    font-family:
+        ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 12.5px;
+    cursor: not-allowed;
+    user-select: all;
+}
+
+.aka-field input.aka-readonly:focus {
+    border-color: var(--line);
+    box-shadow: none;
 }
 
 .aka-help {
     font-size: 12px;
     color: var(--mut);
+    line-height: 1.45;
+}
+
+.aka-help code {
+    padding: 1px 6px;
+    border-radius: 5px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--pri);
+    font-size: 11.5px;
 }
 
 .aka-err {
     font-size: 12px;
-    color: var(--err);
     font-weight: 600;
+    color: var(--err);
 }
 
-.aka-drop {
-    border: 1.5px dashed var(--line);
-    border-radius: 10px;
-    padding: 16px;
+.is-hidden {
+    display: none !important;
+}
+
+/* ============================================================
+   TOGGLE SWITCH PUBLIKASI
+   ============================================================ */
+.aka-switch {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--bg);
+    font-weight: 400;
+    cursor: pointer;
+    user-select: none;
+    transition:
+        border-color 0.2s ease,
+        background-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.aka-switch:hover {
+    border-color: var(--pri);
+}
+
+.aka-switch:has(.aka-switch__in:checked) {
+    border-color: color-mix(in srgb, var(--ok) 40%, var(--line));
+    background: color-mix(in srgb, var(--ok) 4%, var(--bg));
+}
+
+.aka-switch__in {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    border: 0;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.aka-switch__track {
+    position: relative;
+    flex: none;
+    width: 44px;
+    height: 24px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--mut) 35%, var(--line));
+    transition: background-color 0.25s ease;
+}
+
+.aka-switch__track::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 1px 3px rgba(16, 24, 40, 0.32);
+    transition: transform 0.25s var(--ease);
+}
+
+.aka-switch__in:checked ~ .aka-switch__track {
+    background: var(--ok);
+}
+
+.aka-switch__in:checked ~ .aka-switch__track::after {
+    transform: translateX(20px);
+}
+
+.aka-switch__in:focus-visible ~ .aka-switch__track {
+    outline: 2px solid var(--pri);
+    outline-offset: 2px;
+}
+
+.aka-switch__text {
+    flex: 1;
+    min-width: 0;
+    line-height: 1.4;
+}
+
+.aka-switch__text strong {
+    display: block;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--ink);
+}
+
+.aka-switch__text small {
+    display: block;
+    font-size: 12px;
+    color: var(--mut);
+    margin-top: 2px;
+}
+
+.aka-switch__state {
+    flex: none;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
+
+.aka-switch__state.is-on {
+    display: none;
+    background: var(--ok-t);
+    color: var(--ok);
+}
+
+.aka-switch__state.is-off {
+    display: inline-block;
+    background: var(--err-t);
+    color: var(--err);
+}
+
+.aka-switch__in:checked ~ .aka-switch__state.is-on {
+    display: inline-block;
+}
+
+.aka-switch__in:checked ~ .aka-switch__state.is-off {
+    display: none;
+}
+
+/* ============================================================
+   DROPZONE BERKAS UNDUHAN
+   ============================================================ */
+.aka-dropzone {
+    position: relative;
+    border: 1.5px dashed color-mix(in srgb, var(--pri) 38%, var(--line));
+    border-radius: 12px;
+    padding: 18px 20px;
+    background: color-mix(in srgb, var(--pri) 3%, var(--bg));
+    transition:
+        border-color 0.2s ease,
+        background-color 0.2s ease,
+        box-shadow 0.2s ease;
+    cursor: pointer;
+}
+
+.aka-dropzone:hover,
+.aka-dropzone.is-dragover {
+    border-color: var(--pri);
+    background: color-mix(in srgb, var(--pri) 8%, var(--bg));
+    box-shadow: 0 0 0 3px var(--pri-t);
+}
+
+.aka-dropzone:focus-within {
+    border-color: var(--pri);
+    box-shadow: 0 0 0 3px var(--pri-t);
+}
+
+.aka-dropzone__input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+    z-index: 1;
+}
+
+.aka-dropzone__body {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.aka-dropzone__icon {
+    flex: none;
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    background: var(--pri-t);
+    color: var(--pri);
+    display: grid;
+    place-items: center;
+    transition: transform 0.2s ease;
+}
+
+.aka-dropzone:hover .aka-dropzone__icon {
+    transform: translateY(-2px);
+}
+
+.aka-dropzone__text {
+    flex: 1;
+    min-width: 0;
     display: flex;
     flex-direction: column;
-    gap: 6px;
-    background: rgba(31, 95, 191, 0.02);
+    gap: 3px;
 }
 
-.aka-file-now {
+.aka-dropzone__text strong {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--ink);
+}
+
+.aka-dropzone__text span {
+    font-size: 12px;
+    color: var(--mut);
+}
+
+.aka-dropzone__cta {
+    flex: none;
+    padding: 7px 14px;
+    border-radius: 9px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--pri);
+    transition:
+        border-color 0.2s ease,
+        background-color 0.2s ease;
+}
+
+.aka-dropzone:hover .aka-dropzone__cta {
+    border-color: var(--pri);
+    background: var(--pri-t);
+}
+
+/* State berkas baru dipilih */
+.aka-dropzone__selected {
+    position: relative;
+    z-index: 2;
     display: flex;
-    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+}
+
+.aka-file-clear {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    border-radius: 8px;
+    border: 1px solid color-mix(in srgb, var(--err) 35%, var(--line));
+    background: var(--err-t);
+    color: var(--err);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: filter 0.15s ease;
+}
+
+.aka-file-clear:hover {
+    filter: brightness(0.95);
+}
+
+/* Kartu berkas aktif (Mode Edit) */
+.aka-file-card {
+    display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 8px;
-    padding: 10px 12px;
+    gap: 14px;
+    margin-top: 8px;
+    padding: 12px 14px;
+    border-radius: 12px;
     border: 1px solid var(--line);
-    border-radius: 8px;
-    font-size: 12.5px;
+    background: var(--bg);
 }
 
+.aka-file-card__left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    flex: 1;
+}
+
+.aka-file-badge {
+    flex: none;
+    min-width: 46px;
+    height: 46px;
+    padding: 0 8px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    background: var(--pri-t);
+    color: var(--pri);
+    border: 1px solid color-mix(in srgb, var(--pri) 22%, transparent);
+}
+
+.aka-file-badge[data-ext="PDF"] {
+    background: var(--err-t);
+    color: var(--err);
+    border-color: color-mix(in srgb, var(--err) 25%, transparent);
+}
+
+.aka-file-badge[data-ext="XLS"],
+.aka-file-badge[data-ext="XLSX"] {
+    background: var(--ok-t);
+    color: var(--ok);
+    border-color: color-mix(in srgb, var(--ok) 25%, transparent);
+}
+
+.aka-file-badge[data-ext="PPT"],
+.aka-file-badge[data-ext="PPTX"],
+.aka-file-badge[data-ext="ZIP"] {
+    background: var(--acc-t);
+    color: var(--acc);
+    border-color: color-mix(in srgb, var(--acc) 25%, transparent);
+}
+
+.aka-file-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+    flex: 1;
+}
+
+.aka-file-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--ok);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+.aka-status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--ok);
+}
+
+.aka-file-info strong {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.aka-file-info span {
+    font-size: 12px;
+    color: var(--mut);
+}
+
+.aka-btn-download {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 13px;
+    border-radius: 9px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    color: var(--pri);
+    font-size: 12.5px;
+    font-weight: 700;
+    text-decoration: none;
+    transition:
+        border-color 0.2s ease,
+        background-color 0.2s ease;
+}
+
+.aka-btn-download:hover {
+    border-color: var(--pri);
+    background: var(--pri-t);
+}
+
+/* ============================================================
+   FOOTER FORM & TOMBOL
+   ============================================================ */
 .aka-form-foot {
     display: flex;
     flex-wrap: wrap;
@@ -98,25 +504,36 @@
     gap: 6px;
     padding: 9px 15px;
     border: 1px solid var(--line);
-    border-radius: 9px;
+    border-radius: 10px;
     background: transparent;
     color: var(--ink);
     font-size: 13px;
     font-weight: 600;
     text-decoration: none;
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease;
 }
 
-/* Sidebar Preview & Panduan Akademik */
+.aka-btn-ghost:hover {
+    background: var(--hov);
+    border-color: color-mix(in srgb, var(--pri) 35%, var(--line));
+}
+
+/* ============================================================
+   SIDEBAR PRATINJAU & PANDUAN AKADEMIK
+   ============================================================ */
 .aka-form-side {
     display: flex;
     flex-direction: column;
     gap: 16px;
     position: sticky;
     top: 84px;
+    align-self: start;
 }
 
 .aka-side-box {
-    padding: 16px;
+    padding: 18px;
 }
 
 .aka-side-lbl {
@@ -132,6 +549,7 @@
     border: 1px solid var(--line);
     border-radius: 12px;
     padding: 14px;
+    background: var(--bg);
     display: flex;
     flex-direction: column;
     gap: 8px;
@@ -140,12 +558,17 @@
 .aka-preview-tag {
     display: inline-block;
     align-self: flex-start;
-    padding: 2px 9px;
+    padding: 2px 10px;
     border-radius: 999px;
     font-size: 11px;
     font-weight: 700;
-    background: rgba(31, 95, 191, 0.1);
-    color: #1f5fbf;
+    background: var(--pri-t);
+    color: var(--pri);
+}
+
+.aka-preview-card code {
+    font-size: 11px;
+    color: var(--pri);
 }
 
 .aka-guide-list {
@@ -156,9 +579,16 @@
     gap: 8px;
     font-size: 12.5px;
     color: var(--mut);
-    line-height: 1.5;
+    line-height: 1.55;
 }
 
+.aka-guide-list b {
+    color: var(--ink);
+}
+
+/* ============================================================
+   RESPONSIF
+   ============================================================ */
 @media (max-width: 1024px) {
     .aka-form-shell {
         grid-template-columns: 1fr;
@@ -170,7 +600,29 @@
 }
 
 @media (max-width: 640px) {
+    .aka-form-card {
+        padding: 18px;
+    }
+
     .aka-grid {
         grid-template-columns: 1fr;
+    }
+
+    .aka-switch {
+        flex-wrap: wrap;
+    }
+
+    .aka-dropzone__cta {
+        display: none;
+    }
+
+    .aka-file-card {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .aka-btn-download {
+        width: 100%;
+        justify-content: center;
     }
 }
