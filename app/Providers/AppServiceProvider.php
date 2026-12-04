@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Listeners\Pengguna\RecordUserLogin;
 use App\Models\Informasi\Berita;
 use App\Models\Informasi\Faq;
 use App\Models\Informasi\Kegiatan;
@@ -13,11 +14,13 @@ use App\Observers\Landing\Informasi\Faq\FaqObserver;
 use App\Observers\Landing\Informasi\Kegiatan\KegiatanObserver;
 use App\Observers\Landing\Pendidikan\Program\FakultasObserver;
 use App\Observers\Landing\Pendidikan\Program\ProdiObserver;
+use Illuminate\Auth\Events\Login;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Middleware\TrustProxies;
 use Illuminate\Http\Request;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\View;
@@ -129,5 +132,7 @@ class AppServiceProvider extends ServiceProvider
         Faq::observe(FaqObserver::class);
         Berita::observe(BeritaObserver::class);
         Kegiatan::observe(KegiatanObserver::class);
+
+        Event::listen(Login::class, RecordUserLogin::class);
     }
 }

@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\Superadmin\Account\AccountController;
+use App\Http\Controllers\Superadmin\Kalender\AcademicCalendarController;
 use App\Http\Controllers\Superadmin\Konten\Informasi\BeritaController;
 use App\Http\Controllers\Superadmin\Konten\Informasi\FaqController;
 use App\Http\Controllers\Superadmin\Konten\Informasi\KegiatanController;
@@ -23,8 +25,10 @@ use App\Http\Controllers\Superadmin\Konten\Profil\PimpinanController;
 use App\Http\Controllers\Superadmin\Konten\Profil\SejarahController;
 use App\Http\Controllers\Superadmin\Konten\Profil\StrukturController;
 use App\Http\Controllers\Superadmin\Konten\Profil\VisimisiController;
+use App\Http\Controllers\Superadmin\Pengaturan\SettingController;
 use App\Http\Controllers\Superadmin\Popup\PopupController;
 use App\Http\Controllers\Superadmin\Report\ReportController;
+use App\Http\Controllers\Superadmin\User\UserManagementController;
 use App\Http\Middleware\Security\SanitizeAdminInput;
 use Illuminate\Support\Facades\Route;
 
@@ -428,7 +432,31 @@ Route::middleware(['auth', 'can:access-superadmin', SanitizeAdminInput::class])
         /*
         | Sistem (placeholder view — pastikan file blade ada)
         */
-        Route::view('/pengguna', 'superadmin.users')->name('users');
-        Route::view('/galeri', 'superadmin.gallery')->name('gallery');
-        Route::view('/kalender', 'superadmin.calendar')->name('calendar');
+        Route::prefix('users')->group(function () {
+            Route::get('/', [UserManagementController::class, 'index'])->name('users');
+            Route::post('/', [UserManagementController::class, 'store'])->name('users.store');
+            Route::patch('/{user}/role', [UserManagementController::class, 'updateRole'])->name('users.role');
+            Route::patch('/{user}/password', [UserManagementController::class, 'resetPassword'])->name('users.password');
+            Route::delete('/{user}/sessions', [UserManagementController::class, 'revokeSessions'])->name('users.revoke');
+            Route::delete('/{user}', [UserManagementController::class, 'destroy'])->name('users.destroy');
+        });
+
+        Route::prefix('account')->name('account.')->group(function () {
+            Route::get('/', [AccountController::class, 'index'])->name('index');
+            Route::patch('/profile', [AccountController::class, 'updateProfile'])->name('profile');
+            Route::patch('/password', [AccountController::class, 'updatePassword'])->name('password');
+        });
+
+        Route::prefix('settings')->name('settings.')->group(function () {
+            Route::get('/', [SettingController::class, 'index'])->name('index');
+        });
+
+        Route::get('/calendar', [AcademicCalendarController::class, 'index'])->name('calendar');
+        Route::prefix('calendar')->name('calendar.')->group(function () {
+            Route::post('/', [AcademicCalendarController::class, 'store'])->name('store');
+            Route::get('/template', [AcademicCalendarController::class, 'downloadTemplate'])->name('template');
+            Route::post('/import', [AcademicCalendarController::class, 'import'])->name('import');
+            Route::put('/{event}', [AcademicCalendarController::class, 'update'])->name('update');
+            Route::delete('/{event}', [AcademicCalendarController::class, 'destroy'])->name('destroy');
+        });
     });

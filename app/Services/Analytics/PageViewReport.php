@@ -2,6 +2,8 @@
 
 namespace App\Services\Analytics;
 
+use Illuminate\Database\Query\Builder;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 
@@ -17,7 +19,7 @@ class PageViewReport
         $cacheKey = "report:v2:$period:{$from->timestamp}:" . intdiv($to->timestamp, $ttl);
 
         $cached = Cache::remember($cacheKey, $ttl, function () use ($from, $to, $cfg) {
-            $q = fn() => DB::table('pageviews')->whereBetween('viewed_at', [$from, $to]);
+            $q = fn(): Builder => DB::table('pageviews')->whereBetween('viewed_at', [$from, $to]);
             $qe = (int) config('analytics.quick_exit_seconds', 10);
 
             $agg = "COUNT(*) AS views,
@@ -69,7 +71,7 @@ class PageViewReport
         ];
     }
 
-    private function series($q, string $bucket)
+    private function series(Builder $q, string $bucket): Collection
     {
         $expr = match ($bucket) {
             'hour' => "DATE_FORMAT(viewed_at,'%Y-%m-%d %H:00')",

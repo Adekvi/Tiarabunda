@@ -163,9 +163,6 @@
                 <a href="{{ route('superadmin.users') }}" class="btn"
                     style="justify-content: flex-start; background: transparent; border: 1px solid var(--line); color: var(--ink);">Manajemen
                     pengguna</a>
-                <a href="{{ route('superadmin.gallery') }}" class="btn"
-                    style="justify-content: flex-start; background: transparent; border: 1px solid var(--line); color: var(--ink);">Galeri
-                    fasilitas</a>
             </div>
             <p style="margin-top: 16px; font-size: 12px; color: var(--mut);">
                 Data di atas masih mock. Hubungkan ke controller & query DB pada tahap berikutnya.

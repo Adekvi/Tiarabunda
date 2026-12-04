@@ -5,6 +5,7 @@ namespace Database\Seeders;
 // use App\Models\User;
 
 use Database\Seeders\Auth\UserSeeder;
+use Database\Seeders\Kalender\AcademicEventSeeder;
 use Database\Seeders\Landing\HeroSeeder;
 use Database\Seeders\Landing\Informasi\BeritaSeeder;
 use Database\Seeders\Landing\Informasi\FaqSeeder;
@@ -67,6 +68,9 @@ class DatabaseSeeder extends Seeder
             BeritaSeeder::class,
             FaqSeeder::class,
             PopupSeeder::class,
+
+            // Kalender
+            AcademicEventSeeder::class,
         ]);
 
         // User::factory(10)->create();

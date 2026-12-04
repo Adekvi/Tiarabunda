@@ -1,0 +1,169 @@
+.tb-av-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: inherit;
+    display: block;
+}
+
+.tb-modal--lg {
+    width: min(560px, 100%);
+}
+
+.tb-avatar-editor {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 14px;
+    border-radius: 13px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+}
+
+.tb-avatar-preview {
+    width: 68px;
+    height: 68px;
+    border-radius: 16px;
+    background: var(--pri-t);
+    color: var(--pri);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    font-weight: 800;
+    overflow: hidden;
+    flex-shrink: 0;
+    border: 2px solid var(--card);
+    box-shadow: 0 4px 12px rgba(10, 18, 32, 0.12);
+}
+
+.tb-avatar-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.tb-avatar-editor__body {
+    min-width: 0;
+    flex: 1;
+}
+
+.tb-avatar-editor__title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.tb-avatar-editor__title strong {
+    font-size: 0.92rem;
+    color: var(--ink);
+}
+
+.tb-avatar-editor__hint {
+    margin: 4px 0 9px;
+    font-size: 0.72rem;
+    color: var(--mut);
+    line-height: 1.45;
+}
+
+.tb-avatar-editor__actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.tb-upload-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 31px;
+    padding: 0 11px;
+    border-radius: 8px;
+    border: 1px solid color-mix(in srgb, var(--pri) 40%, var(--line));
+    background: var(--pri-t);
+    color: var(--pri);
+    font-size: 0.75rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition:
+        background-color 0.15s ease,
+        transform 0.15s ease;
+}
+
+.tb-upload-btn:hover {
+    transform: translateY(-1px);
+}
+
+.tb-remove-av-btn {
+    height: 31px;
+    padding: 0 10px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--err);
+    font: inherit;
+    font-size: 0.74rem;
+    font-weight: 650;
+    cursor: pointer;
+}
+
+.tb-remove-av-btn[hidden] {
+    display: none;
+}
+
+.tb-avatar-error {
+    display: block;
+    margin-top: 6px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--err);
+}
+
+.tb-avatar-error[hidden] {
+    display: none;
+}
+
+.tb-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.tb-req {
+    font-style: normal;
+    color: var(--err);
+}
+
+.tb-textarea {
+    width: 100%;
+    padding: 9px 12px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--bg);
+    color: var(--ink);
+    font: inherit;
+    font-size: 0.82rem;
+    line-height: 1.45;
+    resize: vertical;
+    box-sizing: border-box;
+}
+
+.tb-textarea:focus {
+    outline: none;
+    border-color: var(--pri);
+    box-shadow: 0 0 0 3px var(--pri-t);
+}
+
+@media (max-width: 560px) {
+    .tb-form-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .tb-avatar-editor {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}

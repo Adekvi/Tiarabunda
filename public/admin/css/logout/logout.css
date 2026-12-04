@@ -1,0 +1,136 @@
+.logout-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(10, 18, 32, 0.52);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    overscroll-behavior: contain;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+        opacity 0.24s cubic-bezier(0.16, 1, 0.3, 1),
+        visibility 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.logout-backdrop.is-rendered {
+    display: flex !important;
+}
+
+.logout-backdrop.is-open {
+    opacity: 1;
+    visibility: visible;
+}
+
+.logout-dialog {
+    width: min(410px, 100%);
+    padding: 24px;
+    margin: 0;
+    box-shadow: 0 24px 60px rgba(10, 18, 32, 0.26);
+    opacity: 0;
+    transform: translateY(14px) scale(0.96);
+    transition:
+        opacity 0.26s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.26s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: opacity, transform;
+}
+
+.logout-backdrop.is-open .logout-dialog {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+.logout-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.logout-head__lead {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+.logout-head__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: var(--err-t);
+    color: var(--err);
+    flex-shrink: 0;
+}
+
+.logout-title {
+    margin: 0;
+    font-size: 1.06rem;
+    font-weight: 760;
+    color: var(--ink);
+}
+
+.logout-close-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--bg);
+    color: var(--mut);
+    cursor: pointer;
+    flex-shrink: 0;
+    transition:
+        background-color 0.16s ease,
+        color 0.16s ease,
+        border-color 0.16s ease,
+        transform 0.16s ease;
+}
+
+.logout-close-btn:hover {
+    background: var(--err-t);
+    border-color: color-mix(in srgb, var(--err) 35%, transparent);
+    color: var(--err);
+    transform: scale(1.05);
+}
+
+.logout-desc {
+    margin: 0 0 20px;
+    color: var(--mut);
+    font-size: 13px;
+    line-height: 1.55;
+}
+
+.logout-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+}
+
+.logout-cancel-btn {
+    background: transparent;
+    border: 1px solid var(--line);
+    color: var(--ink);
+}
+
+.logout-confirm-btn {
+    background: var(--err);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .logout-backdrop,
+    .logout-dialog,
+    .logout-close-btn {
+        transition: none;
+    }
+}

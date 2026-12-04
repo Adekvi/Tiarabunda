@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Str;
@@ -15,7 +16,7 @@ class LoginController extends Controller
 {
     private const MAX_ATTEMPTS = 5;
 
-    private const LOCKOUT_SECONDS = 900; 
+    private const LOCKOUT_SECONDS = 900;
 
     private const DECAY_SECONDS = 60;
 
@@ -131,11 +132,18 @@ class LoginController extends Controller
     public function destroy(Request $request)
     {
         $userId = Auth::id();
+        $sessionId = $request->session()->getId();
 
         Auth::logout();
 
         if ($userId) {
             Cache::forget($this->rememberCacheKey($userId));
+        }
+
+        if (config('session.driver') === 'database') {
+            DB::table(config('session.table', 'sessions'))
+                ->where('id', $sessionId)
+                ->delete();
         }
 
         $request->session()->invalidate();
@@ -198,7 +206,7 @@ class LoginController extends Controller
 
     private function markRememberedSession(int $userId, Request $request): void
     {
-        $ttlDays = 14; 
+        $ttlDays = 14;
         $payload = [
             'user_id' => $userId,
             'ip' => $request->ip(),

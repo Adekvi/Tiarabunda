@@ -198,13 +198,6 @@ return [
         ],
         [
             'type' => 'link',
-            'label' => 'Galeri',
-            'icon' => 'img',
-            'route' => 'superadmin.gallery',
-            'active' => 'superadmin.gallery',
-        ],
-        [
-            'type' => 'link',
             'label' => 'Kalender',
             'icon' => 'cal',
             'route' => 'superadmin.calendar',

@@ -18,8 +18,10 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="theme-color" content="#1f5fbf">
     <title>{{ $title }} — {{ config('app.name') }}</title>
+
     <x-dashboard.include.css />
     @stack('css')
+
 </head>
 
 <body>
@@ -40,22 +42,41 @@
     </div>
 
     {{-- Modal logout --}}
-    <div class="modal-backdrop" data-logout-modal hidden
-        style="position: fixed; inset: 0; z-index: 80; display: none; align-items: center; justify-content: center; background: rgba(10,18,32,.55); padding: 20px;">
-        <div class="card" role="dialog" aria-modal="true" aria-labelledby="logoutTitle"
-            style="width: min(400px, 100%); padding: 24px; box-shadow: 0 20px 50px rgba(0,0,0,.2);">
-            <h2 id="logoutTitle" style="margin: 0 0 8px; font-size: 1.15rem;">Keluar dari panel?</h2>
-            <p style="margin: 0 0 20px; color: var(--mut); font-size: 13px;">
+    <div class="modal-backdrop logout-backdrop" data-logout-modal aria-hidden="true">
+        <div class="card logout-dialog" role="dialog" aria-modal="true" aria-labelledby="logoutTitle">
+            <div class="logout-head">
+                <div class="logout-head__lead">
+                    <span class="logout-head__icon" aria-hidden="true">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                            <polyline points="16 17 21 12 16 7" />
+                            <line x1="21" y1="12" x2="9" y2="12" />
+                        </svg>
+                    </span>
+                    <h2 id="logoutTitle" class="logout-title">Keluar dari panel?</h2>
+                </div>
+
+                <button type="button" class="logout-close-btn" data-logout-cancel aria-label="Tutup dialog"
+                    title="Tutup">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="18" y1="6" x2="6" y2="18" />
+                        <line x1="6" y1="6" x2="18" y2="18" />
+                    </svg>
+                </button>
+            </div>
+
+            <p class="logout-desc">
                 Sesi Anda akan diakhiri. Anda perlu masuk lagi untuk mengelola konten.
             </p>
-            <div style="display: flex; gap: 10px; justify-content: flex-end;">
-                <button type="button" class="btn" data-logout-cancel
-                    style="background: transparent; border: 1px solid var(--line); color: var(--ink);">
+            <div class="logout-actions">
+                <button type="button" class="btn logout-cancel-btn" data-logout-cancel>
                     Batal
                 </button>
-                <form method="POST" action="{{ route('logout') }}">
+                <form method="POST" action="{{ route('logout') }}" style="margin: 0;">
                     @csrf
-                    <button type="submit" class="btn" style="background: var(--err);">
+                    <button type="submit" class="btn logout-confirm-btn">
                         Ya, keluar
                     </button>
                 </form>
@@ -64,7 +85,7 @@
     </div>
 
     <x-dashboard.include.js />
-    
+
     <script src="{{ asset('js/csp-safe.js') }}" defer></script>
 
     @stack('js')
