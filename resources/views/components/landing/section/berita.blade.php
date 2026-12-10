@@ -36,7 +36,7 @@
                     <span class="berita-meta-dot" aria-hidden="true"></span>
                     <span><strong>{{ count($items) }}</strong> Kabar Terbaru</span>
                 </span>
-                <span class="berita-meta-tag">Kegiatan &amp; Prestasi</span>
+                <span class="berita-meta-tag">Kegiatan & Prestasi</span>
             </div>
         </div>
 

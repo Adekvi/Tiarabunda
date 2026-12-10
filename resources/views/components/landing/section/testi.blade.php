@@ -136,7 +136,7 @@
                         </svg>
                         <span><strong>4.9/5</strong> Indeks Kepuasan</span>
                     </span>
-                    <span class="testi-meta-tag">Alumni &amp; Mahasiswa</span>
+                    <span class="testi-meta-tag">Alumni & Mahasiswa</span>
                 </div>
             </div>
 
@@ -240,113 +240,10 @@
                     </div>
                 </div>
             @endif
-
-            <div class="testi-toolbar rv">
-                <div class="testi-filters" role="tablist" aria-label="Filter kategori testimoni">
-                    <button type="button" class="testi-filter-btn is-active" data-testi-filter="all"
-                        aria-selected="true">
-                        Semua Cerita
-                        <span class="testi-filter-count">{{ count($testimoniList) }}</span>
-                    </button>
-                    <button type="button" class="testi-filter-btn" data-testi-filter="alumni"
-                        aria-selected="false">
-                        Alumni Berkarier
-                    </button>
-                    <button type="button" class="testi-filter-btn" data-testi-filter="mahasiswa"
-                        aria-selected="false">
-                        Mahasiswa Aktif
-                    </button>
-                    <button type="button" class="testi-filter-btn" data-testi-filter="beasiswa"
-                        aria-selected="false">
-                        Penerima Beasiswa
-                    </button>
-                </div>
-
-                <span class="testi-toolbar-hint">Klik kartu untuk menyorot cerita</span>
-            </div>
-
-            <div class="testi-grid rv" data-testi-grid>
-                @foreach ($testimoniList as $idx => $t)
-                    @php
-                        $variantClass = match ($idx % 3) {
-                            1 => 'testi-card--navy',
-                            2 => 'testi-card--glass',
-                            default => 'testi-card--ivory',
-                        };
-                    @endphp
-
-                    <article class="testi-card {{ $variantClass }} {{ $idx === 0 ? 'is-spotlighted' : '' }}"
-                        data-testi-card="{{ $idx }}" data-category="{{ $t['kategori'] }}"
-                        data-nama="{{ $t['nama'] }}" data-peran="{{ $t['peran'] }}"
-                        data-angkatan="{{ $t['angkatan'] }}" data-instansi="{{ $t['instansi'] }}"
-                        data-sorotan="{{ $t['sorotan'] }}" data-kutipan="{{ $t['kutipan'] }}"
-                        data-foto="{{ $t['foto'] }}" data-initials="{{ $t['initials'] }}"
-                        style="--i: {{ $idx }};">
-
-                        <div class="testi-card-top">
-                            <span class="testi-cat-chip">
-                                {{ $t['angkatan'] }}
-                            </span>
-
-                            <div class="testi-stars" aria-label="Penilaian {{ $t['rating'] }} dari 5 bintang">
-                                @for ($s = 1; $s <= 5; $s++)
-                                    <svg width="14" height="14" viewBox="0 0 24 24"
-                                        fill="{{ $s <= $t['rating'] ? 'currentColor' : 'none' }}"
-                                        stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                                        <path
-                                            d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
-                                    </svg>
-                                @endfor
-                            </div>
-                        </div>
-
-                        <p class="testi-card-highlight">{{ $t['sorotan'] }}</p>
-
-                        <blockquote class="testi-quote">
-                            “{{ $t['kutipan'] }}”
-                        </blockquote>
-
-                        <div class="testi-author">
-                            <div class="testi-avatar">
-                                @if ($t['foto'] !== '')
-                                    <img src="{{ $t['foto'] }}" alt="Foto {{ $t['nama'] }}" width="52"
-                                        height="52" loading="lazy" decoding="async"
-                                        data-onerror="show-next-grid">
-                                    <span class="testi-initials" style="display: none;"
-                                        aria-hidden="true">{{ $t['initials'] }}</span>
-                                @else
-                                    <span class="testi-initials" aria-hidden="true">{{ $t['initials'] }}</span>
-                                @endif
-                            </div>
-
-                            <div class="testi-author-info">
-                                <h3 class="testi-name">{{ $t['nama'] }}</h3>
-                                <p class="testi-role">{{ $t['peran'] }}</p>
-                                @if ($t['instansi'] !== '')
-                                    <span class="testi-instansi">{{ $t['instansi'] }}</span>
-                                @endif
-                            </div>
-                        </div>
-                    </article>
-                @endforeach
-            </div>
-
-            {{-- <div class="testi-trust-bar rv" aria-label="Statistik kepuasan dan lulusan">
-                <div class="testi-trust-item">
-                    <span class="testi-trust-val">4.9<span>/5.0</span></span>
-                    <span class="testi-trust-lbl">Kepuasan Layanan Akademik &amp; Lab</span>
-                </div>
-                <div class="testi-trust-sep" aria-hidden="true"></div>
-                <div class="testi-trust-item">
-                    <span class="testi-trust-val"><span data-to="94">94</span><span>%</span></span>
-                    <span class="testi-trust-lbl">Lulusan Terserap Kerja &lt; 6 Bulan</span>
-                </div>
-                <div class="testi-trust-sep" aria-hidden="true"></div>
-                <div class="testi-trust-item">
-                    <span class="testi-trust-val"><span data-to="43">43</span><span>+</span></span>
-                    <span class="testi-trust-lbl">Rumah Sakit, Klinik &amp; Mitra Industri</span>
-                </div>
-            </div> --}}
         </div>
+
+        <script type="application/json" data-testimoni-json>
+            @json($testimoniList)
+        </script>
     </section>
 @endif

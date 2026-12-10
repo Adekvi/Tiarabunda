@@ -1,5 +1,8 @@
 (() => {
     const initSettingsPage = () => {
+        const html = document.documentElement;
+
+        // --- Notifikasi (toast) ---
         const toast = document.getElementById("stgToast");
         const toastText = document.getElementById("stgToastText");
         let toastTimer = null;
@@ -14,86 +17,74 @@
             }, 2600);
         };
 
-        // --- Tema Warna (light | dark | system) ---
-        const themeCards = document.querySelectorAll("[data-stg-theme]");
-        const mediaDark = window.matchMedia("(prefers-color-scheme: dark)");
-
-        const resolveEffectiveTheme = (mode) => {
-            if (mode === "system") {
-                return mediaDark.matches ? "dark" : "light";
+        // --- Helper penyimpanan preferensi non-tema (localStorage) ---
+        const readPref = (key, fallback) => {
+            try {
+                return localStorage.getItem(key) ?? fallback;
+            } catch (_) {
+                return fallback;
             }
-            return mode === "dark" ? "dark" : "light";
         };
 
-        const applyThemeMode = (mode, silent = false) => {
-            const validMode = ["light", "dark", "system"].includes(mode)
-                ? mode
-                : "light";
-            const effective = resolveEffectiveTheme(validMode);
-
-            document.documentElement.setAttribute("data-theme", effective);
+        const writePref = (key, value) => {
             try {
-                localStorage.setItem("tb_theme_mode", validMode);
-                localStorage.setItem("theme", effective);
+                localStorage.setItem(key, value);
             } catch (_) {}
+        };
+
+        const removePrefs = (keys) => {
+            try {
+                keys.forEach((key) => localStorage.removeItem(key));
+            } catch (_) {}
+        };
+
+        // --- Tema Warna (light | dark | system) ---
+        // Seluruh logika penyimpanan & sinkronisasi ke akun ada di window.TBTheme (theme-boot.js)
+        const themeCards = document.querySelectorAll("[data-stg-theme]");
+        const themeLabels = {
+            light: "Mode Terang diaktifkan.",
+            dark: "Mode Gelap diaktifkan.",
+            system: "Tema mengikuti pengaturan sistem.",
+        };
+
+        const markActiveTheme = (mode) => {
+            themeCards.forEach((card) => {
+                const active = card.dataset.stgTheme === mode;
+                card.classList.toggle("is-active", active);
+                card.setAttribute("aria-pressed", active ? "true" : "false");
+            });
+        };
+
+        if (window.TBTheme) {
+            markActiveTheme(window.TBTheme.mode());
 
             themeCards.forEach((card) => {
-                card.classList.toggle(
-                    "is-active",
-                    card.getAttribute("data-stg-theme") === validMode,
-                );
+                card.addEventListener("click", () => {
+                    const mode = card.dataset.stgTheme || "light";
+                    window.TBTheme.apply(mode);
+                    markActiveTheme(mode);
+                    notify(themeLabels[mode] ?? themeLabels.light);
+                });
             });
 
-            if (!silent) {
-                const labels = {
-                    light: "Mode Terang diaktifkan.",
-                    dark: "Mode Gelap diaktifkan.",
-                    system: "Tema mengikuti pengaturan sistem.",
-                };
-                notify(labels[validMode]);
-            }
-        };
-
-        let savedMode = "light";
-        try {
-            savedMode =
-                localStorage.getItem("tb_theme_mode") ||
-                document.documentElement.getAttribute("data-theme") ||
-                "light";
-        } catch (_) {}
-
-        applyThemeMode(savedMode, true);
-
-        themeCards.forEach((card) => {
-            card.addEventListener("click", () => {
-                const mode = card.getAttribute("data-stg-theme") || "light";
-                applyThemeMode(mode);
-            });
-        });
-
-        mediaDark.addEventListener("change", () => {
-            try {
-                if (localStorage.getItem("tb_theme_mode") === "system") {
-                    applyThemeMode("system", true);
-                }
-            } catch (_) {}
-        });
+            // Tetap sinkron bila tema berubah dari tempat lain (tombol topbar, OS, dll.)
+            window.addEventListener("tb:theme", (e) =>
+                markActiveTheme(e.detail.mode),
+            );
+        }
 
         // --- Compact Mode ---
         const compactToggle = document.getElementById("stgCompactToggle");
-        try {
-            if (localStorage.getItem("tb_compact") === "1") {
-                document.documentElement.classList.add("is-compact");
-                if (compactToggle) compactToggle.checked = true;
-            }
-        } catch (_) {}
+
+        if (readPref("tb_compact", "0") === "1") {
+            html.classList.add("is-compact");
+            if (compactToggle) compactToggle.checked = true;
+        }
 
         compactToggle?.addEventListener("change", () => {
             const enabled = compactToggle.checked;
-            document.documentElement.classList.toggle("is-compact", enabled);
-            try {
-                localStorage.setItem("tb_compact", enabled ? "1" : "0");
-            } catch (_) {}
+            html.classList.toggle("is-compact", enabled);
+            writePref("tb_compact", enabled ? "1" : "0");
             notify(
                 enabled
                     ? "Tampilan ringkas diaktifkan."
@@ -103,22 +94,16 @@
 
         // --- Reduce Motion ---
         const motionToggle = document.getElementById("stgMotionToggle");
-        try {
-            if (localStorage.getItem("tb_reduced_motion") === "1") {
-                document.documentElement.classList.add("is-reduced-motion");
-                if (motionToggle) motionToggle.checked = true;
-            }
-        } catch (_) {}
+
+        if (readPref("tb_reduced_motion", "0") === "1") {
+            html.classList.add("is-reduced-motion");
+            if (motionToggle) motionToggle.checked = true;
+        }
 
         motionToggle?.addEventListener("change", () => {
             const enabled = motionToggle.checked;
-            document.documentElement.classList.toggle(
-                "is-reduced-motion",
-                enabled,
-            );
-            try {
-                localStorage.setItem("tb_reduced_motion", enabled ? "1" : "0");
-            } catch (_) {}
+            html.classList.toggle("is-reduced-motion", enabled);
+            writePref("tb_reduced_motion", enabled ? "1" : "0");
             notify(
                 enabled
                     ? "Pengurangan animasi diaktifkan."
@@ -128,22 +113,18 @@
 
         // --- Ukuran Teks ---
         const fontButtons = document.querySelectorAll("[data-stg-font]");
+
         const applyFontScale = (scale, silent = false) => {
             const isLarge = scale === "large";
-            document.documentElement.classList.toggle("is-font-large", isLarge);
-            try {
-                localStorage.setItem(
-                    "tb_font_scale",
-                    isLarge ? "large" : "normal",
-                );
-            } catch (_) {}
+            const current = isLarge ? "large" : "normal";
+
+            html.classList.toggle("is-font-large", isLarge);
+            writePref("tb_font_scale", current);
 
             fontButtons.forEach((btn) => {
-                btn.classList.toggle(
-                    "is-active",
-                    btn.getAttribute("data-stg-font") ===
-                        (isLarge ? "large" : "normal"),
-                );
+                const active = btn.dataset.stgFont === current;
+                btn.classList.toggle("is-active", active);
+                btn.setAttribute("aria-pressed", active ? "true" : "false");
             });
 
             if (!silent) {
@@ -155,41 +136,29 @@
             }
         };
 
-        let savedFont = "normal";
-        try {
-            savedFont = localStorage.getItem("tb_font_scale") || "normal";
-        } catch (_) {}
-        applyFontScale(savedFont, true);
+        applyFontScale(readPref("tb_font_scale", "normal"), true);
 
         fontButtons.forEach((btn) => {
             btn.addEventListener("click", () => {
-                const scale = btn.getAttribute("data-stg-font") || "normal";
-                applyFontScale(scale);
+                applyFontScale(btn.dataset.stgFont || "normal");
             });
         });
 
         // --- Reset Semua Preferensi ---
         const resetBtn = document.getElementById("stgResetAllBtn");
+
         resetBtn?.addEventListener("click", () => {
-            try {
-                [
-                    "tb_theme_mode",
-                    "theme",
-                    "tb_compact",
-                    "tb_reduced_motion",
-                    "tb_font_scale",
-                ].forEach((key) => localStorage.removeItem(key));
-            } catch (_) {}
+            removePrefs(["tb_compact", "tb_reduced_motion", "tb_font_scale"]);
 
             if (compactToggle) compactToggle.checked = false;
             if (motionToggle) motionToggle.checked = false;
-            document.documentElement.classList.remove(
+            html.classList.remove(
                 "is-compact",
                 "is-reduced-motion",
                 "is-font-large",
             );
 
-            applyThemeMode("light", true);
+            window.TBTheme?.reset();
             applyFontScale("normal", true);
             notify("Semua pengaturan tampilan telah dikembalikan ke bawaan.");
         });

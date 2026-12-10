@@ -96,7 +96,7 @@
                         </svg>
                         <div>
                             <strong>Informasi Profil</strong>
-                            <small>Foto profil, kontak &amp; biodata</small>
+                            <small>Foto profil, kontak & biodata</small>
                         </div>
                     </button>
 
@@ -108,8 +108,8 @@
                             <path d="M7 11V7a5 5 0 0 1 10 0v4" />
                         </svg>
                         <div>
-                            <strong>Keamanan &amp; Sandi</strong>
-                            <small>Ubah kata sandi &amp; log perangkat</small>
+                            <strong>Keamanan & Sandi</strong>
+                            <small>Ubah kata sandi & log perangkat</small>
                         </div>
                     </button>
 
@@ -123,7 +123,7 @@
                         </svg>
                         <div>
                             <strong>Pengaturan Tampilan</strong>
-                            <small>Mode tema &amp; kerapatan layout</small>
+                            <small>Mode tema & kerapatan layout</small>
                         </div>
                     </button>
                 </nav>
@@ -136,7 +136,7 @@
                     {{ $activeTab !== 'profile' ? 'hidden' : '' }}>
                     <div class="acc-section__head">
                         <span class="acc-eyebrow">IDENTITAS PENGGUNA</span>
-                        <h3>Informasi Profil &amp; Foto Akun</h3>
+                        <h3>Informasi Profil & Foto Akun</h3>
                         <p>Perbarui foto profil, nama tampilan, jabatan, dan informasi kontak resmi Anda.</p>
                     </div>
 

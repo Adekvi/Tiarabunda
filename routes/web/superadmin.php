@@ -7,6 +7,8 @@ use App\Http\Controllers\Superadmin\Konten\Informasi\FaqController;
 use App\Http\Controllers\Superadmin\Konten\Informasi\KegiatanController;
 use App\Http\Controllers\Superadmin\Konten\Landing\HeroController;
 use App\Http\Controllers\Superadmin\Konten\Landing\LokasiController;
+use App\Http\Controllers\Superadmin\Konten\Landing\MenuController;
+use App\Http\Controllers\Superadmin\Konten\Landing\SubmenuController;
 use App\Http\Controllers\Superadmin\Konten\Landing\TestiController;
 use App\Http\Controllers\Superadmin\Konten\Layanan\AkademikController;
 use App\Http\Controllers\Superadmin\Konten\Layanan\FasilitasController;
@@ -38,6 +40,40 @@ Route::middleware(['auth', 'can:access-superadmin', SanitizeAdminInput::class])
     ->group(function () {
         Route::view('/', 'superadmin.index')->name('dashboard');
 
+        // Menu
+        Route::prefix('menu')->name('menu.')->group(function () {
+            Route::get('/', [MenuController::class, 'index'])->name('index');
+            Route::get('/create', [MenuController::class, 'create'])->name('create');
+            Route::post('/', [MenuController::class, 'store'])->name('store');
+
+            Route::get('/trash', [MenuController::class, 'trashed'])->name('trashed');
+            Route::delete('/trash/empty', [MenuController::class, 'emptyTrash'])->name('empty-trash');
+            Route::patch('/trash/{id}/restore', [MenuController::class, 'restore'])->name('restore');
+            Route::delete('/trash/{id}/force', [MenuController::class, 'forceDelete'])->name('force-delete');
+
+            Route::get('/{menu}/edit', [MenuController::class, 'edit'])->name('edit');
+            Route::put('/{menu}', [MenuController::class, 'update'])->name('update');
+            Route::delete('/{menu}', [MenuController::class, 'destroy'])->name('destroy');
+            Route::patch('/{menu}/toggle', [MenuController::class, 'toggle'])->name('toggle');
+
+            // Submenu nested
+            Route::prefix('{menu}/submenu')->name('submenu.')->group(function () {
+                Route::get('/', [SubmenuController::class, 'index'])->name('index');
+                Route::get('/create', [SubmenuController::class, 'create'])->name('create');
+                Route::post('/', [SubmenuController::class, 'store'])->name('store');
+
+                Route::get('/trash', [SubmenuController::class, 'trashed'])->name('trashed');
+                Route::delete('/trash/empty', [SubmenuController::class, 'emptyTrash'])->name('empty-trash');
+                Route::patch('/trash/{id}/restore', [SubmenuController::class, 'restore'])->name('restore');
+                Route::delete('/trash/{id}/force', [SubmenuController::class, 'forceDelete'])->name('force-delete');
+
+                Route::get('/{submenu}/edit', [SubmenuController::class, 'edit'])->name('edit');
+                Route::put('/{submenu}', [SubmenuController::class, 'update'])->name('update');
+                Route::delete('/{submenu}', [SubmenuController::class, 'destroy'])->name('destroy');
+                Route::patch('/{submenu}/toggle', [SubmenuController::class, 'toggle'])->name('toggle');
+            });
+        });
+        
         // Popup
         Route::prefix('popup')->name('popup.')->group(function () {
             Route::get('/', [PopupController::class, 'index'])->name('index');

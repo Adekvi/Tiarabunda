@@ -22,7 +22,7 @@
     </div>
 
     <div class="card lppm-side-card">
-        <h3 class="lppm-side-title">Pilar &amp; Kategori LPPM</h3>
+        <h3 class="lppm-side-title">Pilar & Kategori LPPM</h3>
         <ul class="lppm-cat-list">
             @foreach ($categoryCounts as $key => $info)
                 <li>

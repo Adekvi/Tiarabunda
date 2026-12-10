@@ -3,7 +3,7 @@
         <thead>
             <tr>
                 <th style="width: 64px;">Urutan</th>
-                <th>Judul &amp; Ringkasan</th>
+                <th>Judul & Ringkasan</th>
                 <th>Kategori</th>
                 <th>Info Mutu / Berkas</th>
                 <th>Status</th>

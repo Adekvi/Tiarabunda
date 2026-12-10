@@ -5,7 +5,7 @@
             <span>/</span>
             <span>Testimoni</span>
         </nav>
-        <h1 class="lok-title">Testimoni Mahasiswa &amp; Alumni</h1>
+        <h1 class="lok-title">Testimoni Mahasiswa & Alumni</h1>
         <p class="lok-sub">Kelola cerita pengalaman akademik, beasiswa, dan karier lulusan yang tampil di beranda.</p>
     </div>
 

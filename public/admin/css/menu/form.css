@@ -1,0 +1,329 @@
+.mnf-wrap {
+    display: grid;
+    gap: 14px;
+    min-width: 0;
+}
+
+.mn-eyebrow {
+    display: block;
+    color: var(--pri);
+    font-size: 0.62rem;
+    font-weight: 800;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+}
+
+/* ---------- Header Form ---------- */
+.mnf-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 18px;
+    flex-wrap: wrap;
+}
+
+.mnf-header h2 {
+    margin: 2px 0;
+    font-size: 1.05rem;
+    font-weight: 780;
+}
+
+.mnf-header p {
+    margin: 0;
+    font-size: 0.79rem;
+    color: var(--mut);
+}
+
+/* ---------- Alert Validasi ---------- */
+.mnf-alert {
+    padding: 12px 16px;
+    border-color: var(--err);
+    background: var(--err-t);
+    color: var(--err);
+    font-size: 0.8rem;
+}
+
+.mnf-alert ul {
+    margin: 6px 0 0 18px;
+}
+
+/* ---------- Layout Dua Kolom ---------- */
+.mnf-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 14px;
+}
+
+.mnf-col {
+    display: grid;
+    gap: 14px;
+    min-width: 0;
+}
+
+.mnf-card {
+    padding: 16px 18px;
+}
+
+.mnf-card__head {
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--line);
+}
+
+.mnf-card__head h3 {
+    margin: 2px 0 0;
+    font-size: 0.94rem;
+    font-weight: 760;
+}
+
+/* ---------- Input Fields ---------- */
+.mnf-fields {
+    display: grid;
+    gap: 12px;
+}
+
+.mnf-row-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.mnf-row-3 {
+    display: grid;
+    grid-template-columns: 0.7fr 1.15fr 1.15fr;
+    gap: 12px;
+}
+
+.mnf-field {
+    display: grid;
+    gap: 5px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--ink);
+}
+
+.mnf-label-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+}
+
+.mnf-badge-auto {
+    padding: 1px 7px;
+    border-radius: 99px;
+    background: var(--pri-t);
+    color: var(--pri);
+    font-size: 0.63rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.mnf-field b {
+    color: var(--err);
+}
+
+.mnf-field small {
+    font-weight: 500;
+    font-size: 0.71rem;
+    color: var(--mut);
+    line-height: 1.45;
+}
+
+.mnf-field input[type="text"],
+.mnf-field input[type="number"],
+.mnf-field select,
+.mnf-field textarea {
+    width: 100%;
+    padding: 8px 11px;
+    border-radius: 9px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--ink);
+    outline: 0;
+    transition:
+        border-color 0.16s ease,
+        box-shadow 0.16s ease;
+}
+
+.mnf-field input:focus,
+.mnf-field select:focus,
+.mnf-field textarea:focus {
+    border-color: var(--pri);
+    box-shadow: 0 0 0 3px var(--pri-t);
+}
+
+.mnf-field input.mnf-readonly {
+    background: color-mix(in srgb, var(--line) 32%, var(--bg));
+    color: var(--mut);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.79rem;
+    cursor: not-allowed;
+    user-select: all;
+}
+
+.mnf-field input.mnf-readonly:focus {
+    border-color: var(--line);
+    box-shadow: none;
+}
+
+.mnf-code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.76rem !important;
+    line-height: 1.5;
+    resize: vertical;
+}
+
+/* ---------- Toggle Switch Rows ---------- */
+.mnf-switches-col {
+    display: grid;
+    gap: 8px;
+}
+
+.mnf-toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 10px 13px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    cursor: pointer;
+    user-select: none;
+    transition:
+        border-color 0.18s ease,
+        background-color 0.18s ease,
+        opacity 0.18s ease;
+}
+
+.mnf-toggle-row.is-sm {
+    padding: 8px 13px;
+}
+
+.mnf-toggle-row:hover {
+    border-color: color-mix(in srgb, var(--pri) 35%, var(--line));
+}
+
+.mnf-toggle-row:has(.mnf-switch input:checked) {
+    border-color: color-mix(in srgb, var(--ink) 30%, var(--line));
+}
+
+.mnf-toggle-row.is-pri:has(.mnf-switch input:checked) {
+    background: color-mix(in srgb, var(--pri-t) 45%, var(--bg));
+    border-color: color-mix(in srgb, var(--pri) 42%, transparent);
+}
+
+.mnf-toggle-row.is-ok:has(.mnf-switch input:checked) {
+    background: color-mix(in srgb, var(--ok-t) 45%, var(--bg));
+    border-color: color-mix(in srgb, var(--ok) 42%, transparent);
+}
+
+.mnf-toggle-row.is-locked {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.mnf-toggle-copy {
+    min-width: 0;
+}
+
+.mnf-toggle-copy strong {
+    display: block;
+    font-size: 0.82rem;
+    color: var(--ink);
+}
+
+.mnf-toggle-copy small {
+    display: block;
+    margin-top: 2px;
+    font-size: 0.72rem;
+    line-height: 1.4;
+    color: var(--mut);
+}
+
+/* Sakelar Toggle Pill */
+.mnf-switch {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.mnf-switch input {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+}
+
+.mnf-switch__track {
+    position: relative;
+    width: 40px;
+    height: 22px;
+    border-radius: 99px;
+    background: color-mix(in srgb, var(--mut) 32%, var(--line));
+    transition: background-color 0.2s ease;
+}
+
+.mnf-switch__track::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.mnf-switch input:checked + .mnf-switch__track {
+    background: var(--ink);
+}
+
+.mnf-toggle-row.is-pri .mnf-switch input:checked + .mnf-switch__track {
+    background: var(--pri);
+}
+
+.mnf-toggle-row.is-ok .mnf-switch input:checked + .mnf-switch__track {
+    background: var(--ok);
+}
+
+.mnf-switch input:checked + .mnf-switch__track::after {
+    transform: translateX(18px);
+}
+
+.mnf-switch input:focus-visible + .mnf-switch__track {
+    outline: 2px solid var(--pri);
+    outline-offset: 2px;
+}
+
+/* ---------- Hint & Footer Actions ---------- */
+.mnf-hint {
+    margin: 0 0 10px;
+    font-size: 0.76rem;
+    color: var(--mut);
+    line-height: 1.45;
+}
+
+.mnf-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+@media (max-width: 960px) {
+    .mnf-grid,
+    .mnf-row-2,
+    .mnf-row-3 {
+        grid-template-columns: 1fr;
+    }
+}

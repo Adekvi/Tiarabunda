@@ -10,8 +10,8 @@
                 <tr>
                     <th class="is-num">#</th>
                     <th class="is-thumb">Foto</th>
-                    <th>Kategori &amp; Badge</th>
-                    <th>Judul &amp; Deskripsi</th>
+                    <th>Kategori & Badge</th>
+                    <th>Judul & Deskripsi</th>
                     <th>Tombol CTA</th>
                     <th class="is-status">Status</th>
                     <th class="is-actions">Aksi</th>

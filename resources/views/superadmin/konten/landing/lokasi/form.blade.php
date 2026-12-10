@@ -199,7 +199,7 @@
                         <div class="lok-fcard-head">
                             <span class="lok-step-badge">2</span>
                             <div>
-                                <h2 class="lok-fcard-title">Alamat, Operasional &amp; Google Maps</h2>
+                                <h2 class="lok-fcard-title">Alamat, Operasional & Google Maps</h2>
                                 <p class="lok-fcard-sub">Detail lokasi fisik, jam layanan, kontak telepon, dan
                                     integrasi peta.</p>
                             </div>
@@ -270,7 +270,7 @@
                         <div class="lok-fcard-head">
                             <span class="lok-step-badge">3</span>
                             <div>
-                                <h2 class="lok-fcard-title">Foto &amp; Ilustrasi Gedung</h2>
+                                <h2 class="lok-fcard-title">Foto & Ilustrasi Gedung</h2>
                                 <p class="lok-fcard-sub">Otomatis dikompresi ke format WebP (rasio 3:2).</p>
                             </div>
                         </div>

@@ -80,7 +80,7 @@
 
                     <h2 class="lppm__prog-title">Portal Sistem Informasi LPPM Sedang Dikembangkan</h2>
                     <p class="lppm__prog-desc">
-                        Layanan digital <strong>SIMLITABMAS &amp; Portal LPPM Universitas Tiara Bunda</strong> sedang
+                        Layanan digital <strong>SIMLITABMAS & Portal LPPM Universitas Tiara Bunda</strong> sedang
                         dalam tahap pengerjaan dan integrasi sistem untuk memudahkan pengajuan proposal riset,
                         pengabdian masyarakat, publikasi jurnal, serta layanan HKI.
                     </p>
@@ -101,21 +101,21 @@
                         <div class="lppm__prog-step is-done">
                             <span class="lppm__prog-step-icon">&#10003;</span>
                             <div>
-                                <strong>Arsitektur &amp; Basis Data</strong>
+                                <strong>Arsitektur & Basis Data</strong>
                                 <small>Selesai</small>
                             </div>
                         </div>
                         <div class="lppm__prog-step is-active">
                             <span class="lppm__prog-step-icon">2</span>
                             <div>
-                                <strong>Modul Hibah, PkM &amp; Jurnal</strong>
+                                <strong>Modul Hibah, PkM & Jurnal</strong>
                                 <small>Sedang Dikerjakan</small>
                             </div>
                         </div>
                         <div class="lppm__prog-step">
                             <span class="lppm__prog-step-icon">3</span>
                             <div>
-                                <strong>Uji Coba &amp; Rilis Publik</strong>
+                                <strong>Uji Coba & Rilis Publik</strong>
                                 <small>Tahap Berikutnya</small>
                             </div>
                         </div>
@@ -227,7 +227,7 @@
 
             @if ($otherPrograms->isNotEmpty())
                 <div class="lppm__related rv">
-                    <h3 class="lppm__related-title">Program &amp; Layanan LPPM Lainnya</h3>
+                    <h3 class="lppm__related-title">Program & Layanan LPPM Lainnya</h3>
                     <div class="lppm__grid">
                         @foreach ($otherPrograms as $other)
                             <article class="lppm__card">
@@ -260,7 +260,7 @@
             @endif
         @else
             <div class="lppm__intro rv">
-                <p class="lppm__eyebrow">Riset &amp; Pengabdian</p>
+                <p class="lppm__eyebrow">Riset & Pengabdian</p>
                 <h2 class="lppm__title">Lembaga Penelitian dan Pengabdian kepada Masyarakat</h2>
                 <p class="lppm__lead">
                     Pusat pengelolaan penelitian terapan, pengabdian kepada masyarakat, publikasi ilmiah, serta
@@ -327,7 +327,7 @@
                 </div>
                 <div class="lppm__pillar">
                     <span class="lppm__pillar-num">03</span>
-                    <h4>Publikasi &amp; HKI</h4>
+                    <h4>Publikasi & HKI</h4>
                     <p>Penerbitan jurnal ilmiah berkala terakreditasi serta pendampingan pendaftaran Hak Cipta dan
                         Paten.</p>
                 </div>

@@ -45,7 +45,7 @@ class PopupSeeder extends Seeder
                 'deskripsi'     => 'Informasi lengkap mengenai KIP Kuliah, beasiswa prestasi akademik maupun non-akademik, dan skema keringanan biaya.',
                 'gambar'        => null,
                 'teks_tombol'   => 'Lihat Info Beasiswa',
-                'url_tombol'    => '/layanan/kemahasiswaan',
+                'url_tombol'    => '/layanan/beasiswa',
                 'buka_tab_baru' => false,
                 'teks_sekunder' => null,
                 'url_sekunder'  => null,

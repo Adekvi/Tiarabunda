@@ -331,7 +331,7 @@
                     <ul class="krr-tips">
                         <li>Satu blok per program atau jenis layanan.</li>
                         <li>Isi tautan jika ada form/portal eksternal.</li>
-                        <li>Kontak memudahkan alumni &amp; mahasiswa.</li>
+                        <li>Kontak memudahkan alumni & mahasiswa.</li>
                         <li>Atur <strong>urutan</strong> untuk mengatur prioritas tampil.</li>
                         <li>Nonaktifkan jika belum siap dipublikasikan.</li>
                     </ul>

@@ -30,7 +30,7 @@
                     </svg>
                 </div>
                 <div>
-                    <span class="stg-eyebrow">PREFERENSI SISTEM &amp; ANTARMUKA</span>
+                    <span class="stg-eyebrow">PREFERENSI SISTEM & ANTARMUKA</span>
                     <h2>Pengaturan Panel</h2>
                     <p>
                         Atur tema warna, kerapatan tampilan, perilaku navigasi, dan preferensi kenyamanan kerja Anda di
@@ -55,7 +55,7 @@
                 {{-- SECTION 1: TEMA WARNA --}}
                 <section class="card stg-section">
                     <div class="stg-section__head">
-                        <span class="stg-eyebrow">VISUAL &amp; WARNA</span>
+                        <span class="stg-eyebrow">VISUAL & WARNA</span>
                         <h3>Mode Tema Antarmuka</h3>
                         <p>Perubahan diterapkan secara instan tanpa memuat ulang halaman dan tersimpan otomatis.</p>
                     </div>
@@ -96,8 +96,8 @@
                 {{-- SECTION 2: KERAPATAN & AKSESIBILITAS --}}
                 <section class="card stg-section">
                     <div class="stg-section__head">
-                        <span class="stg-eyebrow">TATA LETAK &amp; KENYAMANAN</span>
-                        <h3>Kerapatan Komponen &amp; Aksesibilitas</h3>
+                        <span class="stg-eyebrow">TATA LETAK & KENYAMANAN</span>
+                        <h3>Kerapatan Komponen & Aksesibilitas</h3>
                         <p>Sesuaikan kepadatan baris tabel, jarak kartu, dan efek transisi panel.</p>
                     </div>
 

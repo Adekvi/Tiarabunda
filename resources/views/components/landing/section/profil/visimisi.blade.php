@@ -1,28 +1,46 @@
 @props(['data' => []])
 
 @php
-    // Ambil data pertama saja untuk Visi dan Misi (karena biasanya hanya ada 1 judul besar)
     $visi = collect(data_get($data, 'visi', []))->first();
     $misi = collect(data_get($data, 'misi', []))->first();
     $lain = collect(data_get($data, 'lain', []));
 @endphp
 
-<section class="vm">
+<section class="vm" id="visi-misi">
     <div class="wrap vm__wrap">
 
-        {{-- VISI --}}
         @if ($visi)
-            <article class="vm__visi rv">
-                <p class="vm__eyebrow">{{ data_get($visi, 'judhul') ?: 'Visi' }}</p>
-                @if (data_get($visi, 'isi'))
-                    <blockquote class="vm__quote">
-                        <p>{{ data_get($visi, 'isi') }}</p>
-                    </blockquote>
-                @endif
+            <article class="vm__visi rv" data-vm-spotlight>
+                <div class="vm__visi-glow" aria-hidden="true"></div>
+                <div class="vm__visi-inner">
+                    <div class="vm__visi-top">
+                        <span class="vm__eyebrow vm__eyebrow--light">
+                            {{ data_get($visi, 'judhul') ?: 'Visi Institusi' }}
+                        </span>
+                        @if (data_get($visi, 'isi'))
+                            <button type="button" class="vm__copy-btn" data-copy-visi="{{ e(data_get($visi, 'isi')) }}"
+                                title="Salin teks visi">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2">
+                                    </rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                                <span>Salin Visi</span>
+                            </button>
+                        @endif
+                    </div>
+
+                    @if (data_get($visi, 'isi'))
+                        <blockquote class="vm__quote">
+                            <p>{{ data_get($visi, 'isi') }}</p>
+                        </blockquote>
+                    @endif
+                </div>
             </article>
         @endif
 
-        {{-- MISI --}}
         @if ($misi)
             @php
                 $list = data_get($misi, 'dhaptar', []);
@@ -34,27 +52,38 @@
                 }
             @endphp
             <article class="vm__misi rv">
-                <div class="vm__head">
-                    <p class="vm__eyebrow">{{ data_get($misi, 'judhul') ?: 'Misi' }}</p>
-                    @if (data_get($misi, 'isi'))
-                        <p class="vm__lead">{{ data_get($misi, 'isi') }}</p>
+                <div class="vm__misi-grid">
+                    <div class="vm__head vm__head--sticky">
+                        <span class="vm__eyebrow">
+                            {{ data_get($misi, 'judhul') ?: 'Misi Strategis' }}
+                        </span>
+                        <h2 class="vm__title">Langkah Nyata Mewujudkan Visi</h2>
+                        @if (data_get($misi, 'isi'))
+                            <p class="vm__lead">{{ data_get($misi, 'isi') }}</p>
+                        @else
+                            <p class="vm__lead">Komitmen berkelanjutan dalam penyelenggaraan Tridharma Perguruan Tinggi
+                                yang unggul dan berdampak.</p>
+                        @endif
+                    </div>
+
+                    @if (count($list) > 0)
+                        <ol class="vm__points">
+                            @foreach ($list as $i => $text)
+                                <li class="vm__point" style="--i: {{ $i }}">
+                                    <span class="vm__point-num" aria-hidden="true">
+                                        {{ str_pad((string) ($i + 1), 2, '0', STR_PAD_LEFT) }}
+                                    </span>
+                                    <div class="vm__point-body">
+                                        <p class="vm__point-text">{{ $text }}</p>
+                                    </div>
+                                </li>
+                            @endforeach
+                        </ol>
                     @endif
                 </div>
-                @if (count($list) > 0)
-                    <ol class="vm__list">
-                        @foreach ($list as $i => $text)
-                            <li style="--i: {{ $i }}">
-                                <span class="vm__num"
-                                    aria-hidden="true">{{ str_pad((string) ($i + 1), 2, '0', STR_PAD_LEFT) }}</span>
-                                <span class="vm__text">{{ $text }}</span>
-                            </li>
-                        @endforeach
-                    </ol>
-                @endif
             </article>
         @endif
 
-        {{-- BAGIAN LAIN (nilai, tujuan, dll.) --}}
         @foreach ($lain as $row)
             @php
                 $list = data_get($row, 'dhaptar', []);
@@ -66,24 +95,32 @@
                 }
             @endphp
             <article class="vm__extra rv">
-                <div class="vm__head">
-                    @if (data_get($row, 'judhul'))
-                        <h2 class="vm__title">{{ data_get($row, 'judhul') }}</h2>
-                    @endif
-                    @if (data_get($row, 'isi'))
-                        <p class="vm__lead">{{ data_get($row, 'isi') }}</p>
+                <div class="vm__misi-grid">
+                    <div class="vm__head vm__head--sticky">
+                        <span class="vm__eyebrow">
+                            Komitmen &amp; Arah
+                        </span>
+                        @if (data_get($row, 'judhul'))
+                            <h2 class="vm__title">{{ data_get($row, 'judhul') }}</h2>
+                        @endif
+                        @if (data_get($row, 'isi'))
+                            <p class="vm__lead">{{ data_get($row, 'isi') }}</p>
+                        @endif
+                    </div>
+
+                    @if (count($list) > 0)
+                        <ul class="vm__points vm__points--bullet">
+                            @foreach ($list as $i => $text)
+                                <li class="vm__point" style="--i: {{ $i }}">
+                                    <span class="vm__point-dot" aria-hidden="true"></span>
+                                    <div class="vm__point-body">
+                                        <p class="vm__point-text">{{ $text }}</p>
+                                    </div>
+                                </li>
+                            @endforeach
+                        </ul>
                     @endif
                 </div>
-                @if (count($list) > 0)
-                    <div class="vm__cards">
-                        @foreach ($list as $i => $text)
-                            <div class="vm__card" style="--i: {{ $i }}">
-                                <span class="vm__card-k">{{ str_pad((string) ($i + 1), 2, '0', STR_PAD_LEFT) }}</span>
-                                <p class="vm__card-t">{{ $text }}</p>
-                            </div>
-                        @endforeach
-                    </div>
-                @endif
             </article>
         @endforeach
 

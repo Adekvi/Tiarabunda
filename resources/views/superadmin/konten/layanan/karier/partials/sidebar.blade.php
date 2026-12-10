@@ -58,7 +58,7 @@
     </h3>
     <ul class="krr-tips">
         <li>Profil Pusat Karier / CDC</li>
-        <li>Program magang &amp; penempatan</li>
+        <li>Program magang & penempatan</li>
         <li>Lowongan mitra + tautan daftar</li>
     </ul>
 </div>

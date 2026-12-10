@@ -29,6 +29,23 @@
         return $jam . ' jam ' . $sisaMenit . ' mnt';
     };
 
+    // Ubah path URL teknis menjadi nama halaman yang mudah dibaca manusia
+    $formatPageTitle = static function (?string $path, ?string $menu = null, ?string $submenu = null): string {
+        $cleanPath = trim((string) $path);
+        if ($cleanPath === '' || $cleanPath === '/') {
+            return 'Beranda Utama (Landing Page)';
+        }
+
+        $segments = array_values(array_filter(explode('/', trim($cleanPath, '/'))));
+        if ($segments === []) {
+            return 'Beranda Utama (Landing Page)';
+        }
+
+        $readable = array_map(static fn(string $seg): string => ucwords(str_replace(['-', '_'], ' ', $seg)), $segments);
+
+        return implode(' › ', $readable);
+    };
+
     $totalDeviceViews = max(1, (int) $deviceRows->sum('views'));
     $totalSourceViews = max(1, (int) $sourceRows->sum('views'));
     $topMenuHighlight = $topRows->first();
@@ -95,7 +112,7 @@
                     <span class="rpt-kpi__tag">Kunjungan</span>
                 </div>
                 <div class="rpt-kpi__value">{{ number_format($totalViews) }}</div>
-                <p class="rpt-kpi__sub">Akumulasi seluruh menu &amp; submenu</p>
+                <p class="rpt-kpi__sub">Akumulasi seluruh menu & submenu</p>
             </div>
 
             <div class="card rpt-kpi">
@@ -129,31 +146,61 @@
         @if ($topMenuHighlight || $longestStayHighlight)
             <div class="rpt-highlights">
                 @if ($topMenuHighlight)
+                    @php
+                        $topPageTitle = $formatPageTitle(
+                            $topMenuHighlight->path,
+                            $topMenuHighlight->menu,
+                            $topMenuHighlight->submenu,
+                        );
+                        $topSharePct =
+                            $totalViews > 0 ? round(((int) $topMenuHighlight->views / $totalViews) * 100, 1) : 0;
+                    @endphp
                     <div class="rpt-highlight">
                         <div class="rpt-highlight__head">
                             <span class="rpt-eyebrow">HALAMAN TERPOPULER</span>
                             <span class="rpt-highlight__pill">{{ ucfirst((string) $topMenuHighlight->menu) }}</span>
                         </div>
-                        <strong>{{ $topMenuHighlight->path }}</strong>
-                        <p>
-                            Mencatat <strong>{{ number_format((int) $topMenuHighlight->views) }} views</strong> dari
-                            <strong>{{ number_format((int) $topMenuHighlight->visitors) }} visitors</strong>.
+                        <div class="rpt-highlight__title">{{ $topPageTitle }}</div>
+                        <div class="rpt-highlight__route">
+                            <span>URL: <code>{{ $topMenuHighlight->path }}</code></span>
+                            <span>•</span>
+                            <span>{{ $topSharePct }}% dari total kunjungan</span>
+                        </div>
+                        <p class="rpt-highlight__desc">
+                            Mencatat <strong>{{ number_format((int) $topMenuHighlight->views) }} kali
+                                kunjungan</strong>
+                            oleh <strong>{{ number_format((int) $topMenuHighlight->visitors) }} pengunjung
+                                unik</strong>
+                            pada periode {{ strtolower((string) $currentPeriodCfg['label']) }}.
                         </p>
                     </div>
                 @endif
 
                 @if ($longestStayHighlight)
+                    @php
+                        $longestPageTitle = $formatPageTitle(
+                            $longestStayHighlight->path,
+                            $longestStayHighlight->menu,
+                            $longestStayHighlight->submenu,
+                        );
+                        $longestAvgSec = (int) ($longestStayHighlight->avg_duration ?? 0);
+                        $longestExitPct = number_format((float) ($longestStayHighlight->quick_exit ?? 0), 1);
+                    @endphp
                     <div class="rpt-highlight">
                         <div class="rpt-highlight__head">
                             <span class="rpt-eyebrow">DURASI RATA-RATA TERLAMA</span>
                             <span
                                 class="rpt-highlight__pill is-ok">{{ ucfirst((string) $longestStayHighlight->menu) }}</span>
                         </div>
-                        <strong>{{ $longestStayHighlight->path }}</strong>
-                        <p>
-                            Rata-rata bertahan
-                            <strong>{{ $formatDuration((int) ($longestStayHighlight->avg_duration ?? 0)) }}</strong>
-                            per kunjungan aktif.
+                        <div class="rpt-highlight__title">{{ $longestPageTitle }}</div>
+                        <div class="rpt-highlight__route">
+                            <span>URL: <code>{{ $longestStayHighlight->path }}</code></span>
+                            <span>•</span>
+                            <span>Quick Exit {{ $longestExitPct }}%</span>
+                        </div>
+                        <p class="rpt-highlight__desc">
+                            Pengunjung bertahan rata-rata <strong>{{ $formatDuration($longestAvgSec) }}</strong>
+                            per sesi aktif (dibanding rata-rata situs {{ $formatDuration($avgDurationSec) }}).
                         </p>
                     </div>
                 @endif
@@ -193,7 +240,6 @@
                         </div>
                     </div>
 
-                    {{-- Ringkasan Statistik Cepat di Atas Grafik --}}
                     <div class="rpt-chart-meta" id="rptChartMeta">
                         <div class="rpt-chart-meta__item">
                             <span>Total Periode</span>
@@ -219,7 +265,7 @@
 
                 <div class="card rpt-card">
                     <div class="ch2">
-                        <h2 style="margin: 0;">Kunjungan per Menu &amp; Submenu</h2>
+                        <h2 style="margin: 0;">Kunjungan per Menu & Submenu</h2>
                         <span class="rpt-badge" id="rptVisibleCount">{{ $topRows->count() }} halaman</span>
                     </div>
 
@@ -235,7 +281,7 @@
                         <div class="rpt-table-toolbar">
                             <div class="rpt-search-wrap">
                                 <input type="search" id="rptTableSearch" class="rpt-input"
-                                    placeholder="Cari menu, submenu, atau path (contoh: /profil/sejarah)…"
+                                    placeholder="Cari halaman, menu, atau path (contoh: Beranda, /profil/sejarah)…"
                                     autocomplete="off">
                             </div>
                             <select id="rptMenuFilter" class="rpt-select" aria-label="Filter berdasarkan menu">
@@ -255,9 +301,9 @@
                                 <thead>
                                     <tr>
                                         <th style="width: 48px;">#</th>
-                                        <th>Menu</th>
+                                        <th>Nama Halaman</th>
+                                        <th>Menu Utama</th>
                                         <th>Submenu</th>
-                                        <th>Path</th>
                                         <th>
                                             <button type="button" class="rpt-sort-btn is-active" data-sort="views"
                                                 data-dir="desc">
@@ -286,16 +332,31 @@
                                 </thead>
                                 <tbody>
                                     @foreach ($topRows as $row)
+                                        @php
+                                            $rowPageTitle = $formatPageTitle($row->path, $row->menu, $row->submenu);
+                                            $isRootPath =
+                                                trim((string) $row->path) === '' || trim((string) $row->path) === '/';
+                                            $readableSlug = $isRootPath
+                                                ? 'Halaman Depan Portal'
+                                                : 'Alamat: ' . ltrim((string) $row->path, '/');
+                                        @endphp
                                         <tr data-menu="{{ strtolower((string) $row->menu) }}"
-                                            data-search="{{ strtolower((string) ($row->menu . ' ' . $row->submenu . ' ' . $row->path)) }}"
+                                            data-search="{{ strtolower($rowPageTitle . ' ' . $readableSlug . ' ' . $row->menu . ' ' . $row->submenu) }}"
                                             data-views="{{ (int) $row->views }}"
                                             data-visitors="{{ (int) $row->visitors }}"
                                             data-duration="{{ (int) ($row->avg_duration ?? 0) }}"
                                             data-exit="{{ (float) ($row->quick_exit ?? 0) }}">
                                             <td class="rpt-muted rpt-row-num">{{ $loop->iteration }}</td>
-                                            <td class="rpt-menu-name">{{ $row->menu }}</td>
-                                            <td class="rpt-muted">{{ $row->submenu ?: '—' }}</td>
-                                            <td class="rpt-path">{{ $row->path }}</td>
+                                            <td>
+                                                <div class="rpt-page-cell">
+                                                    <strong>{{ $rowPageTitle }}</strong>
+                                                    <span class="rpt-page-sub">{{ $readableSlug }}</span>
+                                                </div>
+                                            </td>
+                                            <td class="rpt-menu-name">{{ ucfirst((string) $row->menu) }}</td>
+                                            <td class="rpt-muted">
+                                                {{ $row->submenu ? ucwords(str_replace(['-', '_'], ' ', (string) $row->submenu)) : 'Halaman Utama' }}
+                                            </td>
                                             <td><strong>{{ number_format((int) $row->views) }}</strong></td>
                                             <td>{{ number_format((int) $row->visitors) }}</td>
                                             <td>
@@ -336,7 +397,8 @@
                                 @endphp
                                 <div class="rpt-breakdown-item">
                                     <div class="rpt-breakdown-row">
-                                        <span class="rpt-breakdown-row__label">{{ $dev->device }}</span>
+                                        <span
+                                            class="rpt-breakdown-row__label">{{ ucfirst((string) $dev->device) }}</span>
                                         <span class="rpt-breakdown-row__val">
                                             {{ number_format($devViews) }}
                                             <small>({{ $devPct }}%)</small>
@@ -369,7 +431,8 @@
                                 @endphp
                                 <div class="rpt-breakdown-item">
                                     <div class="rpt-breakdown-row">
-                                        <span class="rpt-breakdown-row__label">{{ $src->source }}</span>
+                                        <span
+                                            class="rpt-breakdown-row__label">{{ ucfirst((string) $src->source) }}</span>
                                         <span class="rpt-breakdown-row__val">
                                             {{ number_format($srcViews) }}
                                             <small>({{ $srcPct }}%)</small>

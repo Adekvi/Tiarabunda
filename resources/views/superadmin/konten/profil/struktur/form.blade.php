@@ -99,7 +99,7 @@
                         <div class="str-section-head">
                             <span class="str-step-num">2</span>
                             <div>
-                                <h3>Identitas Jabatan &amp; Pejabat</h3>
+                                <h3>Identitas Jabatan & Pejabat</h3>
                                 <p>Nama jabatan dan pejabat akan ditampilkan pada kartu struktur di halaman publik.</p>
                             </div>
                         </div>
@@ -115,7 +115,7 @@
                         </div>
 
                         <div class="f">
-                            <label for="jeneng">Nama Lengkap Pejabat &amp; Gelar</label>
+                            <label for="jeneng">Nama Lengkap Pejabat & Gelar</label>
                             <input id="jeneng" type="text" name="jeneng" maxlength="255"
                                 value="{{ old('jeneng', $item->jeneng) }}"
                                 placeholder="Contoh: Dr. Bdn. Lusy Pratiwi, S.Tr.Keb., M.K.M.">

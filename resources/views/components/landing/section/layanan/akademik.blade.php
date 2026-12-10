@@ -25,7 +25,7 @@
         {{-- Header Intro --}}
         <div class="akd__intro rv">
             <p class="akd__eyebrow">Biro Administrasi Akademik</p>
-            <h2 class="akd__title">Layanan &amp; Formulir Akademik</h2>
+            <h2 class="akd__title">Layanan & Formulir Akademik</h2>
             <p class="akd__lead">
                 Unduh templat formulir administrasi perkuliahan dalam format Microsoft Word (<strong>.docx /
                     .doc</strong>)
@@ -37,7 +37,7 @@
         <div class="akd__meta-bar rv">
             <div class="akd__meta-item">
                 <small>Loket Layanan BAAK</small>
-                <strong>Kampus A &amp; Kampus B — Gedung Rektorat Lt. 1</strong>
+                <strong>Kampus A & Kampus B — Gedung Rektorat Lt. 1</strong>
             </div>
             <div class="akd__meta-item">
                 <small>Jam Operasional</small>
@@ -161,12 +161,12 @@
 
         {{-- Alur Pengajuan Administrasi Akademik --}}
         <div class="akd__steps rv">
-            <h3 class="akd__steps-title">Alur Pengajuan Surat &amp; Formulir</h3>
+            <h3 class="akd__steps-title">Alur Pengajuan Surat & Formulir</h3>
             <div class="akd__steps-grid">
                 <div class="akd__step">
                     <span class="akd__step-num">01</span>
                     <div>
-                        <strong>Unduh &amp; Isi Formulir</strong>
+                        <strong>Unduh & Isi Formulir</strong>
                         <p>Pilih formulir <strong>.docx</strong> sesuai keperluan, lalu lengkapi biodata NIM, Program
                             Studi, dan keperluan surat.</p>
                     </div>

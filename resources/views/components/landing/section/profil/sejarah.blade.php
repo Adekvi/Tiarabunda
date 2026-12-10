@@ -155,7 +155,7 @@
 
         <div class="sej__mkt rv" id="tentang" data-market-section>
             <div class="sej__mkt-head">
-                <p class="sej__eyebrow">Dampak &amp; Keunggulan</p>
+                <p class="sej__eyebrow">Dampak & Keunggulan</p>
                 <h3>
                     Kampus yang Membawamu
                     <span>Lebih Dekat ke Dunia Kerja</span>
@@ -231,7 +231,7 @@
                             </div>
                             <figcaption class="sej__mkt-badge">
                                 <span class="sej__mkt-dot"></span>
-                                <span>Kampus Aktif &amp; Beroperasi</span>
+                                <span>Kampus Aktif & Beroperasi</span>
                             </figcaption>
                         </figure>
                     </div>
@@ -240,16 +240,16 @@
 
             <div class="sej__mkt-trust">
                 <div class="sej__mkt-trust-item">
-                    <b>Akreditasi &amp; Legalitas</b>
-                    <small>Terdaftar &amp; terakreditasi resmi</small>
+                    <b>Akreditasi & Legalitas</b>
+                    <small>Terdaftar & terakreditasi resmi</small>
                 </div>
                 <div class="sej__mkt-trust-item">
                     <b>Pembelajaran Vokasi</b>
-                    <small>Fokus praktik &amp; kompetensi</small>
+                    <small>Fokus praktik & kompetensi</small>
                 </div>
                 <div class="sej__mkt-trust-item">
                     <b>Jejaring Mitra</b>
-                    <small>Kolaborasi industri &amp; layanan</small>
+                    <small>Kolaborasi industri & layanan</small>
                 </div>
                 <div class="sej__mkt-trust-item">
                     <b>Pendampingan Karier</b>

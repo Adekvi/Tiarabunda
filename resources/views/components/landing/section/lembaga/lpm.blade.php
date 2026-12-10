@@ -147,8 +147,8 @@
             @if ($relatedItems->isNotEmpty())
                 <div class="lpm__related rv">
                     <div class="lpm__section-head">
-                        <span class="lpm__eyebrow">Arsip &amp; Informasi Mutu</span>
-                        <h3>Dokumen &amp; Program LPM Lainnya</h3>
+                        <span class="lpm__eyebrow">Arsip & Informasi Mutu</span>
+                        <h3>Dokumen & Program LPM Lainnya</h3>
                     </div>
 
                     <div class="lpm__grid">

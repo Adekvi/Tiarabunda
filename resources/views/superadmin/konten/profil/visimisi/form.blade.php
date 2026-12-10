@@ -17,7 +17,7 @@
                 <div>
                     <p style="margin:0 0 2px;font-size:0.75rem;color:var(--mut);">
                         <a href="{{ route('superadmin.visimisi.index') }}" style="color:var(--pri);font-weight:600;">Visi
-                            &amp; Misi</a>
+                            & Misi</a>
                         <span style="opacity:.5;"> / </span>{{ $isEdit ? 'Ubah' : 'Tambah' }}
                     </p>
                     <h2 style="margin:0;font-size:1.15rem;">{{ $pageTitle }}</h2>
@@ -257,7 +257,7 @@
                     <ul class="side-check">
                         <li data-check="judhul">
                             <span class="side-check__dot"></span>
-                            <span>Judul singkat &amp; jelas</span>
+                            <span>Judul singkat & jelas</span>
                         </li>
                         <li data-check="isi">
                             <span class="side-check__dot"></span>

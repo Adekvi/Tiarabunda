@@ -25,7 +25,6 @@
     <section class="smb">
         <div class="wrap smb__wrap">
 
-            {{-- Header Judul Bagian Atas --}}
             <header class="smb__intro rv">
                 <p class="smb__eyebrow">Sambutan Pimpinan</p>
                 <h2 class="smb__title">Selamat Datang di {{ config('landing.site.nama') }}</h2>
@@ -37,7 +36,6 @@
 
             <div class="smb__grid">
 
-                {{-- Kolom Kiri: Kartu Foto & Identitas Pimpinan --}}
                 <aside class="smb__aside rv">
                     <figure class="smb__card">
                         <div class="smb__photo">
@@ -50,18 +48,9 @@
                                 </div>
                             @endif
                         </div>
-
-                        <figcaption class="smb__caption">
-                            @if ($jabatan)
-                                <span class="smb__role">{{ $jabatan }}</span>
-                            @endif
-                            <h3 class="smb__name">{{ $nama }}</h3>
-                            <small class="smb__inst">{{ config('landing.site.nama') }}</small>
-                        </figcaption>
                     </figure>
                 </aside>
 
-                {{-- Kolom Kanan: Isi Sambutan & Riwayat --}}
                 <article class="smb__main rv">
                     <div class="smb__quote-mark" aria-hidden="true">“</div>
 
@@ -82,14 +71,16 @@
                     </div>
 
                     <div class="smb__sign">
-                        <strong>{{ $nama }}</strong>
-                        @if ($jabatan)
-                            <span>{{ $jabatan }}</span>
-                        @endif
+                        <figcaption class="smb__caption">
+                            @if ($jabatan)
+                                <span class="smb__role">{{ $jabatan }}</span>
+                            @endif
+                            <h3 class="smb__name">{{ $nama }}</h3>
+                            <small class="smb__inst">{{ config('landing.site.nama') }}</small>
+                        </figcaption>
                     </div>
 
-                    {{-- Riwayat Pendidikan / Karier (tampil otomatis jika kolom riwayat terisi) --}}
-                    @if (filled(trim(strip_tags($riwayat))))
+                    {{-- @if (filled(trim(strip_tags($riwayat))))
                         <div class="smb__riwayat">
                             <h4>Profil & Riwayat Singkat</h4>
                             <div class="smb__riwayat-body">
@@ -104,11 +95,10 @@
                                 @endif
                             </div>
                         </div>
-                    @endif
+                    @endif --}}
                 </article>
             </div>
 
-            {{-- Opsional: Jika ada pimpinan lain berstatus aktif (urutan berikutnya) --}}
             @if (!empty($jajaran))
                 <div class="smb__jajaran rv">
                     <h3 class="smb__jajaran-title">Jajaran Pimpinan</h3>

@@ -4,6 +4,8 @@ namespace Database\Seeders;
 
 // use App\Models\User;
 
+use Database\Seeders\Akses\DashboardMenuSeeder;
+use Database\Seeders\Akses\LandingMenuSeeder;
 use Database\Seeders\Auth\UserSeeder;
 use Database\Seeders\Kalender\AcademicEventSeeder;
 use Database\Seeders\Landing\HeroSeeder;
@@ -39,6 +41,8 @@ class DatabaseSeeder extends Seeder
     {
         $this->call([
             UserSeeder::class,
+            DashboardMenuSeeder::class,
+            LandingMenuSeeder::class,
             HeroSeeder::class,
             LokasiSeeder::class,
 

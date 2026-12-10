@@ -22,7 +22,7 @@
                 </span>
                 <div>
                     <span class="tb-eyebrow">AKUN SAYA</span>
-                    <h3 id="tbProfileModalTitle">Profil &amp; Keamanan Akun</h3>
+                    <h3 id="tbProfileModalTitle">Profil & Keamanan Akun</h3>
                 </div>
             </div>
             <button type="button" class="tb-close-btn" data-tb-close-modal aria-label="Tutup dialog" title="Tutup">
@@ -40,7 +40,7 @@
                 Informasi Profil
             </button>
             <button type="button" class="tb-tab" data-tb-tab="security" role="tab" aria-selected="false">
-                Keamanan &amp; Kata Sandi
+                Keamanan & Kata Sandi
             </button>
         </div>
 

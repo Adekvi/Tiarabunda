@@ -25,7 +25,9 @@
         $data,
     );
 
-    // Normalisasi slides agar mendukung array 'slides' maupun format lama
+    $btn2Link =
+        !empty($d['btn2_link']) && $d['btn2_link'] !== '#prodi' ? $d['btn2_link'] : '/pendidikan/program-pendidikan';
+
     $rawSlides =
         !empty($d['slides']) && is_array($d['slides'])
             ? $d['slides']
@@ -71,7 +73,6 @@
     @endif
 
     @if ($hasSlider)
-        {{-- Tombol Slider Ujung Paling Kiri --}}
         <button type="button" class="hero-edge-nav hero-edge-nav--prev" data-hero-prev
             aria-label="Tampilan sebelumnya">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -80,7 +81,6 @@
             </svg>
         </button>
 
-        {{-- Tombol Slider Ujung Paling Kanan --}}
         <button type="button" class="hero-edge-nav hero-edge-nav--next" data-hero-next
             aria-label="Tampilan berikutnya">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -108,14 +108,15 @@
                     @if ($isBtn1External) target="_blank" rel="noopener noreferrer" @endif>
                     {{ $d['btn1_teks'] }}
                 </a>
-                <a class="btn ghost {{ $hasMedia ? 'w' : '' }}" href="{{ $d['btn2_link'] }}">
+                <a class="btn ghost {{ $hasMedia ? 'w' : '' }}" href="{{ $btn2Link }}" target="_blank"
+                    rel="noopener noreferrer">
                     {{ $d['btn2_teks'] }} <x-landing.ui.arrow />
                 </a>
             </div>
         </div>
 
         <div class="hero-action-group">
-            <a href="https://poltektiarabunda.pmbonline.siakad.tech/register" target="_blank" rel="noopener noreferrer"
+            {{-- <a href="https://poltektiarabunda.pmbonline.siakad.tech/register" target="_blank" rel="noopener noreferrer"
                 class="hero-cta-card hero-cta-card--primary">
                 <div class="hero-cta__icon" aria-hidden="true">
                     <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -137,7 +138,7 @@
                         <polyline points="12 5 19 12 12 19"></polyline>
                     </svg>
                 </div>
-            </a>
+            </a> --}}
 
             <a href="https://forms.gle/eDmoP7SdmJyS1YxD6" target="_blank" rel="noopener noreferrer"
                 class="hero-cta-card hero-cta-card--secondary">

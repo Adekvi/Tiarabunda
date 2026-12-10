@@ -4,8 +4,8 @@
             <tr>
                 <th style="width: 72px; text-align: center;">Urutan</th>
                 <th style="width: 140px;">Foto Gedung</th>
-                <th>Kampus &amp; Alamat</th>
-                <th style="width: 245px;">Kontak &amp; Jam</th>
+                <th>Kampus & Alamat</th>
+                <th style="width: 245px;">Kontak & Jam</th>
                 <th style="width: 120px;">Status</th>
                 <th style="text-align: right; width: 108px;">Aksi</th>
             </tr>

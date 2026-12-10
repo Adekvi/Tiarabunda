@@ -228,7 +228,7 @@
                     <ul class="pmb-tips">
                         <li>Nama jalur harus jelas bagi calon mahasiswa.</li>
                         <li>Tanggal buka–tutup dipakai untuk status “Sedang dibuka”.</li>
-                        <li>Syarat &amp; langkah: satu poin per baris.</li>
+                        <li>Syarat & langkah: satu poin per baris.</li>
                         <li>Slug dibuat otomatis dan bersifat <em>readonly</em>.</li>
                     </ul>
                 </div>

@@ -1,0 +1,643 @@
+.mn-wrap {
+    display: grid;
+    gap: 14px;
+    min-width: 0;
+}
+
+.mn-wrap [hidden] {
+    display: none !important;
+}
+
+.mn-eyebrow {
+    display: block;
+    color: var(--pri);
+    font-size: 0.62rem;
+    font-weight: 800;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+}
+
+/* ---------- Toast ---------- */
+.mn-toast {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    z-index: 95;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 14px;
+    border-radius: 10px;
+    background: var(--ink);
+    color: var(--card);
+    font-size: 0.8rem;
+    font-weight: 650;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
+}
+
+/* ---------- Header & Metrics Terpadu ---------- */
+.mn-top-bar {
+    padding: 14px 18px;
+    display: grid;
+    gap: 12px;
+}
+
+.mn-top-bar__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.mn-header__lead {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+.mn-header__icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: var(--pri-t);
+    color: var(--pri);
+    display: inline-grid;
+    place-items: center;
+    flex-shrink: 0;
+}
+
+.mn-top-bar h2 {
+    margin: 1px 0 0;
+    font-size: 1.02rem;
+    font-weight: 780;
+}
+
+.mn-header__actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.mn-pill-count {
+    padding: 1px 6px;
+    border-radius: 99px;
+    background: var(--err-t);
+    color: var(--err);
+    font-size: 0.68rem;
+    font-weight: 800;
+}
+
+/* Strip Metrik Horizontal */
+.mn-metrics-strip {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--line);
+}
+
+.mn-metric {
+    padding: 8px 12px;
+    border-radius: 9px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+}
+
+.mn-metric__row {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    margin-top: 2px;
+    min-width: 0;
+}
+
+.mn-metric__row strong {
+    font-size: 1.15rem;
+    font-weight: 800;
+    line-height: 1.1;
+    color: var(--ink);
+}
+
+.mn-metric__row strong.is-pri {
+    color: var(--pri);
+}
+
+.mn-metric__row strong.is-ok {
+    color: var(--ok);
+}
+
+.mn-metric__row strong.is-acc {
+    color: var(--acc);
+}
+
+.mn-metric__row small {
+    font-size: 0.72rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* ---------- Workspace Proporsional ---------- */
+.mn-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 295px;
+    align-items: start;
+    gap: 14px;
+}
+
+.mn-main,
+.mn-aside {
+    display: grid;
+    gap: 12px;
+    min-width: 0;
+}
+
+.mn-card {
+    padding: 14px;
+}
+
+/* ---------- Toolbar ---------- */
+.mn-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    padding-bottom: 12px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid var(--line);
+}
+
+.mn-search {
+    flex: 1;
+    min-width: 190px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 0 10px;
+    height: 34px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--mut);
+}
+
+.mn-search:focus-within {
+    border-color: var(--pri);
+}
+
+.mn-search input {
+    width: 100%;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    font-size: 0.8rem;
+}
+
+.mn-filter-tabs {
+    display: inline-flex;
+    padding: 2px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    gap: 2px;
+}
+
+.mn-tab {
+    height: 28px;
+    padding: 0 10px;
+    border-radius: 6px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--mut);
+    transition: 0.15s ease;
+}
+
+.mn-tab:hover {
+    color: var(--ink);
+}
+
+.mn-tab.is-active {
+    background: var(--pri);
+    color: #fff;
+}
+
+.mn-expand-actions {
+    display: inline-flex;
+    gap: 6px;
+}
+
+/* ---------- Scroll Internal Daftar Menu ---------- */
+.mn-tree-scroll {
+    max-height: calc(100vh - 285px);
+    min-height: 360px;
+    overflow-y: auto;
+    padding-right: 4px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--line) transparent;
+}
+
+.mn-tree-scroll::-webkit-scrollbar {
+    width: 5px;
+}
+
+.mn-tree-scroll::-webkit-scrollbar-thumb {
+    background: var(--line);
+    border-radius: 99px;
+}
+
+.mn-tree {
+    display: grid;
+    gap: 7px;
+}
+
+.mn-node {
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--bg);
+    overflow: hidden;
+    transition: border-color 0.16s ease;
+}
+
+.mn-node:hover {
+    border-color: color-mix(in srgb, var(--pri) 42%, var(--line));
+}
+
+.mn-node.is-disabled > .mn-node__head {
+    opacity: 0.65;
+}
+
+.mn-node.is-sep > .mn-node__head {
+    background: color-mix(in srgb, var(--pri-t) 45%, var(--card));
+    padding-top: 6px;
+    padding-bottom: 6px;
+}
+
+.mn-node__head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 11px;
+    background: var(--card);
+    flex-wrap: wrap;
+}
+
+.mn-node__toggle {
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    display: inline-grid;
+    place-items: center;
+    color: var(--mut);
+    background: var(--bg);
+    border: 1px solid var(--line);
+    transition: transform 0.18s ease;
+}
+
+.mn-node__toggle[aria-expanded="true"] svg {
+    transform: rotate(180deg);
+}
+
+.mn-order-badge {
+    padding: 1px 6px;
+    border-radius: 5px;
+    background: var(--pri-t);
+    color: var(--pri);
+    font-size: 0.68rem;
+    font-weight: 800;
+}
+
+.mn-order-badge.is-sm {
+    background: var(--card);
+    color: var(--mut);
+    border: 1px solid var(--line);
+}
+
+.mn-node__info,
+.mn-sub-item__info {
+    flex: 1;
+    min-width: 180px;
+}
+
+.mn-node__title-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.mn-node__title-row strong {
+    font-size: 0.84rem;
+    font-weight: 750;
+    color: var(--ink);
+}
+
+.mn-sub-pill {
+    padding: 1px 6px;
+    border-radius: 99px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    color: var(--mut);
+    font-size: 0.67rem;
+    font-weight: 700;
+}
+
+.mn-sep-tag {
+    padding: 1px 6px;
+    border-radius: 5px;
+    background: var(--acc-t, rgba(245, 158, 11, 0.14));
+    color: var(--acc);
+    font-size: 0.64rem;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+.mn-slug {
+    padding: 0 5px;
+    border-radius: 4px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    color: var(--mut);
+    font-size: 0.68rem;
+}
+
+.mn-route {
+    font-size: 0.69rem;
+    color: var(--pri);
+    font-weight: 600;
+}
+
+.mn-role-chip {
+    padding: 1px 6px;
+    border-radius: 5px;
+    background: var(--ok-t);
+    color: var(--ok);
+    font-size: 0.66rem;
+    font-weight: 700;
+}
+
+/* ---------- Switch Pills ---------- */
+.mn-switches {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.mn-switch-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 8px;
+    border-radius: 99px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--mut);
+    cursor: pointer;
+    user-select: none;
+}
+
+.mn-switch-pill input {
+    width: 13px;
+    height: 13px;
+    accent-color: var(--ink);
+    cursor: pointer;
+}
+
+.mn-switch-pill:has(input:checked) {
+    border-color: color-mix(in srgb, var(--ink) 35%, var(--line));
+    color: var(--ink);
+}
+
+.mn-switch-pill.is-ngarep input {
+    accent-color: var(--pri);
+}
+
+.mn-switch-pill.is-ngarep:has(input:checked) {
+    background: var(--pri-t);
+    border-color: color-mix(in srgb, var(--pri) 40%, transparent);
+    color: var(--pri);
+}
+
+.mn-switch-pill.is-admin input {
+    accent-color: var(--ok);
+}
+
+.mn-switch-pill.is-admin:has(input:checked) {
+    background: var(--ok-t);
+    border-color: color-mix(in srgb, var(--ok) 40%, transparent);
+    color: var(--ok);
+}
+
+/* ---------- Submenu Nested List ---------- */
+.mn-node__body {
+    border-top: 1px solid var(--line);
+    padding: 8px 10px 8px 22px;
+}
+
+.mn-sub-list {
+    display: grid;
+    gap: 5px;
+}
+
+.mn-sub-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: var(--card);
+    flex-wrap: wrap;
+}
+
+.mn-sub-item.is-disabled {
+    opacity: 0.62;
+}
+
+.mn-sub-branch {
+    width: 10px;
+    height: 10px;
+    border-left: 2px solid var(--line);
+    border-bottom: 2px solid var(--line);
+    border-bottom-left-radius: 3px;
+    margin-top: -3px;
+    flex-shrink: 0;
+}
+
+.mn-sub-empty {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    color: var(--mut);
+    padding: 2px;
+}
+
+.mn-sub-empty a {
+    color: var(--pri);
+    font-weight: 700;
+}
+
+/* ---------- Aside Preview (Sticky & Compact) ---------- */
+.mn-aside {
+    position: sticky;
+    top: calc(var(--top, 64px) + 14px);
+}
+
+.mn-panel {
+    padding: 13px 14px;
+}
+
+.mn-panel__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid var(--line);
+}
+
+.mn-panel__head h3 {
+    margin: 1px 0 0;
+    font-size: 0.9rem;
+}
+
+.mn-preview-tabs {
+    display: inline-flex;
+    padding: 2px;
+    border-radius: 8px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    gap: 2px;
+}
+
+.mn-preview-btn {
+    height: 25px;
+    padding: 0 9px;
+    border-radius: 6px;
+    font-size: 0.71rem;
+    font-weight: 700;
+    color: var(--mut);
+}
+
+.mn-preview-btn.is-active {
+    background: var(--pri);
+    color: #fff;
+}
+
+.mn-preview-box {
+    display: grid;
+    gap: 6px;
+    max-height: calc(100vh - 415px);
+    min-height: 220px;
+    overflow-y: auto;
+    padding: 10px;
+    border-radius: 9px;
+    border: 1px dashed var(--line);
+    background: var(--bg);
+    font-size: 0.76rem;
+    scrollbar-width: thin;
+}
+
+.mn-pv-group strong {
+    display: block;
+    font-size: 0.78rem;
+    color: var(--ink);
+}
+
+.mn-pv-subs {
+    margin: 2px 0 0 10px;
+    padding-left: 8px;
+    border-left: 1.5px solid var(--line);
+    display: grid;
+    gap: 2px;
+    font-size: 0.71rem;
+    color: var(--mut);
+}
+
+/* ---------- Legend Compact ---------- */
+.mn-legend {
+    list-style: none;
+    display: grid;
+    gap: 7px;
+    font-size: 0.73rem;
+    color: var(--mut);
+}
+
+.mn-legend li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.mn-legend strong {
+    color: var(--ink);
+}
+
+.mn-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.mn-dot.is-neutral {
+    background: var(--ink);
+}
+
+.mn-dot.is-pri {
+    background: var(--pri);
+}
+
+.mn-dot.is-ok {
+    background: var(--ok);
+}
+
+/* ---------- Empty State ---------- */
+.mn-empty {
+    text-align: center;
+    padding: 32px 16px;
+}
+
+.mn-empty h3 {
+    margin-bottom: 4px;
+    font-size: 0.96rem;
+}
+
+.mn-empty p {
+    font-size: 0.8rem;
+    color: var(--mut);
+    margin-bottom: 12px;
+}
+
+@media (max-width: 1100px) {
+    .mn-metrics-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .mn-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .mn-aside {
+        position: static;
+    }
+
+    .mn-tree-scroll,
+    .mn-preview-box {
+        max-height: none;
+    }
+}
+
+@media (max-width: 640px) {
+    .mn-metrics-strip {
+        grid-template-columns: 1fr;
+    }
+
+    .mn-node__body {
+        padding-left: 10px;
+    }
+}

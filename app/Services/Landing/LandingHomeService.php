@@ -111,9 +111,9 @@ class LandingHomeService
                     . ' menyiapkan lulusan terampil lewat praktik, magang, dan pendampingan karier di jantung '
                     . config('landing.site.kota') . '.',
                 'btn1_teks'  => 'Daftar sekarang',
-                'btn1_link'  => '#pmb',
+                'btn1_link'  => 'https://forms.gle/eDmoP7SdmJyS1YxD6',
                 'btn2_teks'  => 'Lihat program studi',
-                'btn2_link'  => '#prodi',
+                'btn2_link'  => '/pendidikan/program-pendidikan',
                 'tipe'       => 'none',
                 'media_url'  => null,
                 'poster_url' => null,

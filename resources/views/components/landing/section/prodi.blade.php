@@ -6,7 +6,7 @@
         'D4|Kebidanan' => ['#55a8e0', '#eaf6fd', '#1d5f8a'],
         'Kebidanan' => ['#2f6db5', '#eaf2fc', '#173b66'],
         'Farmasi' => ['#8cc63f', '#f3fae3', '#3f5f10'],
-        'Keperawatan Bidan Anestesiologi' => ['#1f6b4f', '#e7f2ec', '#0f3d2e'],
+        'Keperawatan Anestesiologi' => ['#1f6b4f', '#e7f2ec', '#0f3d2e'],
         'Pendidikan Profesi Bidan' => ['#8a2b3d', '#f8ecee', '#561826'],
         'Pendidikan Guru PAUD' => ['#d0728c', '#fcedf1', '#7a2e45'],
         'Pendidikan Guru Sekolah Dasar (PGSD)' => ['#c99a2e', '#fbf3de', '#6e5210'],
@@ -59,7 +59,7 @@
                             @forelse ($daftarJenjang as $j)
                                 <span>{{ $j }}</span>
                             @empty
-                                <span>Diploma &amp; Profesi</span>
+                                <span>Diploma & Profesi</span>
                             @endforelse
                         </div>
                     </div>

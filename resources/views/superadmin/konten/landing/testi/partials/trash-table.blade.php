@@ -4,7 +4,7 @@
             <tr>
                 <th>Pemberi Testimoni</th>
                 <th style="width: 150px;">Kategori</th>
-                <th>Sorotan &amp; Kutipan</th>
+                <th>Sorotan & Kutipan</th>
                 <th style="width: 145px;">Dihapus Pada</th>
                 <th style="width: 195px; text-align: right;">Aksi</th>
             </tr>

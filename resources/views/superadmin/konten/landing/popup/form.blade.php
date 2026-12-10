@@ -59,7 +59,7 @@
                             <div class="pop-section__head">
                                 <span class="pop-step">1</span>
                                 <div>
-                                    <h4>Informasi &amp; Konten Utama</h4>
+                                    <h4>Informasi & Konten Utama</h4>
                                     <span>Tentukan kategori tema, judul utama, dan deskripsi terformat.</span>
                                 </div>
                             </div>
@@ -301,7 +301,7 @@
                             <div class="pop-section__head">
                                 <span class="pop-step">3</span>
                                 <div>
-                                    <h4>Tombol Aksi (CTA) &amp; Publikasi</h4>
+                                    <h4>Tombol Aksi (CTA) & Publikasi</h4>
                                     <span>Atur tombol navigasi tujuan dan status visibilitas slide.</span>
                                 </div>
                             </div>
@@ -383,7 +383,7 @@
                             <span class="pop-live-dot"></span>
                             Pratinjau Pop-up
                         </span>
-                        <span class="pop-kat-pill" id="prevKatPill">PMB &amp; Brosur</span>
+                        <span class="pop-kat-pill" id="prevKatPill">PMB & Brosur</span>
                     </div>
 
                     <div class="pop-stage" id="popStage" data-theme="pmb">
@@ -422,7 +422,7 @@
                 </div>
 
                 <div class="card pop-info-box">
-                    <h3>Informasi &amp; Optimasi</h3>
+                    <h3>Informasi & Optimasi</h3>
                     <ul class="pop-tips">
                         <li><strong>Kategori:</strong> Menentukan palet warna aksen pada slide pop-up dan ilustrasi
                             kustom.</li>

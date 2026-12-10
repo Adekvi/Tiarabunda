@@ -33,7 +33,7 @@
     <div class="card str-stat">
         <div class="str-stat__head">
             <h3>Statistik Struktur</h3>
-            <p>Ringkasan hierarki &amp; kelengkapan</p>
+            <p>Ringkasan hierarki & kelengkapan</p>
         </div>
 
         <div class="str-stat__total">

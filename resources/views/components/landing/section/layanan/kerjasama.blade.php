@@ -202,7 +202,7 @@
 
                     @if (!empty($selected->keterangan))
                         <div class="ks-detail-body prose">
-                            <h3>Ruang Lingkup &amp; Keterangan</h3>
+                            <h3>Ruang Lingkup & Keterangan</h3>
                             <div class="ks-rich-text">{!! nl2br(e($selected->keterangan)) !!}</div>
                         </div>
                     @endif
@@ -274,7 +274,7 @@
         @else
             <div class="ks-hero-banner rv">
                 <div class="ks-hero-content">
-                    <span class="ks-kicker ks-kicker--light">Kemitraan &amp; Kolaborasi Strategis</span>
+                    <span class="ks-kicker ks-kicker--light">Kemitraan & Kolaborasi Strategis</span>
                     <h2>Terbuka untuk Diajak Kerjasama Bersama {{ $namaKampus }}</h2>
                     <p>
                         Kolaborasi pendidikan vokasi, magang mahasiswa, praktik klinik, riset terapan, dan
@@ -312,7 +312,7 @@
                     <div class="ks-block-head ks-block-head--tight">
                         <div>
                             <span class="ks-kicker">Dipercaya Berbagai Institusi</span>
-                            <h2>Jejaring Mitra Institusi &amp; Industri</h2>
+                            <h2>Jejaring Mitra Institusi & Industri</h2>
                         </div>
 
                         <button type="button" class="ks-btn ks-btn--navy-outline ks-btn--sm" data-ks-dir-open>
@@ -333,7 +333,8 @@
                                                 <img src="{{ $logo['src'] }}"
                                                     alt="{{ $pass === 0 ? 'Logo ' . $logo['nama'] : '' }}"
                                                     width="112" height="42" loading="lazy" decoding="async"
-                                                    data-onerror="hide-closest" data-onerror-selector=".ks-marquee-pill">
+                                                    data-onerror="hide-closest"
+                                                    data-onerror-selector=".ks-marquee-pill">
                                             </div>
                                         @endforeach
                                     </div>
@@ -348,8 +349,8 @@
                 <div class="ks-block rv" id="daftar-mitra" data-ks-paginated data-ks-step="6">
                     <div class="ks-block-head">
                         <div>
-                            <span class="ks-kicker">Arsip &amp; Profil Kemitraan</span>
-                            <h2>Dokumen &amp; Informasi Kerjasama Terkait</h2>
+                            <span class="ks-kicker">Arsip & Profil Kemitraan</span>
+                            <h2>Dokumen & Informasi Kerjasama Terkait</h2>
                         </div>
 
                         <div class="ks-controls">
@@ -522,7 +523,7 @@
                 <div class="ks-block-head">
                     <div>
                         <span class="ks-kicker">Peluang Kolaborasi</span>
-                        <h2>Tawaran &amp; Bidang Terbuka untuk Kerjasama</h2>
+                        <h2>Tawaran & Bidang Terbuka untuk Kerjasama</h2>
                     </div>
 
                     @if ($penawaranList->count() > 3)
@@ -571,19 +572,19 @@
                     <div class="ks-open-tracks">
                         <article class="ks-track-card">
                             <span class="ks-track-num">01</span>
-                            <h3>Magang &amp; Penyerapan Lulusan</h3>
-                            <p>Penempatan mahasiswa vokasi &amp; sarjana terapan, praktik industri, serta rekrutmen
+                            <h3>Magang & Penyerapan Lulusan</h3>
+                            <p>Penempatan mahasiswa vokasi & sarjana terapan, praktik industri, serta rekrutmen
                                 tenaga kerja.</p>
                         </article>
                         <article class="ks-track-card">
                             <span class="ks-track-num">02</span>
-                            <h3>Layanan Kesehatan &amp; Praktik Klinik</h3>
+                            <h3>Layanan Kesehatan & Praktik Klinik</h3>
                             <p>Kolaborasi rumah sakit, puskesmas, laboratorium, dan kegiatan promotif-preventif
                                 kesehatan.</p>
                         </article>
                         <article class="ks-track-card">
                             <span class="ks-track-num">03</span>
-                            <h3>Riset, Pengabdian &amp; MoU Instansi</h3>
+                            <h3>Riset, Pengabdian & MoU Instansi</h3>
                             <p>Penelitian bersama, pelatihan SDM, seminar/workshop, dan perjanjian kerja sama
                                 kelembagaan.</p>
                         </article>
@@ -595,7 +596,7 @@
         <div class="ks-contact-panel rv" id="kontak-kerjasama">
             <div class="ks-contact-info">
                 <span class="ks-kicker ks-kicker--light">Layanan Kemitraan Resmi</span>
-                <h3>Nomor &amp; Kanal Kontak Kerjasama</h3>
+                <h3>Nomor & Kanal Kontak Kerjasama</h3>
                 <p>
                     Instansi, perusahaan, atau calon mitra yang ingin berdiskusi maupun mengajukan kerja sama dapat
                     menghubungi nomor resmi {{ $namaKampus }} di bawah ini.
@@ -674,7 +675,7 @@
                             Universitas ({{ count($logoUnivList) }})
                         </button>
                         <button type="button" class="ks-filter-btn" data-ks-dir-filter="industri">
-                            Kesehatan &amp; Industri ({{ count($logoIndustriList) }})
+                            Kesehatan & Industri ({{ count($logoIndustriList) }})
                         </button>
                     </div>
                 </div>
@@ -688,8 +689,8 @@
                                 data-search="{{ strtolower($logo['nama'] . ' ' . $logo['label']) }}">
                                 <div class="ks-logo-img-wrap">
                                     <img src="{{ $logo['src'] }}" alt="Logo {{ $logo['nama'] }}" width="120"
-                                        height="48" loading="lazy" decoding="async"
-                                        data-onerror="hide-closest" data-onerror-selector=".ks-logo-card">
+                                        height="48" loading="lazy" decoding="async" data-onerror="hide-closest"
+                                        data-onerror-selector=".ks-logo-card">
                                 </div>
                                 <span class="ks-logo-name">{{ $logo['nama'] }}</span>
                                 <span class="ks-logo-tag">{{ $logo['label'] }}</span>

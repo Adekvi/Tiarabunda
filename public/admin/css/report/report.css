@@ -222,6 +222,64 @@
     color: var(--mut);
 }
 
+.rpt-highlight__title {
+    margin: 6px 0 4px;
+    font-size: 1.05rem;
+    font-weight: 780;
+    color: var(--ink);
+    line-height: 1.35;
+}
+
+.rpt-highlight__route {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+    font-size: 0.74rem;
+    color: var(--mut);
+}
+
+.rpt-highlight__route code {
+    padding: 1px 6px;
+    border-radius: 5px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--pri);
+    font-size: 0.72rem;
+    font-weight: 700;
+}
+
+.rpt-highlight__desc {
+    display: block !important;
+    margin: 0;
+    font-size: 0.8rem;
+    color: var(--mut);
+    line-height: 1.55;
+}
+
+.rpt-highlight__desc strong {
+    display: inline;
+    color: var(--ink);
+    font-weight: 750;
+}
+
+.rpt-page-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.rpt-page-cell strong {
+    font-size: 0.82rem;
+    color: var(--ink);
+}
+
+.rpt-page-cell .rpt-path {
+    font-size: 0.72rem;
+    color: var(--mut);
+}
+
 /* ---------- Layout Utama + Sidebar Breakdown ---------- */
 .rpt-layout {
     display: grid;
@@ -499,11 +557,21 @@
     color: var(--ink);
 }
 
-.rpt-path {
-    font-size: 0.8rem;
+.rpt-page-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.rpt-page-cell strong {
+    font-size: 0.83rem;
+    font-weight: 700;
+    color: var(--ink);
+}
+
+.rpt-page-sub {
+    font-size: 0.72rem;
     color: var(--mut);
-    font-family:
-        ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
 .rpt-muted {

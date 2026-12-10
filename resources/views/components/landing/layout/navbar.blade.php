@@ -1,4 +1,8 @@
-@props(['site' => config('landing.site'), 'menus' => config('landing.menus')])
+@props(['site' => config('landing.site'), 'landingMenus' => null])
+
+@php
+    $navMenus = $landingMenus ?? app(\App\Services\Landing\MenuService::class)->navigation();
+@endphp
 
 <header class="nav" id="nav">
     <div class="wrap nav-in">
@@ -32,32 +36,18 @@
             </div>
 
             <div class="menu-body" id="menu-body">
-                @foreach ($menus as $slug => $m)
-                    {{-- Menu Tautan Internal (Contoh: Beranda) --}}
-                    @if (!empty($m['href']) || ($slug === 'beranda' && empty($m['subs']) && empty($m['link'])))
-                        @php
-                            $internalHref = $m['href'] ?? '/';
-                            $trimmedPath = trim(parse_url($internalHref, PHP_URL_PATH) ?? '', '/');
-                            $isInternalActive =
-                                $trimmedPath === ''
-                                    ? request()->is('/')
-                                    : request()->is($trimmedPath) || request()->is("$trimmedPath/*");
-                        @endphp
-                        <a href="{{ $internalHref }}" @class(['nav-link', 'active' => $isInternalActive])>
-                            <span>{{ $m['t'] }}</span>
-                        </a>
-                        @continue
-                    @endif
+                @foreach ($navMenus as $m)
+                    @php
+                        $slug = $m->tandha;
+                        $subs = $m->activeSubmenus ?? collect();
+                        $rawHref = trim((string) ($m->rute ?? ''));
+                        $isExternal = str_starts_with($rawHref, 'http://') || str_starts_with($rawHref, 'https://');
+                    @endphp
 
-                    {{-- Menu Tautan Eksternal (Contoh: Pendaftaran) --}}
-                    @if (!empty($m['link']))
-                        <a href="{{ $m['link'] }}" @class([
-                            'nav-link',
-                            'active' => request()->is(
-                                ltrim(parse_url($m['link'], PHP_URL_PATH) ?? '', '/')),
-                        ]) target="_blank"
-                            rel="noopener noreferrer">
-                            <span>{{ $m['t'] }}</span>
+                    {{-- 1. Menu Tautan Eksternal (Contoh: Pendaftaran) --}}
+                    @if ($subs->isEmpty() && $isExternal)
+                        <a href="{{ $rawHref }}" class="nav-link" target="_blank" rel="noopener noreferrer">
+                            <span>{{ $m->judhul }}</span>
                             <svg class="nav-ext" viewBox="0 0 24 24" width="14" height="14" fill="none"
                                 stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
                                 <path d="M7 17L17 7M9 7h8v8" />
@@ -66,21 +56,44 @@
                         @continue
                     @endif
 
-                    @continue(!isset($m['subs']) || !is_array($m['subs']))
+                    {{-- 2. Menu Tautan Internal Mandiri (Contoh: Beranda) --}}
+                    @if ($subs->isEmpty())
+                        @php
+                            $internalHref =
+                                $rawHref !== '' && !str_contains($rawHref, '.')
+                                    ? $rawHref
+                                    : ($slug === 'beranda'
+                                        ? '/'
+                                        : "/{$slug}");
+                            $trimmedPath = trim(parse_url($internalHref, PHP_URL_PATH) ?? '', '/');
+                            $isInternalActive =
+                                $trimmedPath === ''
+                                    ? request()->is('/')
+                                    : request()->is($trimmedPath) || request()->is("$trimmedPath/*");
+                        @endphp
+                        <a href="{{ $internalHref }}" @class(['nav-link', 'active' => $isInternalActive])>
+                            <span>{{ $m->judhul }}</span>
+                        </a>
+                        @continue
+                    @endif
 
-                    {{-- Menu dengan Dropdown --}}
+                    {{-- 3. Menu dengan Dropdown Submenu --}}
                     <div @class(['dd', 'active' => request()->is("$slug/*")])>
                         <button type="button" class="dd-toggle" aria-expanded="false">
-                            <span>{{ $m['t'] }}</span>
+                            <span>{{ $m->judhul }}</span>
                             <i class="dd-caret" aria-hidden="true"></i>
                         </button>
 
                         <div class="dd-p">
-                            @foreach ($m['subs'] as $s => $d)
-                                @continue(!is_array($d) || !isset($d['t']))
-
-                                <a href="/{{ $slug }}/{{ $s }}" @class(['dd-item', 'active' => request()->is("$slug/$s")])>
-                                    {{ $d['t'] }}
+                            @foreach ($subs as $sub)
+                                @php
+                                    $subHref =
+                                        filled($sub->rute) && str_starts_with($sub->rute, '/')
+                                            ? $sub->rute
+                                            : "/{$slug}/{$sub->tandha}";
+                                @endphp
+                                <a href="{{ $subHref }}" @class(['dd-item', 'active' => request()->is(ltrim($subHref, '/'))])>
+                                    {{ $sub->judhul }}
                                 </a>
                             @endforeach
                         </div>

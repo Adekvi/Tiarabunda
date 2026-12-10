@@ -102,7 +102,7 @@
         <ul class="pmb-tips">
             <li>Satu jalur = satu periode/skema (Reguler, Prestasi, dll.).</li>
             <li>Isi tanggal buka–tutup agar status “Sedang dibuka” akurat.</li>
-            <li>Syarat &amp; langkah: satu baris satu poin.</li>
+            <li>Syarat & langkah: satu baris satu poin.</li>
         </ul>
     </div>
 </aside>

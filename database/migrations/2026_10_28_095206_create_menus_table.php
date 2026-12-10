@@ -17,8 +17,16 @@ return new class extends Migration
             $table->string('tandha')->unique();
             $table->unsignedInteger('urutan')->default(0);
             $table->boolean('urip')->default(true);
+            $table->boolean('tampil_ngarep')->default(true);
+            $table->boolean('tampil_admin')->default(false);
+            $table->string('ikon')->nullable();
+            $table->string('rute')->nullable();
+            $table->boolean('is_pemisah')->default(false);
             $table->timestamps();
             $table->softDeletes();
+
+            $table->index(['tampil_admin', 'urip', 'urutan'], 'menus_admin_idx');
+            $table->index(['tampil_ngarep', 'urip', 'urutan'], 'menus_ngarep_idx');
         });
     }
 

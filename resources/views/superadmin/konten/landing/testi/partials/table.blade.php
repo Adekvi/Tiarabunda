@@ -4,7 +4,7 @@
             <tr>
                 <th style="width: 66px;">Urut</th>
                 <th>Pemberi Testimoni</th>
-                <th>Sorotan &amp; Kutipan</th>
+                <th>Sorotan & Kutipan</th>
                 <th style="width: 112px;">Rating</th>
                 <th style="width: 120px;">Status</th>
                 <th style="width: 175px; text-align: right;">Aksi</th>

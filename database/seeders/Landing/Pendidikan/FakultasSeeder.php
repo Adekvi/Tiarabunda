@@ -13,38 +13,49 @@ class FakultasSeeder extends Seeder
     {
         $items = [
             [
-                'jeneng'    => 'Ilmu Kesehatan',
+                'jeneng'    => 'Fakultas Ilmu Kesehatan',
                 'kodhe'     => 'FIKES',
                 'path_foto' => 'seed/fakultas/fikes.webp',
-                'katrangan' => '<p>Menyelenggarakan pendidikan vokasi dan profesi di bidang kesehatan yang unggul dalam praktik klinis, kebidanan, kefarmasian, serta pelayanan kesehatan masyarakat berbasis bukti.</p>',
+                'katrangan' => 'Fakultas Ilmu Kesehatan Universitas Tiara Bunda merupakan salah satu fakultas yang berkomitmen dalam menyelenggarakan pendidikan tinggi di bidang kesehatan yang berkualitas, profesional, dan berorientasi pada kebutuhan masyarakat. Fakultas Ilmu Kesehatan hadir untuk menghasilkan tenaga kesehatan yang kompeten, berintegritas, beretika, serta mampu memberikan pelayanan kesehatan yang berkualitas sesuai dengan perkembangan ilmu pengetahuan dan teknologi.
+                Dalam penyelenggaraan pendidikan, Fakultas Ilmu Kesehatan didukung oleh Dosen yang profesional, kurikulum berbasis kompetensi, serta kegiatan pembelajaran yang mengintegrasikan teori, praktik laboratorium, praktik klinik, dan pengabdian kepada masyarakat. Hal ini bertujuan untuk membekali mahasiswa dengan pengetahuan, keterampilan, sikap profesional, serta kemampuan berpikir kritis dan inovatif dalam menghadapi tantangan dunia kesehatan.
+                Fakultas Ilmu Kesehatan menaungi lima program studi, yaitu:
+                1.	Diploma Tiga Farmasi
+                2.	Diploma Tiga Kebidanan
+                3.	Sarjana Terapan Kebidanan
+                4.	Sarjana Terapan Keperawatan Anestesiologi
+                5.	Pendidikan Profesi Bidan
+                Melalui kelima program studi tersebut, Fakultas Ilmu Kesehatan berupaya mengembangkan pendidikan kesehatan yang unggul dan adaptif terhadap perkembangan kebutuhan pelayanan kesehatan. Selain menyelenggarakan pendidikan, fakultas juga mengembangkan kegiatan penelitian dan pengabdian kepada masyarakat sebagai bentuk kontribusi nyata dalam meningkatkan derajat kesehatan masyarakat.
+                Dengan semangat profesionalisme, inovasi, dan pelayanan yang berorientasi pada keselamatan serta kebutuhan pasien, Fakultas Ilmu Kesehatan Universitas Tiara Bunda berkomitmen menjadi institusi pendidikan tinggi yang mampu menghasilkan lulusan berkualitas, kompeten, inovatif, berdaya saing, dan siap berkontribusi dalam pembangunan kesehatan di tingkat nasional maupun global.',
             ],
             [
-                'jeneng'    => 'Keguruan dan Ilmu Pendidikan',
+                'jeneng'    => 'Fakultas Keguruan dan Ilmu Pendidikan',
                 'kodhe'     => 'FKIP',
                 'path_foto' => 'seed/fakultas/fkip.webp',
-                'katrangan' => '<p>Mencetak tenaga pendidik yang kreatif, adaptif terhadap teknologi pembelajaran modern, dan berkarakter kuat untuk pendidikan anak usia dini hingga sekolah dasar.</p>',
+                'katrangan' => 'Merupakan fakultas yang berkomitmen menyelenggarakan pendidikan tinggi berkualitas dalam menghasilkan tenaga pendidik yang profesional, berkarakter kepemimpinan, inovatif, dan berjiwa kewirausahaan. Dengan menaungi Program Studi S1 Pendidikan Guru Sekolah Dasar (PGSD) dan S1 Pendidikan Guru Pendidikan Anak Usia Dini (PGPAUD), FKIP Universitas Tiara Bunda membekali mahasiswa dengan kompetensi pedagogik, profesional, sosial, dan kepribadian melalui pembelajaran yang kreatif, inovatif, adaptif, serta berkelanjutan. FKIP Universitas Tiara Bunda berkomitmen mencetak calon pendidik yang inspiratif, kompeten, dan mampu berkontribusi dalam meningkatkan kualitas pendidikan, baik pada jenjang pendidikan anak usia dini maupun pendidikan sekolah dasar, serta memiliki daya saing dalam menghadapi tantangan pendidikan di era global.',
             ],
             [
-                'jeneng'    => 'Ilmu Komputer',
+                'jeneng'    => 'Fakultas Ilmu Komputer',
                 'kodhe'     => 'FIKOM',
                 'path_foto' => 'seed/fakultas/fikom.webp',
-                'katrangan' => '<p>Berfokus pada rekayasa perangkat lunak, sistem informasi, dan kecerdasan buatan yang selaras dengan kebutuhan transformasi digital industri.</p>',
+                'katrangan' => 'Merupakan fakultas yang berfokus pada pengembangan ilmu pengetahuan, teknologi informasi, dan inovasi digital untuk menjawab tantangan era transformasi digital. Melalui empat program studi, yaitu D4 Teknik Rekayasa Perangkat Lunak, S1 Sistem Informasi, S1 Ilmu Komputer, dan S1 Kecerdasan Buatan, fakultas berkomitmen menyelenggarakan pendidikan yang adaptif, inovatif, dan berorientasi pada kebutuhan industri serta perkembangan teknologi global. Dengan mengintegrasikan kompetensi akademik, keterampilan profesional, penelitian, kepemimpinan, dan kewirausahaan, Fakultas Ilmu Komputer berupaya menghasilkan lulusan yang kompeten, kreatif, berintegritas, dan mampu menciptakan solusi teknologi yang memberikan dampak positif bagi masyarakat serta memiliki daya saing global.',
             ],
             [
-                'jeneng'    => 'Ekonomi Bisnis',
+                'jeneng'    => 'Fakultas Ekonomi & Bisnis',
                 'kodhe'     => 'FEB',
                 'path_foto' => 'seed/fakultas/feb.webp',
-                'katrangan' => '<p>Mengembangkan kompetensi manajemen modern, logistik bisnis, dan kewirausahaan digital untuk menyiapkan lulusan yang siap bersaing di dunia usaha.</p>',
+                'katrangan' => 'Fakultas Ekonomi dan Bisnis Universitas Tiara Bunda berkomitmen menyelenggarakan pendidikan tinggi berkualitas di bidang ekonomi dan bisnis melalui pengembangan ilmu pengetahuan, profesionalisme, kepemimpinan, kewirausahaan, dan inovasi. Dengan pendekatan pembelajaran yang inovatif dan berorientasi pada kebutuhan dunia usaha dan industri, Fakultas Ekonomi dan Bisnis Universitas Tiara Bunda membentuk lulusan yang unggul, berintegritas, adaptif terhadap teknologi, serta memiliki kemampuan berpikir kritis, kreatif, dan problem solving untuk menghadapi persaingan global.
+                Fakultas Ekonomi dan Bisnis Universitas Tiara Bunda memiliki tiga program studi yang dirancang untuk menjawab kebutuhan dunia kerja saat ini. Program Studi D4 Bisnis Digital berfokus pada pengembangan kemampuan bisnis berbasis teknologi digital, digital marketing, analisis bisnis, transformasi digital, dan kewirausahaan digital. Program Studi D4 Logistik Bisnis menyiapkan lulusan yang kompeten dalam manajemen rantai pasok, pergudangan, distribusi, serta optimalisasi dan inovasi sistem logistik bisnis. Program Studi S1 Manajemen berorientasi pada pengembangan kompetensi manajemen organisasi, kepemimpinan, strategi bisnis, sumber daya manusia, dan kewirausahaan. Melalui pelaksanaan Tridharma Perguruan Tinggi dan penguatan kerja sama dengan berbagai mitra, Fakultas Ekonomi dan Bisnis Universitas Tiara Bundaterus menghasilkan lulusan profesional, inovatif, dan berjiwa wirausaha yang siap berkontribusi bagi dunia usaha, industri, serta pengembangan UMKM dan masyarakat.
+',
             ],
         ];
 
         foreach ($items as $i => $row) {
             $slug = Str::slug($row['jeneng']);
             $fakultas = Fakultas::withTrashed()->updateOrCreate(
-                ['tandha' => $slug],
+                ['kodhe' => $row['kodhe']],
                 [
+                    'tandha'    => $slug,
                     'jeneng'    => $row['jeneng'],
-                    'kodhe'     => $row['kodhe'],
                     'katrangan' => $row['katrangan'],
                     'path_foto' => $row['path_foto'],
                     'urutan'    => $i + 1,

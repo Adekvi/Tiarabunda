@@ -20,17 +20,25 @@ class SambutanPageContent implements PageContentInterface
                 ->orderBy('id', 'asc')
                 ->get(['id', 'jeneng', 'kalungguhan', 'path_foto', 'unen', 'riwayat', 'urutan'])
                 ->map(function ($item) {
-                    $cleanPath = $item->path_foto
-                        ? preg_replace('/^(storage|public)\//', '', $item->path_foto)
-                        : null;
+                    $fotoUrl = null;
+
+                    if ($item->path_foto) {
+                        $cleanPath = preg_replace('/^(storage|public)\//', '', $item->path_foto);
+
+                        if (file_exists(public_path($cleanPath))) {
+                            $fotoUrl = asset($cleanPath);
+                        } else {
+                            $fotoUrl = asset('storage/' . $cleanPath);
+                        }
+                    }
 
                     return [
-                        'id'          => $item->id,
-                        'nama'        => $item->jeneng,
-                        'jabatan'     => $item->kalungguhan,
-                        'foto_url'    => $cleanPath ? asset('storage/' . $cleanPath) : null,
-                        'sambutan'    => $item->unen,
-                        'riwayat'     => $item->riwayat,
+                        'id'       => $item->id,
+                        'nama'     => $item->jeneng,
+                        'jabatan'  => $item->kalungguhan,
+                        'foto_url' => $fotoUrl,
+                        'sambutan' => $item->unen,
+                        'riwayat'  => $item->riwayat,
                     ];
                 })
                 ->values()

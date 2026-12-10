@@ -155,7 +155,7 @@
 
                     <figcaption class="mkt__visual-badge">
                         <span class="mkt__badge-dot"></span>
-                        <span>Kampus Aktif &amp; Beroperasi</span>
+                        <span>Kampus Aktif & Beroperasi</span>
                     </figcaption>
 
                     <div class="mkt__visual-ornament" aria-hidden="true"></div>
@@ -167,7 +167,7 @@
     <div class="wrap">
         <div class="mkt__trust rv">
             <div class="mkt__trust-head">
-                <span class="mkt__trust-label">Terakreditasi &amp; Dipercaya oleh</span>
+                <span class="mkt__trust-label">Terakreditasi & Dipercaya oleh</span>
                 <span class="mkt__trust-line" aria-hidden="true"></span>
             </div>
             <div class="mkt__trust-card">

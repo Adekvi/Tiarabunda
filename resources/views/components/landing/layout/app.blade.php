@@ -27,7 +27,9 @@
 <body>
     <a class="skip" href="#main">Lewati ke konten utama</a>
     {{ $slot }}
-    
+
+    <x-landing.part.wa-float />
+
     <x-landing.section.welcome-popup :data="$welcomePopup ?? null" />
 
     <x-landing.part.js />

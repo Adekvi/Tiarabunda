@@ -260,7 +260,7 @@
                     </div>
                     <div class="lokasi-access-text">
                         <strong>Dekat Akses Tol Utama</strong>
-                        <span>Terjangkau via Tol Desari &amp; Tol Cijago</span>
+                        <span>Terjangkau via Tol Desari & Tol Cijago</span>
                     </div>
                 </div>
 
@@ -272,8 +272,8 @@
                         </svg>
                     </div>
                     <div class="lokasi-access-text">
-                        <strong>Kawasan Aman &amp; Nyaman</strong>
-                        <span>Area parkir luas &amp; keamanan kampus 24 jam</span>
+                        <strong>Kawasan Aman & Nyaman</strong>
+                        <span>Area parkir luas & keamanan kampus 24 jam</span>
                     </div>
                 </div>
             </div>

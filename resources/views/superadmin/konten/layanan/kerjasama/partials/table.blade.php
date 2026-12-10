@@ -4,8 +4,8 @@
             <tr>
                 <th style="width: 64px;">Urutan</th>
                 <th>Instansi / Penawaran</th>
-                <th>Jenis &amp; Sektor</th>
-                <th>Dokumen &amp; Tautan</th>
+                <th>Jenis & Sektor</th>
+                <th>Dokumen & Tautan</th>
                 <th>Status</th>
                 <th style="width: 104px; text-align: center;">Aksi</th>
             </tr>

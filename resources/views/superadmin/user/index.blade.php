@@ -62,8 +62,8 @@
                         </svg>
                     </div>
                     <div>
-                        <span class="usr-eyebrow">MANAJEMEN AKSES &amp; KEAMANAN</span>
-                        <h2>Pengguna &amp; Aktivitas Login</h2>
+                        <span class="usr-eyebrow">MANAJEMEN AKSES & KEAMANAN</span>
+                        <h2>Pengguna & Aktivitas Login</h2>
                         <p>
                             Kelola akun pengguna berdasarkan hak akses role, pantau sesi yang sedang aktif, dan tinjau
                             riwayat login terbaru.

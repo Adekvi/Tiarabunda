@@ -18,7 +18,6 @@ class AkreditasiPageContent implements PageContentInterface
             $akreditasi = $this->demoAkreditasi();
         }
 
-        // Kelompokkan berdasarkan bagean
         $institusi = $akreditasi->where('bagean', 'institusi')->values();
         $prodi     = $akreditasi->where('bagean', 'prodi')->values();
 

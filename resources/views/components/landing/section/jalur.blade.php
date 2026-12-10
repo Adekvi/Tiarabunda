@@ -10,7 +10,7 @@
         <div class="wrap position-relative">
             <div class="jalur-layout rv">
                 <div class="jalur-side">
-                    <x-landing.ui.head kick="Beasiswa &amp; jalur" title="Program beasiswa yang tersedia"
+                    <x-landing.ui.head kick="Beasiswa & jalur" title="Program beasiswa yang tersedia"
                         lead="Dapatkan keringanan maupun bantuan biaya pendidikan melalui skema beasiswa resmi yang aktif untuk calon mahasiswa baru."
                         id="jalur-title" />
 
@@ -31,7 +31,7 @@
                         </div>
 
                         <a href="/kemahasiswaan/beasiswa" class="jalur-side-btn">
-                            <span>Info &amp; syarat beasiswa</span>
+                            <span>Info & syarat beasiswa</span>
                             <x-landing.ui.arrow />
                         </a>
                     </div>

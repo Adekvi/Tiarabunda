@@ -304,7 +304,7 @@
                     <div class="lpm-field full">
                         <div class="lpm-meta-box">
                             <div class="lpm-meta-box-head">
-                                <b style="font-size: 13px; color: var(--ink);">Detail Metadata Mutu &amp; Akreditasi
+                                <b style="font-size: 13px; color: var(--ink);">Detail Metadata Mutu & Akreditasi
                                     (Opsional)</b>
                                 <div style="font-size: 12px; color: var(--mut);">
                                     Isi kolom yang sesuai dengan kategori (tersimpan otomatis di
@@ -415,13 +415,13 @@
             <div class="card lpm-side-card">
                 <h3 class="lpm-side-title">Panduan Kategori LPM</h3>
                 <ul class="lpm-guide">
-                    <li><b>Profil &amp; Struktur LPM:</b> Visi, misi, tugas pokok, dan struktur organisasi pengelola
+                    <li><b>Profil & Struktur LPM:</b> Visi, misi, tugas pokok, dan struktur organisasi pengelola
                         mutu kampus.</li>
                     <li><b>Dokumen SPMI (PPEPP):</b> Kebijakan, Manual, Standar, dan Formulir Penetapan, Pelaksanaan,
                         Evaluasi, Pengendalian, dan Peningkatan mutu.</li>
                     <li><b>Audit Mutu Internal (AMI):</b> Jadwal, instrumen, serta ringkasan hasil audit siklus tahunan.
                     </li>
-                    <li><b>Akreditasi &amp; Monev:</b> Peringkat akreditasi BAN-PT/LAM serta hasil survei kepuasan
+                    <li><b>Akreditasi & Monev:</b> Peringkat akreditasi BAN-PT/LAM serta hasil survei kepuasan
                         sivitas akademika.</li>
                 </ul>
             </div>

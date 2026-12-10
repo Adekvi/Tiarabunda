@@ -3,7 +3,7 @@
         <thead>
             <tr>
                 <th style="width: 68px;">Urutan</th>
-                <th>Dokumen &amp; Keterangan</th>
+                <th>Dokumen & Keterangan</th>
                 <th>Kategori</th>
                 <th>Berkas Unduhan</th>
                 <th>Status</th>

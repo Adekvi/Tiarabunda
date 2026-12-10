@@ -1,5 +1,10 @@
+@php
+    $savedTheme = request()->cookie('tb_theme', 'light');
+    $initialTheme = in_array($savedTheme, ['dark', 'light'], true) ? $savedTheme : 'light';
+@endphp
+
 <!doctype html>
-<html lang="id" data-theme="light">
+<html lang="id" data-theme="{{ $initialTheme }}">
 
 <head>
     <meta charset="utf-8">
@@ -7,6 +12,9 @@
     <meta name="robots" content="noindex,nofollow">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>Masuk — {{ config('app.name', 'Universitas Tiara Bunda') }}</title>
+
+    <script src="{{ asset('admin/js/theme-boot.js') }}?v={{ filemtime(public_path('admin/js/theme-boot.js')) }}"></script>
+
     <link rel="stylesheet" href="{{ asset('admin/css/admin.css') }}">
     <link rel="icon" href="{{ asset('landing/assets/img/logo.webp') }}">
 </head>

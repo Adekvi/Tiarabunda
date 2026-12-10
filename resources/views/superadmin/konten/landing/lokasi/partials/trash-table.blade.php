@@ -3,7 +3,7 @@
         <thead>
             <tr>
                 <th style="width: 130px;">Foto Gedung</th>
-                <th>Kampus &amp; Alamat</th>
+                <th>Kampus & Alamat</th>
                 <th style="width: 165px;">Dihapus Pada</th>
                 <th style="text-align: right; width: 215px;">Aksi</th>
             </tr>

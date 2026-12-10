@@ -141,7 +141,7 @@
                     .filter(Boolean)
                     .map(
                         (line) =>
-                            `<p>${line.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")}</p>`,
+                            `<p>${line.replace(/&/g, "&").replace(/</g, "&lt;").replace(/>/g, "&gt;")}</p>`,
                     )
                     .join("");
                 area.innerHTML = paragraphs;

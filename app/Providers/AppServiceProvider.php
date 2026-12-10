@@ -6,19 +6,27 @@ use App\Listeners\Pengguna\RecordUserLogin;
 use App\Models\Informasi\Berita;
 use App\Models\Informasi\Faq;
 use App\Models\Informasi\Kegiatan;
+use App\Models\Landing\Menu;
+use App\Models\Landing\MenuAccess;
 use App\Models\Landing\Popup;
+use App\Models\Landing\Submenu;
 use App\Models\Pendidikan\Program\Fakultas;
 use App\Models\Pendidikan\Program\Prodi;
 use App\Observers\Landing\Informasi\Berita\BeritaObserver;
 use App\Observers\Landing\Informasi\Faq\FaqObserver;
 use App\Observers\Landing\Informasi\Kegiatan\KegiatanObserver;
+use App\Observers\Landing\Menu\MenuAccessObserver;
+use App\Observers\Landing\Menu\MenuObserver;
+use App\Observers\Landing\Menu\SubMenuObserver;
 use App\Observers\Landing\Pendidikan\Program\FakultasObserver;
 use App\Observers\Landing\Pendidikan\Program\ProdiObserver;
+use App\Services\Landing\MenuService;
 use Illuminate\Auth\Events\Login;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Middleware\TrustProxies;
 use Illuminate\Http\Request;
 use Illuminate\Pagination\Paginator;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Gate;
@@ -45,6 +53,20 @@ class AppServiceProvider extends ServiceProvider
         if ($proxies = config('security.trusted_proxies')) {
             TrustProxies::at($proxies === '*' ? '*' : array_map('trim', explode(',', $proxies)));
         }
+
+        View::composer('components.landing.layout.navbar', function ($view) {
+            $view->with('landingMenus', app(MenuService::class)->navigation());
+        });
+
+        View::composer('components.dashboard.include.sidebar', function ($view) {
+            $user = Auth::user();
+            $role = $user?->role;
+            $isSuper = $user && method_exists($user, 'isSuperAdmin')
+                ? $user->isSuperAdmin()
+                : ($role === 'superadmin');
+
+            $view->with('navItems', app(MenuService::class)->adminSidebar($role, $isSuper));
+        });
 
         // Hanya dijalankan pada layout utama saat membuka landing utama (/)
         View::composer('components.landing.layout.app', function ($view) {
@@ -118,6 +140,10 @@ class AppServiceProvider extends ServiceProvider
 
         Gate::define('access-superadmin', fn($user) => $user->isSuperAdmin());
         Gate::define('access-admin', fn($user) => $user->isAdmin());
+
+        Menu::observe(MenuObserver::class);
+        Submenu::observe(SubMenuObserver::class);
+        MenuAccess::observe(MenuAccessObserver::class);
 
         Paginator::useBootstrapFive();
 

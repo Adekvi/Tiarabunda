@@ -1,0 +1,137 @@
+/* ============================================================
+   FLOATING WHATSAPP CS ADMIN
+   ============================================================ */
+.wa-float {
+    position: fixed;
+    right: clamp(16px, 2.5vw, 28px);
+    bottom: clamp(18px, 3vw, 28px);
+    z-index: 990;
+}
+
+.wa-float__btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    padding: 10px 18px 10px 12px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #25d366 0%, #16a34a 100%);
+    color: #ffffff;
+    text-decoration: none;
+    box-shadow:
+        0 14px 30px -10px rgba(22, 163, 74, 0.55),
+        0 4px 10px -2px rgba(15, 23, 42, 0.15);
+    transition:
+        transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.28s ease,
+        filter 0.28s ease;
+}
+
+.wa-float__btn:hover,
+.wa-float__btn:focus-visible {
+    outline: none;
+    color: #ffffff;
+    transform: translateY(-4px) scale(1.02);
+    box-shadow:
+        0 20px 36px -10px rgba(22, 163, 74, 0.65),
+        0 6px 14px -2px rgba(15, 23, 42, 0.2);
+}
+
+.wa-float__icon {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.16);
+    flex: none;
+}
+
+.wa-float__label {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+    text-align: left;
+}
+
+.wa-float__label small {
+    font-size: 0.7rem;
+    font-weight: 500;
+    opacity: 0.92;
+}
+
+.wa-float__label strong {
+    font-size: 0.86rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+}
+
+/* Efek denyut halus agar mudah terlihat tanpa mengganggu */
+.wa-float__pulse {
+    position: absolute;
+    inset: 0;
+    border-radius: 999px;
+    background: #25d366;
+    z-index: 0;
+    opacity: 0;
+    animation: waFloatPulse 3.2s infinite ease-out;
+    pointer-events: none;
+}
+
+@keyframes waFloatPulse {
+    0% {
+        transform: scale(0.96);
+        opacity: 0.45;
+    }
+    70% {
+        transform: scale(1.16, 1.32);
+        opacity: 0;
+    }
+    100% {
+        opacity: 0;
+    }
+}
+
+/* Pada layar HP kecil, tampilkan tombol bulat ringkas agar tidak menutupi teks */
+@media (max-width: 576px) {
+    .wa-float__btn {
+        padding: 10px;
+        border-radius: 50%;
+    }
+
+    .wa-float__icon {
+        width: 34px;
+        height: 34px;
+    }
+
+    .wa-float__label {
+        display: none;
+    }
+
+    @keyframes waFloatPulse {
+        0% {
+            transform: scale(0.95);
+            opacity: 0.45;
+        }
+        70% {
+            transform: scale(1.38);
+            opacity: 0;
+        }
+        100% {
+            opacity: 0;
+        }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .wa-float__pulse {
+        animation: none;
+    }
+    .wa-float__btn {
+        transition: none;
+    }
+}

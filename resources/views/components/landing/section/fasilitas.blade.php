@@ -16,7 +16,7 @@
                 <span class="fas-meta-badge">
                     <strong>{{ count($items) }}+</strong> Ruang Praktik
                 </span>
-                <span class="fas-meta-tag">Lab &amp; Studio Modern</span>
+                <span class="fas-meta-tag">Lab & Studio Modern</span>
             </div>
         </div>
 

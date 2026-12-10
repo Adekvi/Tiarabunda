@@ -7,38 +7,42 @@ use App\Models\Landing\Submenu;
 use App\Models\Pendidikan\Program\Fakultas;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Route;
 
 class MenuService
 {
-    private const CACHE_KEY = 'landing.nav.v2';
-    private const CACHE_TTL = 600;
+    private const CACHE_KEY   = 'landing.nav.v2';
+    private const CACHE_TTL   = 600;
+    private const VERSION_KEY = 'admin.nav.version';
 
-    /**
-     * Navbar: 1 query menu + 1 query submenu (eager), lalu filter di memory.
-     *
-     * @return Collection<int, Menu>
-     */
     public function navigation(): Collection
     {
-        // 1. Simpan sebagai Array murni
         $menusArray = Cache::remember(self::CACHE_KEY, self::CACHE_TTL, function () {
             $rows = Menu::query()
                 ->active()
+                ->forLanding()
                 ->ordered()
-                ->select(['id', 'judhul', 'tandha', 'urutan', 'urip'])
+                ->select(['id', 'judhul', 'tandha', 'urutan', 'urip', 'rute'])
                 ->with([
-                    'activeSubmenus:id,menu_id,judhul,tandha,sub_judhul,urutan,urip',
+                    'activeSubmenus:id,menu_id,judhul,tandha,sub_judhul,urutan,urip,rute',
                 ])
                 ->get();
 
             return $rows
-                ->filter(fn(Menu $m) => $m->activeSubmenus->isNotEmpty())
+                ->filter(function (Menu $m) {
+                    $isSep = (bool) ($m->is_pemisah ?? false) || str_starts_with((string) $m->tandha, 'sep-');
+                    if ($isSep) {
+                        return false;
+                    }
+                    return $m->activeSubmenus->isNotEmpty() || filled($m->rute) || $m->tandha === 'beranda';
+                })
                 ->map(fn(Menu $m) => [
-                    'id'     => $m->id,
-                    'judhul' => $m->judhul,
-                    'tandha' => $m->tandha,
-                    'urutan' => $m->urutan,
-                    'urip'   => $m->urip,
+                    'id'             => $m->id,
+                    'judhul'         => $m->judhul,
+                    'tandha'         => $m->tandha,
+                    'urutan'         => $m->urutan,
+                    'urip'           => $m->urip,
+                    'rute'           => $m->rute,
                     'activeSubmenus' => $m->activeSubmenus->map(fn($s) => [
                         'id'         => $s->id,
                         'menu_id'    => $s->menu_id,
@@ -47,6 +51,7 @@ class MenuService
                         'sub_judhul' => $s->sub_judhul,
                         'urutan'     => $s->urutan,
                         'urip'       => $s->urip,
+                        'rute'       => $s->rute,
                     ])->toArray(),
                 ])
                 ->values()
@@ -56,22 +61,111 @@ class MenuService
         return collect($menusArray)->map(function ($m) {
             $menuObj = (object) $m;
             $menuObj->activeSubmenus = collect($m['activeSubmenus'])->map(fn($s) => (object) $s);
+
             return $menuObj;
         });
     }
 
+    public function adminSidebar(?string $role, bool $showAll = false): Collection
+    {
+        $bypass   = $showAll || $role === 'superadmin';
+        $version  = (int) Cache::get(self::VERSION_KEY, 1);
+        $cacheKey = $bypass
+            ? "admin.nav.v{$version}.all"
+            : "admin.nav.v{$version}.role." . ($role ?? 'guest');
+
+        $menusArray = Cache::remember($cacheKey, self::CACHE_TTL, function () use ($role, $bypass) {
+            $query = Menu::query()
+                ->active()
+                ->forAdmin()
+                ->ordered()
+                ->select(['id', 'judhul', 'tandha', 'urutan', 'urip', 'ikon', 'rute', 'is_pemisah']);
+
+            if (! $bypass) {
+                $query->accessibleBy($role);
+            }
+
+            $rows = $query->with(['adminSubmenus' => function ($q) use ($role, $bypass) {
+                if (! $bypass) {
+                    $q->accessibleBy($role);
+                }
+            }])->get();
+
+            return $rows
+                ->filter(function (Menu $m) {
+                    $isSep = (bool) ($m->is_pemisah ?? false) || str_starts_with((string) $m->tandha, 'sep-');
+                    return $isSep || $m->adminSubmenus->isNotEmpty() || filled($m->rute);
+                })
+                ->map(function (Menu $m) {
+                    $isSep = (bool) ($m->is_pemisah ?? false) || str_starts_with((string) $m->tandha, 'sep-');
+                    if ($isSep) {
+                        return ['type' => 'sep', 'judhul' => $m->judhul];
+                    }
+
+                    if ($m->adminSubmenus->isNotEmpty()) {
+                        return [
+                            'type'     => 'group',
+                            'judhul'   => $m->judhul,
+                            'ikon'     => $m->ikon,
+                            'children' => $m->adminSubmenus->map(fn($s) => [
+                                'judhul' => $s->judhul,
+                                'ikon'   => $s->ikon,
+                                'rute'   => $s->rute,
+                            ])->values()->toArray(),
+                        ];
+                    }
+
+                    return [
+                        'type'   => 'link',
+                        'judhul' => $m->judhul,
+                        'ikon'   => $m->ikon,
+                        'rute'   => $m->rute,
+                    ];
+                })
+                ->values()
+                ->toArray();
+        });
+
+        return collect($menusArray)->map(fn($item) => $this->decorateNavItem((object) $item));
+    }
+
+    private function decorateNavItem(object $item): object
+    {
+        if ($item->type === 'group') {
+            $item->children = collect($item->children ?? [])
+                ->map(fn($c) => $this->decorateLink((object) $c));
+            $item->active = $item->children->contains(fn($c) => $c->active);
+            return $item;
+        }
+
+        if ($item->type === 'link') {
+            return $this->decorateLink($item);
+        }
+
+        return $item;
+    }
+
+    private function decorateLink(object $link): object
+    {
+        $hasRoute   = filled($link->rute) && Route::has($link->rute);
+        $link->href = $hasRoute ? route($link->rute) : '#';
+        $link->active = $hasRoute && request()->routeIs($link->rute . '*');
+
+        return $link;
+    }
     public function getNavFakultas(): Collection
     {
         return Cache::remember('landing.nav.fakultas.v2', self::CACHE_TTL, function () {
             return Fakultas::query()
                 ->where('urip', true)
                 ->whereNull('deleted_at')
-                ->with(['prodis' => function ($query) {
-                    $query->where('urip', true)
+                ->with([
+                    'prodis' => fn($q) => $q
+                        ->where('urip', true)
                         ->whereNull('deleted_at')
-                        ->orderBy('urutan', 'asc');
-                }])
-                ->orderBy('urutan', 'asc')
+                        ->orderBy('urutan'),
+                ])
+                ->orderBy('urutan')
                 ->get();
         });
     }
@@ -81,29 +175,25 @@ class MenuService
         return Submenu::query()
             ->active()
             ->byTandha($subSlug)
-            ->select([
-                'id',
-                'menu_id',
-                'judhul',
-                'tandha',
-                'sub_judhul',
-                'blok_isi',
-                'urutan',
-                'urip',
-            ])
-            ->whereHas(
-                'menu',
-                fn($q) => $q->active()->byTandha($menuSlug)
-            )
-            ->with([
-                'menu:id,judhul,tandha,urip',
-            ])
+            ->select(['id', 'menu_id', 'judhul', 'tandha', 'sub_judhul', 'blok_isi', 'urutan', 'urip'])
+            ->whereHas('menu', fn($q) => $q->active()->byTandha($menuSlug)->forLanding())
+            ->with(['menu:id,judhul,tandha,urip'])
             ->first();
+    }
+
+    public function bumpNavVersion(): void
+    {
+        if (! Cache::has(self::VERSION_KEY)) {
+            Cache::forever(self::VERSION_KEY, 1);
+        }
+
+        Cache::increment(self::VERSION_KEY);
     }
 
     public function clearCache(): void
     {
         Cache::forget(self::CACHE_KEY);
         Cache::forget('landing.nav.fakultas.v2');
+        $this->bumpNavVersion();
     }
 }

@@ -1,0 +1,416 @@
+/* ============================================================
+   PAGE: visi.css (Profil — Visi, Misi, & Tujuan/Nilai)
+   Gaya Editorial Akademik: Poin Kalimat Bersih & Proporsional
+   ============================================================ */
+
+.vm {
+    padding: clamp(56px, 6.5vw, 88px) 0;
+    background: var(--bg);
+    color: var(--ink);
+    position: relative;
+    overflow: clip;
+    isolation: isolate;
+}
+
+.vm::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+        radial-gradient(ellipse at 50% 0%, var(--sky) 0%, transparent 60%),
+        linear-gradient(rgba(47, 109, 181, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(47, 109, 181, 0.04) 1px, transparent 1px);
+    background-size:
+        100% 100%,
+        52px 52px,
+        52px 52px;
+    mask-image: linear-gradient(to bottom, #000 30%, transparent 88%);
+    -webkit-mask-image: linear-gradient(to bottom, #000 30%, transparent 88%);
+    z-index: -1;
+    pointer-events: none;
+}
+
+.vm__wrap {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(36px, 5vw, 60px);
+}
+
+/* --- Eyebrow Badge --- */
+.vm__eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 6px 15px 6px 11px;
+    background: #ffffff;
+    border: 1px solid var(--or-s);
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--blue-d);
+    margin-bottom: 14px;
+    line-height: 1;
+}
+
+.vm__eyebrow::before {
+    content: "";
+    flex: none;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--or);
+    box-shadow: 0 0 0 3px var(--or-s);
+}
+
+.vm__title {
+    font-size: clamp(1.55rem, 2.5vw, 2.05rem);
+    font-weight: 800;
+    color: var(--blue-d);
+    line-height: 1.24;
+    letter-spacing: -0.02em;
+    margin: 0;
+}
+
+.vm__lead {
+    color: var(--mut);
+    font-size: 0.96rem;
+    line-height: 1.68;
+    margin-top: 12px;
+    max-width: 44ch;
+}
+
+/* ============================================================
+   1. VISI (Executive Banner Statement)
+   ============================================================ */
+.vm__visi {
+    --mx: 80%;
+    --my: 20%;
+    position: relative;
+    background: linear-gradient(
+        135deg,
+        #0d223d 0%,
+        var(--blue-d) 58%,
+        var(--blue) 100%
+    );
+    color: #ffffff;
+    padding: clamp(32px, 4.5vw, 52px);
+    border-radius: calc(var(--r) + 4px);
+    box-shadow: 0 22px 44px -22px rgba(23, 59, 102, 0.5);
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.vm__visi::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--or), #f5b942, transparent 85%);
+    z-index: 2;
+}
+
+.vm__visi::after {
+    content: "“";
+    position: absolute;
+    top: -32px;
+    right: clamp(20px, 4vw, 48px);
+    font-family: Georgia, serif;
+    font-size: clamp(10rem, 18vw, 16rem);
+    line-height: 1;
+    color: rgba(255, 255, 255, 0.06);
+    pointer-events: none;
+    z-index: -1;
+}
+
+.vm__visi-glow {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+        560px circle at var(--mx) var(--my),
+        rgba(255, 255, 255, 0.08),
+        transparent 45%
+    );
+    pointer-events: none;
+    z-index: -1;
+}
+
+.vm__visi-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+}
+
+.vm__visi .vm__eyebrow {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.22);
+    color: #ffffff;
+    margin-bottom: 0;
+}
+
+.vm__copy-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 13px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.09);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.vm__copy-btn:hover {
+    background: rgba(255, 255, 255, 0.18);
+    border-color: rgba(255, 255, 255, 0.35);
+}
+
+.vm__copy-btn.is-copied {
+    background: var(--or);
+    border-color: var(--or);
+    color: #0d223d;
+}
+
+.vm__quote {
+    position: relative;
+    margin: 0;
+    padding-left: clamp(18px, 2.5vw, 28px);
+    border-left: 3px solid var(--or);
+}
+
+.vm__quote p {
+    margin: 0;
+    font-size: clamp(1.22rem, 2.25vw, 1.78rem);
+    font-weight: 700;
+    line-height: 1.5;
+    letter-spacing: -0.015em;
+    color: #ffffff;
+    max-width: 50ch;
+}
+
+/* ============================================================
+   2. MISI & BAGIAN TAMBAHAN (Editorial Split + Poin Kalimat)
+   ============================================================ */
+.vm__misi,
+.vm__extra {
+    background: #ffffff;
+    border: 1px solid var(--line);
+    border-radius: calc(var(--r) + 4px);
+    padding: clamp(28px, 4.5vw, 52px);
+    box-shadow: 0 18px 40px -28px rgba(23, 59, 102, 0.28);
+}
+
+.vm__misi-grid {
+    display: grid;
+    grid-template-columns: minmax(250px, 0.78fr) minmax(0, 1.42fr);
+    gap: clamp(28px, 5vw, 64px);
+    align-items: start;
+}
+
+.vm__head--sticky {
+    position: sticky;
+    top: 108px;
+}
+
+/* Daftar Poin Kalimat (Tanpa Kotak-Kotak Kartu) */
+.vm__points {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.vm__point {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: clamp(16px, 2.2vw, 24px);
+    padding: clamp(18px, 2.2vw, 24px) 12px;
+    border-bottom: 1px solid var(--line);
+    transition:
+        background-color 0.25s ease,
+        padding-left 0.25s var(--ease);
+}
+
+.vm__point:first-child {
+    padding-top: 6px;
+}
+
+.vm__point:last-child {
+    border-bottom: none;
+    padding-bottom: 6px;
+}
+
+/* Garis aksen vertikal halus saat hover */
+.vm__point::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 14px;
+    bottom: 14px;
+    width: 3px;
+    border-radius: 3px;
+    background: var(--or);
+    opacity: 0;
+    transform: scaleY(0.4);
+    transition:
+        opacity 0.25s ease,
+        transform 0.25s var(--ease);
+}
+
+.vm__point:hover {
+    background-color: rgba(47, 109, 181, 0.025);
+    padding-left: 18px;
+    border-radius: 8px;
+}
+
+.vm__point:hover::before {
+    opacity: 1;
+    transform: scaleY(1);
+}
+
+/* Nomor Poin Misi */
+.vm__point-num {
+    flex: none;
+    font-size: 0.92rem;
+    font-weight: 800;
+    color: var(--blue);
+    background: var(--sky);
+    min-width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-variant-numeric: tabular-nums;
+    margin-top: 1px;
+    transition:
+        background-color 0.25s ease,
+        color 0.25s ease;
+}
+
+.vm__point:hover .vm__point-num {
+    background: var(--blue-d);
+    color: #ffffff;
+}
+
+/* Bullet untuk bagian Tujuan/Nilai (jika bukan angka) */
+.vm__point-dot {
+    flex: none;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--blue);
+    box-shadow: 0 0 0 4px var(--sky);
+    margin-top: 9px;
+    transition:
+        background-color 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.vm__point:hover .vm__point-dot {
+    background: var(--or);
+    box-shadow: 0 0 0 4px var(--or-s);
+}
+
+.vm__point-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.vm__point-text {
+    margin: 0;
+    font-size: clamp(0.98rem, 1.15vw, 1.05rem);
+    line-height: 1.72;
+    color: var(--ink);
+    font-weight: 450;
+}
+
+/* ============================================================
+   3. ANIMASI REVEAL
+   ============================================================ */
+.rv .vm__point {
+    opacity: 0;
+    transform: translateY(12px);
+}
+
+.rv.in .vm__point {
+    animation: vmFadeUp 0.5s var(--ease) forwards;
+    animation-delay: calc(var(--i, 0) * 60ms);
+}
+
+@keyframes vmFadeUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .rv .vm__point {
+        opacity: 1;
+        transform: none;
+        animation: none;
+    }
+
+    .vm__point,
+    .vm__point::before,
+    .vm__point-num,
+    .vm__point-dot {
+        transition: none !important;
+    }
+}
+
+/* ============================================================
+   4. RESPONSIVE
+   ============================================================ */
+@media (max-width: 900px) {
+    .vm__misi-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .vm__head--sticky {
+        position: static;
+        padding-bottom: 16px;
+        border-bottom: 1px solid var(--line);
+    }
+}
+
+@media (max-width: 640px) {
+    .vm {
+        padding: 44px 0 60px;
+    }
+
+    .vm__visi,
+    .vm__misi,
+    .vm__extra {
+        padding: 24px 18px;
+        border-radius: var(--r);
+    }
+
+    .vm__point {
+        padding: 16px 6px;
+        gap: 14px;
+    }
+
+    .vm__point:hover {
+        padding-left: 12px;
+    }
+
+    .vm__point-num {
+        min-width: 32px;
+        height: 32px;
+        font-size: 0.84rem;
+    }
+}

@@ -23,6 +23,7 @@
 @import url("partials/_jalur.css");
 @import url("partials/_footer.css");
 @import url("partials/_popup.css");
+@import url("partials/_wa-float.css?v=1");
 
 /* 2. Page / Menu Stylesheets (relatif dari landing/assets/css/ ke landing/menu/) */
 @import url("../../menu/profil/sejarah/sej.css");

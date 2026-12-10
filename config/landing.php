@@ -10,9 +10,9 @@ return [
         'alamat' => 'Kota Depok, Jawa Barat',
         'portal' => [
             ['Mahasiswa', 'https://sima.politekniktiarabunda.ac.id/'],
-            ['Dosen', '#'],
-            ['Alumni', '#'],
-            ['Portal', '#'],
+            // ['Dosen', '#'],
+            // ['Alumni', '#'],
+            // ['Portal', '#'],
         ],
 
         'footer' => [
@@ -122,7 +122,7 @@ return [
             ],
             'visi-misi' => [
                 't'         => 'Visi & Misi',
-                'sub'       => 'Arah dan tujuan kampus.',
+                'sub'       => 'Visi, Misi, Tujuan dan Strategi Universitas Tiara Bunda',
                 'blocks'    => [
                     [
                         'type' => 'text',
@@ -353,7 +353,7 @@ return [
                 'tema' => 'biru'
             ],
             [
-                'nama' => 'Keperawatan Bidan Anestesiologi',
+                'nama' => 'Keperawatan Anestesiologi',
                 'jenjang' => 'D4',
                 'gelar' => 'S.Tr.Kes',
                 'fakultas' => 0,

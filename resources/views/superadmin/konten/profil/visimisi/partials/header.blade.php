@@ -3,11 +3,11 @@
         <p class="vis-hero__crumb">
             <span>Profil</span>
             <span aria-hidden="true">/</span>
-            <span class="is-current">Visi &amp; Misi</span>
+            <span class="is-current">Visi & Misi</span>
         </p>
-        <h2 class="vis-hero__title">Kelola Visi &amp; Misi</h2>
+        <h2 class="vis-hero__title">Kelola Visi & Misi</h2>
         <p class="vis-hero__desc">
-            Arah dan tujuan institusi di menu <strong>Profil → Visi &amp; Misi</strong>.
+            Arah dan tujuan institusi di menu <strong>Profil → Visi & Misi</strong>.
             Disarankan: satu entri <strong>Visi</strong> (narasi) dan satu/lebih entri
             <strong>Misi</strong> (poin-poin).
         </p>

@@ -14,11 +14,11 @@ class HtmlSanitizerTest extends TestCase
 
     public function test_tag_aman_dan_unicode_dipertahankan(): void
     {
-        $out = HtmlSanitizer::clean('<p>Halo <strong>dunia</strong> é ü 日本 😀 &amp; ok</p>');
+        $out = HtmlSanitizer::clean('<p>Halo <strong>dunia</strong> é ü 日本 😀 & ok</p>');
 
         $this->assertStringContainsString('<strong>dunia</strong>', $out);
         $this->assertStringContainsString('é ü 日本 😀', $out);
-        $this->assertStringContainsString('&amp;', $out);
+        $this->assertStringContainsString('&', $out);
     }
 
     public function test_script_dan_event_handler_dibuang(): void

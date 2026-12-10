@@ -75,7 +75,7 @@
 
                         <div class="lok-frow lok-frow--2">
                             <div class="lok-fgroup">
-                                <label class="lok-flabel" for="nama">Nama Lengkap &amp; Gelar</label>
+                                <label class="lok-flabel" for="nama">Nama Lengkap & Gelar</label>
                                 <input type="text" id="nama" name="nama" maxlength="150" class="lok-finput"
                                     placeholder="Ns. Nabila Putri Ramadhani, S.Kep."
                                     value="{{ old('nama', $testimoni->nama ?? '') }}">
@@ -127,7 +127,7 @@
                         <div class="lok-fcard-head">
                             <span class="lok-step-badge">2</span>
                             <div>
-                                <h2 class="lok-fcard-title">Isi Cerita &amp; Penilaian</h2>
+                                <h2 class="lok-fcard-title">Isi Cerita & Penilaian</h2>
                                 <p class="lok-fcard-sub">Judul sorotan singkat, kutipan testimoni, dan skor bintang.</p>
                             </div>
                         </div>
@@ -173,7 +173,7 @@
                         <div class="lok-fcard-head">
                             <span class="lok-step-badge">3</span>
                             <div>
-                                <h2 class="lok-fcard-title">Pratinjau &amp; Foto Profil</h2>
+                                <h2 class="lok-fcard-title">Pratinjau & Foto Profil</h2>
                                 <p class="lok-fcard-sub">Otomatis dikompresi ke format WebP (rasio 1:1).</p>
                             </div>
                         </div>

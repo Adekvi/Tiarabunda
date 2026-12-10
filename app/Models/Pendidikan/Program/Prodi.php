@@ -43,12 +43,4 @@ class Prodi extends Model
     {
         return $this->belongsTo(Akreditasi::class);
     }
-
-    // // Opsional: hanya mengambil akreditasi yang aktif
-    // public function activeAkreditasis(): HasMany
-    // {
-    //     return $this->hasMany(Akreditasi::class)
-    //         ->where('urip', true)
-    //         ->ordered();
-    // }
 }

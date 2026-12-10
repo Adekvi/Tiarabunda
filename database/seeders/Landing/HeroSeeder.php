@@ -28,9 +28,9 @@ class HeroSeeder extends Seeder
                     'judul'         => 'Kuliah Asyik, Banyak Praktik, Lulusan Siap Kerja!',
                     'sub_judul'     => 'Wujudkan masa depan gemilangmu di Universitas Tiara Bunda. Biaya terjangkau, fasilitas lengkap, dan pendampingan karier hingga kamu sukses.',
                     'teks_tombol_1' => 'Daftar Sekarang',
-                    'link_tombol_1' => 'https://linktr.ee/PENDAFTARANPTB2025',
+                    'link_tombol_1' => 'https://linktr.ee/UNIVERSITASTIARABUNDA',
                     'teks_tombol_2' => 'Lihat Program Studi',
-                    'link_tombol_2' => '#prodi',
+                    'link_tombol_2' => '/pendidikan/program-pendidikan',
                     'durasi_slider' => 6,
                     'urip'          => true,
                 ]

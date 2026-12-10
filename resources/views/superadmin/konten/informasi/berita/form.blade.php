@@ -196,7 +196,7 @@
 
                     <div class="g g2" style="gap:16px;align-items:start;">
                         <div class="f" style="margin-bottom:0;">
-                            <label for="wektu_terbit">Tanggal &amp; waktu terbit</label>
+                            <label for="wektu_terbit">Tanggal & waktu terbit</label>
                             <input id="wektu_terbit" type="datetime-local" name="wektu_terbit"
                                 value="{{ $terbit }}">
                             <small style="color:var(--mut);">Kosongkan / set masa depan = terjadwal.</small>

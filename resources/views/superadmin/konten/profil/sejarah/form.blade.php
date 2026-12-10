@@ -341,7 +341,7 @@
                     <ul class="side-check">
                         <li data-check="judhul">
                             <span class="side-check__dot"></span>
-                            <span>Judul singkat &amp; deskriptif</span>
+                            <span>Judul singkat & deskriptif</span>
                         </li>
                         <li data-check="isi">
                             <span class="side-check__dot"></span>

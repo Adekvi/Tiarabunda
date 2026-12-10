@@ -1,27 +1,32 @@
-@props([
-    'title' => 'Dashboard',
-    'pageTitle' => null,
-])
-
 @php
     $pageTitle = $pageTitle ?? $title;
     $user = auth()->user();
+    $serverMode = in_array($user?->theme_mode, ['light', 'dark', 'system'], true) ? $user->theme_mode : null;
+    $cookieTheme = request()->cookie('tb_theme');
+    $initialTheme = match (true) {
+        in_array($cookieTheme, ['dark', 'light'], true) => $cookieTheme,
+        in_array($serverMode, ['dark', 'light'], true) => $serverMode,
+        default => 'light',
+    };
 @endphp
 
 <!DOCTYPE html>
-<html lang="id" data-theme="light">
+<html lang="id" data-theme="{{ $initialTheme }}"
+    @if ($serverMode) data-server-theme-mode="{{ $serverMode }}" @endif>
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="robots" content="noindex, nofollow">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <meta name="theme-color" content="#1f5fbf">
+    <meta name="theme-color" content="{{ $initialTheme === 'dark' ? '#0e1420' : '#1f5fbf' }}" id="metaThemeColor">
     <title>{{ $title }} — {{ config('app.name') }}</title>
+
+    <meta name="theme-endpoint" content="{{ route('panel.theme.update') }}">
+    <script src="{{ asset('admin/js/theme-boot.js') }}?v={{ filemtime(public_path('admin/js/theme-boot.js')) }}"></script>
 
     <x-dashboard.include.css />
     @stack('css')
-
 </head>
 
 <body>

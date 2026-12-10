@@ -358,7 +358,7 @@
                                 stroke-linejoin="round" aria-hidden="true">
                                 <path d="M20 6 9 17l-5-5" />
                             </svg>
-                            <span>Maks. <strong>2 MB</strong>; sistem mengecilkan &amp; membuat thumbnail
+                            <span>Maks. <strong>2 MB</strong>; sistem mengecilkan & membuat thumbnail
                                 otomatis.</span>
                         </li>
                         <li>

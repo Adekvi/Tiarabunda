@@ -808,13 +808,31 @@
         const root = $("[data-testimoni-root]");
         if (!root) return;
 
+        let items = [];
+        const jsonEl = $("[data-testimoni-json]", root);
         const cards = $$("[data-testi-card]", root);
+
+        if (jsonEl) {
+            try {
+                items = JSON.parse(jsonEl.textContent || "[]");
+            } catch (_) {
+                items = [];
+            }
+        }
+
+        // Fallback jika memakai DOM cards tanpa JSON script
+        if (!items.length && cards.length) {
+            items = cards.map((card) => ({ ...card.dataset }));
+        }
+
+        if (!items.length) return;
+
         const triggers = $$("[data-spot-trigger]", root);
         const filterBtns = $$("[data-testi-filter]", root);
         const spotContent = $(".testi-spot-content", root);
         const spotBox = $("[data-testi-spotlight]", root);
-
-        if (!cards.length) return;
+        const prevBtn = $("[data-spot-prev]", root);
+        const nextBtn = $("[data-spot-next]", root);
 
         const elImg = $("[data-spot-img]", root);
         const elInit = $("[data-spot-initials]", root);
@@ -828,63 +846,66 @@
 
         let current = 0;
         let autoTimer = null;
+        let switchTimer = null;
         const reduceMotion = matchMedia(
             "(prefers-reduced-motion: reduce)",
         ).matches;
 
-        const showSpotlight = (idx, scrollToSpot = false) => {
-            const total = cards.length;
-            current = (idx + total) % total;
-            const card = cards[current];
-            if (!card) return;
+        // Fallback otomatis jika URL foto gagal dimuat
+        elImg?.addEventListener("error", () => {
+            elImg.style.display = "none";
+            if (elInit) {
+                elInit.textContent = items[current]?.initials || "TB";
+                elInit.style.display = "grid";
+            }
+        });
 
+        const showSpotlight = (idx, scrollToSpot = false) => {
+            const total = items.length;
+            current = ((idx % total) + total) % total;
+            const item = items[current];
+            if (!item) return;
+
+            clearTimeout(switchTimer);
             spotContent?.classList.add("is-switching");
 
-            setTimeout(() => {
-                const {
-                    nama,
-                    peran,
-                    angkatan,
-                    instansi,
-                    sorotan,
-                    kutipan,
-                    foto,
-                    initials,
-                } = card.dataset;
+            // Update indikator tombol & kartu langsung agar terasa responsif saat diklik
+            triggers.forEach((btn, i) => {
+                const active = i === current;
+                btn.classList.toggle("is-active", active);
+                btn.setAttribute("aria-selected", String(active));
+            });
 
-                if (elName) elName.textContent = nama || "";
-                if (elRole) elRole.textContent = peran || "";
-                if (elAngkatan) elAngkatan.textContent = angkatan || "";
-                if (elInstansi) elInstansi.textContent = instansi || "";
-                if (elSorotan) elSorotan.textContent = sorotan || "";
-                if (elQuote) elQuote.textContent = `“${kutipan || ""}”`;
-                if (elIndex)
+            cards.forEach((c, i) =>
+                c.classList.toggle("is-spotlighted", i === current),
+            );
+
+            switchTimer = setTimeout(() => {
+                if (elName) elName.textContent = item.nama || "";
+                if (elRole) elRole.textContent = item.peran || "";
+                if (elAngkatan) elAngkatan.textContent = item.angkatan || "";
+                if (elInstansi) elInstansi.textContent = item.instansi || "";
+                if (elSorotan) elSorotan.textContent = item.sorotan || "";
+                if (elQuote) elQuote.textContent = `“${item.kutipan || ""}”`;
+                if (elIndex) {
                     elIndex.textContent = String(current + 1).padStart(2, "0");
+                }
 
                 if (elImg && elInit) {
-                    if (foto) {
-                        elImg.src = foto;
-                        elImg.alt = `Foto ${nama || ""}`;
+                    if (item.foto) {
+                        elImg.src = item.foto;
+                        elImg.alt = `Foto ${item.nama || ""}`;
                         elImg.style.display = "block";
                         elInit.style.display = "none";
                     } else {
                         elImg.style.display = "none";
-                        elInit.textContent = initials || "TB";
+                        elInit.textContent = item.initials || "TB";
                         elInit.style.display = "grid";
                     }
                 }
 
-                triggers.forEach((btn, i) => {
-                    const active = i === current;
-                    btn.classList.toggle("is-active", active);
-                    btn.setAttribute("aria-selected", String(active));
-                });
-
-                cards.forEach((c, i) =>
-                    c.classList.toggle("is-spotlighted", i === current),
-                );
                 spotContent?.classList.remove("is-switching");
-            }, 160);
+            }, 150);
 
             if (scrollToSpot && spotBox) {
                 spotBox.scrollIntoView({
@@ -903,18 +924,20 @@
 
         const startAuto = () => {
             stopAuto();
-            if (reduceMotion || cards.length < 2) return;
+            if (reduceMotion || items.length < 2 || document.hidden) return;
             autoTimer = setInterval(() => showSpotlight(current + 1), 6500);
         };
 
-        $("[data-spot-prev]", root)?.addEventListener("click", () => {
+        prevBtn?.addEventListener("click", () => {
             showSpotlight(current - 1);
             startAuto();
         });
-        $("[data-spot-next]", root)?.addEventListener("click", () => {
+
+        nextBtn?.addEventListener("click", () => {
             showSpotlight(current + 1);
             startAuto();
         });
+
         triggers.forEach((btn) => {
             btn.addEventListener("click", () => {
                 showSpotlight(+btn.dataset.spotTrigger);
@@ -950,8 +973,23 @@
             });
         });
 
+        // Navigasi keyboard (Panah Kiri/Kanan) saat fokus di dalam spotlight
+        spotBox?.addEventListener("keydown", (e) => {
+            if (e.key === "ArrowLeft") {
+                showSpotlight(current - 1);
+                startAuto();
+            } else if (e.key === "ArrowRight") {
+                showSpotlight(current + 1);
+                startAuto();
+            }
+        });
+
         spotBox?.addEventListener("pointerenter", stopAuto);
         spotBox?.addEventListener("pointerleave", startAuto);
+        document.addEventListener("visibilitychange", () => {
+            document.hidden ? stopAuto() : startAuto();
+        });
+
         startAuto();
     })();
 

@@ -112,7 +112,7 @@
 
             @if ($otherItems->isNotEmpty())
                 <div class="kms__related rv">
-                    <h3 class="kms__related-title">Layanan &amp; Organisasi Lainnya</h3>
+                    <h3 class="kms__related-title">Layanan & Organisasi Lainnya</h3>
                     <div class="kms__grid">
                         @foreach ($otherItems as $other)
                             <article class="kms__card">
@@ -150,7 +150,7 @@
             </div>
         @else
             <div class="kms__intro rv">
-                <p class="kms__eyebrow">Organisasi &amp; Kegiatan</p>
+                <p class="kms__eyebrow">Organisasi & Kegiatan</p>
                 <h2 class="kms__title">Kemahasiswaan</h2>
                 <p class="kms__lead">
                     Wadah pengembangan diri, minat, bakat, dan soft skill mahasiswa melalui berbagai organisasi serta

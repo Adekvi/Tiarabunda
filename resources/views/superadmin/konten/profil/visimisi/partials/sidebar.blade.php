@@ -66,14 +66,14 @@
     <div class="card">
         <h3 style="margin-bottom:10px;">Tentang halaman ini</h3>
         <p style="margin:0;font-size:0.88rem;color:var(--mut);line-height:1.65;">
-            Tampil di <strong>Profil → Visi &amp; Misi</strong>.
+            Tampil di <strong>Profil → Visi & Misi</strong>.
             Disarankan: satu entri <strong>Visi</strong> (narasi) dan satu/lebih
             <strong>Misi</strong> (poin-poin).
         </p>
     </div>
 
     <div class="card">
-        <h3 style="margin-bottom:10px;">Perbedaan Visi &amp; Misi</h3>
+        <h3 style="margin-bottom:10px;">Perbedaan Visi & Misi</h3>
         <ul class="vis-tips">
             <li><strong>Visi</strong> — satu paragraf tujuan jangka panjang.</li>
             <li><strong>Misi</strong> — daftar langkah/komitmen (satu baris satu poin).</li>

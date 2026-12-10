@@ -3,7 +3,7 @@
         <thead>
             <tr>
                 <th class="is-num">#</th>
-                <th>Jabatan &amp; Pejabat</th>
+                <th>Jabatan & Pejabat</th>
                 <th>Induk / Atasan</th>
                 <th class="is-ord">Urutan</th>
                 <th class="is-status">Status</th>

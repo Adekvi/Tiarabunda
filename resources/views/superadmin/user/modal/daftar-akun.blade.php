@@ -102,7 +102,7 @@
 
             <div class="usr-modal__foot">
                 <button type="button" class="btn gh" data-close-modal>Batal</button>
-                <button type="submit" class="btn">Simpan &amp; Daftarkan</button>
+                <button type="submit" class="btn">Simpan & Daftarkan</button>
             </div>
         </form>
     </div>

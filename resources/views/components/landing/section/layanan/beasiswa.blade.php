@@ -147,7 +147,7 @@
             {{-- ==================== DAFTAR PROGRAM BEASISWA ==================== --}}
             <div class="bsw__header rv">
                 <div class="bsw__intro">
-                    <p class="bsw__eyebrow">Dukungan Finansial &amp; Prestasi</p>
+                    <p class="bsw__eyebrow">Dukungan Finansial & Prestasi</p>
                     <h2 class="bsw__title">{{ data_get($beasiswaInfo, 'judhul', 'Program & Layanan Beasiswa') }}</h2>
                     <div class="bsw__lead prose">
                         @if (data_get($beasiswaInfo, 'isi'))
@@ -235,7 +235,7 @@
                                 <div class="bsw__card-footer">
                                     <a href="{{ url('/layanan/beasiswa/' . data_get($b, 'tandha')) }}"
                                         class="bsw__card-link">
-                                        <span>Lihat Syarat &amp; Detail</span>
+                                        <span>Lihat Syarat & Detail</span>
                                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
                                             stroke="currentColor" stroke-width="2" stroke-linecap="round"
                                             stroke-linejoin="round">
@@ -255,7 +255,7 @@
             @else
                 <div class="bsw__empty-all rv">
                     <h3>Informasi program beasiswa sedang diperbarui</h3>
-                    <p>Silakan hubungi tim layanan admisi &amp; kemahasiswaan untuk informasi KIP Kuliah, beasiswa
+                    <p>Silakan hubungi tim layanan admisi & kemahasiswaan untuk informasi KIP Kuliah, beasiswa
                         prestasi, maupun keringanan biaya pendidikan.</p>
                 </div>
             @endif
@@ -263,7 +263,7 @@
             <div class="bsw__cta rv">
                 <div>
                     <h3>Butuh konsultasi pilihan beasiswa?</h3>
-                    <p>Hubungi tim admisi &amp; kemahasiswaan ({{ $rawPhone }}) untuk jadwal seleksi dan
+                    <p>Hubungi tim admisi & kemahasiswaan ({{ $rawPhone }}) untuk jadwal seleksi dan
                         kelengkapan berkas.</p>
                 </div>
                 <div class="bsw__cta-actions">

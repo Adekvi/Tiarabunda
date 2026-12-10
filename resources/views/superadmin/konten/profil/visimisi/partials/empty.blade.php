@@ -10,7 +10,7 @@
     <h3 class="vis-empty__title">Belum ada visi atau misi</h3>
     <p class="vis-empty__desc">
         Tambahkan <strong>visi</strong> (narasi tujuan jangka panjang) dan
-        <strong>misi</strong> (daftar poin komitmen) agar tampil di halaman Profil → Visi &amp; Misi.
+        <strong>misi</strong> (daftar poin komitmen) agar tampil di halaman Profil → Visi & Misi.
     </p>
     <a href="{{ route('superadmin.visimisi.create') }}" class="btn">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"

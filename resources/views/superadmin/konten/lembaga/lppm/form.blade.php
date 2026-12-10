@@ -331,12 +331,12 @@
             <div class="card lppm-side-card">
                 <h3 class="lppm-side-title">Panduan Kategori LPPM</h3>
                 <ul class="lppm-guide">
-                    <li><b>Profil &amp; Layanan:</b> Struktur organisasi LPPM, roadmap riset, dan layanan pendampingan
+                    <li><b>Profil & Layanan:</b> Struktur organisasi LPPM, roadmap riset, dan layanan pendampingan
                         dosen.</li>
-                    <li><b>Penelitian &amp; Hibah:</b> Daftar riset internal maupun hibah kompetitif nasional.</li>
+                    <li><b>Penelitian & Hibah:</b> Daftar riset internal maupun hibah kompetitif nasional.</li>
                     <li><b>Pengabdian Masyarakat:</b> Program pemberdayaan warga, desa binaan, dan edukasi kesehatan.
                     </li>
-                    <li><b>Publikasi &amp; HKI:</b> Jurnal ilmiah kampus (OJS), prosiding, serta paten/hak cipta civitas
+                    <li><b>Publikasi & HKI:</b> Jurnal ilmiah kampus (OJS), prosiding, serta paten/hak cipta civitas
                         akademika.</li>
                 </ul>
             </div>

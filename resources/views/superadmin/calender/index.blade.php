@@ -60,7 +60,7 @@
                             <span class="cal-pill is-pri">Tahun Akademik {{ $academicYearLabel }} ·
                                 {{ $semesterLabel }}</span>
                         </div>
-                        <h2>Agenda Perkuliahan, Evaluasi Studi &amp; Kegiatan Institusi</h2>
+                        <h2>Agenda Perkuliahan, Evaluasi Studi & Kegiatan Institusi</h2>
                         <p>
                             Tanggal hari ini: <strong>{{ $today->translatedFormat('l, d F Y') }}</strong>. Kelola jadwal
                             akademik resmi sebagai acuan sivitas akademika dan publikasi portal universitas.
@@ -123,12 +123,12 @@
                         </span>
                     </div>
                     <strong class="cal-metric__val is-pri">{{ $lectureCount }}</strong>
-                    <small class="cal-metric__sub">Sesi kuliah, minggu tenang &amp; nilai</small>
+                    <small class="cal-metric__sub">Sesi kuliah, minggu tenang & nilai</small>
                 </div>
 
                 <div class="cal-metric">
                     <div class="cal-metric__head">
-                        <span class="cal-metric__label">Evaluasi &amp; Ujian</span>
+                        <span class="cal-metric__label">Evaluasi & Ujian</span>
                         <span class="cal-metric__icon is-warn" aria-hidden="true">
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
                                 stroke="currentColor" stroke-width="2.1" stroke-linecap="round"
@@ -140,12 +140,12 @@
                         </span>
                     </div>
                     <strong class="cal-metric__val is-warn">{{ $examCount }}</strong>
-                    <small class="cal-metric__sub">Pelaksanaan UTS, UAS &amp; ujian susulan</small>
+                    <small class="cal-metric__sub">Pelaksanaan UTS, UAS & ujian susulan</small>
                 </div>
 
                 <div class="cal-metric">
                     <div class="cal-metric__head">
-                        <span class="cal-metric__label">Hari Libur &amp; Cuti</span>
+                        <span class="cal-metric__label">Hari Libur & Cuti</span>
                         <span class="cal-metric__icon is-err" aria-hidden="true">
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
                                 stroke="currentColor" stroke-width="2.1" stroke-linecap="round"
@@ -157,7 +157,7 @@
                         </span>
                     </div>
                     <strong class="cal-metric__val is-err">{{ $holidayCount }}</strong>
-                    <small class="cal-metric__sub">Hari libur nasional &amp; libur akademik</small>
+                    <small class="cal-metric__sub">Hari libur nasional & libur akademik</small>
                 </div>
             </div>
         </section>
@@ -390,7 +390,7 @@
                 </div>
 
                 <label class="cal-field">
-                    <span>Deskripsi &amp; Keterangan Tambahan</span>
+                    <span>Deskripsi & Keterangan Tambahan</span>
                     <textarea name="description" id="calInputDescription" class="cal-textarea" rows="3" maxlength="1000"
                         placeholder="Tuliskan rincian teknis pelaksanaan, ketentuan peserta, atau catatan penting lainnya"></textarea>
                 </label>

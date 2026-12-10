@@ -19,11 +19,18 @@ return new class extends Migration
             $table->string('sub_judhul')->nullable();
             $table->unsignedInteger('urutan')->default(0);
             $table->boolean('urip')->default(true);
+            $table->boolean('tampil_ngarep')->default(true);
+            $table->boolean('tampil_admin')->default(false);
+            $table->string('ikon')->nullable();
+            $table->string('rute')->nullable();
+
             $table->json('blok_isi')->nullable();
             $table->timestamps();
             $table->softDeletes();
 
             $table->unique(['menu_id', 'tandha']);
+            $table->index(['menu_id', 'tampil_admin', 'urip'], 'submenus_admin_idx');
+            $table->index(['menu_id', 'tampil_ngarep', 'urip'], 'submenus_ngarep_idx');
         });
     }
 

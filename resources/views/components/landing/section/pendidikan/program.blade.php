@@ -4,7 +4,7 @@
     $items = collect($program);
 
     $resolveImage = function ($item) {
-        foreach (['gambar', 'foto', 'sampul', 'image', 'thumbnail', 'banner', 'img'] as $field) {
+        foreach (['path_foto', 'gambar', 'foto', 'sampul', 'image', 'thumbnail', 'banner', 'img'] as $field) {
             $val = data_get($item, $field);
             if (is_string($val) && trim($val) !== '') {
                 $val = trim($val);
@@ -188,7 +188,7 @@
                                     </p>
 
                                     <span class="prog__fak-card-cta">
-                                        <span>Lihat Fakultas &amp; Prodi</span>
+                                        <span>Lihat Fakultas & Prodi</span>
                                         <span aria-hidden="true">&rarr;</span>
                                     </span>
                                 </div>
@@ -242,7 +242,21 @@
 
                             <div class="prog__fak-hero-desc">
                                 @if ($fakDesc)
-                                    {!! nl2br(e($fakDesc)) !!}
+                                    @php
+                                        $lines = collect(preg_split("/\r\n|\n|\r/", trim($fakDesc)))
+                                            ->map(fn($l) => trim($l))
+                                            ->filter();
+                                    @endphp
+                                    @foreach ($lines as $line)
+                                        @if (preg_match('/^\d+\.\s*(.+)$/', $line, $m))
+                                            <div class="prog__desc-item">
+                                                <span class="prog__desc-num">{{ strtok($line, '.') }}</span>
+                                                <span>{{ trim($m[1]) }}</span>
+                                            </div>
+                                        @else
+                                            <p>{{ $line }}</p>
+                                        @endif
+                                    @endforeach
                                 @else
                                     <p>{{ $fakName }} menyelenggarakan pendidikan tinggi yang berorientasi pada
                                         penguasaan kompetensi profesional, praktik berbasis kebutuhan industri, serta
@@ -251,19 +265,40 @@
                             </div>
                         </div>
 
-                        <div class="prog__fak-hero-media {{ $fakImg ? '' : 'is-placeholder' }}">
-                            @if ($fakImg)
-                                <img src="{{ $fakImg }}" alt="{{ $fakName }}" data-onerror="placeholder">
-                            @endif
+                        <div class="prog__fak-hero-side">
+                            <div class="prog__fak-hero-media {{ $fakImg ? '' : 'is-placeholder' }}">
+                                @if ($fakImg)
+                                    <img src="{{ $fakImg }}" alt="{{ $fakName }}"
+                                        data-onerror="placeholder">
+                                @endif
 
-                            <div class="prog__fak-fallback" aria-hidden="true">
-                                <svg viewBox="0 0 24 24" width="52" height="52" fill="none"
-                                    stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
-                                    stroke-linejoin="round">
-                                    <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
-                                    <path d="M6 12v5c3 3 9 3 12 0v-5" />
-                                </svg>
+                                <div class="prog__fak-fallback" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" width="52" height="52" fill="none"
+                                        stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                        stroke-linejoin="round">
+                                        <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                                        <path d="M6 12v5c3 3 9 3 12 0v-5" />
+                                    </svg>
+                                </div>
                             </div>
+
+                            @if ($prodis->isNotEmpty())
+                                <div class="prog__fak-quick">
+                                    <span class="prog__fak-quick-label">Program Studi Tersedia</span>
+                                    <ul class="prog__fak-quick-list">
+                                        @foreach ($prodis as $pItem)
+                                            <li>
+                                                <a href="#{{ data_get($pItem, 'tandha') ?? data_get($pItem, 'id') }}">
+                                                    @if (data_get($pItem, 'undhak'))
+                                                        <b>{{ data_get($pItem, 'undhak') }}</b>
+                                                    @endif
+                                                    <span>{{ data_get($pItem, 'jeneng') }}</span>
+                                                </a>
+                                            </li>
+                                        @endforeach
+                                    </ul>
+                                </div>
+                            @endif
                         </div>
                     </div>
 
@@ -284,34 +319,62 @@
                                         $status = data_get($prodi, 'akreditasi.status_akred');
                                         $gelar = data_get($prodi, 'gelar');
                                         $slug = data_get($prodi, 'tandha') ?? data_get($prodi, 'id');
+                                        $prodiCardImg = $resolveImage($prodi);
+                                        $prodiName = data_get($prodi, 'jeneng');
                                     @endphp
 
                                     <a href="/pendidikan/program-pendidikan/{{ $slug }}" class="prog__card"
                                         id="{{ $slug }}">
-                                        <div class="prog__card-top">
-                                            @if (data_get($prodi, 'undhak'))
-                                                <span class="prog__jenjang">{{ data_get($prodi, 'undhak') }}</span>
+                                        <div class="prog__card-media {{ $prodiCardImg ? '' : 'is-placeholder' }}">
+                                            @if ($prodiCardImg)
+                                                <img src="{{ $prodiCardImg }}" alt="{{ $prodiName }}"
+                                                    loading="lazy" data-onerror="placeholder">
                                             @endif
-                                            @if ($gelar)
-                                                <span class="prog__gelar">{{ $gelar }}</span>
-                                            @endif
-                                            @if ($status)
-                                                <span class="prog__akred">Akreditasi {{ $status }}</span>
-                                            @endif
+
+                                            <div class="prog__card-fallback" aria-hidden="true">
+                                                <svg viewBox="0 0 24 24" width="34" height="34"
+                                                    fill="none" stroke="currentColor" stroke-width="1.6"
+                                                    stroke-linecap="round" stroke-linejoin="round">
+                                                    <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+                                                    <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+                                                </svg>
+                                            </div>
+
+                                            <div class="prog__card-overlay">
+                                                @if (data_get($prodi, 'undhak'))
+                                                    <span
+                                                        class="prog__jenjang">{{ data_get($prodi, 'undhak') }}</span>
+                                                @else
+                                                    <span></span>
+                                                @endif
+
+                                                @if ($status)
+                                                    <span class="prog__akred">Akreditasi {{ $status }}</span>
+                                                @endif
+                                            </div>
                                         </div>
 
-                                        <h4 class="prog__prodi">{{ data_get($prodi, 'jeneng') }}</h4>
+                                        <div class="prog__card-body">
+                                            @if ($gelar)
+                                                <div class="prog__card-top">
+                                                    <span class="prog__gelar">Gelar: {{ $gelar }}</span>
+                                                </div>
+                                            @endif
 
-                                        @if (data_get($prodi, 'katrangan'))
-                                            <p class="prog__prodi-desc">{{ data_get($prodi, 'katrangan') }}</p>
-                                        @else
-                                            <p class="prog__prodi-desc">Lihat profil lengkap, kompetensi lulusan, dan
-                                                informasi akademik program studi {{ data_get($prodi, 'jeneng') }}.</p>
-                                        @endif
+                                            <h4 class="prog__prodi">{{ $prodiName }}</h4>
 
-                                        <div class="prog__card-foot">
-                                            <span>Lihat Detail Program Studi</span>
-                                            <span class="prog__card-arrow" aria-hidden="true">&rarr;</span>
+                                            @if (data_get($prodi, 'katrangan'))
+                                                <p class="prog__prodi-desc">{{ data_get($prodi, 'katrangan') }}</p>
+                                            @else
+                                                <p class="prog__prodi-desc">Lihat profil lengkap, kompetensi lulusan,
+                                                    dan
+                                                    informasi akademik program studi {{ $prodiName }}.</p>
+                                            @endif
+
+                                            {{-- <div class="prog__card-foot">
+                                                <span>Lihat Detail Program Studi</span>
+                                                <span class="prog__card-arrow" aria-hidden="true">&rarr;</span>
+                                            </div> --}}
                                         </div>
                                     </a>
                                 @endforeach

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Landing\Menu;
 use App\Models\Landing\Submenu;
 use App\Services\Landing\Layanan\AkademikService;
 use App\Services\Landing\LandingHomeService;
@@ -37,14 +38,25 @@ class LandingController extends Controller
         $nav = app(MenuService::class)->navigation();
         $found = $nav->first(fn($m) => $m->tandha === $menu);
 
-        if ($found && $found->activeSubmenus->isNotEmpty()) {
-            return redirect()->route('landing.page', [$menu, $found->activeSubmenus->first()->tandha]);
+        if ($found) {
+            if ($found->activeSubmenus->isNotEmpty()) {
+                return redirect()->route('landing.page', [$menu, $found->activeSubmenus->first()->tandha]);
+            }
+
+            if (filled($found->rute)) {
+                return redirect()->to($found->rute);
+            }
         }
 
-        $subs = config("landing.menus.$menu.subs");
-        abort_unless(is_array($subs) && $subs !== [], 404);
+        // Fallback hanya jika database menu belum di-seed sama sekali
+        if (Menu::query()->doesntExist()) {
+            $subs = config("landing.menus.$menu.subs");
+            abort_unless(is_array($subs) && $subs !== [], 404);
 
-        return redirect()->route('landing.page', [$menu, array_key_first($subs)]);
+            return redirect()->route('landing.page', [$menu, array_key_first($subs)]);
+        }
+
+        abort(404);
     }
 
     public function page(Request $request, string $menu, string $sub, ?string $prodi = null): View
@@ -52,11 +64,14 @@ class LandingController extends Controller
         $pageModel = app(MenuService::class)->findPage($menu, $sub);
 
         if ($pageModel !== null) {
+            $version = (int) Cache::get('admin.nav.version', 1);
+
             $siblings = Cache::remember(
-                "landing.page.siblings.{$pageModel->menu_id}",
+                "landing.page.siblings.v{$version}.{$pageModel->menu_id}",
                 600,
                 fn() => Submenu::query()
                     ->active()
+                    ->forLanding()
                     ->where('menu_id', $pageModel->menu_id)
                     ->ordered()
                     ->select(['id', 'menu_id', 'judhul', 'tandha', 'sub_judhul', 'urutan', 'urip'])
@@ -64,17 +79,17 @@ class LandingController extends Controller
             );
 
             $pageData = [
-                'menu'      => $pageModel->menu->title,
-                'menuSlug'  => $pageModel->menu->tandha,
-                'subSlug'   => $pageModel->tandha,
-                'siblings'  => $siblings,
-                'page'      => [
+                'menu'     => $pageModel->menu->title,
+                'menuSlug' => $pageModel->menu->tandha,
+                'subSlug'  => $pageModel->tandha,
+                'siblings' => $siblings,
+                'page'     => [
                     't'      => $pageModel->title,
                     'sub'    => $pageModel->subtitle,
                     'blocks' => $pageModel->blocks,
                 ],
             ];
-        } else {
+        } elseif (Menu::query()->doesntExist()) {
             $cfg = config("landing.menus.$menu.subs.$sub");
             abort_unless(is_array($cfg), 404);
 
@@ -97,6 +112,8 @@ class LandingController extends Controller
                     'blocks' => $cfg['blocks'] ?? [],
                 ],
             ];
+        } else {
+            abort(404);
         }
 
         $contentData = PageContentFactory::make($sub)?->getData($prodi) ?? [];
@@ -112,14 +129,15 @@ class LandingController extends Controller
         if (mb_strlen($q) >= 2) {
             $needle = mb_strtolower($q);
 
-            $rows = Submenu::query()
-                ->active()
-                ->select(['id', 'menu_id', 'judhul', 'tandha', 'sub_judhul', 'blok_isi'])
-                ->with(['menu:id,judhul,tandha,urip'])
-                ->whereHas('menu', fn($q) => $q->active())
-                ->get();
+            if (Menu::query()->exists()) {
+                $rows = Submenu::query()
+                    ->active()
+                    ->forLanding()
+                    ->select(['id', 'menu_id', 'judhul', 'tandha', 'sub_judhul', 'blok_isi'])
+                    ->with(['menu:id,judhul,tandha,urip,tampil_ngarep'])
+                    ->whereHas('menu', fn($mq) => $mq->active()->forLanding())
+                    ->get();
 
-            if ($rows->isNotEmpty()) {
                 foreach ($rows as $row) {
                     $hay = mb_strtolower(implode(' ', [
                         $row->judhul,
@@ -133,9 +151,9 @@ class LandingController extends Controller
 
                     $results[] = [
                         'menu' => $row->menu?->title ?? '',
-                        't' => $row->title,
-                        'sub' => $row->subtitle,
-                        'url' => '/' . $row->menu?->tandha . '/' . $row->tandha,
+                        't'    => $row->title,
+                        'sub'  => $row->subtitle,
+                        'url'  => '/' . $row->menu?->tandha . '/' . $row->tandha,
                         'rank' => str_contains(mb_strtolower((string) $row->judhul), $needle) ? 0 : 1,
                     ];
                 }
@@ -154,9 +172,9 @@ class LandingController extends Controller
 
                         $results[] = [
                             'menu' => $m['t'] ?? '',
-                            't' => $s['t'] ?? '',
-                            'sub' => $s['sub'] ?? '',
-                            'url' => "/{$ms}/{$ss}",
+                            't'    => $s['t'] ?? '',
+                            'sub'  => $s['sub'] ?? '',
+                            'url'  => "/{$ms}/{$ss}",
                             'rank' => str_contains(mb_strtolower($s['t'] ?? ''), $needle) ? 0 : 1,
                         ];
                     }

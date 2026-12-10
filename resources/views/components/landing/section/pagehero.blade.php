@@ -1,11 +1,9 @@
 @props(['menu', 'page'])
 
 <section class="phero">
-    {{-- Background image --}}
     <div class="phero-bg" aria-hidden="true">
-        <img src="{{ asset('landing/assets/img/pghero.webp') }}" alt="" width="1920" height="600" loading="eager"
-            decoding="async">
-        {{-- Backdrop overlay: gelap di kiri biar teks kontras, lebih transparan ke kanan --}}
+        <img src="{{ asset('landing/assets/img/lokasi/lokasi-fix.webp') }}" alt="" width="1920" height="600"
+            loading="eager" decoding="async">
         <div class="phero-overlay"></div>
     </div>
 

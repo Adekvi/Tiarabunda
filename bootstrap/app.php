@@ -35,6 +35,11 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->preventRequestForgery(except: [
             'csp-report',
         ]);
+
+        $middleware->encryptCookies(except: [
+            'tb_theme',
+            'tb_theme_mode',
+        ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(

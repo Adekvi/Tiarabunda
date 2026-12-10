@@ -10,8 +10,8 @@
                 <tr>
                     <th class="is-num">Urutan</th>
                     <th class="is-thumb">Gambar</th>
-                    <th>Kategori &amp; Badge</th>
-                    <th>Judul &amp; Deskripsi</th>
+                    <th>Kategori & Badge</th>
+                    <th>Judul & Deskripsi</th>
                     <th>Dihapus Pada</th>
                     <th class="is-actions">Aksi</th>
                 </tr>

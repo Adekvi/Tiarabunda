@@ -94,7 +94,7 @@
             <div class="faq-guide-item">
                 <span class="faq-guide-num">01</span>
                 <div>
-                    <strong>Pertanyaan singkat &amp; jelas</strong>
+                    <strong>Pertanyaan singkat & jelas</strong>
                     <p>Gunakan sudut pandang calon mahasiswa agar mudah dipahami.</p>
                 </div>
             </div>

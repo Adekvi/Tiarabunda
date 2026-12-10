@@ -2,6 +2,7 @@
 
 namespace App\Models\Landing;
 
+use App\Models\Concerns\HasMenuAccess;
 use App\Models\Concerns\HasTandha;
 use App\Models\Concerns\HasUripState;
 use App\Models\Concerns\HasUrutan;
@@ -12,7 +13,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Submenu extends Model
 {
-    use HasUripState, HasUrutan, HasTandha, SoftDeletes;
+    use HasUripState, HasUrutan, HasTandha, HasMenuAccess, SoftDeletes;
 
     protected $fillable = [
         'menu_id',
@@ -21,15 +22,21 @@ class Submenu extends Model
         'sub_judhul',
         'urutan',
         'urip',
+        'tampil_ngarep',
+        'tampil_admin',
+        'ikon',
+        'rute',
         'blok_isi',
     ];
 
     protected function casts(): array
     {
         return [
-            'urip' => 'boolean',
-            'urutan' => 'integer',
-            'blok_isi' => 'array',
+            'urip'          => 'boolean',
+            'urutan'        => 'integer',
+            'tampil_ngarep' => 'boolean',
+            'tampil_admin'  => 'boolean',
+            'blok_isi'      => 'array',
         ];
     }
 
@@ -50,10 +57,6 @@ class Submenu extends Model
 
     protected function blocks(): Attribute
     {
-        return Attribute::get(function () {
-            $blocks = $this->blok_isi;
-
-            return is_array($blocks) ? $blocks : [];
-        });
+        return Attribute::get(fn() => is_array($this->blok_isi) ? $this->blok_isi : []);
     }
 }
