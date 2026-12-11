@@ -3,11 +3,8 @@
 @php
     $user = $user ?? auth()->user();
     $initial = strtoupper(mb_substr($user->name ?? 'A', 0, 1));
-    $roleLabel = match ($user->role ?? 'admin') {
-        'superadmin' => 'Super Admin',
-        'admin' => 'Admin Konten',
-        default => ucfirst($user->role ?? 'User'),
-    };
+    $roleLabel =
+        $user?->role instanceof \App\Auth\UserRole ? $user->role->label() : ucfirst((string) ($user->role ?? 'User'));
 @endphp
 
 <aside class="side" id="dashboardSidebar" aria-label="Navigasi Utama">

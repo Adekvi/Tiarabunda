@@ -3,10 +3,13 @@
 namespace App\Http\Controllers\Auth\Login;
 
 use App\Http\Controllers\Controller;
+use App\Models\User;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Str;
@@ -14,79 +17,69 @@ use Illuminate\Validation\ValidationException;
 
 class LoginController extends Controller
 {
-    private const MAX_ATTEMPTS = 5;
-
-    private const LOCKOUT_SECONDS = 900;
-
-    private const DECAY_SECONDS = 60;
+    private const MAX_ATTEMPTS_IP    = 5;
+    private const MAX_ATTEMPTS_EMAIL = 15;
+    private const LOCKOUT_SECONDS    = 900; // 15 menit
+    private const DECAY_SECONDS      = 60;
 
     public function index()
     {
         return view('template.auth.sign-in');
     }
 
-    public function store(Request $request)
+    public function store(Request $request): RedirectResponse
     {
         $credentials = $request->validate([
-            'email' => [
-                'required',
-                'string',
-                // 'email:rfc,dns',
-                'email:rfc',
-                'max:255',
-            ],
-            'password' => [
-                'required',
-                'string',
-                'min:8',
-                'max:72',
-            ],
+            'email'    => ['required', 'string', 'email:rfc', 'max:255'],
+            'password' => ['required', 'string', 'min:8', 'max:72'],
             'remember' => ['sometimes', 'boolean'],
         ], [
-            'email.required' => 'Email wajib diisi.',
-            'email.email' => 'Format email tidak valid.',
+            'email.required'    => 'Email wajib diisi.',
+            'email.email'       => 'Format email tidak valid.',
             'password.required' => 'Kata sandi wajib diisi.',
-            'password.min' => 'Kata sandi minimal 8 karakter.',
+            'password.min'      => 'Kata sandi minimal 8 karakter.',
         ]);
 
-        $email = Str::lower(trim($credentials['email']));
-        $throttleKey = $this->throttleKey($email, $request->ip());
+        $email      = Str::lower(trim($credentials['email']));
+        $ipKey      = $this->throttleKey($email, (string) $request->ip());
+        $accountKey = 'login_acc:' . sha1($email);
 
-        if ($this->isLockedOut($throttleKey)) {
-            $seconds = $this->lockoutRemaining($throttleKey);
+        if ($this->isLockedOut($ipKey) || $this->isLockedOut($accountKey)) {
+            $seconds = max($this->lockoutRemaining($ipKey), $this->lockoutRemaining($accountKey));
 
             Log::warning('Login blocked: lockout active', [
-                'email' => $email,
-                'ip' => $request->ip(),
-                'seconds' => $seconds,
+                'email_hash' => sha1($email),
+                'ip'         => $request->ip(),
+                'seconds'    => $seconds,
             ]);
 
             throw ValidationException::withMessages([
-                'email' => "Terlalu banyak percobaan gagal. Coba lagi dalam {$seconds} detik.",
+                'email' => "Terlalu banyak percobaan gagal. Silakan coba lagi dalam {$seconds} detik.",
             ])->status(429);
         }
 
-        if (RateLimiter::tooManyAttempts($throttleKey, self::MAX_ATTEMPTS)) {
-            $seconds = RateLimiter::availableIn($throttleKey);
-            $this->engageLockout($throttleKey);
+        if (
+            RateLimiter::tooManyAttempts($ipKey, self::MAX_ATTEMPTS_IP) ||
+            RateLimiter::tooManyAttempts($accountKey, self::MAX_ATTEMPTS_EMAIL)
+        ) {
+            $this->engageLockout($ipKey);
+            $this->engageLockout($accountKey);
 
             throw ValidationException::withMessages([
-                'email' => "Terlalu banyak percobaan. Akun dikunci sementara {$seconds} detik.",
+                'email' => 'Terlalu banyak percobaan masuk. Akses dikunci sementara selama 15 menit.',
             ])->status(429);
         }
 
-        $remember = $request->boolean('remember');
+        $user = User::where('email', $email)->first();
 
-        if (! Auth::attempt(
-            ['email' => $email, 'password' => $credentials['password']],
-            $remember
-        )) {
-            RateLimiter::hit($throttleKey, self::DECAY_SECONDS);
+        if (! $user || ! Hash::check($credentials['password'], $user->password)) {
+            RateLimiter::hit($ipKey, self::DECAY_SECONDS);
+            RateLimiter::hit($accountKey, self::LOCKOUT_SECONDS);
 
-            Log::notice('Login failed', [
-                'email' => $email,
-                'ip' => $request->ip(),
-                'ua' => Str::limit((string) $request->userAgent(), 200),
+            Log::notice('Login failed: invalid credentials', [
+                'email_hash' => sha1($email),
+                'ip'         => $request->ip(),
+                'ua'         => Str::limit((string) $request->userAgent(), 180),
             ]);
 
             throw ValidationException::withMessages([
@@ -94,51 +87,53 @@ class LoginController extends Controller
             ]);
         }
 
-        RateLimiter::clear($throttleKey);
-        Cache::forget($this->lockoutCacheKey($throttleKey));
-
-        $request->session()->regenerate();
-
-        $user = Auth::user();
-
-        if (! in_array($user->role ?? 'user', ['superadmin', 'admin'], true)) {
-            Auth::logout();
-            $request->session()->invalidate();
-            $request->session()->regenerateToken();
+        if (! $user->canAccessPanel()) {
+            Log::warning('Login denied: inactive or unauthorized role', [
+                'user_id'   => $user->id,
+                'role'      => $user->role?->value,
+                'is_active' => $user->is_active,
+                'ip'        => $request->ip(),
+            ]);
 
             throw ValidationException::withMessages([
-                'email' => 'Akun Anda tidak memiliki akses ke panel administrasi.',
+                'email' => $user->is_active
+                    ? 'Akun Anda tidak memiliki izin akses ke portal administrasi.'
+                    : 'Akun Anda telah dinonaktifkan. Hubungi Super Administrator.',
             ]);
         }
 
-        if ($remember) {
-            $this->markRememberedSession($user->id, $request);
-        }
+        RateLimiter::clear($ipKey);
+        RateLimiter::clear($accountKey);
+        Cache::forget($this->lockoutCacheKey($ipKey));
+        Cache::forget($this->lockoutCacheKey($accountKey));
+
+        $remember = $request->boolean('remember');
+        Auth::login($user, $remember);
+        $request->session()->regenerate();
+
+        // Simpan fingerprint perangkat pada sesi baru
+        $request->session()->put('_auth_fingerprint', $this->makeFingerprint($request));
+
+        $user->forceFill([
+            'last_login_at' => now(),
+            'last_login_ip' => $request->ip(),
+        ])->saveQuietly();
 
         Log::info('Login success', [
-            'user_id' => $user->id,
-            'role' => $user->role ?? null,
-            'ip' => $request->ip(),
+            'user_id'  => $user->id,
+            'role'     => $user->role->value,
+            'ip'       => $request->ip(),
             'remember' => $remember,
         ]);
 
-        return match ($user->role) {
-            'superadmin' => redirect()->intended(route('superadmin.dashboard')),
-            'admin' => redirect()->intended(route('admin.dashboard')),
-            default => redirect()->intended('/'),
-        };
+        return $this->safeRedirect($request, $user);
     }
 
-    public function destroy(Request $request)
+    public function destroy(Request $request): RedirectResponse
     {
-        $userId = Auth::id();
         $sessionId = $request->session()->getId();
 
         Auth::logout();
-
-        if ($userId) {
-            Cache::forget($this->rememberCacheKey($userId));
-        }
 
         if (config('session.driver') === 'database') {
             DB::table(config('session.table', 'sessions'))
@@ -158,66 +153,56 @@ class LoginController extends Controller
         return $response;
     }
 
+    private function safeRedirect(Request $request, User $user): RedirectResponse
+    {
+        $defaultRoute = route($user->role->dashboardRoute());
+        $intended     = $request->session()->pull('url.intended');
+
+        if (! $intended) {
+            return redirect()->to($defaultRoute);
+        }
+
+        $path = parse_url($intended, PHP_URL_PATH) ?: '';
+
+        if (! $user->isSuperAdmin() && str_starts_with($path, '/superadmin')) {
+            return redirect()->to($defaultRoute);
+        }
+
+        return redirect()->to($intended);
+    }
+
+    private function makeFingerprint(Request $request): string
+    {
+        return hash('sha256', (string) $request->userAgent());
+    }
+
     private function throttleKey(string $email, string $ip): string
     {
         return Str::transliterate(Str::lower($email)) . '|' . $ip;
     }
 
-    private function lockoutCacheKey(string $throttleKey): string
+    private function lockoutCacheKey(string $key): string
     {
-        return 'login_lockout:' . sha1($throttleKey);
+        return 'login_lockout:' . sha1($key);
     }
 
-    private function rememberCacheKey(int $userId): string
+    private function isLockedOut(string $key): bool
     {
-        return 'login_remember:' . $userId;
+        return Cache::has($this->lockoutCacheKey($key));
     }
 
-    private function isLockedOut(string $throttleKey): bool
+    private function lockoutRemaining(string $key): int
     {
-        return Cache::has($this->lockoutCacheKey($throttleKey));
+        $expiresAt = Cache::get($this->lockoutCacheKey($key));
+        return is_numeric($expiresAt) ? max(0, (int) $expiresAt - time()) : self::LOCKOUT_SECONDS;
     }
 
-    private function lockoutRemaining(string $throttleKey): int
+    private function engageLockout(string $key): void
     {
-        $key = $this->lockoutCacheKey($throttleKey);
-        $expiresAt = Cache::get($key);
-
-        if (! $expiresAt instanceof \DateTimeInterface && ! is_numeric($expiresAt)) {
-            return self::LOCKOUT_SECONDS;
-        }
-
-        $ts = $expiresAt instanceof \DateTimeInterface
-            ? $expiresAt->getTimestamp()
-            : (int) $expiresAt;
-
-        return max(0, $ts - time());
-    }
-
-    private function engageLockout(string $throttleKey): void
-    {
-        $until = now()->addSeconds(self::LOCKOUT_SECONDS);
         Cache::put(
-            $this->lockoutCacheKey($throttleKey),
-            $until->getTimestamp(),
+            $this->lockoutCacheKey($key),
+            now()->addSeconds(self::LOCKOUT_SECONDS)->getTimestamp(),
             self::LOCKOUT_SECONDS
-        );
-    }
-
-    private function markRememberedSession(int $userId, Request $request): void
-    {
-        $ttlDays = 14;
-        $payload = [
-            'user_id' => $userId,
-            'ip' => $request->ip(),
-            'ua_hash' => hash('sha256', (string) $request->userAgent()),
-            'remembered_at' => now()->toIso8601String(),
-        ];
-
-        Cache::put(
-            $this->rememberCacheKey($userId),
-            $payload,
-            now()->addDays($ttlDays)
         );
     }
 }

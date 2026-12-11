@@ -4,10 +4,12 @@ namespace App\Http\Controllers;
 
 use App\Models\Landing\Menu;
 use App\Models\Landing\Submenu;
+use App\Services\Landing\GlobalSearchService;
 use App\Services\Landing\Layanan\AkademikService;
 use App\Services\Landing\LandingHomeService;
 use App\Services\Landing\MenuService;
 use App\Services\Landing\PageContentFactory;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\View\View;
@@ -121,81 +123,23 @@ class LandingController extends Controller
         return view('landing.page', array_merge($pageData, $contentData));
     }
 
-    public function search(Request $request): View
+    public function search(Request $request, GlobalSearchService $searchService): View
     {
         $q = trim(mb_substr((string) $request->query('q', ''), 0, 60));
-        $results = [];
-
-        if (mb_strlen($q) >= 2) {
-            $needle = mb_strtolower($q);
-
-            if (Menu::query()->exists()) {
-                $rows = Submenu::query()
-                    ->active()
-                    ->forLanding()
-                    ->select(['id', 'menu_id', 'judhul', 'tandha', 'sub_judhul', 'blok_isi'])
-                    ->with(['menu:id,judhul,tandha,urip,tampil_ngarep'])
-                    ->whereHas('menu', fn($mq) => $mq->active()->forLanding())
-                    ->get();
-
-                foreach ($rows as $row) {
-                    $hay = mb_strtolower(implode(' ', [
-                        $row->judhul,
-                        $row->sub_judhul,
-                        $this->textOf($row->blocks),
-                    ]));
-
-                    if (! str_contains($hay, $needle)) {
-                        continue;
-                    }
-
-                    $results[] = [
-                        'menu' => $row->menu?->title ?? '',
-                        't'    => $row->title,
-                        'sub'  => $row->subtitle,
-                        'url'  => '/' . $row->menu?->tandha . '/' . $row->tandha,
-                        'rank' => str_contains(mb_strtolower((string) $row->judhul), $needle) ? 0 : 1,
-                    ];
-                }
-            } else {
-                foreach (config('landing.menus', []) as $ms => $m) {
-                    foreach ($m['subs'] ?? [] as $ss => $s) {
-                        $hay = mb_strtolower(implode(' ', [
-                            $s['t'] ?? '',
-                            $s['sub'] ?? '',
-                            $this->textOf($s['blocks'] ?? []),
-                        ]));
-
-                        if (! str_contains($hay, $needle)) {
-                            continue;
-                        }
-
-                        $results[] = [
-                            'menu' => $m['t'] ?? '',
-                            't'    => $s['t'] ?? '',
-                            'sub'  => $s['sub'] ?? '',
-                            'url'  => "/{$ms}/{$ss}",
-                            'rank' => str_contains(mb_strtolower($s['t'] ?? ''), $needle) ? 0 : 1,
-                        ];
-                    }
-                }
-            }
-
-            usort($results, fn($a, $b) => $a['rank'] <=> $b['rank']);
-            $results = array_slice($results, 0, 40);
-        }
+        $results = $searchService->search($q, 40);
 
         return view('landing.search', compact('q', 'results'));
     }
 
-    private function textOf(array $blocks): string
+    public function searchSuggest(Request $request, GlobalSearchService $searchService): JsonResponse
     {
-        return collect($blocks)->flatMap(fn($b) => [
-            $b['t'] ?? '',
-            ...($b['isi'] ?? []),
-            ...($b['daftar'] ?? []),
-            ...array_column($b['items'] ?? [], 't'),
-            ...array_column($b['items'] ?? [], 'd'),
-        ])->implode(' ');
+        $q = trim(mb_substr((string) $request->query('q', ''), 0, 60));
+        $results = $searchService->search($q, 7);
+
+        return response()->json([
+            'q'       => $q,
+            'results' => $results,
+            'moreUrl' => route('landing.search', ['q' => $q]),
+        ]);
     }
 }

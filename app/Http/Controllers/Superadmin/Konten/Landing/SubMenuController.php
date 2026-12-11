@@ -12,7 +12,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
-class SubmenuController extends Controller
+class SubMenuController extends Controller
 {
     public function __construct(private readonly MenuService $menuService) {}
 

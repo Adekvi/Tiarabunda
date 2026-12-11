@@ -44,7 +44,6 @@
                         $isExternal = str_starts_with($rawHref, 'http://') || str_starts_with($rawHref, 'https://');
                     @endphp
 
-                    {{-- 1. Menu Tautan Eksternal (Contoh: Pendaftaran) --}}
                     @if ($subs->isEmpty() && $isExternal)
                         <a href="{{ $rawHref }}" class="nav-link" target="_blank" rel="noopener noreferrer">
                             <span>{{ $m->judhul }}</span>
@@ -56,7 +55,6 @@
                         @continue
                     @endif
 
-                    {{-- 2. Menu Tautan Internal Mandiri (Contoh: Beranda) --}}
                     @if ($subs->isEmpty())
                         @php
                             $internalHref =
@@ -77,7 +75,6 @@
                         @continue
                     @endif
 
-                    {{-- 3. Menu dengan Dropdown Submenu --}}
                     <div @class(['dd', 'active' => request()->is("$slug/*")])>
                         <button type="button" class="dd-toggle" aria-expanded="false">
                             <span>{{ $m->judhul }}</span>
@@ -127,10 +124,12 @@
         </nav>
 
         <div class="nav-actions">
-            <form @class(['srch', 'open' => request()->routeIs('landing.search')]) id="srch" action="/cari" method="get" role="search">
-                <input id="q" name="q" type="search" enterkeyhint="search" placeholder="Cari di situs…"
-                    aria-label="Cari" autocomplete="off" minlength="2" maxlength="60" required
-                    value="{{ request('q') }}">
+            <form class="srch" id="srch" action="{{ route('landing.search') }}"
+                data-suggest-url="{{ route('landing.search.suggest') }}" method="get" role="search">
+                <input id="q" name="q" type="search" enterkeyhint="search"
+                    placeholder="Cari prodi, berita, beasiswa, layanan…" aria-label="Cari di seluruh situs"
+                    aria-autocomplete="list" aria-controls="srch-results" autocomplete="off" minlength="2"
+                    maxlength="60" required value="{{ request('q') }}">
                 <button class="srch-b" id="srch-b" type="button" aria-label="Buka pencarian" aria-expanded="false"
                     aria-controls="q">
                     <svg class="i-s" viewBox="0 0 24 24" width="19" height="19" fill="none"
@@ -143,6 +142,9 @@
                         <path d="M6 6l12 12M18 6L6 18" />
                     </svg>
                 </button>
+
+                <div class="srch-dd" id="srch-results" role="listbox" aria-label="Hasil pencarian cepat" hidden>
+                </div>
             </form>
 
             <button class="burger" id="burger" type="button" aria-label="Buka menu" aria-expanded="false"

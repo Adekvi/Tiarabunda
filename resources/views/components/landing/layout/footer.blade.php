@@ -1,10 +1,83 @@
 @props([
     'site' => config('landing.site'),
-    'menus' => config('landing.menus'),
-    'fakultas' => config('landing.home.fakultas', []),
+    'menus' => null,
+    'fakultas' => null,
 ])
 
 @php
+    $resolvedMenus = $menus;
+
+    if ($resolvedMenus === null && class_exists(\App\Services\Landing\MenuService::class)) {
+        try {
+            $service = app(\App\Services\Landing\MenuService::class);
+            if (method_exists($service, 'forNavbar')) {
+                $resolvedMenus = $service->forNavbar();
+            } elseif (method_exists($service, 'getLandingMenus')) {
+                $resolvedMenus = $service->getLandingMenus();
+            }
+        } catch (\Throwable $e) {
+            $resolvedMenus = null;
+        }
+    }
+
+    if (empty($resolvedMenus)) {
+        $dbMenus = \App\Models\Landing\Menu::query()
+            ->where('urip', true)
+            ->where('tampil_ngarep', true)
+            ->orderBy('urutan')
+            ->with([
+                'submenus' => fn($q) => $q->where('urip', true)->where('tampil_ngarep', true)->orderBy('urutan'),
+            ])
+            ->get();
+
+        $resolvedMenus = [];
+        foreach ($dbMenus as $m) {
+            $subs = [];
+            foreach ($m->submenus as $s) {
+                $subs[$s->tandha] = [
+                    't' => $s->judhul,
+                    'rute' => $s->rute,
+                ];
+            }
+
+            $resolvedMenus[$m->tandha] = [
+                't' => $m->judhul,
+                'href' => $m->rute,
+                'link' => $m->rute && str_starts_with($m->rute, 'http') ? $m->rute : null,
+                'subs' => $subs,
+            ];
+        }
+    }
+
+    if (empty($resolvedMenus)) {
+        $resolvedMenus = collect(config('landing.menus', []))
+            ->filter(fn($m) => ($m['urip'] ?? true) !== false)
+            ->map(function ($m) {
+                if (!empty($m['subs']) && is_array($m['subs'])) {
+                    $m['subs'] = array_filter($m['subs'], fn($s) => ($s['urip'] ?? true) !== false);
+                }
+                return $m;
+            })
+            ->all();
+    }
+    // 2. Ambil daftar Fakultas aktif dari database (hasil FakultasSeeder)
+    $resolvedFakultas = $fakultas;
+    if ($resolvedFakultas === null) {
+        try {
+            $resolvedFakultas = \App\Models\Pendidikan\Program\Fakultas::query()
+                ->where('urip', true)
+                ->orderBy('urutan')
+                ->get(['jeneng', 'tandha']);
+        } catch (\Throwable $e) {
+            $resolvedFakultas = collect(config('landing.home.fakultas', []))->map(
+                fn($nama) => (object) [
+                    'jeneng' => $nama,
+                    'tandha' => \Illuminate\Support\Str::slug($nama),
+                ],
+            );
+        }
+    }
+
     $sosial = array_filter($site['sosial'] ?? [], fn($url) => filled($url));
     $icons = [
         'youtube' => [
@@ -37,23 +110,6 @@
 
 <footer class="ft">
     <div class="ft__wrap">
-
-        {{-- @if (!empty($site['pmb']))
-            <div class="ft__cta">
-                <div>
-                    <h3>Siap bergabung dengan {{ $site['nama'] }}?</h3>
-                    <p>Pendaftaran mahasiswa baru terbuka. Mulai langkah pertamamu hari ini.</p>
-                </div>
-                <a href="{{ $site['pmb'] }}" class="ft__btn">
-                    Daftar Sekarang
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                        stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M5 12h14M13 6l6 6-6 6" />
-                    </svg>
-                </a>
-            </div>
-        @endif --}}
-
         <div class="ft__grid">
             <div class="ft__brand">
                 <a href="/" class="ft__logo">
@@ -138,42 +194,63 @@
             </div>
 
             <div class="ft__menus">
-                @foreach ($menus ?? [] as $menuKey => $menu)
+                @foreach ($resolvedMenus as $menuKey => $menu)
                     @php
-                        $hasSubs = !empty($menu['subs']) && is_array($menu['subs']);
-                        $hasLink = !empty($menu['link']);
-                        $isFakultasMenu = $menuKey === 'pendidikan' && !empty($fakultas);
+                        $menuSlug = is_string($menuKey) ? $menuKey : $menu['tandha'] ?? '';
+                        $menuTitle = $menu['t'] ?? ($menu['judhul'] ?? ucfirst($menuSlug));
+                        $subs = $menu['subs'] ?? ($menu['submenus'] ?? []);
+                        $hasSubs = !empty($subs) && is_iterable($subs);
+                        $externalUrl = $menu['link'] ?? ($menu['href'] ?? ($menu['rute'] ?? null));
+                        $hasLink = !empty($externalUrl) && $externalUrl !== '/';
+                        $isFakultasMenu = $menuSlug === 'pendidikan' && count($resolvedFakultas) > 0;
                     @endphp
                     @continue(!$hasSubs && !$hasLink && !$isFakultasMenu)
 
-                    <nav class="ft__col" aria-label="{{ $menu['t'] }}">
-                        <h4>{{ $menu['t'] }}</h4>
+                    <nav class="ft__col" aria-label="{{ $menuTitle }}">
+                        <h4>{{ $menuTitle }}</h4>
                         <ul>
                             @if ($isFakultasMenu)
-                                @foreach ($fakultas as $namaFakultas)
+                                @foreach ($resolvedFakultas as $fak)
+                                    @php
+                                        $fakNama = is_object($fak) ? $fak->jeneng : $fak;
+                                        $fakSlug =
+                                            is_object($fak) && !empty($fak->tandha)
+                                                ? $fak->tandha
+                                                : \Illuminate\Support\Str::slug($fakNama);
+                                    @endphp
                                     <li>
                                         <a
                                             href="{{ route('landing.prodi', [
                                                 'menu' => 'pendidikan',
                                                 'sub' => 'program-pendidikan',
-                                                'prodi' => \Illuminate\Support\Str::slug($namaFakultas),
+                                                'prodi' => $fakSlug,
                                             ]) }}">
-                                            Fakultas {{ $namaFakultas }}
+                                            {{ $fakNama }}
                                         </a>
                                     </li>
                                 @endforeach
                             @elseif ($hasSubs)
-                                @foreach ($menu['subs'] as $subKey => $sub)
+                                @foreach ($subs as $subKey => $sub)
+                                    @php
+                                        $subSlug = is_string($subKey) ? $subKey : $sub['tandha'] ?? '';
+                                        $subTitle = $sub['t'] ?? ($sub['judhul'] ?? ucfirst($subSlug));
+                                        $customSubUrl = $sub['rute'] ?? ($sub['href'] ?? null);
+                                        $subHref = !empty($customSubUrl)
+                                            ? $customSubUrl
+                                            : route('landing.page', ['menu' => $menuSlug, 'sub' => $subSlug]);
+                                    @endphp
                                     <li>
-                                        <a href="{{ route('landing.page', ['menu' => $menuKey, 'sub' => $subKey]) }}">
-                                            {{ $sub['t'] }}
+                                        <a href="{{ $subHref }}"
+                                            @if (str_starts_with($subHref, 'http')) target="_blank" rel="noopener noreferrer" @endif>
+                                            {{ $subTitle }}
                                         </a>
                                     </li>
                                 @endforeach
                             @elseif ($hasLink)
                                 <li>
-                                    <a href="{{ $menu['link'] }}" target="_blank" rel="noopener noreferrer">
-                                        Pendaftaran Mahasiswa Baru
+                                    <a href="{{ $externalUrl }}"
+                                        @if (str_starts_with($externalUrl, 'http')) target="_blank" rel="noopener noreferrer" @endif>
+                                        {{ $menuSlug === 'pmb' ? 'Pendaftaran Mahasiswa Baru' : $menuTitle }}
                                     </a>
                                 </li>
                             @endif

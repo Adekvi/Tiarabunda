@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Middleware\Auth\EnsurePanelAuthorized;
 use App\Http\Middleware\Security\HeaderSecurity;
 use App\Http\Middleware\Security\RequireOriginSecret;
 use Illuminate\Foundation\Application;
@@ -39,6 +40,10 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->encryptCookies(except: [
             'tb_theme',
             'tb_theme_mode',
+        ]);
+
+        $middleware->alias([
+            'panel.auth' => EnsurePanelAuthorized::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

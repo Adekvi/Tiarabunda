@@ -44,14 +44,12 @@
             </button>
         </div>
 
-        {{-- Panel 1: Informasi Profil & Upload Avatar --}}
         <form method="POST" action="{{ route('superadmin.account.profile') }}" enctype="multipart/form-data"
             class="tb-form" data-tb-panel="info">
             @csrf
             @method('PATCH')
             <input type="hidden" name="remove_avatar" id="tbRemoveAvatarInput" value="0">
 
-            {{-- Blok Upload & Pratinjau Foto Profil --}}
             <div class="tb-avatar-editor">
                 <div class="tb-avatar-preview" id="tbAvatarPreview" data-initial="{{ $initial }}">
                     @if ($avatarUrl)
@@ -138,7 +136,6 @@
             </div>
         </form>
 
-        {{-- Panel 2: Keamanan / Kata Sandi --}}
         <form method="POST" action="{{ route('superadmin.account.password') }}" class="tb-form"
             data-tb-panel="security" hidden>
             @csrf
@@ -170,7 +167,6 @@
     </div>
 </div>
 
-{{-- MODAL PENGATURAN TAMPILAN --}}
 <div class="tb-modal-backdrop" id="tbSettingsModal" aria-hidden="true">
     <div class="card tb-modal tb-modal--sm" role="dialog" aria-modal="true" aria-labelledby="tbSettingsModalTitle">
         <div class="tb-modal__head">

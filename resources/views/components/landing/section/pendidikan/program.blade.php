@@ -4,6 +4,11 @@
     $items = collect($program);
 
     $resolveImage = function ($item) {
+        $cachedUrl = data_get($item, 'foto_url') ?? data_get($item, 'gambar_url');
+        if (is_string($cachedUrl) && $cachedUrl !== '') {
+            return $cachedUrl;
+        }
+
         foreach (['path_foto', 'gambar', 'foto', 'sampul', 'image', 'thumbnail', 'banner', 'img'] as $field) {
             $val = data_get($item, $field);
             if (is_string($val) && trim($val) !== '') {
@@ -18,7 +23,8 @@
                 if (
                     str_starts_with($val, 'storage/') ||
                     str_starts_with($val, 'landing/') ||
-                    str_starts_with($val, 'assets/')
+                    str_starts_with($val, 'assets/') ||
+                    str_starts_with($val, 'seed/')
                 ) {
                     return asset($val);
                 }

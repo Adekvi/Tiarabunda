@@ -49,7 +49,6 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        // IP asli pengunjung di belakang Cloudflare/proxy (lihat config/security.php)
         if ($proxies = config('security.trusted_proxies')) {
             TrustProxies::at($proxies === '*' ? '*' : array_map('trim', explode(',', $proxies)));
         }
@@ -59,16 +58,14 @@ class AppServiceProvider extends ServiceProvider
         });
 
         View::composer('components.dashboard.include.sidebar', function ($view) {
-            $user = Auth::user();
-            $role = $user?->role;
-            $isSuper = $user && method_exists($user, 'isSuperAdmin')
-                ? $user->isSuperAdmin()
-                : ($role === 'superadmin');
+            /** @var \App\Models\User|null $user */
+            $user    = Auth::user();
+            $role    = $user?->role?->value;
+            $isSuper = $user?->isSuperAdmin() ?? false;
 
             $view->with('navItems', app(MenuService::class)->adminSidebar($role, $isSuper));
         });
 
-        // Hanya dijalankan pada layout utama saat membuka landing utama (/)
         View::composer('components.landing.layout.app', function ($view) {
             if (!request()->routeIs('landing') && !request()->is('/')) {
                 $view->with('welcomePopup', null);
@@ -138,8 +135,17 @@ class AppServiceProvider extends ServiceProvider
             return Limit::perMinute(10)->by($request->ip());
         });
 
-        Gate::define('access-superadmin', fn($user) => $user->isSuperAdmin());
-        Gate::define('access-admin', fn($user) => $user->isAdmin());
+        Gate::before(function ($user, string $ability) {
+            if ($user->is_active && $user->isSuperAdmin()) {
+                return true;
+            }
+
+            return null;
+        });
+
+        Gate::define('access-superadmin', fn($user) => $user->is_active && $user->isSuperAdmin());
+        Gate::define('access-admin', fn($user) => $user->canAccessPanel());
+        Gate::define('access-menu', fn($user, string $slug, string $action = 'can_view') => $user->hasMenuAccess($slug, $action));
 
         Menu::observe(MenuObserver::class);
         Submenu::observe(SubMenuObserver::class);

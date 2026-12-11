@@ -6,6 +6,8 @@ use App\Http\Controllers\Controller;
 use App\Models\Pendidikan\Akreditasi;
 use App\Models\Pendidikan\Program\Fakultas;
 use App\Models\Pendidikan\Program\Prodi;
+use App\Services\Landing\Pendidikan\ProgramService;
+use App\Services\Media\ImageOptimizer;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -16,6 +18,11 @@ use Illuminate\View\View;
 
 class ProdiController extends Controller
 {
+    public function __construct(
+        private readonly ImageOptimizer $optimizer,
+        private readonly ProgramService $programService,
+    ) {}
+
     public function index(Request $request): View
     {
         return $this->renderList($request, trashed: false);
@@ -105,7 +112,15 @@ class ProdiController extends Controller
         $data = $this->validated($request);
         $data['tandha'] = $this->uniqueTandha($data['tandha'] ?? null, $data['jeneng']);
 
+        if ($request->hasFile('foto')) {
+            $stored = $this->optimizer->store($request->file('foto'), 'prodi');
+            $data['path_foto'] = $stored['path'];
+        }
+
+        unset($data['foto'], $data['hapus_foto']);
+
         Prodi::query()->create($data);
+        $this->programService->clearCache();
 
         return redirect()
             ->route('superadmin.prodi.index')
@@ -134,7 +149,28 @@ class ProdiController extends Controller
         $data = $this->validated($request, $prodi->id);
         $data['tandha'] = $this->uniqueTandha($data['tandha'] ?? null, $data['jeneng'], $prodi->id);
 
+        $oldPath = $prodi->path_foto;
+        $newPath = $oldPath;
+
+        if ($request->boolean('hapus_foto') && ! $request->hasFile('foto')) {
+            $newPath = null;
+        }
+
+        if ($request->hasFile('foto')) {
+            $stored = $this->optimizer->store($request->file('foto'), 'prodi');
+            $newPath = $stored['path'];
+        }
+
+        $data['path_foto'] = $newPath;
+        unset($data['foto'], $data['hapus_foto']);
+
         $prodi->update($data);
+
+        if ($oldPath && $oldPath !== $newPath) {
+            $this->optimizer->delete($oldPath);
+        }
+
+        $this->programService->clearCache();
 
         return redirect()
             ->route('superadmin.prodi.index')
@@ -148,6 +184,7 @@ class ProdiController extends Controller
         }
 
         $prodi->delete();
+        $this->programService->clearCache();
 
         return back()->with('success', 'Program studi dipindahkan ke sampah.');
     }
@@ -156,6 +193,7 @@ class ProdiController extends Controller
     {
         $item = Prodi::onlyTrashed()->findOrFail($id);
         $item->restore();
+        $this->programService->clearCache();
 
         return redirect()
             ->route('superadmin.prodi.trashed')
@@ -165,9 +203,12 @@ class ProdiController extends Controller
     public function forceDelete(int $id): RedirectResponse
     {
         $item = Prodi::onlyTrashed()->findOrFail($id);
+        $fotoPath = $item->path_foto;
 
         try {
             DB::transaction(fn() => $item->forceDelete());
+            $this->optimizer->delete($fotoPath);
+            $this->programService->clearCache();
         } catch (\Throwable $e) {
             Log::error('Gagal force delete prodi', ['id' => $id, 'error' => $e->getMessage()]);
 
@@ -182,13 +223,20 @@ class ProdiController extends Controller
     public function emptyTrash(): RedirectResponse
     {
         $count = 0;
+        $pathsToDelete = [];
 
-        DB::transaction(function () use (&$count) {
-            Prodi::onlyTrashed()->get()->each(function (Prodi $item) use (&$count) {
+        DB::transaction(function () use (&$count, &$pathsToDelete) {
+            Prodi::onlyTrashed()->get()->each(function (Prodi $item) use (&$count, &$pathsToDelete) {
+                if ($item->path_foto) {
+                    $pathsToDelete[] = $item->path_foto;
+                }
                 $item->forceDelete();
                 $count++;
             });
         });
+
+        $this->optimizer->delete(...$pathsToDelete);
+        $this->programService->clearCache();
 
         return redirect()
             ->route('superadmin.prodi.trashed')
@@ -198,6 +246,7 @@ class ProdiController extends Controller
     public function toggle(Prodi $prodi): RedirectResponse
     {
         $prodi->toggleUrip();
+        $this->programService->clearCache();
 
         return back()->with(
             'success',
@@ -211,10 +260,16 @@ class ProdiController extends Controller
             'fakultas_id'   => ['required', 'exists:fakultas,id'],
             'jeneng'        => ['required', 'string', 'max:150'],
             'tandha'        => ['nullable', 'string', 'max:150', 'alpha_dash', Rule::unique('prodis', 'tandha')->ignore($id)],
-            'undhak'        => ['required', Rule::in(['D3', 'D4', 'S1'])],
+            'undhak'        => ['required', Rule::in(['D3', 'D4', 'S1', 'Bdn'])],
             'akreditasi_id' => ['nullable', 'exists:akreditasis,id'],
             'katrangan'     => ['nullable', 'string', 'max:5000'],
+            'foto'          => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+            'hapus_foto'    => ['nullable', 'boolean'],
             'urutan'        => ['nullable', 'integer', 'min:0', 'max:9999'],
+        ], [
+            'foto.image' => 'File harus berupa gambar yang valid.',
+            'foto.mimes' => 'Format foto harus JPG, PNG, atau WebP.',
+            'foto.max'   => 'Ukuran foto maksimal 2 MB.',
         ]);
 
         $data['urip']   = $request->boolean('urip', true);

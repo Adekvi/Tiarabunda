@@ -168,27 +168,128 @@
         }
     });
 
-    /* ===================== PENCARIAN ===================== */
+    /* ===================== PENCARIAN GLOBAL ===================== */
     (() => {
         const navEl = document.getElementById("nav");
         const sf = document.getElementById("srch");
         const sb = document.getElementById("srch-b");
         const sq = document.getElementById("q");
+        const dd = document.getElementById("srch-results");
         if (!sf || !sb || !sq) return;
 
-        const set = (o) => {
+        const suggestUrl = sf.dataset.suggestUrl || "/cari/suggest";
+        let debounceTimer = null;
+        let abortCtrl = null;
+        let activeIdx = -1;
+
+        const escapeHtml = (str) =>
+            String(str ?? "").replace(
+                /[&<>"']/g,
+                (m) =>
+                    ({
+                        "&": "&amp;",
+                        "<": "&lt;",
+                        ">": "&gt;",
+                        '"': "&quot;",
+                        "'": "&#039;",
+                    })[m],
+            );
+
+        const highlight = (text, query) => {
+            const safe = escapeHtml(text);
+            const cleanQ = query.trim().replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+            if (!cleanQ) return safe;
+            return safe.replace(
+                new RegExp(`(${cleanQ})`, "gi"),
+                "<mark>$1</mark>",
+            );
+        };
+
+        const hideDropdown = () => {
+            if (!dd) return;
+            dd.hidden = true;
+            dd.innerHTML = "";
+            activeIdx = -1;
+        };
+
+        const renderResults = (q, items, moreUrl) => {
+            if (!dd) return;
+            activeIdx = -1;
+
+            if (!items.length) {
+                dd.innerHTML = `<div class="srch-state">Tidak ditemukan hasil untuk "<strong>${escapeHtml(q)}</strong>".<br><small>Coba kata kunci lain seperti nama prodi, beasiswa, atau berita.</small></div>`;
+                dd.hidden = false;
+                return;
+            }
+
+            const listHtml = items
+                .map(
+                    (item, idx) => `
+                    <a href="${escapeHtml(item.url)}" class="srch-item" role="option" data-srch-idx="${idx}">
+                        <div class="srch-item-top">
+                            <span class="srch-badge">${escapeHtml(item.kategori)}</span>
+                        </div>
+                        <div class="srch-title">${highlight(item.t, q)}</div>
+                        ${item.sub ? `<div class="srch-sub">${escapeHtml(item.sub)}</div>` : ""}
+                    </a>`,
+                )
+                .join("");
+
+            const moreHtml = `<a href="${escapeHtml(moreUrl)}" class="srch-more">Lihat semua hasil untuk "${escapeHtml(q)}" &rarr;</a>`;
+
+            dd.innerHTML = listHtml + moreHtml;
+            dd.hidden = false;
+        };
+
+        const fetchSuggestions = async (q) => {
+            if (!dd) return;
+            if (abortCtrl) abortCtrl.abort();
+            abortCtrl = new AbortController();
+
+            dd.innerHTML = `<div class="srch-state">Mencari "<strong>${escapeHtml(q)}</strong>"…</div>`;
+            dd.hidden = false;
+
+            try {
+                const url = `${suggestUrl}?q=${encodeURIComponent(q)}`;
+                const res = await fetch(url, {
+                    headers: { Accept: "application/json" },
+                    signal: abortCtrl.signal,
+                });
+                if (!res.ok) throw new Error("Search failed");
+                const data = await res.json();
+                renderResults(
+                    q,
+                    data.results || [],
+                    data.moreUrl || `/cari?q=${encodeURIComponent(q)}`,
+                );
+            } catch (err) {
+                if (err.name !== "AbortError") {
+                    hideDropdown();
+                }
+            }
+        };
+
+        const setOpen = (o) => {
             if (o && body.classList.contains("menu-open")) {
                 setMenuOpen(false);
             }
             sf.classList.toggle("open", o);
             navEl?.classList.toggle("searching", o);
-            sb.setAttribute("aria-expanded", o);
+            sb.setAttribute("aria-expanded", String(o));
             sb.setAttribute(
                 "aria-label",
                 o ? "Tutup pencarian" : "Buka pencarian",
             );
-            if (o) sq.focus({ preventScroll: true });
-            else {
+
+            if (o) {
+                sq.focus({ preventScroll: true });
+                if (sq.value.trim().length >= 2) {
+                    fetchSuggestions(sq.value.trim());
+                }
+            } else {
+                clearTimeout(debounceTimer);
+                if (abortCtrl) abortCtrl.abort();
+                hideDropdown();
                 sq.value = "";
                 sq.blur();
             }
@@ -200,22 +301,71 @@
             sb.setAttribute("aria-label", "Tutup pencarian");
         }
 
-        sb.addEventListener("click", () => set(!sf.classList.contains("open")));
+        sb.addEventListener("click", () =>
+            setOpen(!sf.classList.contains("open")),
+        );
 
-        addEventListener("keydown", (e) => {
+        sq.addEventListener("input", () => {
+            clearTimeout(debounceTimer);
+            const q = sq.value.trim();
+            if (q.length < 2) {
+                hideDropdown();
+                return;
+            }
+            debounceTimer = setTimeout(() => fetchSuggestions(q), 240);
+        });
+
+        sq.addEventListener("keydown", (e) => {
+            if (!dd || dd.hidden) return;
+            const links = [...dd.querySelectorAll(".srch-item, .srch-more")];
+            if (!links.length) return;
+
+            if (e.key === "ArrowDown") {
+                e.preventDefault();
+                activeIdx = (activeIdx + 1) % links.length;
+                links.forEach((el, i) =>
+                    el.classList.toggle("is-selected", i === activeIdx),
+                );
+            } else if (e.key === "ArrowUp") {
+                e.preventDefault();
+                activeIdx = (activeIdx - 1 + links.length) % links.length;
+                links.forEach((el, i) =>
+                    el.classList.toggle("is-selected", i === activeIdx),
+                );
+            } else if (
+                e.key === "Enter" &&
+                activeIdx >= 0 &&
+                links[activeIdx]
+            ) {
+                e.preventDefault();
+                window.location.href = links[activeIdx].href;
+            }
+        });
+
+        document.addEventListener("keydown", (e) => {
+            if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+                e.preventDefault();
+                setOpen(true);
+                return;
+            }
             if (e.key === "Escape" && sf.classList.contains("open")) {
-                set(false);
-                sb.focus();
+                if (dd && !dd.hidden) {
+                    hideDropdown();
+                } else {
+                    setOpen(false);
+                    sb.focus();
+                }
             }
         });
 
         document.addEventListener("click", (e) => {
-            if (
-                !sf.contains(e.target) &&
-                sf.classList.contains("open") &&
-                !sq.value.trim()
-            )
-                set(false);
+            if (!sf.contains(e.target) && sf.classList.contains("open")) {
+                if (!sq.value.trim()) {
+                    setOpen(false);
+                } else {
+                    hideDropdown();
+                }
+            }
         });
     })();
 
@@ -285,7 +435,6 @@
             if (btn) activateTab(btn);
         });
 
-        // Aktifkan tab fakultas otomatis jika dibuka dari menu navbar (?f=0, ?f=1, dst.)
         const paramF = new URLSearchParams(window.location.search).get("f");
         if (paramF !== null && paramF !== "") {
             const targetTab = tabs.querySelector(

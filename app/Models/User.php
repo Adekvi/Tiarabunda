@@ -5,52 +5,82 @@ namespace App\Models;
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 // use Database\Factories\UserFactory;
 
+use App\Auth\UserRole;
+use App\Models\Landing\MenuAccess;
 use App\Models\Pengguna\Profile;
 use App\Models\Pengguna\UserLoginLog;
-use Illuminate\Database\Eloquent\Attributes\Fillable;
-use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Casts\Attribute;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
-#[Fillable(['name', 'email', 'password', 'role', 'theme_mode'])]
-#[Hidden(['password', 'remember_token'])]
+// #[Fillable(['name', 'email', 'password', 'role', 'theme_mode'])]
+// #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
 {
-    /** @use HasFactory<UserFactory> */
-    use HasFactory, Notifiable;
+    use Notifiable;
 
-    /**
-     * Selalu eager-load relasi profile agar bebas N+1 query di topbar, sidebar, dan daftar user.
-     *
-     * @var list<string>
-     */
-    protected $with = ['profile'];
+    protected $fillable = [
+        'name',
+        'email',
+        'role',
+        'is_active',
+        'password',
+        'theme_mode',
+        'last_login_at',
+        'last_login_ip',
+    ];
 
-    /**
-     * Get the attributes that should be cast.
-     *
-     * @return array<string, string>
-     */
+    protected $hidden = [
+        'password',
+        'remember_token',
+    ];
+
     protected function casts(): array
     {
         return [
             'email_verified_at' => 'datetime',
-            'password' => 'hashed',
+            'last_login_at'     => 'datetime',
+            'password'          => 'hashed',
+            'is_active'         => 'boolean',
+            'role'              => UserRole::class,
         ];
     }
 
     public function isSuperAdmin(): bool
     {
-        return $this->role === 'superadmin';
+        return $this->role === UserRole::SUPERADMIN;
     }
 
     public function isAdmin(): bool
     {
-        return in_array($this->role, ['admin', 'superadmin'], true);
+        return in_array($this->role, [UserRole::SUPERADMIN, UserRole::ADMIN], true);
+    }
+
+    public function canAccessPanel(): bool
+    {
+        return $this->is_active && ($this->role?->canAccessPanel() ?? false);
+    }
+
+    /**
+     * Cek apakah user memiliki izin pada slug menu tertentu
+     */
+    public function hasMenuAccess(string $menuSlug, string $ability = 'can_view'): bool
+    {
+        if (! $this->is_active) {
+            return false;
+        }
+
+        if ($this->isSuperAdmin()) {
+            return true;
+        }
+
+        return MenuAccess::query()
+            ->where('role', $this->role->value)
+            ->whereHas('menu', fn($q) => $q->where('slug', $menuSlug)->where('is_active', true))
+            ->where($ability, true)
+            ->exists();
     }
 
     public function loginLogs(): HasMany

@@ -152,12 +152,13 @@ return [
                 ],
             ],
             'struktur' => [
-                't' => 'Struktur Organisasi',
-                'sub' => 'Bagan organisasi kampus.',
+                't'      => 'Struktur Organisasi',
+                'sub'    => 'Bagan organisasi kampus.',
+                'urip'   => false,
                 'blocks' => [
                     [
                         'type' => 'text',
-                        'isi' => ['Tambahkan bagan struktur organisasi.']
+                        'isi'  => ['Tambahkan bagan struktur organisasi.']
                     ],
                 ]
             ],
@@ -284,12 +285,17 @@ return [
                     'type' => 'berita'
                 ],
             ]],
-            'kegiatan-kampus' => ['t' => 'Kegiatan Kampus', 'sub' => 'Agenda dan kegiatan kampus.', 'blocks' => [
-                [
-                    'type' => 'text',
-                    'isi' => ['Daftar kegiatan dan agenda kampus.']
-                ],
-            ]],
+            'kegiatan-kampus' => [
+                't' => 'Kegiatan Kampus',
+                'sub' => 'Agenda dan kegiatan kampus.',
+                'urip'   => false,
+                'blocks' => [
+                    [
+                        'type' => 'text',
+                        'isi' => ['Daftar kegiatan dan agenda kampus.']
+                    ],
+                ]
+            ],
             'faq' => ['t' => 'FAQ', 'sub' => 'Pertanyaan yang sering diajukan.', 'blocks' => [
                 [
                     'type' => 'faq'

@@ -34,7 +34,7 @@ use App\Http\Controllers\Superadmin\User\UserManagementController;
 use App\Http\Middleware\Security\SanitizeAdminInput;
 use Illuminate\Support\Facades\Route;
 
-Route::middleware(['auth', 'can:access-superadmin', SanitizeAdminInput::class])
+Route::middleware(['auth', 'panel.auth:superadmin', SanitizeAdminInput::class])
     ->prefix('superadmin')
     ->name('superadmin.')
     ->group(function () {
@@ -73,7 +73,7 @@ Route::middleware(['auth', 'can:access-superadmin', SanitizeAdminInput::class])
                 Route::patch('/{submenu}/toggle', [SubmenuController::class, 'toggle'])->name('toggle');
             });
         });
-        
+
         // Popup
         Route::prefix('popup')->name('popup.')->group(function () {
             Route::get('/', [PopupController::class, 'index'])->name('index');
@@ -186,23 +186,6 @@ Route::middleware(['auth', 'can:access-superadmin', SanitizeAdminInput::class])
             Route::put('/{pimpinan}',     [PimpinanController::class, 'update'])->name('update');
             Route::delete('/{pimpinan}',  [PimpinanController::class, 'destroy'])->name('destroy');
             Route::patch('/{pimpinan}/toggle', [PimpinanController::class, 'toggle'])->name('toggle');
-        });
-
-        Route::prefix('struktur')->name('struktur.')->group(function () {
-            Route::get('/',               [StrukturController::class, 'index'])->name('index');
-            Route::get('/sampah',         [StrukturController::class, 'trashed'])->name('trashed');
-            Route::get('/create',         [StrukturController::class, 'create'])->name('create');
-            Route::post('/',              [StrukturController::class, 'store'])->name('store');
-
-            // Statis dulu
-            Route::delete('/sampah/kosongkan', [StrukturController::class, 'emptyTrash'])->name('empty-trash');
-            Route::patch('/sampah/{id}/restore', [StrukturController::class, 'restore'])->name('restore');
-            Route::delete('/sampah/{id}/force', [StrukturController::class, 'forceDelete'])->name('force-delete');
-
-            Route::get('/{struktur}/edit', [StrukturController::class, 'edit'])->name('edit');
-            Route::put('/{struktur}',     [StrukturController::class, 'update'])->name('update');
-            Route::delete('/{struktur}',  [StrukturController::class, 'destroy'])->name('destroy');
-            Route::patch('/{struktur}/toggle', [StrukturController::class, 'toggle'])->name('toggle');
         });
 
         /*
@@ -440,12 +423,12 @@ Route::middleware(['auth', 'can:access-superadmin', SanitizeAdminInput::class])
         Route::resource('kegiatan', KegiatanController::class)->except(['show']);
         Route::patch('kegiatan/{kegiatan}/toggle', [KegiatanController::class, 'toggle'])
             ->name('kegiatan.toggle');
-        Route::post('/{id}/restore', [KegiatanController::class, 'restore'])
+        Route::post('kegiatan/{id}/restore', [KegiatanController::class, 'restore'])
             ->whereNumber('id')
-            ->name('restore');
-        Route::delete('/{id}/force-delete', [KegiatanController::class, 'forceDelete'])
+            ->name('kegiatan.restore');
+        Route::delete('kegiatan/{id}/force-delete', [KegiatanController::class, 'forceDelete'])
             ->whereNumber('id')
-            ->name('force-delete');
+            ->name('kegiatan.force-delete');
 
         // Faq
         Route::get('faq/trash', [FaqController::class, 'trash'])

@@ -6,9 +6,29 @@
 
 @if ($slides->isNotEmpty())
     <div class="wpop" id="welcome-popup" role="dialog" aria-modal="true" aria-labelledby="wpop-active-title" hidden>
-        <div class="wpop__backdrop" data-wpop-close></div>
+        {{-- Backdrop Gelap + Balok Kaca Melayang --}}
+        <div class="wpop__backdrop" data-wpop-close>
+            <div class="wpop__ambient" aria-hidden="true"></div>
+            <ul class="wpop__cubes" aria-hidden="true">
+                @for ($c = 0; $c < 10; $c++)
+                    <li></li>
+                @endfor
+            </ul>
+        </div>
 
+        {{-- Dialog Utama --}}
         <div class="wpop__dialog" role="document" data-wpop-slider>
+            {{-- Lapisan Kotak-Kotak & Warna Pelangi Halus --}}
+            <div class="wpop__dialog-fx" aria-hidden="true">
+                <div class="wpop__dialog-rainbow"></div>
+                <div class="wpop__dialog-grid"></div>
+                <div class="wpop__dialog-tiles">
+                    @for ($t = 0; $t < 6; $t++)
+                        <span></span>
+                    @endfor
+                </div>
+            </div>
+
             <button type="button" class="wpop__close" data-wpop-close aria-label="Tutup jendela informasi">
                 <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
                     stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
@@ -67,7 +87,6 @@
                             <div class="wpop__decor" aria-hidden="true"></div>
 
                             <div class="wpop__slide-grid {{ $hasMedia ? 'has-media' : '' }}">
-                                {{-- Kolom Konten Teks --}}
                                 <div class="wpop__slide-body">
                                     <div class="wpop__meta-row">
                                         <span class="wpop__badge">{{ $slide['badge'] ?: 'Informasi Kampus' }}</span>
@@ -116,7 +135,8 @@
                                             data-wpop-zoom-title="{{ $slide['judul'] }}"
                                             aria-label="Perbesar brosur {{ $slide['judul'] }}">
                                             <img src="{{ $slide['gambar'] }}" alt="{{ $slide['judul'] }}"
-                                                loading="{{ $i === 0 ? 'eager' : 'lazy' }}" data-onerror="hide-parent">
+                                                loading="{{ $i === 0 ? 'eager' : 'lazy' }}"
+                                                data-onerror="hide-parent">
                                             <span class="wpop__zoom-pill" aria-hidden="true">
                                                 <svg width="14" height="14" viewBox="0 0 24 24"
                                                     fill="none" stroke="currentColor" stroke-width="2.2"
@@ -149,6 +169,7 @@
             </div>
         </div>
 
+        {{-- Lightbox Zoom Brosur --}}
         <div class="wpop-lightbox" id="wpop-lightbox" role="dialog" aria-modal="true"
             aria-label="Pratinjau brosur penuh" hidden>
             <div class="wpop-lightbox__backdrop" data-wpop-zoom-close></div>

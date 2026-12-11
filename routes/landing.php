@@ -9,6 +9,10 @@ Route::get('/cari', [LandingController::class, 'search'])
     ->middleware('throttle:30,1,cari')
     ->name('landing.search');
 
+Route::get('/cari/suggest', [LandingController::class, 'searchSuggest'])
+    ->middleware('throttle:60,1,cari_suggest')
+    ->name('landing.search.suggest');
+
 Route::get('/layanan/akademik/unduh/{tandha}', [LandingController::class, 'downloadAkademik'])
     ->where('tandha', '[A-Za-z0-9_-]+')
     ->middleware('throttle:30,1,unduh')

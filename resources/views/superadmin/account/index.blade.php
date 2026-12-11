@@ -1,11 +1,8 @@
 @php
     $initial = strtoupper(mb_substr($user->name ?? 'A', 0, 2));
     $avatarUrl = $user->avatar_full_url ?: $user->avatar_url;
-    $roleLabel = match ($user->role ?? 'admin') {
-        'superadmin' => 'Super Admin',
-        'admin' => 'Admin Konten',
-        default => ucfirst($user->role ?? 'User'),
-    };
+    $roleLabel =
+        $user?->role instanceof \App\Auth\UserRole ? $user->role->label() : ucfirst((string) ($user->role ?? 'User'));
 @endphp
 
 <x-dashboard.layout.app title="Profil & Pengaturan Akun" page-title="Profil & Pengaturan">
@@ -42,7 +39,6 @@
         @endif
 
         <div class="acc-grid">
-            {{-- SIDEBAR PROFIL & NAVIGASI SECTION --}}
             <aside class="acc-side">
                 <div class="card acc-profile-card">
                     <div class="acc-profile-card__cover"></div>

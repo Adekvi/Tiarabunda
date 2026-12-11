@@ -5,15 +5,14 @@
 
 <x-dashboard.layout.app :title="$pageTitle" :page-title="$pageTitle">
     <div class="g">
-        <div class="card" style="padding:14px 22px;">
-            <div class="ch2" style="margin-bottom:0;">
+        <div class="card prd-header-card">
+            <div class="ch2 prd-header-bar">
                 <div>
-                    <p style="margin:0 0 2px;font-size:0.75rem;color:var(--mut);">
-                        <a href="{{ route('superadmin.prodi.index') }}" style="color:var(--pri);font-weight:600;">Program
-                            Studi</a>
-                        <span style="opacity:.5;"> / </span>{{ $isEdit ? 'Ubah' : 'Tambah' }}
+                    <p class="prd-breadcrumb">
+                        <a href="{{ route('superadmin.prodi.index') }}">Program Studi</a>
+                        <span class="prd-breadcrumb-sep"> / </span>{{ $isEdit ? 'Ubah' : 'Tambah' }}
                     </p>
-                    <h2 style="margin:0;font-size:1.15rem;">{{ $pageTitle }}</h2>
+                    <h2 class="prd-page-heading">{{ $pageTitle }}</h2>
                 </div>
                 <a href="{{ route('superadmin.prodi.index') }}" class="btn gh">&larr; Kembali</a>
             </div>
@@ -21,8 +20,8 @@
 
         @if ($errors->any())
             <div class="al w" role="alert">
-                <strong style="display:block;margin-bottom:6px;">Periksa kembali isian berikut:</strong>
-                <ul style="margin:0;padding-left:18px;">
+                <strong class="prd-alert-title">Periksa kembali isian berikut:</strong>
+                <ul class="prd-alert-list">
                     @foreach ($errors->all() as $e)
                         <li>{{ $e }}</li>
                     @endforeach
@@ -30,7 +29,7 @@
             </div>
         @endif
 
-        <form method="POST" id="prodiForm"
+        <form method="POST" id="prodiForm" enctype="multipart/form-data"
             action="{{ $isEdit ? route('superadmin.prodi.update', $item) : route('superadmin.prodi.store') }}">
             @csrf
             @if ($isEdit)
@@ -38,14 +37,14 @@
             @endif
 
             <div class="prd-layout">
-                <div class="card" style="min-width:0;">
-                    <h2 style="margin-bottom:6px;">Detail program studi</h2>
-                    <p style="margin:0 0 22px;font-size:0.85rem;color:var(--mut);">
+                <div class="card prd-main-card">
+                    <h2 class="prd-section-title">Detail program studi</h2>
+                    <p class="prd-section-sub">
                         Hubungkan prodi ke fakultas dan lengkapi jenjang, akreditasi, serta deskripsi program studi.
                     </p>
 
                     <div class="f">
-                        <label for="fakultas_id">Fakultas <span style="color:var(--err)">*</span></label>
+                        <label for="fakultas_id">Fakultas <span class="prd-req">*</span></label>
                         <select id="fakultas_id" name="fakultas_id" required>
                             <option value="">— Pilih fakultas —</option>
                             @foreach ($fakultasList as $f)
@@ -55,31 +54,57 @@
                             @endforeach
                         </select>
                         @error('fakultas_id')
-                            <small style="color:var(--err);">{{ $message }}</small>
+                            <small class="prd-err">{{ $message }}</small>
                         @enderror
                     </div>
 
-                    <div class="f">
-                        <label for="jeneng">Nama program studi <span style="color:var(--err)">*</span></label>
-                        <input id="jeneng" name="jeneng" type="text" required maxlength="150"
-                            value="{{ old('jeneng', $item->jeneng) }}" placeholder="Contoh: Keperawatan"
-                            autocomplete="off">
-                        @error('jeneng')
-                            <small style="color:var(--err);">{{ $message }}</small>
-                        @enderror
-                    </div>
-
-                    <div class="row-2" style="align-items: start;">
+                    <div class="row-2 prd-row-top">
                         <div class="f">
-                            <label for="undhak">Jenjang <span style="color:var(--err)">*</span></label>
+                            <label for="jeneng">Nama program studi <span class="prd-req">*</span></label>
+                            <input id="jeneng" name="jeneng" type="text" required maxlength="150"
+                                value="{{ old('jeneng', $item->jeneng) }}" placeholder="Contoh: Keperawatan"
+                                autocomplete="off">
+                            @error('jeneng')
+                                <small class="prd-err">{{ $message }}</small>
+                            @enderror
+                        </div>
+
+                        <div class="f">
+                            <label for="tandha">
+                                Slug URL
+                                @if ($isEdit)
+                                    <span class="prd-slug-meta">
+                                        &middot;
+                                        <button type="button" id="tandhaLock">ubah manual</button>
+                                    </span>
+                                @endif
+                            </label>
+                            <input id="tandha" name="tandha" type="text" maxlength="150"
+                                class="prd-readonly-input" value="{{ old('tandha', $item->tandha) }}"
+                                placeholder="Otomatis dari nama prodi" readonly data-auto="1">
+                            <small class="prd-help">
+                                Dibuat otomatis dari nama program studi.
+                            </small>
+                            @error('tandha')
+                                <small class="prd-err">{{ $message }}</small>
+                            @enderror
+                        </div>
+                    </div>
+
+                    <div class="row-2 prd-row-top">
+                        <div class="f">
+                            <label for="undhak">Jenjang <span class="prd-req">*</span></label>
                             <select id="undhak" name="undhak" required>
                                 <option value="">— Pilih Jenjang —</option>
-                                @foreach (['D3', 'D4', 'S1'] as $j)
+                                @foreach (['D3', 'D4', 'S1', 'Bdn'] as $j)
                                     <option value="{{ $j }}" @selected(old('undhak', $item->undhak) === $j)>
                                         {{ $j }}
                                     </option>
                                 @endforeach
                             </select>
+                            @error('undhak')
+                                <small class="prd-err">{{ $message }}</small>
+                            @enderror
                         </div>
 
                         <div class="f">
@@ -115,10 +140,10 @@
                                             </div>
                                         @endforeach
                                     </div>
-                                    <div class="cs-empty" style="display: none;">Data tidak ditemukan.</div>
+                                    <div class="cs-empty is-hidden">Data tidak ditemukan.</div>
                                 </div>
 
-                                <select id="akreditasi_id" name="akreditasi_id" style="display: none;">
+                                <select id="akreditasi_id" name="akreditasi_id" class="is-hidden">
                                     <option value="">— Pilih Sertifikat —</option>
                                     @foreach ($akreditasiList as $akr)
                                         <option value="{{ $akr->id }}" @selected((string) old('akreditasi_id', $item->akreditasi_id) === (string) $akr->id)>
@@ -128,7 +153,7 @@
                                 </select>
                             </div>
 
-                            <div class="f-hint" style="margin-top:8px;">
+                            <div class="f-hint prd-hint-spaced">
                                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none"
                                     stroke="currentColor" stroke-width="2">
                                     <circle cx="12" cy="12" r="10"></circle>
@@ -140,32 +165,92 @@
                                     Akreditasi</a>.
                             </div>
                             @error('akreditasi_id')
-                                <small style="color:var(--err);">{{ $message }}</small>
+                                <small class="prd-err">{{ $message }}</small>
                             @enderror
                         </div>
                     </div>
 
                     <div class="f">
-                        <label for="tandha">
-                            Slug URL
-                            @if ($isEdit)
-                                <span style="font-weight:400;color:var(--mut);font-size:.78rem;">
-                                    &middot;
-                                    <button type="button" id="tandhaLock"
-                                        style="background:none;border:0;padding:0;cursor:pointer;color:var(--pri);font-weight:600;font-size:.78rem;">
-                                        ubah manual
-                                    </button>
-                                </span>
-                            @endif
+                        <label for="foto">
+                            Foto Program Studi <span class="prd-opt">(Opsional)</span>
                         </label>
-                        <input id="tandha" name="tandha" type="text" maxlength="150"
-                            class="prd-readonly-input" value="{{ old('tandha', $item->tandha) }}"
-                            placeholder="Otomatis dari nama prodi" readonly data-auto="1">
-                        <small style="color:var(--mut);font-size:.78rem;display:block;margin-top:6px;">
-                            Dibuat otomatis dari nama program studi. Hanya huruf, angka, dan tanda hubung.
-                        </small>
-                        @error('tandha')
-                            <small style="color:var(--err);">{{ $message }}</small>
+
+                        <div class="prd-dropzone {{ $isEdit && $item->foto_url ? 'has-preview' : '' }}"
+                            id="fotoDropzone"
+                            data-initial-url="{{ $isEdit && $item->foto_url ? $item->foto_url : '' }}">
+
+                            <input id="foto" name="foto" type="file" class="prd-dropzone__input"
+                                accept="image/jpeg,image/png,image/webp">
+                            <input type="hidden" name="hapus_foto" id="hapusFotoInput" value="0">
+
+                            {{-- State Kosong (Drop Area) --}}
+                            <div class="prd-dropzone__empty" id="fotoEmptyState">
+                                <div class="prd-dropzone__icon" aria-hidden="true">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                        stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                                        stroke-linejoin="round">
+                                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                                        <polyline points="17 8 12 3 7 8" />
+                                        <line x1="12" y1="3" x2="12" y2="15" />
+                                    </svg>
+                                </div>
+                                <p class="prd-dropzone__title">
+                                    Seret &amp; lepas foto di sini, atau <span>pilih berkas</span>
+                                </p>
+                                <p class="prd-dropzone__meta">
+                                    JPG, PNG, atau WebP &middot; Maksimal 2 MB &middot; Rasio ideal 16:9
+                                </p>
+                            </div>
+
+                            {{-- State Terisi (Preview Card) --}}
+                            <div class="prd-dropzone__preview" id="fotoPreviewState">
+                                <div class="prd-dropzone__thumb">
+                                    <img id="fotoDropPreviewImg"
+                                        src="{{ $isEdit && $item->foto_url ? $item->foto_url : '' }}"
+                                        alt="Pratinjau Foto Program Studi">
+                                </div>
+
+                                <div class="prd-dropzone__info">
+                                    <span class="prd-dropzone__badge" id="fotoBadge">
+                                        {{ $isEdit && $item->foto_url ? 'Foto Tersimpan' : 'Siap Diunggah' }}
+                                    </span>
+                                    <strong class="prd-dropzone__filename" id="fotoFileName">
+                                        {{ $isEdit && $item->path_foto ? basename($item->path_foto) : 'gambar-prodi.webp' }}
+                                    </strong>
+                                    <small class="prd-dropzone__filesize" id="fotoFileSize">
+                                        {{ $isEdit && $item->foto_url ? 'Otomatis dikonversi ke WebP' : '' }}
+                                    </small>
+
+                                    <div class="prd-dropzone__actions">
+                                        <button type="button" class="prd-dz-btn" id="fotoChangeBtn">
+                                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none"
+                                                stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                                stroke-linejoin="round">
+                                                <path d="M12 20h9" />
+                                                <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+                                            </svg>
+                                            <span>Ganti Foto</span>
+                                        </button>
+
+                                        <button type="button" class="prd-dz-btn is-danger" id="fotoRemoveBtn">
+                                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none"
+                                                stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                                stroke-linejoin="round">
+                                                <polyline points="3 6 5 6 21 6" />
+                                                <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+                                                <path d="M10 11v6" />
+                                                <path d="M14 11v6" />
+                                            </svg>
+                                            <span>Hapus Foto</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <small class="prd-dz-error is-hidden" id="fotoClientError"></small>
+                        @error('foto')
+                            <small class="prd-err">{{ $message }}</small>
                         @enderror
                     </div>
 
@@ -302,8 +387,8 @@
                                     title="Hapus semua gaya teks (Bold, Italic, Heading, List) menjadi teks biasa">
                                     Reset Format
                                 </button>
-                                <button type="button" class="rte-btn" data-action="clear-all"
-                                    title="Hapus seluruh isi deskripsi" style="color:var(--err);">
+                                <button type="button" class="rte-btn rte-btn-danger" data-action="clear-all"
+                                    title="Hapus seluruh isi deskripsi">
                                     Kosongkan
                                 </button>
                             </div>
@@ -318,11 +403,11 @@
                         </div>
                         <textarea id="katrangan" name="katrangan" class="is-hidden">{{ old('katrangan', $item->katrangan) }}</textarea>
                         @error('katrangan')
-                            <small style="color:var(--err);">{{ $message }}</small>
+                            <small class="prd-err">{{ $message }}</small>
                         @enderror
                     </div>
 
-                    <div class="f" style="max-width:260px;">
+                    <div class="f prd-order-field">
                         <label for="urutan">Urutan tampil</label>
                         <input id="urutan" type="number" name="urutan" min="0" max="9999"
                             value="{{ old('urutan', $item->urutan ?? 0) }}">
@@ -344,8 +429,7 @@
                         </label>
                     </div>
 
-                    <div
-                        style="display:flex;gap:10px;margin-top:28px;padding-top:22px;border-top:1px solid var(--line);">
+                    <div class="prd-actions">
                         <button type="submit" class="btn">{{ $isEdit ? 'Simpan perubahan' : 'Simpan' }}</button>
                         <a href="{{ route('superadmin.prodi.index') }}" class="btn gh">Batal</a>
                     </div>
@@ -359,6 +443,12 @@
                         </div>
 
                         <div class="side-tile">
+                            <div class="side-tile__media" id="previewMedia"
+                                @if (!($isEdit && $item->foto_url)) hidden @endif>
+                                <img id="previewFoto" src="{{ $isEdit && $item->foto_url ? $item->foto_url : '' }}"
+                                    alt="Preview Foto Program Studi">
+                            </div>
+
                             <div class="side-tile__badges">
                                 <span class="side-tile__jenjang" id="previewJenjang">JENJANG</span>
                                 <span class="side-tile__akred" id="previewAkred">Belum terakreditasi</span>
@@ -380,8 +470,8 @@
                             <span class="side-badge {{ $isEdit ? 'is-edit' : 'is-new' }}">
                                 {{ $isEdit ? 'Mode Edit' : 'Prodi Baru' }}
                             </span>
-                            <h3 style="margin:8px 0 4px;">Kelengkapan Data</h3>
-                            <p>Kolom bertanda <span style="color:var(--err)">*</span> wajib diisi.</p>
+                            <h3 class="side-head-title">Kelengkapan Data</h3>
+                            <p>Kolom bertanda <span class="prd-req">*</span> wajib diisi.</p>
                         </div>
 
                         <ul class="side-checklist" id="checklist">
@@ -403,16 +493,16 @@
                         </ul>
 
                         <div class="side-progress">
-                            <div class="side-progress-bar"><span id="progressBar" style="width:0%"></span></div>
+                            <div class="side-progress-bar"><span id="progressBar"></span></div>
                             <small><span id="progressText">0</span>%</small>
                         </div>
                     </div>
 
                     <div class="card">
-                        <h3 style="margin-bottom:10px;font-size:0.95rem;">Panduan</h3>
+                        <h3 class="side-tips-title">Panduan</h3>
                         <ul class="side-tips">
                             <li>Pilih fakultas induk yang sudah aktif.</li>
-                            <li>Jenjang wajib: D3, D4, atau S1.</li>
+                            <li>Jenjang wajib: D3, D4, S1, atau Bdn.</li>
                             <li>Slug URL dibuat otomatis dari nama prodi.</li>
                             <li>Gunakan poin daftar pada deskripsi agar mudah dibaca calon mahasiswa.</li>
                         </ul>

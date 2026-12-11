@@ -18,13 +18,14 @@ class LandingMenuSeeder extends Seeder
             $order += 10;
             $title = $item['t'] ?? ucfirst($slug);
             $customUrl = $item['href'] ?? ($item['link'] ?? null);
+            $menuActive = (bool) ($item['urip'] ?? true);
 
             $existing = Menu::withTrashed()->where('tandha', $slug)->first();
 
             if ($existing) {
                 $existing->fill([
                     'judhul'        => $title,
-                    'urip'          => true,
+                    'urip'          => $menuActive,
                     'tampil_ngarep' => true,
                     'deleted_at'    => null,
                 ]);
@@ -38,7 +39,7 @@ class LandingMenuSeeder extends Seeder
                     'judhul'        => $title,
                     'tandha'        => $slug,
                     'urutan'        => $order,
-                    'urip'          => true,
+                    'urip'          => $menuActive,
                     'tampil_ngarep' => true,
                     'tampil_admin'  => false,
                     'ikon'          => 'layout',
@@ -46,10 +47,12 @@ class LandingMenuSeeder extends Seeder
                 ]);
             }
 
-            if (!empty($item['subs']) && is_array($item['subs'])) {
+            if (! empty($item['subs']) && is_array($item['subs'])) {
                 $subOrder = 0;
                 foreach ($item['subs'] as $subSlug => $sub) {
                     $subOrder += 10;
+                    $subActive = (bool) ($sub['urip'] ?? true);
+
                     $existingSub = Submenu::withTrashed()
                         ->where('menu_id', $menu->id)
                         ->where('tandha', $subSlug)
@@ -60,7 +63,7 @@ class LandingMenuSeeder extends Seeder
                             'judhul'        => $sub['t'] ?? $existingSub->judhul,
                             'sub_judhul'    => $sub['sub'] ?? $existingSub->sub_judhul,
                             'blok_isi'      => $sub['blocks'] ?? $existingSub->blok_isi,
-                            'urip'          => true,
+                            'urip'          => $subActive,
                             'tampil_ngarep' => true,
                             'deleted_at'    => null,
                         ]);
@@ -72,7 +75,7 @@ class LandingMenuSeeder extends Seeder
                             'tandha'        => $subSlug,
                             'sub_judhul'    => $sub['sub'] ?? null,
                             'urutan'        => $subOrder,
-                            'urip'          => true,
+                            'urip'          => $subActive,
                             'tampil_ngarep' => true,
                             'tampil_admin'  => false,
                             'ikon'          => null,

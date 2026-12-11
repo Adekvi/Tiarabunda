@@ -25,7 +25,7 @@
             <a class="brand brand-light" href="/">
                 <span class="brand-copy">
                     <strong>UNIVERSITAS TIARA BUNDA</strong>
-                    <small>Tiara Bunda Univercity</small>
+                    <small>Tiara Bunda University</small>
                 </span>
             </a>
             <div class="auth-promo">
@@ -45,11 +45,19 @@
                 <span class="eyebrow">SELAMAT DATANG KEMBALI</span>
                 <h2>Masuk ke akun Anda</h2>
                 <p class="muted">Masukkan akun administrator untuk melanjutkan.</p>
+
+                @if (session('status'))
+                    <div class="notice notice-success">
+                        {{ session('status') }}
+                    </div>
+                @endif
+
                 @if ($errors->any())
                     <div class="notice notice-warning">
                         {{ $errors->first() }}
                     </div>
                 @endif
+
                 <label class="field">
                     <span>Email</span>
                     <input type="email" name="email" value="{{ old('email') }}" autocomplete="username" required
@@ -65,7 +73,7 @@
                         <input type="checkbox" name="remember" value="1">
                         Ingat saya
                     </label>
-                    <a href="#">Lupa Password?</a>
+                    <a href="{{ route('password.request') }}">Lupa Password?</a>
                 </div>
                 <button class="btn btn-primary btn-block" type="submit">Masuk ke Dashboard →</button>
             </form>

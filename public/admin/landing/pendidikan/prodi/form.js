@@ -26,6 +26,145 @@
     const blockSelect = document.getElementById("rteBlockFormat");
     const wordCountEl = document.getElementById("rteWordCount");
 
+    // Elemen Upload Foto (Dropzone + Live Preview)
+    const dropzone = document.getElementById("fotoDropzone");
+    const fotoInput = document.getElementById("foto");
+    const hapusFotoInput = document.getElementById("hapusFotoInput");
+    const fotoEmptyState = document.getElementById("fotoEmptyState");
+    const fotoDropPreviewImg = document.getElementById("fotoDropPreviewImg");
+    const fotoBadge = document.getElementById("fotoBadge");
+    const fotoFileName = document.getElementById("fotoFileName");
+    const fotoFileSize = document.getElementById("fotoFileSize");
+    const fotoChangeBtn = document.getElementById("fotoChangeBtn");
+    const fotoRemoveBtn = document.getElementById("fotoRemoveBtn");
+    const fotoClientError = document.getElementById("fotoClientError");
+    const previewMedia = document.getElementById("previewMedia");
+    const previewFoto = document.getElementById("previewFoto");
+
+    const formatBytes = (bytes) => {
+        if (!bytes) return "";
+        if (bytes < 1024) return `${bytes} B`;
+        if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+        return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+    };
+
+    const showFotoError = (msg) => {
+        if (!fotoClientError) return;
+        if (msg) {
+            fotoClientError.textContent = msg;
+            fotoClientError.classList.remove("is-hidden");
+        } else {
+            fotoClientError.textContent = "";
+            fotoClientError.classList.add("is-hidden");
+        }
+    };
+
+    let activeObjectUrl = null;
+
+    const applyPhotoFile = (file) => {
+        if (!file || !dropzone) return;
+
+        const allowedTypes = ["image/jpeg", "image/png", "image/webp"];
+        const maxBytes = 2 * 1024 * 1024; // 2 MB
+
+        if (!allowedTypes.includes(file.type)) {
+            showFotoError(
+                "Format file tidak didukung. Gunakan JPG, PNG, atau WebP.",
+            );
+            if (fotoInput) fotoInput.value = "";
+            return;
+        }
+
+        if (file.size > maxBytes) {
+            showFotoError("Ukuran file melebihi batas maksimal 2 MB.");
+            if (fotoInput) fotoInput.value = "";
+            return;
+        }
+
+        showFotoError("");
+
+        if (activeObjectUrl) {
+            URL.revokeObjectURL(activeObjectUrl);
+        }
+        activeObjectUrl = URL.createObjectURL(file);
+
+        if (fotoDropPreviewImg) fotoDropPreviewImg.src = activeObjectUrl;
+        if (fotoBadge) fotoBadge.textContent = "Siap Diunggah";
+        if (fotoFileName) fotoFileName.textContent = file.name;
+        if (fotoFileSize) {
+            fotoFileSize.textContent = `${formatBytes(file.size)} · Akan dikonversi ke WebP`;
+        }
+        if (hapusFotoInput) hapusFotoInput.value = "0";
+
+        dropzone.classList.add("has-preview");
+
+        if (previewFoto && previewMedia) {
+            previewFoto.src = activeObjectUrl;
+            previewMedia.hidden = false;
+        }
+    };
+
+    const clearPhotoSelection = () => {
+        if (!dropzone) return;
+
+        if (activeObjectUrl) {
+            URL.revokeObjectURL(activeObjectUrl);
+            activeObjectUrl = null;
+        }
+
+        if (fotoInput) fotoInput.value = "";
+        if (hapusFotoInput) hapusFotoInput.value = "1";
+        if (fotoDropPreviewImg) fotoDropPreviewImg.src = "";
+
+        showFotoError("");
+        dropzone.classList.remove("has-preview");
+
+        if (previewFoto && previewMedia) {
+            previewFoto.src = "";
+            previewMedia.hidden = true;
+        }
+    };
+
+    if (dropzone && fotoInput) {
+        fotoEmptyState?.addEventListener("click", () => fotoInput.click());
+        fotoChangeBtn?.addEventListener("click", () => fotoInput.click());
+        fotoRemoveBtn?.addEventListener("click", clearPhotoSelection);
+
+        fotoInput.addEventListener("change", (e) => {
+            const file = e.target.files?.[0];
+            if (file) {
+                applyPhotoFile(file);
+            }
+        });
+
+        ["dragenter", "dragover"].forEach((evtName) => {
+            dropzone.addEventListener(evtName, (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                dropzone.classList.add("is-dragover");
+            });
+        });
+
+        ["dragleave", "drop"].forEach((evtName) => {
+            dropzone.addEventListener(evtName, (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                dropzone.classList.remove("is-dragover");
+            });
+        });
+
+        dropzone.addEventListener("drop", (e) => {
+            const file = e.dataTransfer?.files?.[0];
+            if (!file) return;
+
+            const dt = new DataTransfer();
+            dt.items.add(file);
+            fotoInput.files = dt.files;
+
+            applyPhotoFile(file);
+        });
+    }
+
     const toSlug = (text) => {
         return (text || "")
             .toString()
@@ -68,7 +207,7 @@
             if (isOpen && searchInput) {
                 searchInput.value = "";
                 options.forEach((o) => (o.style.display = ""));
-                if (emptyMsg) emptyMsg.style.display = "none";
+                if (emptyMsg) emptyMsg.classList.add("is-hidden");
                 setTimeout(() => searchInput.focus(), 20);
             }
         });
@@ -87,7 +226,7 @@
             });
 
             if (emptyMsg) {
-                emptyMsg.style.display = visibleCount === 0 ? "block" : "none";
+                emptyMsg.classList.toggle("is-hidden", visibleCount > 0);
             }
         });
 
@@ -273,7 +412,7 @@
                     .filter(Boolean)
                     .map(
                         (line) =>
-                            `<p>${line.replace(/&/g, "&").replace(/</g, "&lt;").replace(/>/g, "&gt;")}</p>`,
+                            `<p>${line.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")}</p>`,
                     )
                     .join("");
                 editor.innerHTML = paragraphs;

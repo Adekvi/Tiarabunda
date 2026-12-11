@@ -1,4 +1,4 @@
-window.SiteApp?.register("popup", ({ $, $$, reveal }) => {
+window.SiteApp?.register("popup", () => {
     const popup = document.getElementById("welcome-popup");
     if (!popup) return;
 
@@ -18,8 +18,26 @@ window.SiteApp?.register("popup", ({ $, $$, reveal }) => {
     let currentIndex = 0;
     let closeTimer = null;
     let lightboxTimer = null;
+    let parallaxRaf = null;
     let lastFocusedEl = null;
 
+    // Parallax terpadu pada root .wpop (--mx, --my dipakai oleh backdrop luar & grid dialog dalam)
+    if (window.matchMedia("(pointer: fine)").matches) {
+        popup.addEventListener("mousemove", (e) => {
+            if (popup.hidden || popup.classList.contains("is-closing")) return;
+            if (parallaxRaf) return;
+
+            parallaxRaf = window.requestAnimationFrame(() => {
+                const nx = (e.clientX / window.innerWidth - 0.5) * 28;
+                const ny = (e.clientY / window.innerHeight - 0.5) * 24;
+                popup.style.setProperty("--mx", `${nx.toFixed(1)}px`);
+                popup.style.setProperty("--my", `${ny.toFixed(1)}px`);
+                parallaxRaf = null;
+            });
+        });
+    }
+
+    // Fallback otomatis jika gambar brosur gagal dimuat
     popup.querySelectorAll('img[data-onerror="hide-parent"]').forEach((img) => {
         const handleBrokenImage = () => {
             const mediaWrapper = img.closest(".wpop__slide-media");
@@ -31,9 +49,7 @@ window.SiteApp?.register("popup", ({ $, $$, reveal }) => {
         if (img.complete && img.naturalWidth === 0 && img.getAttribute("src")) {
             handleBrokenImage();
         } else {
-            img.addEventListener("error", handleBrokenImage, {
-                once: true,
-            });
+            img.addEventListener("error", handleBrokenImage, { once: true });
         }
     });
 
@@ -78,16 +94,14 @@ window.SiteApp?.register("popup", ({ $, $$, reveal }) => {
 
     dots.forEach((dot) => {
         dot.addEventListener("click", () => {
-            const idx = Number.parseInt(
-                dot.getAttribute("data-wpop-go") || "0",
-                10,
-            );
+            const idx = Number.parseInt(dot.getAttribute("data-wpop-go") || "0", 10);
             if (!Number.isNaN(idx)) {
                 goToSlide(idx);
             }
         });
     });
 
+    // Swipe gesture untuk layar sentuh
     let touchStartX = 0;
     let touchStartY = 0;
 
@@ -108,15 +122,8 @@ window.SiteApp?.register("popup", ({ $, $$, reveal }) => {
             const deltaX = e.changedTouches[0].clientX - touchStartX;
             const deltaY = e.changedTouches[0].clientY - touchStartY;
 
-            if (
-                Math.abs(deltaX) > 45 &&
-                Math.abs(deltaX) > Math.abs(deltaY) * 1.3
-            ) {
-                if (deltaX < 0) {
-                    goToSlide(currentIndex + 1);
-                } else {
-                    goToSlide(currentIndex - 1);
-                }
+            if (Math.abs(deltaX) > 45 && Math.abs(deltaX) > Math.abs(deltaY) * 1.3) {
+                goToSlide(deltaX < 0 ? currentIndex + 1 : currentIndex - 1);
             }
         },
         { passive: true },
@@ -133,26 +140,29 @@ window.SiteApp?.register("popup", ({ $, $$, reveal }) => {
         }
 
         lastFocusedEl =
-            document.activeElement instanceof HTMLElement
-                ? document.activeElement
-                : null;
+            document.activeElement instanceof HTMLElement ? document.activeElement : null;
         document.documentElement.style.overflow = "hidden";
 
+        popup.style.setProperty("--mx", "0px");
+        popup.style.setProperty("--my", "0px");
         popup.classList.remove("is-closing");
         popup.hidden = false;
 
         requestAnimationFrame(() => {
             requestAnimationFrame(() => {
                 popup.classList.add("is-open");
-                popup
-                    .querySelector(".wpop__close")
-                    ?.focus({ preventScroll: true });
+                popup.querySelector(".wpop__close")?.focus({ preventScroll: true });
             });
         });
     }
 
     function closePopup(rememberSession = true) {
         if (popup.hidden || popup.classList.contains("is-closing")) return;
+
+        if (parallaxRaf) {
+            window.cancelAnimationFrame(parallaxRaf);
+            parallaxRaf = null;
+        }
 
         if (lightbox && !lightbox.hidden) {
             closeLightbox();
@@ -208,20 +218,13 @@ window.SiteApp?.register("popup", ({ $, $$, reveal }) => {
         requestAnimationFrame(() => {
             requestAnimationFrame(() => {
                 lightbox.classList.add("is-open");
-                lightbox
-                    .querySelector(".wpop-lightbox__close")
-                    ?.focus({ preventScroll: true });
+                lightbox.querySelector(".wpop-lightbox__close")?.focus({ preventScroll: true });
             });
         });
     }
 
     function closeLightbox() {
-        if (
-            !lightbox ||
-            lightbox.hidden ||
-            lightbox.classList.contains("is-closing")
-        )
-            return;
+        if (!lightbox || lightbox.hidden || lightbox.classList.contains("is-closing")) return;
 
         lightbox.classList.remove("is-open");
         lightbox.classList.add("is-closing");
@@ -246,11 +249,7 @@ window.SiteApp?.register("popup", ({ $, $$, reveal }) => {
     });
 
     document.addEventListener("keydown", (e) => {
-        if (
-            lightbox &&
-            !lightbox.hidden &&
-            !lightbox.classList.contains("is-closing")
-        ) {
+        if (lightbox && !lightbox.hidden && !lightbox.classList.contains("is-closing")) {
             if (e.key === "Escape") {
                 e.preventDefault();
                 closeLightbox();
