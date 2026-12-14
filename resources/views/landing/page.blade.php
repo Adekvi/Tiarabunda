@@ -44,7 +44,16 @@
     $faqList = $faqList ?? null;
 @endphp
 
-<x-landing.layout.app :title="$page['t'] . ' — ' . config('landing.site.nama')" :description="$page['sub']">
+@push('js')
+    @php
+        $pageJs = 'landing/assets/js/bundle-page.min.js';
+        $v = is_file(public_path($pageJs)) ? filemtime(public_path($pageJs)) : time();
+    @endphp
+    <script src="{{ asset($pageJs) }}?v={{ $v }}" defer></script>
+@endpush
+
+<x-landing.layout.app bundle="page" :title="$page['t'] . ' — ' . config('landing.site.nama')" :description="$page['sub']">
+
     <x-landing.layout.topbar />
     <x-landing.layout.navbar />
 

@@ -133,7 +133,8 @@
                     @for ($loopIndex = 0; $loopIndex < 2; $loopIndex++)
                         <div class="mitra-track" @if ($loopIndex === 1) aria-hidden="true" @endif>
                             @foreach ($logos as $logo)
-                                <div class="mitra-logo" title="{{ $logo['alt'] }}">
+                                <div class="mitra-logo"
+                                    @if ($loopIndex === 0) title="{{ $logo['alt'] }}" @endif>
                                     <img src="{{ $logo['src'] }}" alt="{{ $loopIndex === 0 ? $logo['alt'] : '' }}"
                                         width="120" height="46" loading="lazy" decoding="async"
                                         data-onerror="hide-closest" data-onerror-selector=".mitra-logo">

@@ -4,7 +4,6 @@
     $inst = collect($institusi);
     $prodis = collect($prodi);
 
-    // Helper warna badge berdasarkan status
     $getStatusClass = function ($status) {
         $status = strtolower($status ?? '');
         if (str_contains($status, 'unggul') || str_contains($status, 'a')) {

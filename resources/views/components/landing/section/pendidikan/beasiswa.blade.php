@@ -8,7 +8,6 @@
     <div class="wrap bsw__wrap">
 
         @if ($selectedBeasiswa)
-            {{-- DETAIL BEASISWA --}}
             <div class="bsw__intro rv">
                 <div class="bsw__back-wrap">
                     <a href="/pendidikan/beasiswa" class="bsw__back-btn">

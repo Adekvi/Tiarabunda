@@ -7,10 +7,6 @@
 
 <section class="pmb">
     <div class="wrap pmb__wrap">
-
-        {{-- ========================================== --}}
-        {{-- JIKA JALUR DIPILIH (Halaman Detail Jalur) --}}
-        {{-- ========================================== --}}
         @if ($selectedJalur)
             <div class="pmb__intro rv">
                 <div class="pmb__back-wrap">
@@ -61,7 +57,6 @@
             </div>
 
             <div class="pmb__detail-grid">
-                {{-- Syarat --}}
                 <div class="pmb__panel rv">
                     <h3 class="pmb__panel-title">Persyaratan</h3>
                     @if (data_get($selectedJalur, 'syarat_html'))

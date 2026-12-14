@@ -9,18 +9,18 @@
 @import url("partials/_sections.css");
 @import url("partials/_hero.css");
 @import url("partials/_mitra.css");
-@import url("partials/_info.css");
+/* @import url("partials/_info.css"); */
 @import url("partials/_market.css");
 @import url("partials/_why.css");
 @import url("partials/_legacy-components.css");
-@import url("partials/_prodi.css");
-@import url("partials/_fasilitas.css");
+/* @import url("partials/_prodi.css"); */
+/* @import url("partials/_fasilitas.css"); */
 @import url("partials/_berita.css");
 @import url("partials/_lokasi.css");
 @import url("partials/_testi.css");
 @import url("partials/_faq.css");
 @import url("partials/_cta.css");
-@import url("partials/_jalur.css");
+/* @import url("partials/_jalur.css"); */
 @import url("partials/_footer.css");
 @import url("partials/_popup.css");
 @import url("partials/_wa-float.css?v=1");

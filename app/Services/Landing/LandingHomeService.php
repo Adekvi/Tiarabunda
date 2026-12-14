@@ -21,22 +21,16 @@ use Illuminate\Support\Facades\Cache;
 
 class LandingHomeService
 {
-    private const TTL = 300;
+    private const TTL = 1800;
 
     public function forHome(): array
     {
         return [
-            'hero'               => $this->hero(),
-            'pimpinan'           => $this->pimpinan(),
-            'lokasi'             => $this->lokasi(),
-            'fakultas_prodi'     => $this->fakultasProdi(),
-            'jalur'              => $this->jalurPmb(),
-            'beasiswa'           => $this->beasiswa(),
-            'fasilitas'          => $this->fasilitas(),
-            'perpus'             => $this->perpus(),
-            'berita'             => $this->beritas(),
-            'testimoni'          => $this->testimoni(),
-            'faq'                => $this->faqs(),
+            'hero'      => $this->hero(),
+            'lokasi'    => $this->lokasi(),
+            'berita'    => $this->beritas(),
+            'testimoni' => $this->testimoni(),
+            'faq'       => $this->faqs(),
         ];
     }
 

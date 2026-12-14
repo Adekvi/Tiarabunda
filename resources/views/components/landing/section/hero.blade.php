@@ -59,7 +59,7 @@
                 <div class="hero-slide {{ $idx === 0 ? 'is-active' : '' }}" data-hero-slide="{{ $idx }}">
                     @if ($slide['tipe'] === 'video')
                         <video class="hero-bg" @if ($idx === 0) autoplay @endif loop muted playsinline
-                            preload="{{ $idx === 0 ? 'auto' : 'metadata' }}"
+                            preload="{{ $idx === 0 ? 'metadata' : 'none' }}"
                             @if (!empty($slide['poster_url'])) poster="{{ $slide['poster_url'] }}" @endif>
                             <source src="{{ $slide['media_url'] }}" type="video/mp4">
                         </video>
@@ -92,7 +92,7 @@
 
     <div class="wrap hero-in">
         <div class="hero-t {{ $hasMedia ? 'text-light' : '' }}">
-            <p class="tick" aria-live="off">
+            <p class="tick" aria-live="polite">
                 <span class="dot" aria-hidden="true"></span>
                 <span id="tick" data-items="{{ json_encode($ticker) }}">{{ $ticker[0] }}</span>
             </p>

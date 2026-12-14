@@ -4,9 +4,14 @@
     $slides = collect($data)->values();
 @endphp
 
+@push('css')
+    <style>
+        
+    </style>
+@endpush
+
 @if ($slides->isNotEmpty())
     <div class="wpop" id="welcome-popup" role="dialog" aria-modal="true" aria-labelledby="wpop-active-title" hidden>
-        {{-- Backdrop Gelap + Balok Kaca Melayang --}}
         <div class="wpop__backdrop" data-wpop-close>
             <div class="wpop__ambient" aria-hidden="true"></div>
             <ul class="wpop__cubes" aria-hidden="true">
@@ -16,9 +21,7 @@
             </ul>
         </div>
 
-        {{-- Dialog Utama --}}
         <div class="wpop__dialog" role="document" data-wpop-slider>
-            {{-- Lapisan Kotak-Kotak & Warna Pelangi Halus --}}
             <div class="wpop__dialog-fx" aria-hidden="true">
                 <div class="wpop__dialog-rainbow"></div>
                 <div class="wpop__dialog-grid"></div>
@@ -83,7 +86,6 @@
 
                         <article class="wpop__slide wpop__slide--{{ $kat }} {{ $i === 0 ? 'is-active' : '' }}"
                             data-wpop-slide="{{ $i }}" aria-hidden="{{ $i === 0 ? 'false' : 'true' }}">
-
                             <div class="wpop__decor" aria-hidden="true"></div>
 
                             <div class="wpop__slide-grid {{ $hasMedia ? 'has-media' : '' }}">
@@ -169,7 +171,6 @@
             </div>
         </div>
 
-        {{-- Lightbox Zoom Brosur --}}
         <div class="wpop-lightbox" id="wpop-lightbox" role="dialog" aria-modal="true"
             aria-label="Pratinjau brosur penuh" hidden>
             <div class="wpop-lightbox__backdrop" data-wpop-zoom-close></div>

@@ -1,7 +1,6 @@
 window.SiteApp?.register("popup", () => {
     const popup = document.getElementById("welcome-popup");
     if (!popup) return;
-
     const slider = popup.querySelector("[data-wpop-slider]");
     const track = popup.querySelector("[data-wpop-track]");
     const slides = Array.from(popup.querySelectorAll("[data-wpop-slide]"));
@@ -9,11 +8,9 @@ window.SiteApp?.register("popup", () => {
     const prevBtn = popup.querySelector("[data-wpop-prev]");
     const nextBtn = popup.querySelector("[data-wpop-next]");
     const counterEl = popup.querySelector("[data-wpop-counter]");
-
     const lightbox = document.getElementById("wpop-lightbox");
     const lightboxImg = document.getElementById("wpop-lightbox-img");
     const lightboxCaption = document.getElementById("wpop-lightbox-caption");
-
     const SESSION_KEY = "wpop_dismissed_v1";
     let currentIndex = 0;
     let closeTimer = null;
@@ -56,7 +53,6 @@ window.SiteApp?.register("popup", () => {
     function goToSlide(targetIndex) {
         const total = slides.length;
         if (total === 0) return;
-
         currentIndex = ((targetIndex % total) + total) % total;
 
         if (track) {
@@ -67,8 +63,8 @@ window.SiteApp?.register("popup", () => {
             const isActive = idx === currentIndex;
             slide.classList.toggle("is-active", isActive);
             slide.setAttribute("aria-hidden", isActive ? "false" : "true");
-
             const heading = slide.querySelector(".wpop__title");
+
             if (heading) {
                 if (isActive) {
                     heading.id = "wpop-active-title";
@@ -94,7 +90,10 @@ window.SiteApp?.register("popup", () => {
 
     dots.forEach((dot) => {
         dot.addEventListener("click", () => {
-            const idx = Number.parseInt(dot.getAttribute("data-wpop-go") || "0", 10);
+            const idx = Number.parseInt(
+                dot.getAttribute("data-wpop-go") || "0",
+                10,
+            );
             if (!Number.isNaN(idx)) {
                 goToSlide(idx);
             }
@@ -122,7 +121,10 @@ window.SiteApp?.register("popup", () => {
             const deltaX = e.changedTouches[0].clientX - touchStartX;
             const deltaY = e.changedTouches[0].clientY - touchStartY;
 
-            if (Math.abs(deltaX) > 45 && Math.abs(deltaX) > Math.abs(deltaY) * 1.3) {
+            if (
+                Math.abs(deltaX) > 45 &&
+                Math.abs(deltaX) > Math.abs(deltaY) * 1.3
+            ) {
                 goToSlide(deltaX < 0 ? currentIndex + 1 : currentIndex - 1);
             }
         },
@@ -140,43 +142,40 @@ window.SiteApp?.register("popup", () => {
         }
 
         lastFocusedEl =
-            document.activeElement instanceof HTMLElement ? document.activeElement : null;
+            document.activeElement instanceof HTMLElement
+                ? document.activeElement
+                : null;
         document.documentElement.style.overflow = "hidden";
-
         popup.style.setProperty("--mx", "0px");
         popup.style.setProperty("--my", "0px");
         popup.classList.remove("is-closing");
         popup.hidden = false;
-
         requestAnimationFrame(() => {
             requestAnimationFrame(() => {
                 popup.classList.add("is-open");
-                popup.querySelector(".wpop__close")?.focus({ preventScroll: true });
+                popup
+                    .querySelector(".wpop__close")
+                    ?.focus({ preventScroll: true });
             });
         });
     }
 
     function closePopup(rememberSession = true) {
         if (popup.hidden || popup.classList.contains("is-closing")) return;
-
         if (parallaxRaf) {
             window.cancelAnimationFrame(parallaxRaf);
             parallaxRaf = null;
         }
-
         if (lightbox && !lightbox.hidden) {
             closeLightbox();
         }
-
         if (rememberSession) {
             try {
                 window.sessionStorage.setItem(SESSION_KEY, "1");
             } catch (_) {}
         }
-
         popup.classList.remove("is-open");
         popup.classList.add("is-closing");
-
         closeTimer = window.setTimeout(() => {
             popup.classList.remove("is-closing");
             popup.hidden = true;
@@ -200,35 +199,36 @@ window.SiteApp?.register("popup", () => {
 
     function openLightbox(src, title) {
         if (!lightbox || !lightboxImg || !src) return;
-
         if (lightboxTimer) {
             window.clearTimeout(lightboxTimer);
             lightboxTimer = null;
         }
-
         lightboxImg.src = src;
         lightboxImg.alt = title || "Pratinjau Brosur";
         if (lightboxCaption) {
             lightboxCaption.textContent = title || "";
         }
-
         lightbox.classList.remove("is-closing");
         lightbox.hidden = false;
-
         requestAnimationFrame(() => {
             requestAnimationFrame(() => {
                 lightbox.classList.add("is-open");
-                lightbox.querySelector(".wpop-lightbox__close")?.focus({ preventScroll: true });
+                lightbox
+                    .querySelector(".wpop-lightbox__close")
+                    ?.focus({ preventScroll: true });
             });
         });
     }
 
     function closeLightbox() {
-        if (!lightbox || lightbox.hidden || lightbox.classList.contains("is-closing")) return;
-
+        if (
+            !lightbox ||
+            lightbox.hidden ||
+            lightbox.classList.contains("is-closing")
+        )
+            return;
         lightbox.classList.remove("is-open");
         lightbox.classList.add("is-closing");
-
         lightboxTimer = window.setTimeout(() => {
             lightbox.classList.remove("is-closing");
             lightbox.hidden = true;
@@ -249,16 +249,18 @@ window.SiteApp?.register("popup", () => {
     });
 
     document.addEventListener("keydown", (e) => {
-        if (lightbox && !lightbox.hidden && !lightbox.classList.contains("is-closing")) {
+        if (
+            lightbox &&
+            !lightbox.hidden &&
+            !lightbox.classList.contains("is-closing")
+        ) {
             if (e.key === "Escape") {
                 e.preventDefault();
                 closeLightbox();
             }
             return;
         }
-
         if (popup.hidden || popup.classList.contains("is-closing")) return;
-
         if (e.key === "Escape") {
             e.preventDefault();
             closePopup(true);
@@ -274,6 +276,7 @@ window.SiteApp?.register("popup", () => {
     goToSlide(0);
 
     let alreadyDismissed = false;
+
     try {
         alreadyDismissed = window.sessionStorage.getItem(SESSION_KEY) === "1";
     } catch (_) {

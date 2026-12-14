@@ -31,10 +31,6 @@
 
 <section class="prs">
     <div class="wrap prs__wrap">
-
-        {{-- ========================================================= --}}
-        {{-- 1. TAMPILAN PERPUSTAKAAN FAKULTAS (DALAM PENGEMBANGAN)    --}}
-        {{-- ========================================================= --}}
         @if ($selectedPerpus)
             @php
                 $meta = data_get($selectedPerpus, 'data_tambahan', []);
@@ -125,10 +121,6 @@
                     </a>
                 </div>
             </div>
-
-            {{-- ========================================================= --}}
-            {{-- 2. HALAMAN UTAMA PERPUSTAKAAN                             --}}
-            {{-- ========================================================= --}}
         @else
             <div class="prs__intro rv">
                 <p class="prs__eyebrow">Layanan Akademik</p>

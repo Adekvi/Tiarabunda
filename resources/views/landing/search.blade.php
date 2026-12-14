@@ -1,4 +1,4 @@
-<x-landing.layout.app :title="'Pencarian — ' . config('landing.site.nama')" description="Hasil pencarian di situs kampus.">
+<x-landing.layout.app bundle="page" :title="$page['t'] . ' — ' . config('landing.site.nama')" :description="$page['sub']">
     <x-landing.layout.topbar />
     <x-landing.layout.navbar />
     <main id="main" class="srch-page">

@@ -396,81 +396,83 @@
     </div>
 </section>
 
-@if (!$selectedProdi && $items->isNotEmpty())
-    <script @if (csp_nonce()) nonce="{{ csp_nonce() }}" @endif>
-        (() => {
-            const root = document.getElementById('prog-root');
-            const listView = document.getElementById('prog-fakultas-list');
-            if (!root || !listView) return;
+@push('js')
+    @if (!$selectedProdi && $items->isNotEmpty())
+        <script @if (csp_nonce()) nonce="{{ csp_nonce() }}" @endif>
+            (() => {
+                const root = document.getElementById('prog-root');
+                const listView = document.getElementById('prog-fakultas-list');
+                if (!root || !listView) return;
 
-            const panels = [...root.querySelectorAll('[data-fakultas-panel]')];
+                const panels = [...root.querySelectorAll('[data-fakultas-panel]')];
 
-            const scrollToTop = () => {
-                const nav = document.getElementById('nav');
-                const offset = (nav ? nav.offsetHeight : 74) + 20;
-                const top = root.getBoundingClientRect().top + window.scrollY - offset;
-                window.scrollTo({
-                    top: Math.max(0, top),
-                    behavior: 'smooth'
+                const scrollToTop = () => {
+                    const nav = document.getElementById('nav');
+                    const offset = (nav ? nav.offsetHeight : 74) + 20;
+                    const top = root.getBoundingClientRect().top + window.scrollY - offset;
+                    window.scrollTo({
+                        top: Math.max(0, top),
+                        behavior: 'smooth'
+                    });
+                };
+
+                const showFakultas = (key, push = true, shouldScroll = true) => {
+                    const cleanKey = key ? String(key).trim() : '';
+                    const targetPanel = cleanKey ?
+                        panels.find((p) => (p.dataset.fakultasPanel || '').trim() === cleanKey) :
+                        null;
+
+                    if (targetPanel) {
+                        listView.hidden = true;
+                        panels.forEach((p) => {
+                            p.hidden = p !== targetPanel;
+                        });
+
+                        if (push) {
+                            const url = new URL(window.location.href);
+                            url.searchParams.set('fakultas', cleanKey);
+                            window.history.pushState({
+                                fakultas: cleanKey
+                            }, '', url);
+                        }
+                    } else {
+                        panels.forEach((p) => {
+                            p.hidden = true;
+                        });
+                        listView.hidden = false;
+
+                        if (push) {
+                            const url = new URL(window.location.href);
+                            url.searchParams.delete('fakultas');
+                            window.history.pushState({
+                                fakultas: null
+                            }, '', url);
+                        }
+                    }
+
+                    if (shouldScroll) scrollToTop();
+                };
+
+                root.addEventListener('click', (e) => {
+                    const fakCard = e.target.closest('[data-select-fakultas]');
+                    if (fakCard && !e.ctrlKey && !e.metaKey && !e.shiftKey) {
+                        e.preventDefault();
+                        showFakultas(fakCard.dataset.selectFakultas, true, true);
+                        return;
+                    }
+
+                    const backBtn = e.target.closest('[data-back-fakultas]');
+                    if (backBtn && !e.ctrlKey && !e.metaKey && !e.shiftKey) {
+                        e.preventDefault();
+                        showFakultas(null, true, true);
+                    }
                 });
-            };
 
-            const showFakultas = (key, push = true, shouldScroll = true) => {
-                const cleanKey = key ? String(key).trim() : '';
-                const targetPanel = cleanKey ?
-                    panels.find((p) => (p.dataset.fakultasPanel || '').trim() === cleanKey) :
-                    null;
-
-                if (targetPanel) {
-                    listView.hidden = true;
-                    panels.forEach((p) => {
-                        p.hidden = p !== targetPanel;
-                    });
-
-                    if (push) {
-                        const url = new URL(window.location.href);
-                        url.searchParams.set('fakultas', cleanKey);
-                        window.history.pushState({
-                            fakultas: cleanKey
-                        }, '', url);
-                    }
-                } else {
-                    panels.forEach((p) => {
-                        p.hidden = true;
-                    });
-                    listView.hidden = false;
-
-                    if (push) {
-                        const url = new URL(window.location.href);
-                        url.searchParams.delete('fakultas');
-                        window.history.pushState({
-                            fakultas: null
-                        }, '', url);
-                    }
-                }
-
-                if (shouldScroll) scrollToTop();
-            };
-
-            root.addEventListener('click', (e) => {
-                const fakCard = e.target.closest('[data-select-fakultas]');
-                if (fakCard && !e.ctrlKey && !e.metaKey && !e.shiftKey) {
-                    e.preventDefault();
-                    showFakultas(fakCard.dataset.selectFakultas, true, true);
-                    return;
-                }
-
-                const backBtn = e.target.closest('[data-back-fakultas]');
-                if (backBtn && !e.ctrlKey && !e.metaKey && !e.shiftKey) {
-                    e.preventDefault();
-                    showFakultas(null, true, true);
-                }
-            });
-
-            window.addEventListener('popstate', () => {
-                const key = new URLSearchParams(window.location.search).get('fakultas');
-                showFakultas(key, false, false);
-            });
-        })();
-    </script>
-@endif
+                window.addEventListener('popstate', () => {
+                    const key = new URLSearchParams(window.location.search).get('fakultas');
+                    showFakultas(key, false, false);
+                });
+            })();
+        </script>
+    @endif
+@endpush

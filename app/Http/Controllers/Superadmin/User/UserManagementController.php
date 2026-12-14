@@ -7,8 +7,10 @@ use App\Models\User;
 use App\Services\Media\ImageOptimizer;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\File;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\Password;
 use Illuminate\View\View;
@@ -27,22 +29,12 @@ class UserManagementController extends Controller
 
     public function index(): View
     {
-        $sessionLifetimeMinutes = (int) config('session.lifetime', 120);
+        $sessionLifetimeMinutes = (int) config('session.lifetime', 60);
         $activeThreshold = now()->subMinutes($sessionLifetimeMinutes)->timestamp;
         $sessionDriver = config('session.driver');
-        $sessionTable = config('session.table', 'sessions');
         $currentUserId = Auth::id();
 
-        $activeSessions = collect();
-        if ($sessionDriver === 'database') {
-            $activeSessions = DB::table($sessionTable)
-                ->whereNotNull('user_id')
-                ->where('last_activity', '>=', $activeThreshold)
-                ->selectRaw('user_id, COUNT(*) AS session_count, MAX(last_activity) AS last_seen, MAX(ip_address) AS last_ip')
-                ->groupBy('user_id')
-                ->get()
-                ->keyBy('user_id');
-        }
+        $activeSessions = $this->getActiveSessions($sessionDriver, $activeThreshold);
 
         $lastLogins = DB::table('userloginlogs')
             ->selectRaw('user_id, MAX(logged_in_at) AS last_login_at, COUNT(*) AS total_logins')
@@ -53,7 +45,7 @@ class UserManagementController extends Controller
         $onlineUserIds = [];
 
         $users = User::query()
-            ->select(['id', 'name', 'email', 'role', 'created_at'])
+            ->select(['id', 'name', 'email', 'role', 'is_active', 'created_at'])
             ->orderByRaw("FIELD(role, 'superadmin', 'admin', 'user')")
             ->orderBy('name')
             ->get()
@@ -70,10 +62,10 @@ class UserManagementController extends Controller
 
                 $user->setAttribute('is_online', $isOnline);
                 $user->setAttribute('active_session_count', max(
-                    (int) ($sess->session_count ?? 0),
+                    (int) ($sess['session_count'] ?? 0),
                     $isCurrentUser ? 1 : 0
                 ));
-                $user->setAttribute('last_seen_ts', $sess->last_seen ?? ($isCurrentUser ? now()->timestamp : null));
+                $user->setAttribute('last_seen_ts', $sess['last_seen'] ?? ($isCurrentUser ? now()->timestamp : null));
                 $user->setAttribute('last_login_at', $log->last_login_at ?? null);
                 $user->setAttribute('total_logins', (int) ($log->total_logins ?? 0));
 
@@ -108,6 +100,106 @@ class UserManagementController extends Controller
         ]);
     }
 
+    private function getActiveSessions(string $driver, int $activeThreshold): Collection
+    {
+        if ($driver === 'database') {
+            $sessionTable = config('session.table', 'sessions');
+
+            return DB::table($sessionTable)
+                ->whereNotNull('user_id')
+                ->where('last_activity', '>=', $activeThreshold)
+                ->selectRaw('user_id, COUNT(*) AS session_count, MAX(last_activity) AS last_seen')
+                ->groupBy('user_id')
+                ->get()
+                ->mapWithKeys(fn($row) => [
+                    $row->user_id => [
+                        'session_count' => (int) $row->session_count,
+                        'last_seen' => (int) $row->last_seen,
+                    ],
+                ]);
+        }
+
+        if ($driver === 'file') {
+            $sessionPath = config('session.files', storage_path('framework/sessions'));
+            if (!File::isDirectory($sessionPath)) {
+                return collect();
+            }
+
+            $grouped = [];
+            foreach (File::files($sessionPath) as $file) {
+                $lastModified = $file->getMTime();
+                if ($lastModified < $activeThreshold) {
+                    continue;
+                }
+
+                $userId = $this->extractUserIdFromSessionFile($file->getPathname());
+                if ($userId !== null) {
+                    if (!isset($grouped[$userId])) {
+                        $grouped[$userId] = ['session_count' => 0, 'last_seen' => 0];
+                    }
+                    $grouped[$userId]['session_count']++;
+                    $grouped[$userId]['last_seen'] = max($grouped[$userId]['last_seen'], $lastModified);
+                }
+            }
+
+            return collect($grouped);
+        }
+
+        return collect();
+    }
+
+    private function terminateUserSessions(int $userId): void
+    {
+        $driver = config('session.driver');
+
+        if ($driver === 'database') {
+            DB::table(config('session.table', 'sessions'))
+                ->where('user_id', $userId)
+                ->delete();
+            return;
+        }
+
+        if ($driver === 'file') {
+            $sessionPath = config('session.files', storage_path('framework/sessions'));
+            if (!File::isDirectory($sessionPath)) {
+                return;
+            }
+
+            foreach (File::files($sessionPath) as $file) {
+                if ($this->extractUserIdFromSessionFile($file->getPathname()) === $userId) {
+                    @unlink($file->getPathname());
+                }
+            }
+        }
+    }
+
+    private function extractUserIdFromSessionFile(string $filepath): ?int
+    {
+        $raw = @file_get_contents($filepath);
+        if ($raw === false || $raw === '') {
+            return null;
+        }
+
+        try {
+            $payload = config('session.encrypt') ? decrypt($raw) : $raw;
+            $data = @unserialize($payload, ['allowed_classes' => false]);
+
+            if (!is_array($data)) {
+                return null;
+            }
+
+            foreach ($data as $key => $value) {
+                if (str_starts_with((string) $key, 'login_web_') && is_numeric($value)) {
+                    return (int) $value;
+                }
+            }
+        } catch (\Throwable) {
+            return null;
+        }
+
+        return null;
+    }
+
     public function store(Request $request): RedirectResponse
     {
         $validated = $request->validate([
@@ -127,7 +219,7 @@ class UserManagementController extends Controller
             'name' => $validated['name'],
             'email' => strtolower(trim($validated['email'])),
             'role' => $validated['role'],
-            'password' => $validated['password'], // otomatis di-hash oleh cast 'hashed' di Model User
+            'password' => $validated['password'],
             'email_verified_at' => now(),
         ]);
 
@@ -156,9 +248,7 @@ class UserManagementController extends Controller
         ]);
 
         $user->update(['password' => $validated['password']]);
-
-        // Putus sesi lama user tersebut demi keamanan
-        DB::table('sessions')->where('user_id', $user->id)->delete();
+        $this->terminateUserSessions($user->id);
 
         return back()->with('ok', "Kata sandi {$user->name} berhasil diperbarui dan sesi lama diakhiri.");
     }
@@ -169,7 +259,7 @@ class UserManagementController extends Controller
             return back()->with('err', 'Gunakan tombol Keluar di pojok bawah sidebar untuk mengakhiri sesi Anda sendiri.');
         }
 
-        DB::table('sessions')->where('user_id', $user->id)->delete();
+        $this->terminateUserSessions($user->id);
 
         return back()->with('ok', "Semua sesi aktif milik {$user->name} telah diputus.");
     }
@@ -187,7 +277,7 @@ class UserManagementController extends Controller
         ]);
 
         DB::transaction(function () use ($user, $avatarPaths) {
-            DB::table('sessions')->where('user_id', $user->id)->delete();
+            $this->terminateUserSessions($user->id);
             $user->delete();
 
             if ($avatarPaths !== []) {

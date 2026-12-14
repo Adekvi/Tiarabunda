@@ -2,6 +2,7 @@
     'title' => 'Universitas Tiara Bunda — Kampus Vokasi di Kota Depok',
     'description' =>
         'Universitas Tiara Bunda, kampus vokasi di Kota Depok dengan beragam fakultas dan program studi. Daftar PMB sekarang.',
+    'bundle' => 'home',
 ])
 <!DOCTYPE html>
 <html lang="id">
@@ -12,7 +13,9 @@
     <title>{{ $title }}</title>
     <meta name="description" content="{{ $description }}">
     <meta name="theme-color" content="#2f6db5">
-    <x-landing.part.css />
+
+    <x-landing.part.css :bundle="$bundle" />
+
     <noscript>
         <style>
             .rv {

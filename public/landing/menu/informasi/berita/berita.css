@@ -32,7 +32,7 @@
 }
 
 .brt__eyebrow::before {
-    content: '';
+    content: "";
     width: 24px;
     height: 2px;
     border-radius: 2px;

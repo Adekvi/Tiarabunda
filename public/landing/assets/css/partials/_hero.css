@@ -27,8 +27,10 @@
 }
 
 .hero-t > * {
-    animation: up 0.85s var(--ease) both;
+    opacity: 1;
+    transform: none;
 }
+
 .hero-t > :nth-child(2) {
     animation-delay: 0.08s;
 }
@@ -737,11 +739,11 @@
     margin-top: 10px;
 }
 .rv {
-    opacity: 0;
-    transform: translateY(22px);
+    opacity: 1;
+    transform: none;
     transition:
-        opacity 0.8s var(--ease),
-        transform 0.8s var(--ease);
+        opacity 0.6s var(--ease),
+        transform 0.6s var(--ease);
 }
 .rv.in {
     opacity: 1;

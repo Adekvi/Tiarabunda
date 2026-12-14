@@ -3,7 +3,6 @@
 @php
     $items = collect($kegiatanList);
 
-    // Helper format tanggal
     $parseDate = fn($d) => $d ? \Carbon\Carbon::parse($d) : null;
     $fmtDay = fn($d) => $parseDate($d)?->translatedFormat('d');
     $fmtMonth = fn($d) => $parseDate($d)?->translatedFormat('M');
