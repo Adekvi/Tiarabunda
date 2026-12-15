@@ -85,8 +85,8 @@
             <x-landing.section.pendidikan.pmb :pmb-jalur="$pmbJalur" :selected-jalur="$selectedJalur ?? null" />
 
             {{-- Akreditasi --}}
-        @elseif ($akreditasiInstitusi)
-            <x-landing.section.pendidikan.akreditasi :institusi="$akreditasiInstitusi" :prodi="$akreditasiProdi ?? []" />
+        @elseif ($akreditasiInstitusi || !empty($akreditasiProdi))
+            <x-landing.section.pendidikan.akreditasi :institusi="$akreditasiInstitusi ?? []" :prodi="$akreditasiProdi ?? []" />
 
             {{-- Perpustakaan --}}
         @elseif ($perpusHighlight || ($selectedPerpus ?? null))

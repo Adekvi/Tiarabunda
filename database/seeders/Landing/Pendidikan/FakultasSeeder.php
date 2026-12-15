@@ -50,12 +50,17 @@ class FakultasSeeder extends Seeder
 ',
             ],
         ];
+
         foreach ($items as $i => $row) {
             $slug = Str::slug($row['jeneng']);
-            $sourceFile = public_path($row['source']);
+            $rawFoto = ltrim((string) ($row['path_foto'] ?? ''), '/');
+
+            $sourceFile = is_file(public_path($rawFoto))
+                ? public_path($rawFoto)
+                : base_path('public/' . $rawFoto);
 
             $storedPath = null;
-            if (is_file($sourceFile)) {
+            if ($rawFoto !== '' && is_file($sourceFile)) {
                 $result = $optimizer->storeFromPath(
                     sourcePath: $sourceFile,
                     folder: 'fakultas',

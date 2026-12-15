@@ -8,8 +8,6 @@ use App\Models\Pendidikan\Program\Prodi;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
-use Illuminate\Filesystem\FilesystemAdapter;
-use Illuminate\Support\Facades\Storage;
 
 class Akreditasi extends Model
 {
@@ -44,11 +42,12 @@ class Akreditasi extends Model
             return null;
         }
 
-        /** @var FilesystemAdapter $disk */
-        $disk = Storage::disk('public');
+        if (str_starts_with($this->path_gambar, 'http')) {
+            return $this->path_gambar;
+        }
 
         $path = preg_replace('/^(storage|public)\//', '', $this->path_gambar);
 
-        return $disk->url($path);
+        return asset('storage/' . ltrim($path, '/'));
     }
 }
