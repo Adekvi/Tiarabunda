@@ -12,10 +12,7 @@
     $rawPhone =
         (string) ($bswMeta['kontak'] ?? ($kontakCfg['telp'] ?? config('landing.site.hotline', '0811-1701-4000')));
     $waUrl = (string) ($kontakCfg['wa'] ?? 'https://wa.me/6281117014000');
-    $registerUrl = (string) config(
-        'landing.welcome_popup.register_url',
-        'https://poltektiarabunda.pmbonline.siakad.tech/register',
-    );
+    $registerUrl = (string) config('landing.welcome_popup.register_url', 'https://forms.gle/eDmoP7SdmJyS1YxD6');
     $namaKampus = (string) config('landing.site.nama', 'Universitas Tiara Bunda');
 @endphp
 

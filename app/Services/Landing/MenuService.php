@@ -11,9 +11,10 @@ use Illuminate\Support\Facades\Route;
 
 class MenuService
 {
-    private const CACHE_KEY   = 'landing.nav.v2';
-    private const CACHE_TTL   = 600;
-    private const VERSION_KEY = 'admin.nav.version';
+    private const CACHE_KEY          = 'landing.nav.v2';
+    private const FAKULTAS_CACHE_KEY = 'landing.nav.fakultas.v3';
+    private const CACHE_TTL          = 600;
+    private const VERSION_KEY        = 'admin.nav.version';
 
     public function navigation(): Collection
     {
@@ -155,18 +156,47 @@ class MenuService
     }
     public function getNavFakultas(): Collection
     {
-        return Cache::remember('landing.nav.fakultas.v2', self::CACHE_TTL, function () {
-            return Fakultas::query()
+        $fakultasArray = Cache::remember(self::FAKULTAS_CACHE_KEY, self::CACHE_TTL, function () {
+            $rows = Fakultas::query()
                 ->where('urip', true)
                 ->whereNull('deleted_at')
+                ->select(['id', 'kodhe', 'tandha', 'jeneng', 'path_foto', 'urutan', 'urip'])
                 ->with([
                     'prodis' => fn($q) => $q
                         ->where('urip', true)
                         ->whereNull('deleted_at')
+                        ->select(['id', 'fakultas_id', 'tandha', 'jeneng', 'undhak', 'path_foto', 'urutan', 'urip'])
                         ->orderBy('urutan'),
                 ])
                 ->orderBy('urutan')
                 ->get();
+
+            return $rows->map(fn($f) => [
+                'id'        => $f->id,
+                'kodhe'     => $f->kodhe,
+                'tandha'    => $f->tandha,
+                'jeneng'    => $f->jeneng,
+                'path_foto' => $f->path_foto,
+                'urutan'    => $f->urutan,
+                'urip'      => (bool) $f->urip,
+                'prodis'    => $f->prodis->map(fn($p) => [
+                    'id'          => $p->id,
+                    'fakultas_id' => $p->fakultas_id,
+                    'tandha'      => $p->tandha,
+                    'jeneng'      => $p->jeneng,
+                    'undhak'      => $p->undhak,
+                    'path_foto'   => $p->path_foto,
+                    'urutan'      => $p->urutan,
+                    'urip'        => (bool) $p->urip,
+                ])->values()->toArray(),
+            ])->values()->toArray();
+        });
+
+        return collect($fakultasArray)->map(function ($f) {
+            $obj = (object) $f;
+            $obj->prodis = collect($f['prodis'] ?? [])->map(fn($p) => (object) $p);
+
+            return $obj;
         });
     }
 
@@ -193,6 +223,7 @@ class MenuService
     public function clearCache(): void
     {
         Cache::forget(self::CACHE_KEY);
+        Cache::forget(self::FAKULTAS_CACHE_KEY);
         Cache::forget('landing.nav.fakultas.v2');
         $this->bumpNavVersion();
     }

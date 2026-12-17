@@ -6,6 +6,8 @@ use App\Models\Concerns\HasTandha;
 use App\Models\Concerns\HasUripState;
 use App\Models\Concerns\HasUrutan;
 use App\Models\Pendidikan\Akreditasi;
+use App\Models\Layanan\Fasilitas;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -60,9 +62,16 @@ class Prodi extends Model
         });
     }
 
-    public function fakultas(): BelongsTo
+    public function fasilitas(): HasMany
     {
-        return $this->belongsTo(Fakultas::class);
+        return $this->hasMany(Fasilitas::class, 'prodi_id');
+    }
+
+    public function activeFasilitas(): HasMany
+    {
+        return $this->hasMany(Fasilitas::class, 'prodi_id')
+            ->where('urip', true)
+            ->orderBy('urutan');
     }
 
     public function akreditasi(): BelongsTo

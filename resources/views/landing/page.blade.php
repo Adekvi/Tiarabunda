@@ -168,24 +168,12 @@
                                     <x-landing.section.block.block-split :block="$b" :anchor="$anchor" />
                                 @break
 
-                                @case('prodi')
-                                    <x-landing.section.prodi />
-                                @break
-
-                                @case('jalur')
-                                    <x-landing.section.jalur />
-                                @break
-
                                 @case('faq')
                                     <x-landing.section.faq />
                                 @break
 
                                 @case('berita')
                                     <x-landing.section.berita />
-                                @break
-
-                                @case('fasilitas')
-                                    <x-landing.section.fasilitas />
                                 @break
 
                                 @default

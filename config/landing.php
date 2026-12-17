@@ -74,7 +74,7 @@ return [
             'instagram' => 'https://www.instagram.com/universitastiarabunda/'
         ],
 
-        'pmb' => '/pendidikan/penerimaan-mahasiswa-baru',
+        'pmb' => 'https://forms.gle/eDmoP7SdmJyS1YxD6',
         'kontak' => [
             'alamat' => [
                 [
@@ -123,6 +123,7 @@ return [
             'visi-misi' => [
                 't'         => 'Visi & Misi',
                 'sub'       => 'Visi, Misi, Tujuan dan Strategi Universitas Tiara Bunda',
+                'urip'   => false,
                 'blocks'    => [
                     [
                         'type' => 'text',
@@ -180,26 +181,30 @@ return [
                 ]
             ],
         ]],
-        'lembaga' => ['t' => 'Lembaga', 'subs' => [
-            'lppm' => [
-                't' => 'LPPM',
-                'sub' => 'Lembaga Penelitian dan Pengabdian kepada Masyarakat.',
-                'blocks' => [
-                    [
-                        'type' => 'lpipm',
+        'lembaga' => [
+            't' => 'Lembaga',
+            'urip'   => false,
+            'subs' => [
+                'lppm' => [
+                    't' => 'LPPM',
+                    'sub' => 'Lembaga Penelitian dan Pengabdian kepada Masyarakat.',
+                    'blocks' => [
+                        [
+                            'type' => 'lpipm',
+                        ],
                     ],
                 ],
-            ],
-            'lpm' => [
-                't' => 'LPM',
-                'sub' => 'Lembaga Penjaminan Mutu — SPMI, Audit Mutu Internal, dan Akreditasi.',
-                'blocks' => [
-                    [
-                        'type' => 'lpm',
+                'lpm' => [
+                    't' => 'LPM',
+                    'sub' => 'Lembaga Penjaminan Mutu — SPMI, Audit Mutu Internal, dan Akreditasi.',
+                    'blocks' => [
+                        [
+                            'type' => 'lpm',
+                        ],
                     ],
                 ],
-            ],
-        ]],
+            ]
+        ],
         'pendidikan' => ['t' => 'Pendidikan', 'subs' => [
             'program-pendidikan' => [
                 't'      => 'Fakultas',
@@ -215,6 +220,7 @@ return [
             'perpustakaan' => [
                 't' => 'Perpustakaan',
                 'sub' => 'Koleksi dan jam layanan.',
+                // 'urip'   => false,
                 'blocks' => [
                     [
                         'type' => 'text',
@@ -225,6 +231,7 @@ return [
             'kemahasiswaan' => [
                 't' => 'Kemahasiswaan',
                 'sub' => 'Organisasi dan kegiatan mahasiswa.',
+                'urip'   => false,
                 'blocks' => [
                     [
                         'type' => 'text',
@@ -235,6 +242,7 @@ return [
             'beasiswa' => [
                 't'      => 'Beasiswa',
                 'sub'    => 'Program bantuan biaya pendidikan dan beasiswa mahasiswa.',
+                'urip'   => false,
                 'blocks' => [
                     [
                         'type' => 'text',
@@ -246,6 +254,7 @@ return [
             'pusat-karier' => [
                 't' => 'Pusat Karier',
                 'sub' => 'Pendampingan sampai bekerja.',
+                'urip'   => false,
                 'blocks' => [
                     [
                         'type' => 'text',
@@ -256,6 +265,7 @@ return [
             'akademik' => [
                 't'      => 'Akademik',
                 'sub'    => 'Pengelola administrasi nilai, KRS, surat keterangan, dan kelulusan.',
+                'urip'   => false,
                 'blocks' => [
                     [
                         'type' => 'akademik',
@@ -498,7 +508,7 @@ return [
         'subtitle' => 'Temukan jalur pendaftaran, pilihan program studi yang sesuai minat, hingga peluang beasiswa kuliah.',
         'banner_img' => 'landing/assets/img/popup-pmb.webp',
         'brochure_url' => '/layanan/akademik',
-        'register_url' => 'https://poltektiarabunda.pmbonline.siakad.tech/register',
+        'register_url' => 'https://forms.gle/eDmoP7SdmJyS1YxD6',
         'items' => [
             [
                 'key' => 'pendaftaran',
@@ -506,7 +516,7 @@ return [
                 'title' => 'Pendaftaran & Unduh Brosur',
                 'desc' => 'Jadwal gelombang pendaftaran, syarat masuk, rincian biaya kuliah, dan brosur resmi.',
                 'cta' => 'Daftar / Lihat Brosur',
-                'url' => 'https://poltektiarabunda.pmbonline.siakad.tech/register',
+                'url' => 'https://forms.gle/eDmoP7SdmJyS1YxD6',
                 'external' => true,
                 'accent' => 'blue',
             ],

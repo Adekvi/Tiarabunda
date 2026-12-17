@@ -1,7 +1,13 @@
-/* ============================================================
-   PARTIAL: _nav.css
-   Topbar + Sticky Navbar + Overlay Search + Responsive Drawer
-   ============================================================ */
+@keyframes ddFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
 
 /* ========== TOPBAR ========== */
 .top {
@@ -511,7 +517,7 @@ body.menu-open {
         color: var(--blue, #2f6db5);
     }
 
-    /* Chevron indikator dropdown */
+    /* Chevron indikator dropdown level 1 */
     #nav .dd > button i {
         display: inline-block;
         width: 7px;
@@ -527,7 +533,7 @@ body.menu-open {
         transform: rotate(-135deg) translateY(-1px);
     }
 
-    /* Dropdown Induk */
+    /* Dropdown Induk (Level 1) */
     #nav .dd {
         position: relative;
     }
@@ -542,26 +548,25 @@ body.menu-open {
         background: #ffffff;
         border: 1px solid var(--line, #e2e8f0);
         box-shadow: 0 20px 44px -16px rgba(15, 39, 68, 0.24);
-        display: none;
-        z-index: 1000;
-    }
-
-    #nav .dd.open > .dd-p {
         display: flex;
         flex-direction: column;
         gap: 2px;
-        animation: ddFadeIn 0.2s ease;
+        z-index: 1000;
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transform: translateY(6px);
+        transition:
+            opacity 0.18s ease,
+            transform 0.18s ease,
+            visibility 0.18s ease;
     }
 
-    @keyframes ddFadeIn {
-        from {
-            opacity: 0;
-            transform: translateY(6px);
-        }
-        to {
-            opacity: 1;
-            transform: translateY(0);
-        }
+    #nav .dd.open > .dd-p {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: translateY(0);
     }
 
     #nav .dd-p > a {
@@ -584,6 +589,278 @@ body.menu-open {
         background: var(--sky, #f1f6fc);
         color: var(--blue, #2f6db5);
         font-weight: 600;
+    }
+
+    /* Submenu Bertingkat: Fakultas -> Prodi */
+    #nav .dd-p.dd-p--fakultas {
+        min-width: 290px;
+        max-width: 340px;
+        overflow: visible;
+    }
+
+    #nav .dd-sep {
+        height: 1px;
+        margin: 6px 8px;
+        background: var(--line, #e2e8f0);
+    }
+
+    #nav .dd-p > a.dd-item--all {
+        justify-content: space-between;
+        gap: 10px;
+        font-size: 0.84rem;
+        font-weight: 700;
+        color: var(--blue, #2f6db5);
+    }
+
+    #nav .dd-sub {
+        position: relative;
+    }
+
+    #nav .dd-sub-toggle {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        padding: 10px 14px;
+        border: 0;
+        border-radius: 10px;
+        background: transparent;
+        font-family: inherit;
+        font-size: 0.88rem;
+        font-weight: 500;
+        line-height: 1.35;
+        text-align: left;
+        text-decoration: none;
+        color: var(--ink, #1e293b);
+        white-space: normal;
+        cursor: pointer;
+        transition:
+            background 0.2s ease,
+            color 0.2s ease;
+    }
+
+    #nav .dd-sub-toggle:hover,
+    #nav .dd-sub.open > .dd-sub-toggle,
+    #nav .dd-sub.active > .dd-sub-toggle {
+        background: var(--sky, #f1f6fc);
+        color: var(--blue, #2f6db5);
+        font-weight: 600;
+    }
+
+    /* Chevron menghadap kanan */
+    #nav .dd-sub-caret {
+        display: inline-block;
+        width: 6px;
+        height: 6px;
+        border-right: 1.8px solid currentColor;
+        border-bottom: 1.8px solid currentColor;
+        transform: rotate(-45deg);
+        transition: transform 0.2s ease;
+        flex-shrink: 0;
+        opacity: 0.7;
+    }
+
+    #nav .dd-sub.is-flip-left > .dd-sub-toggle .dd-sub-caret {
+        transform: rotate(135deg);
+    }
+
+    #nav .dd-sub.open > .dd-sub-toggle .dd-sub-caret {
+        opacity: 1;
+        transform: translateX(2px) rotate(-45deg);
+    }
+
+    #nav .dd-sub.is-flip-left.open > .dd-sub-toggle .dd-sub-caret {
+        opacity: 1;
+        transform: translateX(-2px) rotate(135deg);
+    }
+
+    /* Panel Flyout Prodi (Level 2) */
+    #nav .dd-sub-p {
+        position: absolute;
+        top: -8px;
+        left: calc(100% + 16px);
+        min-width: 270px;
+        max-width: 340px;
+        padding: 8px;
+        border-radius: 16px;
+        background: #ffffff;
+        border: 1px solid var(--line, #e2e8f0);
+        box-shadow: 0 20px 44px -16px rgba(15, 39, 68, 0.24);
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        z-index: 1010;
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transform: translateX(6px);
+        transition:
+            opacity 0.18s ease,
+            transform 0.18s ease,
+            visibility 0.18s ease;
+    }
+
+    #nav .dd-sub.is-flip-left > .dd-sub-p {
+        left: auto;
+        right: calc(100% + 16px);
+        transform: translateX(-6px);
+    }
+
+    #nav .dd-sub.open > .dd-sub-p,
+    #nav .dd-sub.is-flip-left.open > .dd-sub-p {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: translateX(0);
+    }
+
+    #nav .dd-prodi-link {
+        display: flex;
+        align-items: flex-start;
+        gap: 8px;
+        padding: 9px 12px;
+        border-radius: 10px;
+        font-size: 0.85rem;
+        font-weight: 500;
+        line-height: 1.35;
+        color: var(--ink, #1e293b);
+        text-decoration: none;
+        white-space: normal;
+        transition:
+            background 0.2s ease,
+            color 0.2s ease;
+    }
+
+    #nav .dd-prodi-link:hover,
+    #nav .dd-prodi-link.active {
+        background: var(--sky, #f1f6fc);
+        color: var(--blue, #2f6db5);
+        font-weight: 600;
+    }
+
+    /* Link bantu "Lihat Fakultas" untuk layar sentuh lebar (>= 1100px tanpa hover) */
+    #nav .dd-prodi-link--fak {
+        justify-content: space-between;
+        margin-bottom: 4px;
+        padding-bottom: 9px;
+        border-bottom: 1px solid var(--line, #e2e8f0);
+        border-radius: 10px 10px 0 0;
+        font-size: 0.82rem;
+        font-weight: 700;
+        color: var(--blue, #2f6db5);
+    }
+
+    #nav .dd-prodi-jenjang {
+        flex-shrink: 0;
+        display: inline-block;
+        margin-top: 1px;
+        padding: 2px 6px;
+        border-radius: 6px;
+        background: #e6effb;
+        color: var(--blue-d, #0f2744);
+        font-size: 0.68rem;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        line-height: 1.25;
+        transition:
+            background 0.2s ease,
+            color 0.2s ease;
+    }
+
+    #nav .dd-prodi-link:hover .dd-prodi-jenjang,
+    #nav .dd-prodi-link.active .dd-prodi-jenjang {
+        background: var(--blue, #2f6db5);
+        color: #ffffff;
+    }
+}
+
+/* ============================================================
+   HOVER OTOMATIS DESKTOP (khusus perangkat mouse / pointer halus)
+   ============================================================ */
+@media (min-width: 1100px) and (hover: hover) and (pointer: fine) {
+    /* Sembunyikan link bantu karena teks Fakultas langsung bisa diklik */
+    #nav .dd-prodi-link--fak {
+        display: none;
+    }
+
+    /* Jembatan transparan vertikal antara menu induk dan panel dropdown */
+    #nav .dd::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 100%;
+        height: 12px;
+        display: none;
+    }
+
+    #nav .dd:hover:not(.is-dismissed)::after,
+    #nav .dd.open::after {
+        display: block;
+    }
+
+    #nav .dd:hover:not(.is-dismissed) > button {
+        background: var(--sky, #f1f6fc);
+        color: var(--blue, #2f6db5);
+    }
+
+    #nav .dd:hover:not(.is-dismissed) > button i {
+        transform: rotate(-135deg) translateY(-1px);
+    }
+
+    #nav .dd:hover:not(.is-dismissed) > .dd-p {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: translateY(0);
+    }
+
+    /* Jembatan transparan horizontal antara daftar Fakultas dan flyout Prodi */
+    #nav .dd-sub::after {
+        content: "";
+        position: absolute;
+        top: -4px;
+        bottom: -4px;
+        left: 100%;
+        width: 20px;
+        display: none;
+    }
+
+    #nav .dd-sub.is-flip-left::after {
+        left: auto;
+        right: 100%;
+    }
+
+    #nav .dd-sub:hover:not(.is-dismissed)::after,
+    #nav .dd-sub.open::after {
+        display: block;
+    }
+
+    #nav .dd-sub:hover:not(.is-dismissed) > .dd-sub-toggle {
+        background: var(--sky, #f1f6fc);
+        color: var(--blue, #2f6db5);
+        font-weight: 600;
+    }
+
+    #nav .dd-sub:hover:not(.is-dismissed) > .dd-sub-toggle .dd-sub-caret {
+        opacity: 1;
+        transform: translateX(2px) rotate(-45deg);
+    }
+
+    #nav
+        .dd-sub.is-flip-left:hover:not(.is-dismissed)
+        > .dd-sub-toggle
+        .dd-sub-caret {
+        opacity: 1;
+        transform: translateX(-2px) rotate(135deg);
+    }
+
+    #nav .dd-sub:hover:not(.is-dismissed) > .dd-sub-p {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: translateX(0);
     }
 }
 
@@ -865,6 +1142,135 @@ body.menu-open {
         background: #e2ecf9;
         color: #0f3564;
         font-weight: 600;
+    }
+
+    /* Accordion Bertingkat Mobile: Fakultas -> Prodi */
+    #nav .dd-sep {
+        height: 1px;
+        margin: 6px 4px;
+        background: #e2e8f0;
+    }
+
+    #nav .dd-p > a.dd-item--all {
+        justify-content: space-between;
+        font-weight: 700;
+        color: var(--blue, #2f6db5);
+    }
+
+    #nav .dd-sub {
+        position: static;
+        width: 100%;
+    }
+
+    #nav .dd-sub-toggle {
+        width: 100%;
+        padding: 9px 12px;
+        border-radius: 8px;
+        border: none;
+        background: transparent;
+        color: #1e293b;
+        font-family: inherit;
+        font-size: 0.9rem;
+        font-weight: 600;
+        line-height: 1.35;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        text-align: left;
+        text-decoration: none;
+        cursor: pointer;
+    }
+
+    #nav .dd-sub-toggle:hover,
+    #nav .dd-sub.open > .dd-sub-toggle,
+    #nav .dd-sub.active > .dd-sub-toggle {
+        background: #e2ecf9;
+        color: #0f3564;
+    }
+
+    #nav .dd-sub-caret {
+        display: inline-block;
+        width: 7px;
+        height: 7px;
+        border-right: 1.8px solid currentColor;
+        border-bottom: 1.8px solid currentColor;
+        transform: rotate(45deg);
+        transition: transform 0.25s ease;
+        flex-shrink: 0;
+    }
+
+    #nav .dd-sub.open > .dd-sub-toggle .dd-sub-caret {
+        transform: rotate(-135deg);
+    }
+
+    #nav .dd-sub-p {
+        position: static !important;
+        inset: auto !important;
+        transform: none !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        box-shadow: none !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+        pointer-events: auto !important;
+        display: none;
+    }
+
+    #nav .dd-sub.open > .dd-sub-p {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+        margin: 4px 0 6px;
+        padding: 6px 8px 6px 10px;
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-left: 3px solid var(--blue, #2f6db5);
+        border-radius: 8px;
+    }
+
+    #nav .dd-prodi-link {
+        display: flex;
+        align-items: flex-start;
+        gap: 8px;
+        padding: 8px 10px;
+        border-radius: 7px;
+        font-size: 0.86rem;
+        font-weight: 500;
+        line-height: 1.35;
+        color: #1e293b;
+        text-decoration: none;
+    }
+
+    #nav .dd-prodi-link:hover,
+    #nav .dd-prodi-link.active {
+        background: #eaf2fd;
+        color: #0f3564;
+        font-weight: 600;
+    }
+
+    #nav .dd-prodi-link--fak {
+        justify-content: space-between;
+        margin-bottom: 4px;
+        padding-bottom: 9px;
+        border-bottom: 1px solid #e2e8f0;
+        border-radius: 7px 7px 0 0;
+        font-size: 0.82rem;
+        font-weight: 700;
+        color: var(--blue, #2f6db5);
+    }
+
+    #nav .dd-prodi-jenjang {
+        flex-shrink: 0;
+        margin-top: 1px;
+        padding: 2px 6px;
+        border-radius: 5px;
+        background: #e6effb;
+        color: #0f2744;
+        font-size: 0.68rem;
+        font-weight: 700;
+        line-height: 1.25;
     }
 
     /* Footer Drawer */

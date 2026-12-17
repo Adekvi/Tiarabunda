@@ -14,6 +14,7 @@ use App\Models\Pendidikan\Pmb;
 use App\Models\Pendidikan\Program\Fakultas;
 use App\Models\Pendidikan\Program\Prodi;
 use App\Models\Profil\Pimpinan;
+use App\Services\Landing\Layanan\FasilitasService;
 use App\Services\Landing\Layanan\PerpusService;
 use App\Services\Landing\Profil\StrukturService;
 use Illuminate\Support\Collection;
@@ -361,31 +362,50 @@ class LandingHomeService
 
     public function fasilitas(int $limit = 8): Collection
     {
-        $rows = Cache::remember('landing.home.fasilitas', self::TTL, function () use ($limit) {
+        $rows = Cache::remember('landing.home.fasilitas.v2', self::TTL, function () use ($limit) {
             return Fasilitas::query()
                 ->select([
                     'id',
                     'jeneng',
                     'tandha',
+                    'kategori',
+                    'prodi_id',
                     'katrangan',
                     'path_gambar',
                     'path_thumb',
                     'urutan',
                     'urip',
                 ])
+                ->with(['prodi:id,jeneng,tandha,undhak'])
                 ->active()
                 ->ordered()
                 ->limit($limit)
                 ->get()
                 ->map(function ($f) {
-                    /** @var Fasilitas $f */
+                    $kategori = array_key_exists($f->kategori ?? '', Fasilitas::KATEGORI)
+                        ? $f->kategori
+                        : Fasilitas::KATEGORI_KAMPUS;
+
+                    $prodiLabel = ($kategori === Fasilitas::KATEGORI_PRODI && $f->prodi)
+                        ? FasilitasService::formatProdiLabel($f->prodi->jeneng, $f->prodi->undhak)
+                        : null;
 
                     return [
-                        'nama'      => $f->jeneng ?? '',
-                        'tandha'    => $f->tandha,
-                        'katrangan' => $f->katrangan ?? '',
-                        'img'       => $f->thumb_url ?? $f->gambar_url,
-                        'urutan'    => $f->urutan,
+                        'nama'              => $f->jeneng ?? '',
+                        'tandha'            => $f->tandha,
+                        'kategori'          => $kategori,
+                        'kategori_label'    => Fasilitas::KATEGORI[$kategori],
+                        'prodi_id'          => $f->prodi_id,
+                        'prodi_nama'        => $f->prodi?->jeneng,
+                        'prodi_undhak'      => $f->prodi?->undhak,
+                        'prodi_tandha'      => $f->prodi?->tandha,
+                        'prodi_label'       => $prodiLabel,
+                        'katrangan'         => $f->katrangan ?? '',
+                        'deskripsi_singkat' => $f->deskripsi_singkat,
+                        'img'               => $f->thumb_url ?? $f->gambar_url,
+                        'thumb_url'         => $f->thumb_url,
+                        'gambar_url'        => $f->gambar_url,
+                        'urutan'            => $f->urutan,
                     ];
                 })
                 ->values()
@@ -393,7 +413,7 @@ class LandingHomeService
         });
 
         if (! is_array($rows)) {
-            Cache::forget('landing.home.fasilitas');
+            Cache::forget('landing.home.fasilitas.v2');
             $rows = [];
         }
 
@@ -582,8 +602,8 @@ class LandingHomeService
     public function forgetFasilitas(): void
     {
         Cache::forget('landing.home.fasilitas');
+        Cache::forget('landing.home.fasilitas.v2');
     }
-
     public function forgetTestimoni(): void
     {
         Cache::forget('landing.home.testimoni');

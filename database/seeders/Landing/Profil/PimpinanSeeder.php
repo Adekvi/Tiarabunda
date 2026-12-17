@@ -14,7 +14,7 @@ class PimpinanSeeder extends Seeder
             [
                 'jeneng'      => 'Dr. Bdn. Lusy Pratiwi, S.Tr.Keb., M.K.M.',
                 'kalungguhan' => 'Direktur Universitas Tiara Bunda',
-                'path_foto'   => 'seed/sambutan/direktur.webp',
+                'path_foto'   => 'seed/sambutan/rektor.webp',
                 'unen'        => 'Sebagai Direktur, saya bangga memimpin kampus Universitas Tiara Bunda yang berkomitmen untuk memberikan pendidikan berkualitas dan berorientasi pada kebutuhan industri dan masyarakat. Universitas Tiara Bunda sebagai Perguruan Tinggi Vokasi mencetak lulusan siap kerja dan akan menghantarkan hingga pintu gerbang kesuksesan. Kami berharap dapat menjalin kerja sama yang baik dengan seluruh stakeholder di Universitas Tiara Bunda dan masyarakat luas untuk meraih prestasi yang lebih tinggi.',
                 'riwayat'     => "1. Pendidikan Sarjana Terapan Kebidanan\n2. Pendidikan Magister Kesehatan Masyarakat\n3. Praktisi dan Dosen di Bidang Kebidanan",
                 'urutan'      => 1,

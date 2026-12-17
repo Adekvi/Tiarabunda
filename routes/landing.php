@@ -24,8 +24,8 @@ Route::post('/t', TrackController::class)
 // ============================================================
 // REDIRECT URL LAMA (harus di atas wildcard /{menu})
 // ============================================================
-Route::redirect('/pmb', 'https://poltektiarabunda.pmbonline.siakad.tech/register', 301);
-Route::redirect('/pendidikan/penerimaan-mahasiswa-baru', 'https://poltektiarabunda.pmbonline.siakad.tech/register', 301);
+Route::redirect('/pmb', 'https://forms.gle/eDmoP7SdmJyS1YxD6', 302);
+Route::redirect('/pendidikan/penerimaan-mahasiswa-baru', 'https://forms.gle/eDmoP7SdmJyS1YxD6', 302);
 
 Route::redirect('/pendidikan/akreditasi', '/profil/akreditasi', 301);
 Route::redirect('/akreditasi', '/profil/akreditasi', 301);

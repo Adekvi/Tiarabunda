@@ -58,17 +58,164 @@
         menuBody = $("#menu-body");
 
     const DESKTOP_MIN = 1100;
+    const hoverQuery = window.matchMedia(
+        "(min-width: 1100px) and (hover: hover) and (pointer: fine)",
+    );
+    const isDesktopHover = () => hoverQuery.matches;
 
-    const closeAllDropdowns = (exceptDd = null) => {
-        $$("#nav .dd.open").forEach((dd) => {
-            if (dd === exceptDd) return;
-            dd.classList.remove("open");
-            dd.querySelector(":scope > button")?.setAttribute(
+    const ddCloseTimers = new WeakMap();
+
+    const clearDdTimer = (el) => {
+        const timer = ddCloseTimers.get(el);
+        if (timer) {
+            clearTimeout(timer);
+            ddCloseTimers.delete(el);
+        }
+    };
+
+    const setSubOpen = (sub, open) => {
+        clearDdTimer(sub);
+        sub.classList.toggle("open", open);
+        sub.querySelector(":scope > .dd-sub-toggle")?.setAttribute(
+            "aria-expanded",
+            String(open),
+        );
+    };
+
+    const closeSubDropdowns = (scope = document, exceptSub = null) => {
+        $$(".dd-sub", scope).forEach((sub) => {
+            if (sub === exceptSub) return;
+            clearDdTimer(sub);
+            sub.classList.remove("open", "is-flip-left");
+            sub.querySelector(":scope > .dd-sub-toggle")?.setAttribute(
                 "aria-expanded",
                 "false",
             );
         });
     };
+
+    const updateSubFlyoutSide = (sub) => {
+        if (window.innerWidth < DESKTOP_MIN) {
+            sub.classList.remove("is-flip-left");
+            return;
+        }
+        const subPanel = sub.querySelector(":scope > .dd-sub-p");
+        if (!subPanel) return;
+
+        sub.classList.remove("is-flip-left");
+        const rect = sub.getBoundingClientRect();
+        const panelWidth = subPanel.offsetWidth || 280;
+        const spaceRight = window.innerWidth - rect.right;
+        const spaceLeft = rect.left;
+
+        if (spaceRight < panelWidth + 16 && spaceLeft > spaceRight) {
+            sub.classList.add("is-flip-left");
+        }
+    };
+
+    const setDdOpen = (dd, open) => {
+        clearDdTimer(dd);
+        dd.classList.toggle("open", open);
+        dd.querySelector(":scope > button")?.setAttribute(
+            "aria-expanded",
+            String(open),
+        );
+        if (!open) {
+            closeSubDropdowns(dd);
+        }
+    };
+
+    const closeAllDropdowns = (exceptDd = null) => {
+        $$("#nav .dd").forEach((dd) => {
+            if (dd === exceptDd) return;
+            clearDdTimer(dd);
+            dd.classList.remove("open");
+            dd.querySelector(":scope > button")?.setAttribute(
+                "aria-expanded",
+                "false",
+            );
+            closeSubDropdowns(dd);
+        });
+    };
+
+    $$("#nav .dd").forEach((dd) => {
+        dd.addEventListener("pointerenter", (e) => {
+            if (!isDesktopHover() || e.pointerType === "touch") return;
+            if (nav?.classList.contains("searching")) return;
+
+            clearDdTimer(dd);
+            if (dd.classList.contains("is-dismissed")) return;
+
+            closeAllDropdowns(dd);
+            setDdOpen(dd, true);
+        });
+
+        dd.addEventListener("pointerleave", (e) => {
+            if (!isDesktopHover() || e.pointerType === "touch") return;
+
+            dd.classList.remove("is-dismissed");
+            clearDdTimer(dd);
+
+            const timer = setTimeout(() => {
+                setDdOpen(dd, false);
+            }, 140);
+            ddCloseTimers.set(dd, timer);
+        });
+
+        dd.addEventListener("focusout", (e) => {
+            if (window.innerWidth < DESKTOP_MIN) return;
+            if (dd.contains(e.relatedTarget)) return;
+            if (!isDesktopHover() || !dd.matches(":hover")) {
+                setDdOpen(dd, false);
+            }
+        });
+    });
+
+    $$("#nav .dd-sub").forEach((sub) => {
+        const parentPanel = sub.closest(".dd-p") || document;
+
+        sub.addEventListener("pointerenter", (e) => {
+            if (!isDesktopHover() || e.pointerType === "touch") return;
+            if (nav?.classList.contains("searching")) return;
+
+            clearDdTimer(sub);
+            if (sub.classList.contains("is-dismissed")) return;
+
+            closeSubDropdowns(parentPanel, sub);
+            updateSubFlyoutSide(sub);
+            setSubOpen(sub, true);
+        });
+
+        sub.addEventListener("pointerleave", (e) => {
+            if (!isDesktopHover() || e.pointerType === "touch") return;
+
+            sub.classList.remove("is-dismissed");
+            clearDdTimer(sub);
+
+            const timer = setTimeout(() => {
+                setSubOpen(sub, false);
+            }, 140);
+            ddCloseTimers.set(sub, timer);
+        });
+
+        sub.addEventListener("focusin", () => {
+            if (window.innerWidth < DESKTOP_MIN) return;
+            if (nav?.classList.contains("searching")) return;
+            if (sub.classList.contains("is-dismissed")) return;
+
+            closeSubDropdowns(parentPanel, sub);
+            updateSubFlyoutSide(sub);
+            setSubOpen(sub, true);
+        });
+
+        sub.addEventListener("focusout", (e) => {
+            if (window.innerWidth < DESKTOP_MIN) return;
+            if (sub.contains(e.relatedTarget)) return;
+            if (!isDesktopHover() || !sub.matches(":hover")) {
+                setSubOpen(sub, false);
+            }
+        });
+    });
 
     const setMenuOpen = (open) => {
         body.classList.toggle("menu-open", open);
@@ -96,7 +243,6 @@
                 return;
             }
 
-            // 2. Tutup Drawer via tombol X atau Backdrop
             if (
                 e.target.closest("#menu-close") ||
                 e.target.closest("#nav-backdrop")
@@ -106,19 +252,71 @@
                 return;
             }
 
-            // 3. Dropdown Induk (Tentang Kami, Lembaga, Pendidikan, dll.)
+            const ddSubTrigger = e.target.closest(
+                "#nav .dd-sub > .dd-sub-toggle",
+            );
+            if (ddSubTrigger) {
+                const sub = ddSubTrigger.parentElement;
+                const parentPanel = sub.closest(".dd-p") || document;
+
+                if (ddSubTrigger.tagName === "A" && isDesktopHover()) {
+                    closeAllDropdowns();
+                    return;
+                }
+
+                if (
+                    ddSubTrigger.tagName === "A" &&
+                    window.innerWidth >= DESKTOP_MIN &&
+                    sub.classList.contains("open")
+                ) {
+                    closeAllDropdowns();
+                    return;
+                }
+
+                e.preventDefault();
+                e.stopPropagation();
+
+                sub.classList.remove("is-dismissed");
+                const willOpen = !sub.classList.contains("open");
+
+                closeSubDropdowns(parentPanel, sub);
+                if (willOpen) updateSubFlyoutSide(sub);
+                setSubOpen(sub, willOpen);
+
+                if (willOpen && window.innerWidth < DESKTOP_MIN) {
+                    requestAnimationFrame(() => {
+                        sub.scrollIntoView({
+                            block: "nearest",
+                            behavior: "smooth",
+                        });
+                    });
+                }
+                return;
+            }
+
             const ddBtn = e.target.closest("#nav .dd > button");
             if (ddBtn) {
                 e.preventDefault();
                 e.stopPropagation();
 
                 const parent = ddBtn.parentElement;
+
+                if (
+                    isDesktopHover() &&
+                    e.detail > 0 &&
+                    parent.matches(":hover") &&
+                    !parent.classList.contains("is-dismissed")
+                ) {
+                    closeAllDropdowns(parent);
+                    setDdOpen(parent, true);
+                    return;
+                }
+
+                parent.classList.remove("is-dismissed");
                 const willOpen = !parent.classList.contains("open");
 
                 closeAllDropdowns(parent);
-
-                parent.classList.toggle("open", willOpen);
-                ddBtn.setAttribute("aria-expanded", String(willOpen));
+                setDdOpen(parent, willOpen);
 
                 if (willOpen && window.innerWidth < DESKTOP_MIN) {
                     requestAnimationFrame(() => {
@@ -131,13 +329,11 @@
                 return;
             }
 
-            // 4. Klik Link di dalam Menu -> tutup drawer
             if (e.target.closest("#menu a[href]")) {
                 setMenuOpen(false);
                 return;
             }
 
-            // 5. Klik di luar navbar -> tutup semua dropdown
             if (!e.target.closest("#nav")) {
                 closeAllDropdowns();
             }
@@ -155,11 +351,26 @@
             ) {
                 setMenuOpen(false);
             }
+            if (window.innerWidth < DESKTOP_MIN) {
+                $$("#nav .dd-sub.is-flip-left").forEach((s) =>
+                    s.classList.remove("is-flip-left"),
+                );
+            }
         }, 100);
     });
 
     document.addEventListener("keydown", (e) => {
         if (e.key === "Escape") {
+            $$("#nav .dd-sub.open").forEach((sub) => {
+                if (isDesktopHover() && sub.matches(":hover")) {
+                    sub.classList.add("is-dismissed");
+                }
+            });
+            $$("#nav .dd.open").forEach((dd) => {
+                if (isDesktopHover() && dd.matches(":hover")) {
+                    dd.classList.add("is-dismissed");
+                }
+            });
             closeAllDropdowns();
             if (body.classList.contains("menu-open")) {
                 setMenuOpen(false);

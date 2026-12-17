@@ -144,7 +144,6 @@
                 </div>
             </div>
 
-            {{-- Highlight Box --}}
             @if ($highlight)
                 @php
                     $hlMeta = data_get($highlight, 'data_tambahan', []);
@@ -190,8 +189,7 @@
                 </div>
             @endif
 
-            {{-- Grid Card Perpustakaan Fakultas & Layanan --}}
-            @if ($items->isNotEmpty())
+            {{-- @if ($items->isNotEmpty())
                 <div class="prs__grid">
                     @foreach ($items as $item)
                         @php
@@ -245,7 +243,6 @@
                 </div>
             @endif
 
-            {{-- Informasi Dasar Perpustakaan (Statis) --}}
             <div class="prs__base-sec rv">
                 <div class="prs__base-header">
                     <p class="prs__eyebrow">Informasi Dasar</p>
@@ -253,7 +250,6 @@
                 </div>
 
                 <div class="prs__base-grid">
-                    {{-- 1. Ruang Baca & Diskusi Kelompok --}}
                     <div class="prs__base-card">
                         <div class="prs__base-head">
                             <div class="prs__card-icon prs__icon--green">
@@ -281,7 +277,6 @@
                         </ul>
                     </div>
 
-                    {{-- 2. Ketentuan Peminjaman & Keanggotaan --}}
                     <div class="prs__base-card">
                         <div class="prs__base-head">
                             <div class="prs__card-icon prs__icon--red">
@@ -312,7 +307,6 @@
                 </div>
             </div>
 
-            {{-- CTA --}}
             <div class="prs__cta rv">
                 <div>
                     <h3>Cari koleksi buku, jurnal, dan repository kampus</h3>
@@ -325,8 +319,7 @@
                     </a>
                     <a class="prs__cta-secondary" href="#">Hubungi Pustakawan</a>
                 </div>
-            </div>
+            </div> --}}
         @endif
-
     </div>
 </section>

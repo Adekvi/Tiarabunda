@@ -13,8 +13,15 @@ return new class extends Migration
     {
         Schema::create('fasilitas', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('prodi_id')
+                ->nullable()
+                ->constrained('prodis')
+                ->nullOnDelete();
             $table->string('jeneng')->nullable();
             $table->string('tandha')->unique()->nullable();
+            $table->string('kategori', 20)
+                ->default('kampus')
+                ->index();
             $table->text('katrangan')->nullable();
             $table->string('path_gambar')->nullable();
             $table->string('path_thumb')->nullable();
@@ -30,6 +37,10 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('fasilitas');
+        Schema::table('fasilitas', function (Blueprint $table) {
+            $table->dropConstrainedForeignId('prodi_id');
+            $table->dropIndex(['kategori']);
+            $table->dropColumn('kategori');
+        });
     }
 };

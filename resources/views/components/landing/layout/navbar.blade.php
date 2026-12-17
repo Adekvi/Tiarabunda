@@ -1,7 +1,9 @@
-@props(['site' => config('landing.site'), 'landingMenus' => null])
+@props(['site' => config('landing.site'), 'landingMenus' => null, 'landingFakultas' => null])
 
 @php
-    $navMenus = $landingMenus ?? app(\App\Services\Landing\MenuService::class)->navigation();
+    $menuService = app(\App\Services\Landing\MenuService::class);
+    $navMenus = $landingMenus ?? $menuService->navigation();
+    $navFakultas = $landingFakultas ?? $menuService->getNavFakultas();
 @endphp
 
 <header class="nav" id="nav">
@@ -75,14 +77,130 @@
                         @continue
                     @endif
 
-                    <div @class(['dd', 'active' => request()->is("$slug/*")])>
+                    @php
+                        $hasProgramSub =
+                            $slug === 'pendidikan' && $subs->contains(fn($s) => $s->tandha === 'program-pendidikan');
+                        $useFakultasMega = $hasProgramSub && $navFakultas->isNotEmpty();
+                        $programSub = $hasProgramSub ? $subs->firstWhere('tandha', 'program-pendidikan') : null;
+                        $programSubSlug = $programSub->tandha ?? 'program-pendidikan';
+                        $hasCustomProgramRoute =
+                            $programSub && filled($programSub->rute) && str_starts_with($programSub->rute, '/');
+
+                        $programBaseUrl = $hasCustomProgramRoute
+                            ? rtrim($programSub->rute, '/')
+                            : route('landing.page', ['menu' => $slug, 'sub' => $programSubSlug], false);
+                        $programBasePath = trim(parse_url($programBaseUrl, PHP_URL_PATH) ?? '', '/');
+                        $isProgramIndex = $programBasePath !== '' && request()->is($programBasePath);
+                        $currentQueryFak = trim((string) request()->query('fakultas', ''));
+
+                        $otherSubs = $useFakultasMega
+                            ? $subs->reject(fn($s) => $s->tandha === 'program-pendidikan')
+                            : $subs;
+                    @endphp
+
+                    <div @class([
+                        'dd',
+                        'dd--nested' => $useFakultasMega,
+                        'active' => request()->is("$slug/*"),
+                    ])>
                         <button type="button" class="dd-toggle" aria-expanded="false">
                             <span>{{ $m->judhul }}</span>
                             <i class="dd-caret" aria-hidden="true"></i>
                         </button>
 
-                        <div class="dd-p">
-                            @foreach ($subs as $sub)
+                        <div @class(['dd-p', 'dd-p--fakultas' => $useFakultasMega])>
+                            @if ($useFakultasMega)
+                                @foreach ($navFakultas as $fak)
+                                    @php
+                                        $prodis = $fak->prodis ?? collect();
+                                        $fakKey = trim(
+                                            (string) (filled($fak->tandha ?? null) ? $fak->tandha : $fak->id),
+                                        );
+                                        $fakHref = $programBaseUrl . '?fakultas=' . urlencode($fakKey);
+
+                                        $isFakActive =
+                                            ($isProgramIndex && $currentQueryFak === $fakKey) ||
+                                            $prodis->contains(function ($p) use ($programBasePath) {
+                                                $pSlug = trim(
+                                                    (string) (filled($p->tandha ?? null) ? $p->tandha : $p->id),
+                                                );
+                                                return $programBasePath !== '' &&
+                                                    request()->is($programBasePath . '/' . $pSlug);
+                                            });
+                                    @endphp
+
+                                    @if ($prodis->isEmpty())
+                                        <a href="{{ $fakHref }}" @class(['dd-item', 'active' => $isFakActive])>
+                                            {{ $fak->jeneng }}
+                                        </a>
+                                    @else
+                                        <div @class(['dd-sub', 'active' => $isFakActive])>
+                                            <a href="{{ $fakHref }}" class="dd-sub-toggle" aria-expanded="false">
+                                                <span>{{ $fak->jeneng }}</span>
+                                                <i class="dd-sub-caret" aria-hidden="true"></i>
+                                            </a>
+
+                                            <div class="dd-sub-p">
+                                                {{-- Link bantu untuk mobile/tablet (karena tap pada Fakultas membuka accordion) --}}
+                                                <a href="{{ $fakHref }}" @class([
+                                                    'dd-prodi-link',
+                                                    'dd-prodi-link--fak',
+                                                    'active' => $isProgramIndex && $currentQueryFak === $fakKey,
+                                                ])>
+                                                    <span>Lihat {{ $fak->jeneng }}</span>
+                                                    <span aria-hidden="true">&rarr;</span>
+                                                </a>
+
+                                                @foreach ($prodis as $prodi)
+                                                    @php
+                                                        $prodiSlug = trim(
+                                                            (string) (filled($prodi->tandha ?? null)
+                                                                ? $prodi->tandha
+                                                                : $prodi->id),
+                                                        );
+                                                        $prodiHref = $hasCustomProgramRoute
+                                                            ? $programBaseUrl . '/' . rawurlencode($prodiSlug)
+                                                            : route(
+                                                                'landing.prodi',
+                                                                [
+                                                                    'menu' => $slug,
+                                                                    'sub' => $programSubSlug,
+                                                                    'prodi' => $prodiSlug,
+                                                                ],
+                                                                false,
+                                                            );
+                                                        $isProdiActive =
+                                                            $programBasePath !== '' &&
+                                                            request()->is($programBasePath . '/' . $prodiSlug);
+                                                    @endphp
+                                                    <a href="{{ $prodiHref }}" @class(['dd-prodi-link', 'active' => $isProdiActive])>
+                                                        @if (filled($prodi->undhak))
+                                                            <span class="dd-prodi-jenjang">{{ $prodi->undhak }}</span>
+                                                        @endif
+                                                        <span class="dd-prodi-nama">{{ $prodi->jeneng }}</span>
+                                                    </a>
+                                                @endforeach
+                                            </div>
+                                        </div>
+                                    @endif
+                                @endforeach
+
+                                <div class="dd-sep" aria-hidden="true"></div>
+                                <a href="{{ $programBaseUrl }}" @class([
+                                    'dd-item',
+                                    'dd-item--all',
+                                    'active' => $isProgramIndex && $currentQueryFak === '',
+                                ])>
+                                    <span>Semua Fakultas &amp; Prodi</span>
+                                    <span aria-hidden="true">&rarr;</span>
+                                </a>
+                            @endif
+
+                            @if ($useFakultasMega && $otherSubs->isNotEmpty())
+                                <div class="dd-sep" aria-hidden="true"></div>
+                            @endif
+
+                            @foreach ($otherSubs as $sub)
                                 @php
                                     $subHref =
                                         filled($sub->rute) && str_starts_with($sub->rute, '/')
@@ -130,8 +248,8 @@
                     placeholder="Cari prodi, berita, beasiswa, layanan…" aria-label="Cari di seluruh situs"
                     aria-autocomplete="list" aria-controls="srch-results" autocomplete="off" minlength="2"
                     maxlength="60" required value="{{ request('q') }}">
-                <button class="srch-b" id="srch-b" type="button" aria-label="Buka pencarian" aria-expanded="false"
-                    aria-controls="q">
+                <button class="srch-b" id="srch-b" type="button" aria-label="Buka pencarian"
+                    aria-expanded="false" aria-controls="q">
                     <svg class="i-s" viewBox="0 0 24 24" width="19" height="19" fill="none"
                         stroke="currentColor" stroke-width="2.1" stroke-linecap="round">
                         <circle cx="11" cy="11" r="7" />
