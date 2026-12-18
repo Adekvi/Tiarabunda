@@ -767,6 +767,366 @@
     color: var(--blue-d, #0f2744);
 }
 
+/* =========================================================
+   BENDERA FAKULTAS — scoped di bawah .prog & .prog-flag-modal
+   ========================================================= */
+
+body.prog-modal-open {
+    overflow: hidden;
+}
+
+.prog-flag-modal[hidden],
+.prog-flag-modal__sub[hidden],
+.prog-flag-modal__desc[hidden] {
+    display: none !important;
+}
+
+.prog__fak-media.is-flag-cover {
+    aspect-ratio: 3 / 2;
+    background: #f1f5f9;
+}
+
+.prog__fak-media.is-flag-cover img {
+    object-fit: contain;
+    width: 100%;
+    height: 100%;
+}
+
+.prog__fak-flag-strip {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin: 2px 0 14px;
+    padding: 5px 11px 5px 6px;
+    border-radius: 999px;
+    background: #f4f7fb;
+    border: 1px solid var(--line, #e2e8f0);
+    align-self: flex-start;
+}
+
+.prog__fak-flag-mini {
+    display: inline-flex;
+    width: 34px;
+    aspect-ratio: 3 / 2;
+    border-radius: 4px;
+    overflow: hidden;
+    background: #e2e8f0;
+    box-shadow: 0 2px 6px -2px rgba(15, 39, 68, 0.25);
+    flex-shrink: 0;
+}
+
+.prog__fak-flag-mini img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.prog__fak-flag-strip-text {
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--blue-d, #0f2744);
+    line-height: 1;
+}
+
+.prog__fak-flag-card {
+    margin: 0 0 18px;
+    padding: 16px;
+    border-radius: 16px;
+    background: #ffffff;
+    border: 1px solid var(--line, #e2e8f0);
+    box-shadow: 0 10px 26px -18px rgba(15, 39, 68, 0.22);
+}
+
+.prog__fak-flag-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.prog__fak-flag-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--blue-d, #0f2744);
+}
+
+.prog__fak-flag-label svg {
+    color: var(--blue, #2f6db5);
+}
+
+.prog__fak-flag-zoom {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 10px;
+    border: 1px solid #d5e2f2;
+    border-radius: 999px;
+    background: var(--sky, #f1f6fc);
+    color: var(--blue, #2f6db5);
+    font-family: inherit;
+    font-size: 0.74rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition:
+        background 0.2s ease,
+        color 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.prog__fak-flag-zoom:hover {
+    background: var(--blue, #2f6db5);
+    border-color: var(--blue, #2f6db5);
+    color: #ffffff;
+}
+
+.prog__fak-flag-zoom:focus-visible,
+.prog__fak-flag-frame:focus-visible,
+.prog__pill-flag:focus-visible,
+.prog-flag-modal__close:focus-visible {
+    outline: 2px solid var(--blue, #2f6db5);
+    outline-offset: 2px;
+}
+
+.prog__fak-flag-frame {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    padding: 0;
+    border: 1px solid rgba(15, 39, 68, 0.1);
+    border-radius: 11px;
+    overflow: hidden;
+    background: #f1f5f9;
+    cursor: zoom-in;
+    box-shadow: 0 12px 24px -16px rgba(15, 39, 68, 0.35);
+    transition:
+        transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.24s ease;
+}
+
+.prog__fak-flag-frame:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 18px 30px -16px rgba(15, 39, 68, 0.42);
+}
+
+.prog__fak-flag-frame img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.prog__fak-flag-sheen {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+        118deg,
+        rgba(255, 255, 255, 0.1) 0%,
+        transparent 38%,
+        rgba(0, 0, 0, 0.05) 68%,
+        rgba(255, 255, 255, 0.05) 100%
+    );
+}
+
+.prog__fak-flag-caption {
+    margin-top: 11px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.prog__fak-flag-caption strong {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--blue-d, #0f2744);
+    line-height: 1.35;
+}
+
+.prog__fak-flag-caption span {
+    font-size: 0.82rem;
+    color: var(--mut, #64748b);
+    line-height: 1.55;
+}
+
+.prog__pill-flag {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 4px 12px 4px 5px;
+    border-radius: 999px;
+    border: 1px solid #d5e2f2;
+    background: #f4f7fb;
+    color: var(--blue-d, #0f2744);
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 700;
+    line-height: 1.2;
+    cursor: pointer;
+    transition:
+        border-color 0.2s ease,
+        background 0.2s ease;
+}
+
+.prog__pill-flag:hover {
+    border-color: var(--blue, #2f6db5);
+    background: var(--sky, #eef4fc);
+}
+
+.prog__pill-flag img {
+    display: block;
+    width: 24px;
+    aspect-ratio: 3 / 2;
+    border-radius: 3px;
+    object-fit: contain;
+    border: 1px solid rgba(15, 39, 68, 0.12);
+}
+
+.prog-flag-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(9, 22, 41, 0.82);
+    backdrop-filter: blur(8px);
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.prog-flag-modal.is-open {
+    opacity: 1;
+}
+
+.prog-flag-modal__dialog {
+    position: relative;
+    width: min(820px, 100%);
+    max-height: 92vh;
+    overflow-y: auto;
+    border-radius: 20px;
+    background: #ffffff;
+    box-shadow: 0 32px 72px -18px rgba(0, 0, 0, 0.55);
+    transform: translateY(12px) scale(0.985);
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.prog-flag-modal.is-open .prog-flag-modal__dialog {
+    transform: translateY(0) scale(1);
+}
+
+.prog-flag-modal__close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 2;
+    width: 38px;
+    height: 38px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    background: rgba(9, 22, 41, 0.65);
+    color: #ffffff;
+    display: inline-grid;
+    place-items: center;
+    cursor: pointer;
+    transition:
+        background 0.2s ease,
+        color 0.2s ease;
+}
+
+.prog-flag-modal__close:hover {
+    background: #ffffff;
+    color: var(--blue-d, #0f2744);
+}
+
+.prog-flag-modal__stage {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: #0f223d;
+}
+
+.prog-flag-modal__stage img {
+    display: block;
+    width: 100%;
+    max-width: 740px;
+    aspect-ratio: 3 / 2;
+    object-fit: contain;
+    border-radius: 8px;
+    box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.45);
+}
+
+.prog-flag-modal__info {
+    padding: 20px 24px 22px;
+}
+
+.prog-flag-modal__eyebrow {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--blue, #2f6db5);
+}
+
+.prog-flag-modal__title {
+    margin: 0;
+    font-size: 1.24rem;
+    font-weight: 800;
+    color: var(--blue-d, #0f2744);
+    line-height: 1.3;
+}
+
+.prog-flag-modal__sub {
+    margin: 5px 0 0;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--mut, #64748b);
+}
+
+.prog-flag-modal__desc {
+    margin: 12px 0 0;
+    font-size: 0.92rem;
+    line-height: 1.65;
+    color: #334155;
+}
+
+@media (max-width: 640px) {
+    .prog-flag-modal {
+        padding: 12px;
+    }
+
+    .prog-flag-modal__stage {
+        padding: 14px;
+    }
+
+    .prog-flag-modal__info {
+        padding: 16px 18px 18px;
+    }
+
+    .prog__fak-flag-card {
+        padding: 14px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .prog__fak-flag-frame,
+    .prog-flag-modal,
+    .prog-flag-modal__dialog {
+        transition: none !important;
+    }
+}
+
 /* ---------- Responsif ---------- */
 @media (max-width: 860px) {
     .prog__fak-grid {

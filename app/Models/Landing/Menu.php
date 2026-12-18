@@ -6,6 +6,8 @@ use App\Models\Concerns\HasMenuAccess;
 use App\Models\Concerns\HasTandha;
 use App\Models\Concerns\HasUripState;
 use App\Models\Concerns\HasUrutan;
+use App\Models\User;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -34,7 +36,32 @@ class Menu extends Model
             'urutan'        => 'integer',
             'tampil_ngarep' => 'boolean',
             'tampil_admin'  => 'boolean',
+            'is_pemisah'    => 'boolean',
         ];
+    }
+
+    public function scopeAdminPanel(Builder $q): Builder
+    {
+        return $q->where('urip', true)
+            ->where('tampil_admin', true)
+            ->ordered();
+    }
+
+    public function scopeAccessibleBy(Builder $q, User $user, string $ability = 'can_view'): Builder
+    {
+        if (! $user->canAccessPanel()) {
+            return $q->whereRaw('1 = 0');
+        }
+
+        if ($user->isSuperAdmin()) {
+            return $q;
+        }
+
+        $tandhas = $user->accessibleMenuSlugs($ability);
+
+        return $tandhas === []
+            ? $q->whereRaw('1 = 0')
+            : $q->whereIn('tandha', $tandhas);
     }
 
     public function submenus(): HasMany
@@ -46,7 +73,7 @@ class Menu extends Model
     {
         return $this->hasMany(Submenu::class)
             ->where('urip', true)
-            ->where('tampil_ngarep', true) // fix: dulu tidak difilter konteks landing-nya
+            ->where('tampil_ngarep', true)
             ->ordered();
     }
 

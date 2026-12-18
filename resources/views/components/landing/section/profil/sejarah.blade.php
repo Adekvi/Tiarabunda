@@ -88,13 +88,13 @@
     $deskripsiMarket =
         $deskripsiMarket ??
         sprintf(
-            '%1$s hadir sebagai perguruan tinggi vokasi di %2$s yang berkomitmen mencetak lulusan terampil, inovatif, dan siap berkontribusi. Melalui pembelajaran praktik, kolaborasi mitra, serta pembinaan karakter, kami menyiapkan lulusan yang berdaya saing tinggi.',
+            '%1$s hadir di %2$s sebagai perguruan tinggi lintas disiplin yang memadukan kekuatan vokasi aplikatif dan akademik visioner untuk mencetak lulusan yang unggul, terampil, dan berkarakter.',
             data_get($site, 'nama', 'Universitas Tiara Bunda'),
             data_get($site, 'kota', 'Kota Depok'),
         );
 @endphp
 
-<section class="sej" id="sejarah">
+<section class="sej" id="sejarah" lang="id">
     <div class="wrap sej__wrap">
         @if ($sampulUrl)
             <figure class="sej__cover rv">

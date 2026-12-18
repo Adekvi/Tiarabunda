@@ -19,9 +19,7 @@ return new class extends Migration
                 ->nullOnDelete();
             $table->string('jeneng')->nullable();
             $table->string('tandha')->unique()->nullable();
-            $table->string('kategori', 20)
-                ->default('kampus')
-                ->index();
+            $table->string('kategori', 50)->default('kampus');
             $table->text('katrangan')->nullable();
             $table->string('path_gambar')->nullable();
             $table->string('path_thumb')->nullable();
@@ -29,6 +27,9 @@ return new class extends Migration
             $table->boolean('urip')->default(true);
             $table->softDeletes();
             $table->timestamps();
+
+            $table->index(['urip', 'deleted_at', 'kategori', 'urutan'], 'fasilitas_listing_idx');
+            $table->index(['kategori', 'prodi_id'], 'fasilitas_kategori_prodi_idx');
         });
     }
 
@@ -37,10 +38,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::table('fasilitas', function (Blueprint $table) {
-            $table->dropConstrainedForeignId('prodi_id');
-            $table->dropIndex(['kategori']);
-            $table->dropColumn('kategori');
-        });
+        Schema::dropIfExists('fasilitas');
     }
 };

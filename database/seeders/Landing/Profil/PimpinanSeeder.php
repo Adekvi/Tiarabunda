@@ -13,10 +13,16 @@ class PimpinanSeeder extends Seeder
         $items = [
             [
                 'jeneng'      => 'Dr. Bdn. Lusy Pratiwi, S.Tr.Keb., M.K.M.',
-                'kalungguhan' => 'Direktur Universitas Tiara Bunda',
+                'kalungguhan' => 'Rektor Universitas Tiara Bunda',
                 'path_foto'   => 'seed/sambutan/rektor.webp',
-                'unen'        => 'Sebagai Direktur, saya bangga memimpin kampus Universitas Tiara Bunda yang berkomitmen untuk memberikan pendidikan berkualitas dan berorientasi pada kebutuhan industri dan masyarakat. Universitas Tiara Bunda sebagai Perguruan Tinggi Vokasi mencetak lulusan siap kerja dan akan menghantarkan hingga pintu gerbang kesuksesan. Kami berharap dapat menjalin kerja sama yang baik dengan seluruh stakeholder di Universitas Tiara Bunda dan masyarakat luas untuk meraih prestasi yang lebih tinggi.',
-                'riwayat'     => "1. Pendidikan Sarjana Terapan Kebidanan\n2. Pendidikan Magister Kesehatan Masyarakat\n3. Praktisi dan Dosen di Bidang Kebidanan",
+                'unen'        => 'Selamat datang di Universitas Tiara Bunda, tempat Anda dapat mulai bertumbuh, berinovasi, dan membuat perubahan nyata.
+                    Sebagai institusi pendidikan tinggi di Kota Depok yang lahir dari sinergi kuat antara pendidikan vokasi dan akademik, Universitas Tiara Bunda berupaya memfasilitasi generasi muda dari seluruh penjuru negeri untuk mengembangkan diri serta memaksimalkan potensi terbaik yang dimiliki. Dengan mengusung semangat Unggul, Terampil, dan Berkarakter, kami bertekad membekali komunitas kampus yang dinamis ini dengan pendidikan berkualitas, adaptif, dan berintegritas demi masa depan yang lebih baik.
+                    Keunggulan Universitas Tiara Bunda mencakup spektrum bidang keilmuan yang luas dan relevan dengan kebutuhan zaman. Melalui empat fakultas: Fakultas Ilmu Kesehatan, Fakultas Ekonomi & Bisnis, Fakultas Ilmu Komputer, serta Fakultas Keguruan & Ilmu Pendidikan kami menyelenggarakan 14 program studi lintas jenjang Diploma Tiga (D3), Sarjana Terapan (D4), Profesi, dan Sarjana (S1). Ragam program ini dirancang untuk memperluas wawasan sekaligus memperkaya pengalaman mahasiswa dalam praktik profesional, penelitian terapan, dan kolaborasi lintas disiplin.
+                    Universitas Tiara Bunda terus memperluas jaringan kemitraan strategis dengan berbagai institusi pendidikan, fasilitas layanan kesehatan, lembaga pemerintah, serta dunia usaha dan industri. Sinergi ini kami wujudkan melalui penguatan kurikulum berbasis kebutuhan lapangan, transfer pengetahuan dan teknologi, serta pengembangan kompetensi yang mempersiapkan lulusan agar tidak hanya unggul secara keilmuan dan terampil dalam dunia kerja, tetapi juga berkarakter dalam memberi manfaat langsung bagi masyarakat.
+                    Berkedudukan di Kota Depok, Jawa Barat kawasan yang berkembang pesat dengan akses yang dekat ke pusat pendidikan, bisnis, dan layanan kesehatan kampus kami menghadirkan lingkungan belajar yang suportif, inklusif, dan penuh semangat kebersamaan. Kami mengundang Anda untuk menjadi bagian dari keluarga besar Universitas Tiara Bunda, tempat kita dapat bahu-membahu menciptakan dampak nyata bagi bangsa.
+                    Terima kasih telah mengunjungi halaman kami. Semoga Universitas Tiara Bunda memberikan kesan yang hangat dan menjadi awal dari perjalanan sukses Anda.
+                    ',
+                'riwayat'     => null,
                 'urutan'      => 1,
                 'urip'        => true,
             ],

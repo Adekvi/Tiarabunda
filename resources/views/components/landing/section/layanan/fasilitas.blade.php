@@ -7,6 +7,7 @@
 
     $kategoriMeta = [
         'kampus' => ['label' => 'Fasilitas Kampus', 'short' => 'Kampus'],
+        'laboratorium' => ['label' => 'Laboratorium', 'short' => 'Lab'],
         'prodi' => ['label' => 'Fasilitas Prodi', 'short' => 'Prodi'],
         'publik' => ['label' => 'Fasilitas Publik', 'short' => 'Publik'],
     ];
@@ -72,6 +73,7 @@
     $counts = [
         'all' => $normalized->count(),
         'kampus' => $normalized->where('kat', 'kampus')->count(),
+        'laboratorium' => $normalized->where('kat', 'laboratorium')->count(),
         'prodi' => $normalized->where('kat', 'prodi')->count(),
         'publik' => $normalized->where('kat', 'publik')->count(),
     ];
@@ -94,7 +96,7 @@
 
         <header class="fsl__intro rv">
             <p class="fsl__eyebrow">Sarana &amp; Prasarana</p>
-            <h2 class="fsl__title">Fasilitas Kampus, Program Studi &amp; Publik</h2>
+            <h2 class="fsl__title">Fasilitas Kampus, Laboratorium, Program Studi &amp; Publik</h2>
             <p class="fsl__lead">
                 Jelajahi laboratorium praktik, fasilitas penunjang kampus, dan sarana publik yang dirancang untuk
                 mendukung pengalaman belajar mahasiswa secara optimal.
@@ -114,6 +116,11 @@
                             data-fsl-tab="kampus">
                             <span>Fasilitas Kampus</span>
                             <span class="fsl__tab-count">{{ $counts['kampus'] }}</span>
+                        </button>
+                        <button type="button" class="fsl__tab" role="tab" aria-selected="false"
+                            data-fsl-tab="laboratorium">
+                            <span>Laboratorium</span>
+                            <span class="fsl__tab-count">{{ $counts['laboratorium'] }}</span>
                         </button>
                         <button type="button" class="fsl__tab" role="tab" aria-selected="false"
                             data-fsl-tab="prodi">

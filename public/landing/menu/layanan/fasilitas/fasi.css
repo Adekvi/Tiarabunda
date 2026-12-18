@@ -497,6 +497,11 @@ body.fsl-modal-open {
     color: #9a4b09;
 }
 
+.fsl__cat-badge.is-laboratorium {
+    background: rgba(240, 237, 255, 0.94);
+    color: #4c2e9f;
+}
+
 /* Body Kartu */
 .fsl__body {
     padding: 20px 22px 18px;

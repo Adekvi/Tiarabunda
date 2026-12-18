@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\Cache;
 
 class ProgramService
 {
-    private const CACHE_KEY = 'landing.program-pendidikan';
+    private const CACHE_KEY = 'landing.program-pendidikan.v2';
     private const CACHE_TTL = 600;
 
     public function forPage(): Collection
@@ -17,7 +17,18 @@ class ProgramService
             return Fakultas::query()
                 ->active()
                 ->ordered()
-                ->select(['id', 'jeneng', 'tandha', 'kodhe', 'path_foto', 'katrangan', 'urutan', 'urip'])
+                ->select([
+                    'id',
+                    'jeneng',
+                    'tandha',
+                    'kodhe',
+                    'path_foto',
+                    'path_bendera',
+                    'bendera_katrangan',
+                    'katrangan',
+                    'urutan',
+                    'urip',
+                ])
                 ->with([
                     'activeProdis' => fn($q) => $q->select([
                         'id',
@@ -36,16 +47,19 @@ class ProgramService
                 ->get()
                 ->map(function ($fak) {
                     return [
-                        'id'           => $fak->id,
-                        'jeneng'       => $fak->jeneng,
-                        'tandha'       => $fak->tandha,
-                        'kodhe'        => $fak->kodhe,
-                        'path_foto'    => $fak->path_foto,
-                        'foto_url'     => $this->resolveMediaUrl($fak->path_foto),
-                        'katrangan'    => $fak->katrangan,
-                        'urutan'       => $fak->urutan,
-                        'urip'         => $fak->urip,
-                        'activeProdis' => $fak->activeProdis->map(function ($prodi) {
+                        'id'                => $fak->id,
+                        'jeneng'            => $fak->jeneng,
+                        'tandha'            => $fak->tandha,
+                        'kodhe'             => $fak->kodhe,
+                        'path_foto'         => $fak->path_foto,
+                        'foto_url'          => $this->resolveMediaUrl($fak->path_foto),
+                        'path_bendera'      => $fak->path_bendera,
+                        'bendera_url'       => $this->resolveMediaUrl($fak->path_bendera),
+                        'bendera_katrangan' => $fak->bendera_katrangan,
+                        'katrangan'         => $fak->katrangan,
+                        'urutan'            => $fak->urutan,
+                        'urip'              => $fak->urip,
+                        'activeProdis'      => $fak->activeProdis->map(function ($prodi) {
                             return [
                                 'id'            => $prodi->id,
                                 'fakultas_id'   => $prodi->fakultas_id,
@@ -72,6 +86,11 @@ class ProgramService
                 ->values()
                 ->all();
         });
+
+        if (! is_array($data)) {
+            Cache::forget(self::CACHE_KEY);
+            $data = [];
+        }
 
         return collect($data)->map(function ($item) {
             $item['activeProdis'] = collect($item['activeProdis'] ?? [])->map(function ($p) {
@@ -161,6 +180,7 @@ class ProgramService
 
     public function clearCache(): void
     {
+        Cache::forget('landing.program-pendidikan');
         Cache::forget(self::CACHE_KEY);
         Cache::forget('nav_fakultas_prodi');
     }

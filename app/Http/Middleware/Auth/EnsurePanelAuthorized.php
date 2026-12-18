@@ -9,8 +9,13 @@ use Symfony\Component\HttpFoundation\Response;
 
 class EnsurePanelAuthorized
 {
-    public function handle(Request $request, Closure $next, ?string $type = null, ?string $param = null): Response
-    {
+    public function handle(
+        Request $request,
+        Closure $next,
+        ?string $type = null,
+        ?string $param = null,
+        string $ability = 'can_view'
+    ): Response {
         /** @var \App\Models\User|null $user */
         $user = $request->user();
 
@@ -43,8 +48,24 @@ class EnsurePanelAuthorized
             abort(403, 'Akses khusus Super Administrator.');
         }
 
-        if ($type === 'menu' && $param && ! $user->hasMenuAccess($param)) {
-            abort(403, 'Anda tidak memiliki hak akses untuk modul ini.');
+        if ($type === 'role') {
+            $allowedRoles = array_values(array_filter(
+                array_map('trim', explode('|', (string) $param))
+            ));
+
+            if ($allowedRoles === [] || (! $user->isSuperAdmin() && ! $user->hasRole(...$allowedRoles))) {
+                abort(403, 'Anda tidak memiliki hak akses role untuk halaman ini.');
+            }
+        }
+
+        if ($type === 'menu') {
+            $menuTandhas = array_values(array_filter(
+                array_map('trim', explode('|', (string) $param))
+            ));
+
+            if ($menuTandhas === [] || ! $user->hasAnyMenuAccess($menuTandhas, $ability)) {
+                abort(403, 'Anda tidak memiliki hak akses untuk modul ini.');
+            }
         }
 
         return $next($request);

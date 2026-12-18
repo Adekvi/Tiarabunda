@@ -393,14 +393,14 @@ return [
             // ===== Fakultas Keguruan dan Ilmu Pendidikan =====
             [
                 'nama' => 'Pendidikan Guru PAUD',
-                'jenjang' => 'D3',
+                'jenjang' => 'S1',
                 'gelar' => 'S.Pd',
                 'fakultas' => 1,
                 'tema' => 'mawar'
             ],
             [
                 'nama' => 'Pendidikan Guru Sekolah Dasar (PGSD)',
-                'jenjang' => 'D3',
+                'jenjang' => 'S1',
                 'gelar' => 'S.Pd',
                 'fakultas' => 1,
                 'tema' => 'amber'
@@ -504,7 +504,7 @@ return [
     'welcome_popup' => [
         'enabled' => true,
         'badge' => 'Informasi Penerimaan Mahasiswa Baru',
-        'title' => 'Selamat Datang di Politeknik Tiara Bunda',
+        'title' => 'Selamat Datang di Universitas Tiara Bunda',
         'subtitle' => 'Temukan jalur pendaftaran, pilihan program studi yang sesuai minat, hingga peluang beasiswa kuliah.',
         'banner_img' => 'landing/assets/img/popup-pmb.webp',
         'brochure_url' => '/layanan/akademik',

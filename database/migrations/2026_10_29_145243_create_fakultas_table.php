@@ -18,6 +18,8 @@ return new class extends Migration
             $table->string('kodhe', 20)->nullable();
             $table->text('katrangan')->nullable();
             $table->string('path_foto')->nullable();
+            $table->string('path_bendera')->nullable();
+            $table->text('bendera_katrangan')->nullable();
             $table->unsignedInteger('urutan')->default(0);
             $table->boolean('urip')->default(true);
             $table->softDeletes();

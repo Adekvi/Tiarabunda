@@ -20,6 +20,8 @@ class Fakultas extends Model
         'kodhe',
         'katrangan',
         'path_foto',
+        'path_bendera',
+        'bendera_katrangan',
         'urutan',
         'urip',
     ];
@@ -27,29 +29,37 @@ class Fakultas extends Model
     protected function casts(): array
     {
         return [
-            'urip' => 'boolean',
+            'urip'   => 'boolean',
             'urutan' => 'integer',
         ];
     }
 
     protected function fotoUrl(): Attribute
     {
-        return Attribute::get(function (): ?string {
-            $path = trim((string) $this->path_foto);
-            if ($path === '') {
-                return null;
-            }
+        return Attribute::get(fn(): ?string => $this->resolveAssetUrl($this->path_foto));
+    }
 
-            if (str_starts_with($path, 'http://') || str_starts_with($path, 'https://') || str_starts_with($path, '/')) {
-                return $path;
-            }
+    protected function benderaUrl(): Attribute
+    {
+        return Attribute::get(fn(): ?string => $this->resolveAssetUrl($this->path_bendera));
+    }
 
-            if (file_exists(public_path($path))) {
-                return asset($path);
-            }
+    private function resolveAssetUrl(?string $raw): ?string
+    {
+        $path = trim((string) $raw);
+        if ($path === '') {
+            return null;
+        }
 
-            return asset('storage/' . ltrim($path, '/'));
-        });
+        if (str_starts_with($path, 'http://') || str_starts_with($path, 'https://') || str_starts_with($path, '/')) {
+            return $path;
+        }
+
+        if (file_exists(public_path($path))) {
+            return asset($path);
+        }
+
+        return asset('storage/' . ltrim($path, '/'));
     }
 
     public function prodis(): HasMany

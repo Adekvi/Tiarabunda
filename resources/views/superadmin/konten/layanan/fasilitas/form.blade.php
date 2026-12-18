@@ -1,19 +1,39 @@
 @php
     $isEdit = $item->exists;
     $pageTitle = $isEdit ? 'Edit Fasilitas' : 'Tambah Fasilitas';
+
+    /** @var array<string, array{label: string, short?: string, warna?: string, butuh_prodi: bool}> $kategoriMap */
+    $kategoriMap =
+        $kategoriOptions instanceof \Illuminate\Support\Collection
+            ? $kategoriOptions->all()
+            : (is_array($kategoriOptions)
+                ? $kategoriOptions
+                : []);
+
+    $defaultKat = \App\Models\Layanan\Fasilitas::KATEGORI_KAMPUS;
+    $selectedKat = mb_strtolower(trim((string) old('kategori', $item->kategori ?: $defaultKat)));
+    if (!array_key_exists($selectedKat, $kategoriMap)) {
+        $selectedKat = (string) (array_key_first($kategoriMap) ?? $defaultKat);
+    }
+
+    $showProdi = (bool) ($kategoriMap[$selectedKat]['butuh_prodi'] ?? false);
+    $selectedProdiId = (string) old('prodi_id', $item->prodi_id ?? '');
+    $isRemovingImage = $isEdit && $item->path_gambar && (bool) old('hapus_gambar');
+    $isPublished = (bool) old('urip', $item->urip ?? true);
+    $urutanVal = old('urutan', $item->urutan ?? 0);
+    $hasProdiOptions = count($prodiOptions) > 0;
 @endphp
 
 <x-dashboard.layout.app :title="$pageTitle" :page-title="$pageTitle">
     <div class="g">
-        <div class="card" style="padding:14px 22px;">
-            <div class="ch2" style="margin-bottom:0;">
-                <div>
-                    <p style="margin:0 0 2px;font-size:0.75rem;color:var(--mut);">
-                        <a href="{{ route('superadmin.fasilitas.index') }}"
-                            style="color:var(--pri);font-weight:600;">Fasilitas</a>
-                        <span style="opacity:.5;"> / </span>{{ $isEdit ? 'Ubah' : 'Tambah' }}
+        <div class="card fsl-card-head">
+            <div class="ch2 fsl-ch2-flush">
+                <div class="fsl-min0">
+                    <p class="fsl-breadcrumb">
+                        <a href="{{ route('superadmin.fasilitas.index') }}">Fasilitas</a>
+                        <span> / </span>{{ $isEdit ? 'Ubah' : 'Tambah' }}
                     </p>
-                    <h2 style="margin:0;font-size:1.15rem;">{{ $pageTitle }}</h2>
+                    <h2 class="fsl-page-title">{{ $pageTitle }}</h2>
                 </div>
                 <a href="{{ route('superadmin.fasilitas.index') }}" class="btn gh">← Kembali</a>
             </div>
@@ -21,7 +41,7 @@
 
         @if ($errors->any())
             <div class="al w" role="alert">
-                <ul style="margin:0;padding-left:18px;">
+                <ul class="fsl-err-list">
                     @foreach ($errors->all() as $e)
                         <li>{{ $e }}</li>
                     @endforeach
@@ -29,12 +49,12 @@
             </div>
         @endif
 
-        <div class="g g2" style="align-items:start;">
-            <div class="card" style="min-width:0;">
-                <h2 style="margin-bottom:6px;">Detail fasilitas</h2>
-                <p style="margin:0 0 20px;font-size:0.85rem;color:var(--mut);">
-                    Lengkapi nama dan foto fasilitas. Gambar akan dioptimasi otomatis saat disimpan agar halaman tetap
-                    cepat.
+        <div class="g g2 fsl-layout">
+            <div class="card fsl-min0">
+                <h2 class="fsl-section-title">Detail fasilitas</h2>
+                <p class="fsl-form-desc">
+                    Lengkapi nama, kategori, dan foto fasilitas. Gambar akan dioptimasi otomatis saat disimpan agar
+                    halaman tetap cepat.
                 </p>
 
                 <form method="POST" enctype="multipart/form-data" id="fasilitasForm"
@@ -45,21 +65,64 @@
                     @endif
 
                     <div class="f">
-                        <label for="jeneng">Nama fasilitas <span style="color:var(--err)">*</span></label>
+                        <label for="jeneng">Nama fasilitas <span class="f-req">*</span></label>
                         <input id="jeneng" name="jeneng" type="text" required maxlength="150"
                             value="{{ old('jeneng', $item->jeneng) }}"
-                            placeholder="Contoh: Laboratorium Komputer · Aula Utama">
+                            placeholder="Contoh: Laboratorium Komputer · Aula Utama"
+                            @error('jeneng') aria-invalid="true" @enderror>
                         @error('jeneng')
-                            <small style="color:var(--err);">{{ $message }}</small>
+                            <small class="f-err">{{ $message }}</small>
+                        @enderror
+                    </div>
+
+                    <div class="f">
+                        <label for="kategori">Kategori fasilitas <span class="f-req">*</span></label>
+                        <select id="kategori" name="kategori" required
+                            @error('kategori') aria-invalid="true" @enderror>
+                            @foreach ($kategoriMap as $slug => $meta)
+                                <option value="{{ $slug }}"
+                                    data-butuh-prodi="{{ $meta['butuh_prodi'] ? '1' : '0' }}"
+                                    @selected($selectedKat === (string) $slug)>
+                                    {{ $meta['label'] }}
+                                </option>
+                            @endforeach
+                        </select>
+                        <small class="f-hint">Menentukan tab kategori dan badge fasilitas di halaman landing.</small>
+                        @error('kategori')
+                            <small class="f-err">{{ $message }}</small>
+                        @enderror
+                    </div>
+
+                    <div class="f" id="prodiFieldWrap" @if (!$showProdi) hidden @endif>
+                        <label for="prodi_id">Program Studi <span class="f-req">*</span></label>
+                        <select id="prodi_id" name="prodi_id"
+                            @if ($showProdi) required @else disabled @endif
+                            @error('prodi_id') aria-invalid="true" @enderror>
+                            <option value="">— Pilih program studi —</option>
+                            @foreach ($prodiOptions as $prodi)
+                                <option value="{{ $prodi->id }}" @selected($selectedProdiId === (string) $prodi->id)>
+                                    {{ $prodi->label }}
+                                </option>
+                            @endforeach
+                        </select>
+                        @if ($hasProdiOptions)
+                            <small class="f-hint">Wajib dipilih agar sub-filter Program Studi di landing tetap
+                                sinkron.</small>
+                        @else
+                            <small class="f-hint f-hint--warn">Belum ada Program Studi aktif. Aktifkan minimal satu
+                                Program Studi terlebih dahulu.</small>
+                        @endif
+                        @error('prodi_id')
+                            <small class="f-err">{{ $message }}</small>
                         @enderror
                     </div>
 
                     <div class="f">
                         <label for="katranganEditor">Deskripsi</label>
 
-                        {{-- Fallback textarea (tampil jika JS mati) --}}
-                        <textarea id="katrangan" name="katrangan" rows="5" data-rte-fallback
-                            placeholder="Ringkasan fasilitas untuk pengunjung situs…" style="display:none;">{{ old('katrangan', $item->katrangan) }}</textarea>
+                        {{-- Fallback textarea (otomatis tampil bila JavaScript nonaktif) --}}
+                        <textarea id="katrangan" name="katrangan" rows="6" class="rte-fallback" data-rte-fallback
+                            placeholder="Ringkasan fasilitas untuk pengunjung situs…" @error('katrangan') aria-invalid="true" @enderror>{{ old('katrangan', $item->katrangan) }}</textarea>
 
                         {{-- Rich Text Editor --}}
                         <div class="rte-box" data-rte hidden>
@@ -74,14 +137,14 @@
 
                                 <span class="rte-sep" aria-hidden="true"></span>
 
-                                <button type="button" class="rte-btn" data-cmd="bold"
-                                    title="Tebal (Ctrl+B)"><b>B</b></button>
-                                <button type="button" class="rte-btn" data-cmd="italic" title="Miring (Ctrl+I)"><i
-                                        style="font-family:serif;">I</i></button>
-                                <button type="button" class="rte-btn" data-cmd="underline"
-                                    title="Garis bawah (Ctrl+U)"><u>U</u></button>
-                                <button type="button" class="rte-btn" data-cmd="strikeThrough"
-                                    title="Coret"><s>S</s></button>
+                                <button type="button" class="rte-btn" data-cmd="bold" title="Tebal (Ctrl+B)"
+                                    aria-label="Tebal"><b>B</b></button>
+                                <button type="button" class="rte-btn" data-cmd="italic" title="Miring (Ctrl+I)"
+                                    aria-label="Miring"><i class="rte-italic">I</i></button>
+                                <button type="button" class="rte-btn" data-cmd="underline" title="Garis bawah (Ctrl+U)"
+                                    aria-label="Garis bawah"><u>U</u></button>
+                                <button type="button" class="rte-btn" data-cmd="strikeThrough" title="Coret"
+                                    aria-label="Coret"><s>S</s></button>
 
                                 <span class="rte-sep" aria-hidden="true"></span>
 
@@ -168,11 +231,11 @@
                                     </svg>
                                 </button>
                                 <button type="button" class="rte-btn" data-action="clear-format"
-                                    title="Hapus semua gaya teks (Bold, Italic, Heading, List) menjadi teks biasa">
+                                    title="Hapus semua gaya teks menjadi teks biasa">
                                     Reset Format
                                 </button>
-                                <button type="button" class="rte-btn" data-action="clear-all"
-                                    title="Hapus seluruh isi deskripsi" style="color:var(--err);">
+                                <button type="button" class="rte-btn rte-btn--danger" data-action="clear-all"
+                                    title="Hapus seluruh isi deskripsi">
                                     Kosongkan
                                 </button>
                             </div>
@@ -181,13 +244,14 @@
                                 role="textbox" aria-multiline="true" aria-label="Deskripsi fasilitas"
                                 data-placeholder="Tuliskan deskripsi lengkap fasilitas…"></div>
 
-                            <div class="rte-footer">
+                            <div class="rte-footer" data-rte-footer>
                                 <span data-rte-count>0 kata · 0 karakter</span>
                             </div>
                         </div>
 
+                        <small class="f-err" data-rte-error role="alert" hidden></small>
                         @error('katrangan')
-                            <small style="color:var(--err);">{{ $message }}</small>
+                            <small class="f-err">{{ $message }}</small>
                         @enderror
                     </div>
 
@@ -209,12 +273,13 @@
                                     stroke-linejoin="round" aria-hidden="true" hidden>
                                     <path d="M5 13l4 4L19 7" />
                                 </svg>
-                                <img alt="Pratinjau sampul" decoding="async" hidden>
+                                <img alt="Pratinjau foto fasilitas" decoding="async" hidden>
                             </div>
 
                             <div class="dz-text">
                                 <strong data-dz-title>Klik atau seret gambar ke sini</strong>
-                                <small data-dz-meta>PNG, JPG, atau WEBP · maks. 2 MB · landscape disarankan</small>
+                                <small data-dz-meta>PNG, JPG, atau WEBP · maks. 2 MB · landscape 16:10
+                                    disarankan</small>
                             </div>
 
                             <span class="dz-btn" data-dz-btn>Pilih gambar</span>
@@ -222,17 +287,29 @@
                                 aria-label="Batalkan pilihan gambar" hidden>×</button>
                         </div>
 
+                        @if ($isEdit && $item->path_gambar)
+                            <label class="dz-remove-opt" for="hapus_gambar">
+                                <input id="hapus_gambar" type="checkbox" name="hapus_gambar" value="1"
+                                    data-dz-remove-check @checked($isRemovingImage)>
+                                <span>Hapus foto saat ini (simpan tanpa foto)</span>
+                            </label>
+                        @endif
+
                         <small class="dz-error" data-dz-error role="alert" hidden></small>
                         @error('path_gambar')
-                            <small style="color:var(--err);">{{ $message }}</small>
+                            <small class="f-err">{{ $message }}</small>
                         @enderror
                     </div>
 
-                    <div class="f" style="max-width:240px;">
+                    <div class="f f-urutan">
                         <label for="urutan">Urutan tampil</label>
                         <input id="urutan" type="number" name="urutan" min="0" max="9999"
-                            value="{{ old('urutan', $item->urutan ?? 0) }}">
-                        <small style="color:var(--mut);">Angka lebih kecil tampil lebih dulu.</small>
+                            step="1" inputmode="numeric" value="{{ $urutanVal }}"
+                            @error('urutan') aria-invalid="true" @enderror>
+                        <small class="f-hint">Angka lebih kecil tampil lebih dulu.</small>
+                        @error('urutan')
+                            <small class="f-err">{{ $message }}</small>
+                        @enderror
                     </div>
 
                     <div class="f">
@@ -240,7 +317,7 @@
                         <label class="sw" for="urip">
                             <input type="hidden" name="urip" value="0">
                             <input id="urip" class="sw-in" type="checkbox" name="urip" value="1"
-                                @checked(old('urip', $item->urip ?? true))>
+                                @checked($isPublished)>
                             <span class="sw-track" aria-hidden="true"></span>
                             <span class="sw-text">
                                 <strong>Tampilkan di situs publik</strong>
@@ -251,18 +328,19 @@
                         </label>
                     </div>
 
-                    <div
-                        style="display:flex;gap:10px;margin-top:24px;padding-top:20px;border-top:1px solid var(--line);flex-wrap:wrap;">
-                        <button type="submit" class="btn">{{ $isEdit ? 'Simpan perubahan' : 'Simpan' }}</button>
+                    <div class="f-actions">
+                        <button type="submit" class="btn" data-submit-btn>
+                            {{ $isEdit ? 'Simpan perubahan' : 'Simpan' }}
+                        </button>
                         <a href="{{ route('superadmin.fasilitas.index') }}" class="btn gh">Batal</a>
                     </div>
                 </form>
             </div>
 
-            <div class="g" style="gap:16px;">
+            <div class="g fsl-side-stack fsl-min0">
                 <div class="card">
-                    <div class="ch2" style="margin-bottom:14px;">
-                        <h3 style="margin:0;">Status form</h3>
+                    <div class="ch2 fsl-side-ch2">
+                        <h3 class="fsl-side-heading">Status form</h3>
                         <span class="badge {{ $isEdit ? 'warn' : 'ok' }}">{{ $isEdit ? 'Edit' : 'Baru' }}</span>
                     </div>
                     <div class="side-rows">
@@ -281,6 +359,16 @@
                                 <span>Urutan tampil</span>
                                 <strong>#{{ $item->urutan }}</strong>
                             </div>
+                            <div class="side-row">
+                                <span>Kategori</span>
+                                <strong>{{ $item->kategori_label }}</strong>
+                            </div>
+                            @if ($item->prodi)
+                                <div class="side-row">
+                                    <span>Program Studi</span>
+                                    <strong>{{ \App\Models\Layanan\Fasilitas::formatProdiLabel($item->prodi->jeneng, $item->prodi->undhak) }}</strong>
+                                </div>
+                            @endif
                             <div class="side-row">
                                 <span>Dibuat</span>
                                 <strong>{{ $item->created_at?->translatedFormat('d M Y') }}</strong>
@@ -311,30 +399,29 @@
                             </svg>
                         </div>
                         <div class="side-info__body">
-                            <h3 style="margin-bottom:4px;">Submenu Fasilitas</h3>
+                            <h3 class="fsl-side-subhead">Submenu Fasilitas</h3>
                             <p>Bagian dari master data konten yang dikelola superadmin dan tersinkron otomatis ke
-                                landing page sesuai status.</p>
+                                landing page sesuai status dan kategori.</p>
                         </div>
                     </div>
                     <div class="side-path">
                         <span>Konten</span><i>/</i><span>Layanan</span><i>/</i><span class="cur">Fasilitas</span>
                     </div>
 
-                    <div class="side-sync" style="margin-top:14px;">
+                    <div class="side-sync fsl-side-sync">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                             stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <path d="M20 6 9 17l-5-5" />
                         </svg>
                         <p>
-                            Setelah disimpan, data ini tampil otomatis di landing page bila berstatus
-                            <strong>Aktif</strong>.
-                            Perubahan bisa butuh beberapa saat untuk terlihat dilanding.
+                            Setelah disimpan, data ini langsung tersinkron ke landing page bila berstatus
+                            <strong>Aktif</strong>. Cache landing dibersihkan otomatis saat penyimpanan berhasil.
                         </p>
                     </div>
                 </div>
 
                 <div class="card">
-                    <h3 style="margin-bottom:12px;">Panduan foto</h3>
+                    <h3 class="fsl-tips-title">Panduan foto</h3>
                     <ul class="side-tips">
                         <li>
                             <svg width="15" height="15" viewBox="0 0 24 24" fill="none"
