@@ -12,7 +12,7 @@
     <p class="str-empty__desc">
         Tambahkan jabatan pimpinan puncak terlebih dahulu, lalu hubungkan unit-unit di bawahnya.
     </p>
-    <a href="{{ route('superadmin.struktur.create') }}" class="btn">
+    <a href="{{ panel_route('struktur.create') }}" class="btn">
         Tambah Unit Pertama
     </a>
 </div>

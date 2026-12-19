@@ -11,7 +11,7 @@
         <p class="faq-empty__desc">
             Tambahkan fasilitas pertama Anda. Gambar akan dioptimasi otomatis saat disimpan.
         </p>
-        <a href="{{ route('superadmin.fasilitas.create') }}" class="btn">
+        <a href="{{ panel_route('fasilitas.create') }}" class="btn">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                 stroke-width="2.2" stroke-linecap="round">
                 <path d="M12 5v14M5 12h14" />
@@ -73,7 +73,7 @@
 
                         <td class="fas-cell-main">
                             <div class="fas-cell-main__body">
-                                <a href="{{ route('superadmin.fasilitas.edit', $item) }}"
+                                <a href="{{ panel_route('fasilitas.edit', $item) }}"
                                     class="fas-name">{{ $item->jeneng }}</a>
                                 @if ($item->tandha)
                                     <code class="fas-slug" title="Slug: {{ $item->tandha }}">
@@ -107,7 +107,7 @@
 
                         <td class="fas-cell-actions">
                             <div class="fas-actions" role="group" aria-label="Aksi untuk {{ $item->jeneng }}">
-                                <form method="POST" action="{{ route('superadmin.fasilitas.toggle', $item) }}">
+                                <form method="POST" action="{{ panel_route('fasilitas.toggle', $item) }}">
                                     @csrf @method('PATCH')
                                     <button type="submit"
                                         class="fa-btn {{ $item->urip ? 'fa-btn--mute' : 'fa-btn--ok' }}"
@@ -135,7 +135,7 @@
                                     </button>
                                 </form>
 
-                                <a href="{{ route('superadmin.fasilitas.edit', $item) }}" class="fa-btn"
+                                <a href="{{ panel_route('fasilitas.edit', $item) }}" class="fa-btn"
                                     title="Edit fasilitas" aria-label="Edit {{ $item->jeneng }}">
                                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
                                         stroke="currentColor" stroke-width="2" stroke-linecap="round"
@@ -145,7 +145,7 @@
                                     </svg>
                                 </a>
 
-                                <form method="POST" action="{{ route('superadmin.fasilitas.destroy', $item) }}"
+                                <form method="POST" action="{{ panel_route('fasilitas.destroy', $item) }}"
                                     data-confirm data-confirm-title="Pindahkan ke sampah?"
                                     data-confirm-message="Fasilitas &quot;{{ $item->jeneng }}&quot; akan dipindahkan ke sampah. Anda masih bisa memulihkannya nanti."
                                     data-confirm-ok="Ya, pindahkan" data-confirm-tone="warning">

@@ -43,14 +43,14 @@
     </div>
 
     <div class="prodi-aside-card prodi-aside-card--action">
-        <a href="{{ route('superadmin.prodi.create') }}" class="prodi-quick">
+        <a href="{{ panel_route('prodi.create') }}" class="prodi-quick">
             <span class="prodi-quick__ico">+</span>
             <span>
                 <strong>Tambah prodi</strong>
                 <small>Buat program studi baru</small>
             </span>
         </a>
-        <a href="{{ route('superadmin.fakultas.index') }}" class="prodi-quick">
+        <a href="{{ panel_route('fakultas.index') }}" class="prodi-quick">
             <span class="prodi-quick__ico prodi-quick__ico--mut">F</span>
             <span>
                 <strong>Kelola fakultas</strong>
@@ -58,7 +58,7 @@
             </span>
         </a>
         @if ($terhapus > 0)
-            <a href="{{ route('superadmin.prodi.trashed') }}" class="prodi-quick">
+            <a href="{{ panel_route('prodi.trashed') }}" class="prodi-quick">
                 <span class="prodi-quick__ico prodi-quick__ico--mut">{{ $terhapus }}</span>
                 <span>
                     <strong>Sampah</strong>

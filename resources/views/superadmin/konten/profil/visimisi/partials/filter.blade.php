@@ -1,4 +1,4 @@
-<form method="GET" action="{{ route('superadmin.visimisi.index') }}" class="card vis-filter"
+<form method="GET" action="{{ panel_route('visimisi.index') }}" class="card vis-filter"
     style="grid-template-columns:1fr minmax(120px,150px) minmax(120px,150px) auto;">
     <div class="f" style="margin-bottom:0;">
         <label for="q">Cari</label>
@@ -34,7 +34,7 @@
     <div class="vis-filter__actions">
         <button type="submit" class="btn">Terapkan</button>
         @if (request()->hasAny(['q', 'status', 'bagean']))
-            <a href="{{ route('superadmin.visimisi.index') }}" class="btn gh">Reset</a>
+            <a href="{{ panel_route('visimisi.index') }}" class="btn gh">Reset</a>
         @endif
     </div>
 </form>

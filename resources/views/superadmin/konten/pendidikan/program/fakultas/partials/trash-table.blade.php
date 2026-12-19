@@ -14,7 +14,7 @@
         <p class="empty-state__desc">
             Tidak ada fakultas yang dihapus. Item yang kamu hapus dari daftar akan muncul di sini.
         </p>
-        <a href="{{ route('superadmin.fakultas.index') }}" class="btn gh">
+        <a href="{{ panel_route('fakultas.index') }}" class="btn gh">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                 stroke-linecap="round" aria-hidden="true">
                 <path d="M19 12H5" />
@@ -36,7 +36,7 @@
         <button type="button" class="btn btn-danger btn-danger--outline" data-modal-open data-modal-type="danger"
             data-modal-title="Kosongkan sampah?"
             data-modal-message="SEMUA fakultas di sampah akan dihapus permanen. Tindakan ini tidak dapat dibatalkan."
-            data-modal-confirm="Ya, kosongkan" data-modal-action="{{ route('superadmin.fakultas.empty-trash') }}"
+            data-modal-confirm="Ya, kosongkan" data-modal-action="{{ panel_route('fakultas.empty-trash') }}"
             data-modal-method="DELETE">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                 stroke-linecap="round" aria-hidden="true">
@@ -95,7 +95,7 @@
                         <td class="is-actions">
                             <div class="fk-actions" role="group" aria-label="Aksi {{ $item->jeneng }}">
                                 {{-- RESTORE: POST saja --}}
-                                <form method="POST" action="{{ route('superadmin.fakultas.restore', $item->id) }}">
+                                <form method="POST" action="{{ panel_route('fakultas.restore', $item->id) }}">
                                     @csrf
                                     <button type="submit" class="fk-btn fk-btn--ok" title="Pulihkan"
                                         aria-label="Pulihkan {{ $item->jeneng }}">
@@ -114,7 +114,7 @@
                                     data-modal-type="danger" data-modal-title="Hapus permanen?"
                                     data-modal-message='Fakultas "{{ $item->jeneng }}" akan dihapus permanen.'
                                     data-modal-confirm="Ya, hapus permanen"
-                                    data-modal-action="{{ route('superadmin.fakultas.force-delete', $item->id) }}"
+                                    data-modal-action="{{ panel_route('fakultas.force-delete', $item->id) }}"
                                     data-modal-method="DELETE">
                                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none"
                                         stroke="currentColor" stroke-width="2" aria-hidden="true">

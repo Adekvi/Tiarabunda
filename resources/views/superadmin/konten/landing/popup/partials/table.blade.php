@@ -106,7 +106,7 @@
                         <td class="is-actions">
                             <div class="pop-actions">
                                 {{-- Toggle Aktif / Nonaktif --}}
-                                <form action="{{ route('superadmin.popup.toggle', $row->id) }}" method="POST">
+                                <form action="{{ panel_route('popup.toggle', $row->id) }}" method="POST">
                                     @csrf
                                     @method('PATCH')
                                     <button type="submit"
@@ -138,8 +138,8 @@
                                 </form>
 
                                 {{-- Edit --}}
-                                <a href="{{ route('superadmin.popup.edit', $row->id) }}"
-                                    class="pop-act is-icon is-edit" title="Edit" aria-label="Edit slide">
+                                <a href="{{ panel_route('popup.edit', $row->id) }}" class="pop-act is-icon is-edit"
+                                    title="Edit" aria-label="Edit slide">
                                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
                                         stroke="currentColor" stroke-width="2" stroke-linecap="round"
                                         stroke-linejoin="round" aria-hidden="true">
@@ -149,7 +149,7 @@
                                 </a>
 
                                 {{-- Arsipkan --}}
-                                <form action="{{ route('superadmin.popup.destroy', $row->id) }}" method="POST"
+                                <form action="{{ panel_route('popup.destroy', $row->id) }}" method="POST"
                                     data-confirm-title="Arsipkan Slide Pop-up"
                                     data-confirm-message="Pindahkan slide '{{ $row->judul }}' ke arsip terhapus?"
                                     data-confirm-btn="Ya, Arsipkan">

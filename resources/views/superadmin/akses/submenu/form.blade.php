@@ -3,8 +3,8 @@
     $parentMenu = $menu ?? $item->menu;
     $pageHeading = $isEdit ? 'Edit Submenu' : 'Tambah Submenu';
     $formAction = $isEdit
-        ? route('superadmin.menu.submenu.update', [$parentMenu, $item])
-        : route('superadmin.menu.submenu.store', $parentMenu);
+        ? panel_route('menu.submenu.update', [$parentMenu, $item])
+        : panel_route('menu.submenu.store', $parentMenu);
 
     $selectedRoles = old(
         'roles',
@@ -49,7 +49,7 @@
                 <p>Submenu di bawah <strong>{{ $parentMenu->judhul }}</strong>
                     (<code>/{{ $parentMenu->tandha }}/...</code>).</p>
             </div>
-            <a href="{{ route('superadmin.menu.index') }}" class="btn gh sm">
+            <a href="{{ panel_route('menu.index') }}" class="btn gh sm">
                 &larr; Kembali ke Daftar Menu
             </a>
         </div>
@@ -217,7 +217,7 @@
                 </section>
 
                 <div class="mnf-actions">
-                    <a href="{{ route('superadmin.menu.index') }}" class="btn gh">Batal</a>
+                    <a href="{{ panel_route('menu.index') }}" class="btn gh">Batal</a>
                     <button type="submit" class="btn">
                         {{ $isEdit ? 'Simpan Submenu' : 'Tambah Submenu' }}
                     </button>

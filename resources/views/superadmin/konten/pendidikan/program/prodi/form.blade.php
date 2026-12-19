@@ -9,12 +9,12 @@
             <div class="ch2 prd-header-bar">
                 <div>
                     <p class="prd-breadcrumb">
-                        <a href="{{ route('superadmin.prodi.index') }}">Program Studi</a>
+                        <a href="{{ panel_route('prodi.index') }}">Program Studi</a>
                         <span class="prd-breadcrumb-sep"> / </span>{{ $isEdit ? 'Ubah' : 'Tambah' }}
                     </p>
                     <h2 class="prd-page-heading">{{ $pageTitle }}</h2>
                 </div>
-                <a href="{{ route('superadmin.prodi.index') }}" class="btn gh">&larr; Kembali</a>
+                <a href="{{ panel_route('prodi.index') }}" class="btn gh">&larr; Kembali</a>
             </div>
         </div>
 
@@ -30,7 +30,7 @@
         @endif
 
         <form method="POST" id="prodiForm" enctype="multipart/form-data"
-            action="{{ $isEdit ? route('superadmin.prodi.update', $item) : route('superadmin.prodi.store') }}">
+            action="{{ $isEdit ? panel_route('prodi.update', $item) : panel_route('prodi.store') }}">
             @csrf
             @if ($isEdit)
                 @method('PUT')
@@ -161,7 +161,7 @@
                                     <line x1="12" y1="8" x2="12.01" y2="8"></line>
                                 </svg>
                                 Belum ada datanya?
-                                <a href="{{ route('superadmin.akreditasi.create') }}" target="_blank">Tambah di menu
+                                <a href="{{ panel_route('akreditasi.create') }}" target="_blank">Tambah di menu
                                     Akreditasi</a>.
                             </div>
                             @error('akreditasi_id')
@@ -431,7 +431,7 @@
 
                     <div class="prd-actions">
                         <button type="submit" class="btn">{{ $isEdit ? 'Simpan perubahan' : 'Simpan' }}</button>
-                        <a href="{{ route('superadmin.prodi.index') }}" class="btn gh">Batal</a>
+                        <a href="{{ panel_route('prodi.index') }}" class="btn gh">Batal</a>
                     </div>
                 </div>
 

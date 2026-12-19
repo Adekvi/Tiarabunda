@@ -50,7 +50,7 @@
                     <td class="is-actions">
                         <div class="row-actions" role="group">
                             {{-- Tombol Edit --}}
-                            <a href="{{ route('superadmin.perpus.edit', $item) }}" class="ia" title="Edit">
+                            <a href="{{ panel_route('perpus.edit', $item) }}" class="ia" title="Edit">
                                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
                                     stroke="currentColor" stroke-width="2" stroke-linecap="round"
                                     stroke-linejoin="round">
@@ -60,7 +60,7 @@
                             </a>
 
                             {{-- Tombol Toggle --}}
-                            <form method="POST" action="{{ route('superadmin.perpus.toggle', $item) }}">
+                            <form method="POST" action="{{ panel_route('perpus.toggle', $item) }}">
                                 @csrf @method('PATCH')
                                 <button type="submit" class="ia {{ $item->urip ? 'ia-mute' : 'ia-ok' }}"
                                     title="{{ $item->urip ? 'Nonaktifkan' : 'Aktifkan' }}">
@@ -91,7 +91,7 @@
                                 data-modal-type="danger" data-modal-title="Pindahkan ke sampah?"
                                 data-modal-message='Data "{{ $item->judhul }}" akan dipindahkan ke sampah. Bisa dipulihkan nanti.'
                                 data-modal-confirm="Ya, hapus"
-                                data-modal-action="{{ route('superadmin.perpus.destroy', $item) }}"
+                                data-modal-action="{{ panel_route('perpus.destroy', $item) }}"
                                 data-modal-method="DELETE">
                                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
                                     stroke="currentColor" stroke-width="2" stroke-linecap="round"

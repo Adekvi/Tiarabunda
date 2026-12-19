@@ -1,9 +1,9 @@
 :root {
     --pri: #1f5fbf;
     --pri-d: #154a99;
-    --pri-t: #e8f0fc; /* biru kobalt jaket */
+    --pri-t: #e8f0fc;
     --acc: #f58220;
-    --acc-t: #fff1e3; /* orange brosur */
+    --acc-t: #fff1e3;
     --bg: #f5f7fa;
     --card: #fff;
     --hov: #f2f5f9;
@@ -12,12 +12,20 @@
     --line: #e6eaf0;
     --ok: #12805c;
     --ok-t: #e3f6ee;
+    --warn: #b85d0a;
+    --warn-t: #fff3e3;
     --err: #c8372d;
     --err-t: #fdeceb;
+    --purple: #6b4fc4;
+    --purple-t: #f1ecff;
     --r: 12px;
+    --r-lg: 16px;
     --sw: 264px;
     --top: 64px;
     --sh: 0 1px 2px rgba(16, 24, 40, 0.04), 0 1px 3px rgba(16, 24, 40, 0.06);
+    --sh-md:
+        0 8px 24px rgba(16, 24, 40, 0.06), 0 2px 6px rgba(16, 24, 40, 0.04);
+    --sh-lg: 0 14px 34px rgba(21, 74, 153, 0.14);
     --ease: cubic-bezier(0.22, 0.8, 0.3, 1);
     color-scheme: light;
 }
@@ -36,8 +44,14 @@
     --line: #252e40;
     --ok: #4fd1a1;
     --ok-t: #12332a;
+    --warn: #ffad5e;
+    --warn-t: #3a2816;
     --err: #ff8f86;
     --err-t: #3d1b19;
+    --purple: #b199ff;
+    --purple-t: #251e40;
     --sh: none;
+    --sh-md: 0 10px 26px rgba(0, 0, 0, 0.28);
+    --sh-lg: 0 16px 36px rgba(0, 0, 0, 0.35);
     color-scheme: dark;
 }

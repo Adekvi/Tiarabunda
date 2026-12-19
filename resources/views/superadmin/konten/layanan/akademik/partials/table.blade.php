@@ -42,7 +42,7 @@
                         @endif
                     </td>
                     <td>
-                        <form method="POST" action="{{ route('superadmin.akademik.toggle', $item) }}">
+                        <form method="POST" action="{{ panel_route('akademik.toggle', $item) }}">
                             @csrf
                             @method('PATCH')
                             <button type="submit" class="aka-badge {{ $item->urip ? 'ok' : 'off' }}"
@@ -53,7 +53,7 @@
                     </td>
                     <td>
                         <div class="aka-acts" style="justify-content: center;">
-                            <a href="{{ route('superadmin.akademik.edit', $item) }}" class="aka-act icon"
+                            <a href="{{ panel_route('akademik.edit', $item) }}" class="aka-act icon"
                                 title="Edit dokumen" aria-label="Edit {{ $item->jeneng }}">
                                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none"
                                     stroke="currentColor" stroke-width="2" stroke-linecap="round"
@@ -67,7 +67,7 @@
                                 aria-label="Hapus {{ $item->jeneng }}" data-confirm-trigger
                                 data-confirm-title="Pindahkan ke Tempat Sampah?"
                                 data-confirm-message="Dokumen '{{ $item->jeneng }}' akan disembunyikan dari publik dan dipindahkan ke tempat sampah."
-                                data-confirm-action="{{ route('superadmin.akademik.destroy', $item) }}"
+                                data-confirm-action="{{ panel_route('akademik.destroy', $item) }}"
                                 data-confirm-method="DELETE">
                                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none"
                                     stroke="currentColor" stroke-width="2" stroke-linecap="round"

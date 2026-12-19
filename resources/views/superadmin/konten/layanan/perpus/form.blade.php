@@ -10,7 +10,7 @@
         <div class="card prp-hero" style="margin-bottom: 20px;">
             <div>
                 <div class="prp-hero__crumb">
-                    <a href="{{ route('superadmin.perpus.index') }}"
+                    <a href="{{ panel_route('perpus.index') }}"
                         style="color:var(--mut); text-decoration:none;">Perpustakaan</a>
                     <span>/</span>
                     <span class="is-current">{{ $isEdit ? 'Ubah' : 'Tambah' }}</span>
@@ -21,7 +21,7 @@
                     tersedia.
                 </p>
             </div>
-            <a href="{{ route('superadmin.perpus.index') }}" class="btn gh prp-hero__cta">
+            <a href="{{ panel_route('perpus.index') }}" class="btn gh prp-hero__cta">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                     stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <line x1="19" y1="12" x2="5" y2="12"></line>
@@ -51,7 +51,7 @@
                     </p>
 
                     <form method="POST"
-                        action="{{ $isEdit ? route('superadmin.perpus.update', $item) : route('superadmin.perpus.store') }}">
+                        action="{{ $isEdit ? panel_route('perpus.update', $item) : panel_route('perpus.store') }}">
                         @csrf
                         @if ($isEdit)
                             @method('PUT')
@@ -280,7 +280,7 @@
                             style="display:flex;gap:10px;margin-top:32px;padding-top:20px;border-top:1px solid var(--line);">
                             <button type="submit"
                                 class="btn">{{ $isEdit ? 'Simpan Perubahan' : 'Simpan Konten' }}</button>
-                            <a href="{{ route('superadmin.perpus.index') }}" class="btn gh">Batal</a>
+                            <a href="{{ panel_route('perpus.index') }}" class="btn gh">Batal</a>
                         </div>
                     </form>
                 </div>

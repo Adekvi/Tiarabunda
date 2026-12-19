@@ -58,7 +58,7 @@
                             <button type="button" class="lok-btn lok-btn--ghost tst-btn-sm" data-confirm-open
                                 data-confirm-title="Pulihkan Testimoni?"
                                 data-confirm-message="Testimoni dari {{ $displayName }} akan dikembalikan ke daftar aktif."
-                                data-confirm-action="{{ route('superadmin.testimoni.restore', $item->id) }}"
+                                data-confirm-action="{{ panel_route('testimoni.restore', $item->id) }}"
                                 data-confirm-method="PATCH" data-confirm-btn="Pulihkan" data-confirm-variant="primary">
                                 Pulihkan
                             </button>
@@ -66,7 +66,7 @@
                             <button type="button" class="lok-btn lok-btn--danger tst-btn-sm" data-confirm-open
                                 data-confirm-title="Hapus Permanen?"
                                 data-confirm-message="Data dan foto testimoni dari {{ $displayName }} akan dihapus permanen dan tidak dapat dikembalikan."
-                                data-confirm-action="{{ route('superadmin.testimoni.force-delete', $item->id) }}"
+                                data-confirm-action="{{ panel_route('testimoni.force-delete', $item->id) }}"
                                 data-confirm-method="DELETE" data-confirm-btn="Hapus Permanen"
                                 data-confirm-variant="danger">
                                 Permanen

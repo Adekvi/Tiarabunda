@@ -1,4 +1,4 @@
-<form method="GET" action="{{ route('superadmin.akreditasi.index') }}" class="card akr-filter">
+<form method="GET" action="{{ panel_route('akreditasi.index') }}" class="card akr-filter">
     <div class="f" style="margin-bottom:0;">
         <label for="q">Cari</label>
         <div class="field-icon">
@@ -24,7 +24,7 @@
     <div class="akr-filter__actions">
         <button type="submit" class="btn">Terapkan</button>
         @if (request()->hasAny(['q', 'status']))
-            <a href="{{ route('superadmin.akreditasi.index') }}" class="btn gh">Reset</a>
+            <a href="{{ panel_route('akreditasi.index') }}" class="btn gh">Reset</a>
         @endif
     </div>
 </form>

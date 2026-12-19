@@ -19,7 +19,7 @@
             <button type="button" class="usr-close-btn" data-close-modal aria-label="Tutup">✕</button>
         </div>
 
-        <form method="POST" action="{{ route('superadmin.users.store') }}" class="usr-form">
+        <form method="POST" action="{{ panel_route('users.store') }}" class="usr-form">
             @csrf
             <label class="usr-field">
                 <span>Nama Lengkap</span>

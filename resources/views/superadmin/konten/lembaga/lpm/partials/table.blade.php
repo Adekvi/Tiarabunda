@@ -76,7 +76,7 @@
                         </div>
                     </td>
                     <td>
-                        <form method="POST" action="{{ route('superadmin.lpm.toggle', $item) }}">
+                        <form method="POST" action="{{ panel_route('lpm.toggle', $item) }}">
                             @csrf
                             @method('PATCH')
                             <button type="submit" class="lpm-badge {{ $item->urip ? 'ok' : 'off' }}"
@@ -87,8 +87,8 @@
                     </td>
                     <td>
                         <div class="lpm-acts" style="justify-content: center;">
-                            <a href="{{ route('superadmin.lpm.edit', $item) }}" class="lpm-act icon"
-                                title="Edit konten LPM" aria-label="Edit {{ $item->judhul }}">
+                            <a href="{{ panel_route('lpm.edit', $item) }}" class="lpm-act icon" title="Edit konten LPM"
+                                aria-label="Edit {{ $item->judhul }}">
                                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none"
                                     stroke="currentColor" stroke-width="2" stroke-linecap="round"
                                     stroke-linejoin="round" aria-hidden="true">
@@ -101,7 +101,7 @@
                                 aria-label="Hapus {{ $item->judhul }}" data-confirm-trigger
                                 data-confirm-title="Pindahkan ke Tempat Sampah?"
                                 data-confirm-message="Konten '{{ $item->judhul }}' akan disembunyikan dari publik dan dipindahkan ke tempat sampah."
-                                data-confirm-action="{{ route('superadmin.lpm.destroy', $item) }}"
+                                data-confirm-action="{{ panel_route('lpm.destroy', $item) }}"
                                 data-confirm-method="DELETE">
                                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none"
                                     stroke="currentColor" stroke-width="2" stroke-linecap="round"

@@ -74,6 +74,11 @@ class UserManagementController extends Controller
                 $user->setAttribute('last_login_at', $log->last_login_at ?? null);
                 $user->setAttribute('total_logins', (int) ($log->total_logins ?? 0));
 
+                $user->setAttribute(
+                    'role_value',
+                    $user->role instanceof UserRole ? $user->role->value : (string) $user->role
+                );
+
                 return $user;
             });
 

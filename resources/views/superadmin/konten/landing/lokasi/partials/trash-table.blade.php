@@ -33,15 +33,15 @@
                     <td style="text-align: right;">
                         <div class="lok-actions">
                             <button type="button" class="lok-btn lok-btn--sm lok-btn--success" data-confir-open
-                                data-action="{{ route('superadmin.lokasi.restore', $item->id) }}" data-method="PATCH"
+                                data-action="{{ panel_route('lokasi.restore', $item->id) }}" data-method="PATCH"
                                 data-title="Pulihkan Lokasi Kampus?"
                                 data-message="Data {{ $item->nama }} akan dikembalikan ke daftar lokasi aktif."
                                 data-btn-class="lok-btn lok-btn--success" data-btn-text="Ya, Pulihkan">
                                 Pulihkan
                             </button>
                             <button type="button" class="lok-btn lok-btn--sm lok-btn--danger" data-confir-open
-                                data-action="{{ route('superadmin.lokasi.force-delete', $item->id) }}"
-                                data-method="DELETE" data-title="Hapus Permanen?"
+                                data-action="{{ panel_route('lokasi.force-delete', $item->id) }}" data-method="DELETE"
+                                data-title="Hapus Permanen?"
                                 data-message="Data {{ $item->nama }} beserta file fotonya akan dihapus selamanya dan tidak dapat dipulihkan."
                                 data-btn-class="lok-btn lok-btn--danger" data-btn-text="Hapus Permanen">
                                 Hapus Permanen

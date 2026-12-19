@@ -25,7 +25,7 @@
                     </td>
                     <td>
                         <div class="lppm-acts">
-                            <form method="POST" action="{{ route('superadmin.lppm.restore', $item->id) }}">
+                            <form method="POST" action="{{ panel_route('lppm.restore', $item->id) }}">
                                 @csrf
                                 @method('PATCH')
                                 <button type="submit" class="lppm-act">Pulihkan</button>
@@ -34,7 +34,7 @@
                             <button type="button" class="lppm-act danger" data-confirm-trigger
                                 data-confirm-title="Hapus Permanen Konten LPPM?"
                                 data-confirm-message="Konten '{{ $item->judhul }}' akan dihapus permanen dari database."
-                                data-confirm-action="{{ route('superadmin.lppm.force-delete', $item->id) }}"
+                                data-confirm-action="{{ panel_route('lppm.force-delete', $item->id) }}"
                                 data-confirm-method="DELETE">
                                 Hapus Permanen
                             </button>

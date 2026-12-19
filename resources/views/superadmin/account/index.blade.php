@@ -136,8 +136,8 @@
                         <p>Perbarui foto profil, nama tampilan, jabatan, dan informasi kontak resmi Anda.</p>
                     </div>
 
-                    <form method="POST" action="{{ route('superadmin.account.profile') }}"
-                        enctype="multipart/form-data" class="acc-form">
+                    <form method="POST" action="{{ panel_route('account.profile') }}" enctype="multipart/form-data"
+                        class="acc-form">
                         @csrf
                         @method('PATCH')
                         <input type="hidden" name="remove_avatar" id="accRemoveAvatarInput" value="0">
@@ -239,7 +239,7 @@
                             </p>
                         </div>
 
-                        <form method="POST" action="{{ route('superadmin.account.password') }}" class="acc-form">
+                        <form method="POST" action="{{ panel_route('account.password') }}" class="acc-form">
                             @csrf
                             @method('PATCH')
 

@@ -15,7 +15,7 @@
 
         <div class="fas-header__actions">
             @if ($trashed)
-                <a href="{{ route('superadmin.fasilitas.index') }}" class="btn gh">
+                <a href="{{ panel_route('fasilitas.index') }}" class="btn gh">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                         stroke-width="2" stroke-linecap="round">
                         <path d="M19 12H5" />
@@ -24,7 +24,7 @@
                     Kembali
                 </a>
             @else
-                <a href="{{ route('superadmin.fasilitas.trashed') }}" class="btn gh">
+                <a href="{{ panel_route('fasilitas.trashed') }}" class="btn gh">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                         stroke-width="2" stroke-linecap="round">
                         <path d="M3 6h18" />
@@ -33,7 +33,7 @@
                     </svg>
                     Sampah
                 </a>
-                <a href="{{ route('superadmin.fasilitas.create') }}" class="btn">
+                <a href="{{ panel_route('fasilitas.create') }}" class="btn">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                         stroke-width="2.2" stroke-linecap="round">
                         <path d="M12 5v14" />
@@ -46,7 +46,7 @@
     </div>
 
     @unless ($trashed)
-        <form method="GET" action="{{ route('superadmin.fasilitas.index') }}" class="faq-filter">
+        <form method="GET" action="{{ panel_route('fasilitas.index') }}" class="faq-filter">
             <div class="f" style="margin-bottom:0;">
                 <label for="q">Cari</label>
                 <div class="field-icon">
@@ -70,7 +70,7 @@
             <div class="faq-filter__actions">
                 <button type="submit" class="btn">Terapkan</button>
                 @if (request()->hasAny(['q', 'status']))
-                    <a href="{{ route('superadmin.fasilitas.index') }}" class="btn gh">Reset</a>
+                    <a href="{{ panel_route('fasilitas.index') }}" class="btn gh">Reset</a>
                 @endif
             </div>
         </form>

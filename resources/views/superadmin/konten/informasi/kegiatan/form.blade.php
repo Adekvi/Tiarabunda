@@ -18,13 +18,13 @@
             <div class="ch2" style="margin-bottom:0;">
                 <div>
                     <p style="margin:0 0 2px;font-size:0.75rem;color:var(--mut);">
-                        <a href="{{ route('superadmin.kegiatan.index') }}"
+                        <a href="{{ panel_route('kegiatan.index') }}"
                             style="color:var(--pri);font-weight:600;">Kegiatan</a>
                         <span style="opacity:.5;"> / </span>{{ $isEdit ? 'Ubah' : 'Tambah' }}
                     </p>
                     <h2 style="margin:0;font-size:1.15rem;">{{ $pageTitle }}</h2>
                 </div>
-                <a href="{{ route('superadmin.kegiatan.index') }}" class="btn gh">← Kembali</a>
+                <a href="{{ panel_route('kegiatan.index') }}" class="btn gh">← Kembali</a>
             </div>
         </div>
 
@@ -51,7 +51,7 @@
                 </div>
 
                 <form id="kegiatanForm" method="POST" enctype="multipart/form-data"
-                    action="{{ $isEdit ? route('superadmin.kegiatan.update', $item) : route('superadmin.kegiatan.store') }}">
+                    action="{{ $isEdit ? panel_route('kegiatan.update', $item) : panel_route('kegiatan.store') }}">
                     @csrf
                     @if ($isEdit)
                         @method('PUT')
@@ -303,7 +303,7 @@
                         <button type="submit" class="btn">
                             {{ $isEdit ? 'Simpan perubahan' : 'Simpan kegiatan' }}
                         </button>
-                        <a href="{{ route('superadmin.kegiatan.index') }}" class="btn gh">Batal</a>
+                        <a href="{{ panel_route('kegiatan.index') }}" class="btn gh">Batal</a>
                     </div>
                 </form>
             </div>

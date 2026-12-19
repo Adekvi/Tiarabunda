@@ -13,7 +13,7 @@
         <div class="card pmb-form-hero">
             <div class="pmb-form-hero__main">
                 <p class="pmb-form-hero__crumb">
-                    <a href="{{ route('superadmin.pmb.index') }}">PMB</a>
+                    <a href="{{ panel_route('pmb.index') }}">PMB</a>
                     <span aria-hidden="true">/</span>
                     <span class="is-current">{{ $isEdit ? 'Ubah' : 'Tambah' }}</span>
                 </p>
@@ -22,7 +22,7 @@
                     Lengkapi informasi jalur agar calon mahasiswa memahami cara dan jadwal mendaftar.
                 </p>
             </div>
-            <a href="{{ route('superadmin.pmb.index') }}" class="btn gh">← Kembali</a>
+            <a href="{{ panel_route('pmb.index') }}" class="btn gh">← Kembali</a>
         </div>
 
         {{-- ===== Error ===== --}}
@@ -46,7 +46,7 @@
                 </p>
 
                 <form method="POST" id="pmbForm"
-                    action="{{ $isEdit ? route('superadmin.pmb.update', $item) : route('superadmin.pmb.store') }}">
+                    action="{{ $isEdit ? panel_route('pmb.update', $item) : panel_route('pmb.store') }}">
                     @csrf
                     @if ($isEdit)
                         @method('PUT')
@@ -158,7 +158,7 @@
                         <button type="submit" class="btn">
                             {{ $isEdit ? 'Simpan perubahan' : 'Simpan jalur' }}
                         </button>
-                        <a href="{{ route('superadmin.pmb.index') }}" class="btn gh">Batal</a>
+                        <a href="{{ panel_route('pmb.index') }}" class="btn gh">Batal</a>
                     </div>
                 </form>
             </div>

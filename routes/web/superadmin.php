@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Superadmin\Account\AccountController;
+use App\Http\Controllers\Superadmin\DashboardController;
 use App\Http\Controllers\Superadmin\Kalender\AcademicCalendarController;
 use App\Http\Controllers\Superadmin\Konten\Informasi\BeritaController;
 use App\Http\Controllers\Superadmin\Konten\Informasi\FaqController;
@@ -38,7 +39,7 @@ Route::middleware(['auth', 'panel.auth:superadmin', SanitizeAdminInput::class])
     ->prefix('superadmin')
     ->name('superadmin.')
     ->group(function () {
-        Route::view('/', 'superadmin.index')->name('dashboard');
+        Route::get('/', DashboardController::class)->name('dashboard');
 
         // Menu
         Route::prefix('menu')->name('menu.')->group(function () {

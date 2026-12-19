@@ -63,7 +63,7 @@
                         </div>
                     </td>
                     <td>
-                        <form method="POST" action="{{ route('superadmin.lppm.toggle', $item) }}">
+                        <form method="POST" action="{{ panel_route('lppm.toggle', $item) }}">
                             @csrf
                             @method('PATCH')
                             <button type="submit" class="lppm-badge {{ $item->urip ? 'ok' : 'off' }}"
@@ -74,7 +74,7 @@
                     </td>
                     <td>
                         <div class="lppm-acts" style="justify-content: center;">
-                            <a href="{{ route('superadmin.lppm.edit', $item) }}" class="lppm-act icon"
+                            <a href="{{ panel_route('lppm.edit', $item) }}" class="lppm-act icon"
                                 title="Edit konten LPPM" aria-label="Edit {{ $item->judhul }}">
                                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none"
                                     stroke="currentColor" stroke-width="2" stroke-linecap="round"
@@ -88,7 +88,7 @@
                                 aria-label="Hapus {{ $item->judhul }}" data-confirm-trigger
                                 data-confirm-title="Pindahkan ke Tempat Sampah?"
                                 data-confirm-message="Konten '{{ $item->judhul }}' akan disembunyikan dari publik dan dipindahkan ke tempat sampah."
-                                data-confirm-action="{{ route('superadmin.lppm.destroy', $item) }}"
+                                data-confirm-action="{{ panel_route('lppm.destroy', $item) }}"
                                 data-confirm-method="DELETE">
                                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none"
                                     stroke="currentColor" stroke-width="2" stroke-linecap="round"

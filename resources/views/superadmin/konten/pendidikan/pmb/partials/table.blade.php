@@ -81,7 +81,7 @@
 
                     <td class="is-actions">
                         <div class="pmb-actions" role="group" aria-label="Aksi untuk {{ $item->jeneng }}">
-                            <a href="{{ route('superadmin.pmb.edit', $item) }}" class="pmb-act" title="Edit"
+                            <a href="{{ panel_route('pmb.edit', $item) }}" class="pmb-act" title="Edit"
                                 aria-label="Edit {{ $item->jeneng }}">
                                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
                                     stroke="currentColor" stroke-width="2" stroke-linecap="round"
@@ -91,7 +91,7 @@
                                 </svg>
                             </a>
 
-                            <form method="POST" action="{{ route('superadmin.pmb.toggle', $item) }}">
+                            <form method="POST" action="{{ panel_route('pmb.toggle', $item) }}">
                                 @csrf @method('PATCH')
                                 <button type="submit" class="pmb-act {{ $item->urip ? 'is-mute' : 'is-ok' }}"
                                     title="{{ $item->urip ? 'Nonaktifkan' : 'Aktifkan' }}"
@@ -120,8 +120,8 @@
 
                             <button type="button" class="pmb-act is-danger" title="Hapus"
                                 aria-label="Hapus {{ $item->jeneng }}" data-modal-open
-                                data-modal-action="{{ route('superadmin.pmb.destroy', $item) }}"
-                                data-modal-method="DELETE" data-modal-type="danger" data-modal-title="Hapus jalur PMB?"
+                                data-modal-action="{{ panel_route('pmb.destroy', $item) }}" data-modal-method="DELETE"
+                                data-modal-type="danger" data-modal-title="Hapus jalur PMB?"
                                 data-modal-message="Jalur &laquo;{{ $item->jeneng }}&raquo; akan dihapus permanen. Tindakan ini tidak bisa dibatalkan."
                                 data-modal-confirm="Ya, hapus">
                                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none"

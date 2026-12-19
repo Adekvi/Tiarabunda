@@ -10,7 +10,7 @@
         <div class="card beasiswa-form-hero">
             <div class="beasiswa-form-hero__main">
                 <p class="beasiswa-form-hero__crumb">
-                    <a href="{{ route('superadmin.beasiswa.index') }}">Beasiswa</a>
+                    <a href="{{ panel_route('beasiswa.index') }}">Beasiswa</a>
                     <span aria-hidden="true">/</span>
                     <span class="is-current">{{ $isEdit ? 'Ubah' : 'Tambah' }}</span>
                 </p>
@@ -19,7 +19,7 @@
                     Lengkapi detail beasiswa agar calon penerima memahami cakupan dan persyaratannya.
                 </p>
             </div>
-            <a href="{{ route('superadmin.beasiswa.index') }}" class="btn gh">← Kembali</a>
+            <a href="{{ panel_route('beasiswa.index') }}" class="btn gh">← Kembali</a>
         </div>
 
         {{-- ===== Error ===== --}}
@@ -43,7 +43,7 @@
                 </p>
 
                 <form method="POST" id="beasiswaForm"
-                    action="{{ $isEdit ? route('superadmin.beasiswa.update', $item) : route('superadmin.beasiswa.store') }}">
+                    action="{{ $isEdit ? panel_route('beasiswa.update', $item) : panel_route('beasiswa.store') }}">
                     @csrf
                     @if ($isEdit)
                         @method('PUT')
@@ -140,7 +140,7 @@
                         <button type="submit" class="btn">
                             {{ $isEdit ? 'Simpan perubahan' : 'Simpan beasiswa' }}
                         </button>
-                        <a href="{{ route('superadmin.beasiswa.index') }}" class="btn gh">Batal</a>
+                        <a href="{{ panel_route('beasiswa.index') }}" class="btn gh">Batal</a>
                     </div>
                 </form>
             </div>

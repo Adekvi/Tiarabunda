@@ -40,7 +40,7 @@
 
                     <td class="is-actions">
                         <div class="beasiswa-actions" role="group" aria-label="Aksi untuk {{ $item->jeneng }}">
-                            <form method="POST" action="{{ route('superadmin.beasiswa.toggle', $item) }}">
+                            <form method="POST" action="{{ panel_route('beasiswa.toggle', $item) }}">
                                 @csrf @method('PATCH')
                                 <button type="submit" class="beasiswa-act {{ $item->urip ? 'is-mute' : 'is-ok' }}"
                                     title="{{ $item->urip ? 'Nonaktifkan' : 'Aktifkan' }}"
@@ -67,8 +67,8 @@
                                 </button>
                             </form>
 
-                            <a href="{{ route('superadmin.beasiswa.edit', $item) }}" class="beasiswa-act"
-                                title="Edit" aria-label="Edit {{ $item->jeneng }}">
+                            <a href="{{ panel_route('beasiswa.edit', $item) }}" class="beasiswa-act" title="Edit"
+                                aria-label="Edit {{ $item->jeneng }}">
                                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
                                     stroke="currentColor" stroke-width="2" stroke-linecap="round"
                                     stroke-linejoin="round" aria-hidden="true">
@@ -77,11 +77,11 @@
                                 </svg>
                             </a>
 
-                            <form method="POST" action="{{ route('superadmin.beasiswa.destroy', $item) }}"
+                            <form method="POST" action="{{ panel_route('beasiswa.destroy', $item) }}"
                                 data-confirm="Hapus beasiswa ini?">
                                 @csrf @method('DELETE')
                                 <button type="button" class="ia ia-danger" data-modal-open
-                                    data-modal-action="{{ route('superadmin.beasiswa.destroy', $item) }}"
+                                    data-modal-action="{{ panel_route('beasiswa.destroy', $item) }}"
                                     data-modal-method="DELETE" data-modal-type="danger"
                                     data-modal-title="Hapus Beasiswa?"
                                     data-modal-message='Beasiswa "{{ $item->jeneng }}" akan dipindahkan ke sampah.'

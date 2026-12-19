@@ -12,7 +12,7 @@
         Tambahkan jalur pendaftaran seperti Reguler, Prestasi, atau Jalur Mandiri
         agar tampil di halaman PMB situs publik.
     </p>
-    <a href="{{ route('superadmin.pmb.create') }}" class="btn">
+    <a href="{{ panel_route('pmb.create') }}" class="btn">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
             stroke-linecap="round" aria-hidden="true">
             <path d="M12 5v14" />

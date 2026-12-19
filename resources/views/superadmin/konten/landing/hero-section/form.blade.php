@@ -12,7 +12,7 @@
             <div class="ch2" style="margin-bottom: 0;">
                 <div>
                     <p style="margin: 0 0 4px; font-size: 0.75rem; color: var(--mut); letter-spacing: 0.02em;">
-                        <a href="{{ route('superadmin.hero.index') }}"
+                        <a href="{{ panel_route('hero.index') }}"
                             style="color: var(--pri); font-weight: 600; text-decoration: none;">Hero Section</a>
                         <span style="opacity: 0.5;"> / </span>
                         {{ $isEdit ? 'Ubah' : 'Tambah' }}
@@ -21,7 +21,7 @@
                         {{ $isEdit ? 'Ubah pengaturan Hero' : 'Pengaturan Hero baru' }}
                     </h2>
                 </div>
-                <a href="{{ route('superadmin.hero.index') }}" class="btn gh">← Kembali</a>
+                <a href="{{ panel_route('hero.index') }}" class="btn gh">← Kembali</a>
             </div>
         </div>
 
@@ -67,7 +67,7 @@
                     </div>
                 </div>
 
-                <form method="POST" action="{{ route('superadmin.hero.update') }}" enctype="multipart/form-data"
+                <form method="POST" action="{{ panel_route('hero.update') }}" enctype="multipart/form-data"
                     style="padding: 24px 26px 28px;">
                     @csrf
                     @method('PUT')
@@ -493,7 +493,7 @@
 
                     <div
                         style="display: flex; gap: 10px; margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); flex-wrap: wrap; justify-content: flex-end;">
-                        <a href="{{ route('superadmin.hero.index') }}" class="btn gh">Batal</a>
+                        <a href="{{ panel_route('hero.index') }}" class="btn gh">Batal</a>
                         <button type="submit" class="btn" style="min-width: 160px;">
                             Simpan pengaturan
                         </button>

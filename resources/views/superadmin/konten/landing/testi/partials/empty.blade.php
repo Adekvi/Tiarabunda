@@ -15,7 +15,7 @@
             dihapus permanen.
         </p>
         <div class="tst-empty-actions">
-            <a href="{{ route('superadmin.testimoni.index') }}" class="lok-btn lok-btn--ghost">
+            <a href="{{ panel_route('testimoni.index') }}" class="lok-btn lok-btn--ghost">
                 ← Kembali ke Semua Data
             </a>
         </div>
@@ -33,7 +33,7 @@
             Tidak ada testimoni yang cocok dengan kata kunci atau filter status/kategori yang Anda pilih.
         </p>
         <div class="tst-empty-actions">
-            <a href="{{ route('superadmin.testimoni.index') }}" class="lok-btn lok-btn--ghost">
+            <a href="{{ panel_route('testimoni.index') }}" class="lok-btn lok-btn--ghost">
                 Reset Semua Filter
             </a>
         </div>
@@ -52,7 +52,7 @@
             di beranda.
         </p>
         <div class="tst-empty-actions">
-            <a href="{{ route('superadmin.testimoni.create') }}" class="lok-btn lok-btn--primary">
+            <a href="{{ panel_route('testimoni.create') }}" class="lok-btn lok-btn--primary">
                 + Tambah Testimoni Pertama
             </a>
         </div>

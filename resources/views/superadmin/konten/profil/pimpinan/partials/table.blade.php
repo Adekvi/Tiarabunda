@@ -50,7 +50,7 @@
                     {{-- Kolom Aksi --}}
                     <td class="is-actions">
                         <div class="pim-actions" role="group" aria-label="Aksi untuk {{ $item->jeneng }}">
-                            <form method="POST" action="{{ route('superadmin.pimpinan.toggle', $item) }}">
+                            <form method="POST" action="{{ panel_route('pimpinan.toggle', $item) }}">
                                 @csrf @method('PATCH')
                                 <button type="submit" class="pim-act {{ $item->urip ? 'is-mute' : 'is-ok' }}"
                                     title="{{ $item->urip ? 'Nonaktifkan' : 'Aktifkan' }}">
@@ -76,7 +76,7 @@
                                 </button>
                             </form>
 
-                            <a href="{{ route('superadmin.pimpinan.edit', $item) }}" class="pim-act" title="Edit">
+                            <a href="{{ panel_route('pimpinan.edit', $item) }}" class="pim-act" title="Edit">
                                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
                                     stroke="currentColor" stroke-width="2" stroke-linecap="round"
                                     stroke-linejoin="round" aria-hidden="true">
@@ -86,7 +86,7 @@
                             </a>
 
                             <button type="button" class="pim-act is-danger" title="Hapus" data-modal-open
-                                data-modal-action="{{ route('superadmin.pimpinan.destroy', $item) }}"
+                                data-modal-action="{{ panel_route('pimpinan.destroy', $item) }}"
                                 data-modal-method="DELETE" data-modal-type="danger" data-modal-title="Hapus Pimpinan?"
                                 data-modal-message='Data "{{ $item->jeneng }}" akan dipindahkan ke sampah.'
                                 data-modal-confirm="Ya, hapus">

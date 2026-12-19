@@ -11,7 +11,7 @@
             Hanya konten berstatus <strong>aktif</strong> yang akan ditampilkan di situs publik.
         </p>
     </div>
-    <a href="{{ route('superadmin.sejarah.create') }}" class="btn sej-hero__cta">
+    <a href="{{ panel_route('sejarah.create') }}" class="btn sej-hero__cta">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
             stroke-linecap="round" aria-hidden="true">
             <path d="M12 5v14" />

@@ -30,12 +30,12 @@
             <div class="ch2 fsl-ch2-flush">
                 <div class="fsl-min0">
                     <p class="fsl-breadcrumb">
-                        <a href="{{ route('superadmin.fasilitas.index') }}">Fasilitas</a>
+                        <a href="{{ panel_route('fasilitas.index') }}">Fasilitas</a>
                         <span> / </span>{{ $isEdit ? 'Ubah' : 'Tambah' }}
                     </p>
                     <h2 class="fsl-page-title">{{ $pageTitle }}</h2>
                 </div>
-                <a href="{{ route('superadmin.fasilitas.index') }}" class="btn gh">← Kembali</a>
+                <a href="{{ panel_route('fasilitas.index') }}" class="btn gh">← Kembali</a>
             </div>
         </div>
 
@@ -58,7 +58,7 @@
                 </p>
 
                 <form method="POST" enctype="multipart/form-data" id="fasilitasForm"
-                    action="{{ $isEdit ? route('superadmin.fasilitas.update', $item) : route('superadmin.fasilitas.store') }}">
+                    action="{{ $isEdit ? panel_route('fasilitas.update', $item) : panel_route('fasilitas.store') }}">
                     @csrf
                     @if ($isEdit)
                         @method('PUT')
@@ -332,7 +332,7 @@
                         <button type="submit" class="btn" data-submit-btn>
                             {{ $isEdit ? 'Simpan perubahan' : 'Simpan' }}
                         </button>
-                        <a href="{{ route('superadmin.fasilitas.index') }}" class="btn gh">Batal</a>
+                        <a href="{{ panel_route('fasilitas.index') }}" class="btn gh">Batal</a>
                     </div>
                 </form>
             </div>

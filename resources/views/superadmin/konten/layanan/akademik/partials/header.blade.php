@@ -12,22 +12,22 @@
 
     <div class="aka-head-acts">
         @if ($isTrash)
-            <a href="{{ route('superadmin.akademik.index') }}" class="aka-btn-ghost">
+            <a href="{{ panel_route('akademik.index') }}" class="aka-btn-ghost">
                 &larr; Kembali ke Daftar Aktif
             </a>
             @if ($items->isNotEmpty())
                 <button type="button" class="btn aka-btn-danger" data-confirm-trigger
                     data-confirm-title="Kosongkan Tempat Sampah?"
                     data-confirm-message="Seluruh dokumen dan berkas fisik di tempat sampah akan dihapus permanen. Tindakan ini tidak dapat dibatalkan."
-                    data-confirm-action="{{ route('superadmin.akademik.empty-trash') }}" data-confirm-method="DELETE">
+                    data-confirm-action="{{ panel_route('akademik.empty-trash') }}" data-confirm-method="DELETE">
                     Kosongkan Sampah
                 </button>
             @endif
         @else
-            <a href="{{ route('superadmin.akademik.trashed') }}" class="aka-btn-ghost">
+            <a href="{{ panel_route('akademik.trashed') }}" class="aka-btn-ghost">
                 Sampah ({{ $stats['terhapus'] ?? 0 }})
             </a>
-            <a href="{{ route('superadmin.akademik.create') }}" class="btn">
+            <a href="{{ panel_route('akademik.create') }}" class="btn">
                 + Tambah Dokumen
             </a>
         @endif

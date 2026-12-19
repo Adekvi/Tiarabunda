@@ -33,7 +33,8 @@
             <p>Belum ada data master. Beranda saat ini menampilkan <strong>4 cerita bawaan</strong>.</p>
         @elseif ($counts['aktif'] > 0)
             <p><strong>{{ $counts['aktif'] }} cerita aktif</strong> sedang ditampilkan secara langsung di bagian
-                <code>#testimoni</code>.</p>
+                <code>#testimoni</code>.
+            </p>
         @else
             <p>Semua testimoni dinonaktifkan. Bagian <code>#testimoni</code> di beranda otomatis disembunyikan.</p>
         @endif
@@ -42,12 +43,11 @@
         </a>
     </div>
 
-    {{-- Kartu 2: Navigasi Status Data --}}
     <div class="card tst-side-card">
         <div class="tst-side-title">Filter Status Data</div>
 
         <nav class="tst-side-nav">
-            <a href="{{ route('superadmin.testimoni.index', array_filter(['q' => $q, 'kategori' => $kategori])) }}"
+            <a href="{{ panel_route('testimoni.index', array_filter(['q' => $q, 'kategori' => $kategori])) }}"
                 class="tst-side-link {{ $status === '' ? 'is-active' : '' }}">
                 <span class="tst-side-lbl">
                     <span class="tst-side-ico">◈</span>
@@ -56,7 +56,7 @@
                 <span class="tst-side-count">{{ $counts['all'] }}</span>
             </a>
 
-            <a href="{{ route('superadmin.testimoni.index', array_filter(['status' => 'aktif', 'q' => $q, 'kategori' => $kategori])) }}"
+            <a href="{{ panel_route('testimoni.index', array_filter(['status' => 'aktif', 'q' => $q, 'kategori' => $kategori])) }}"
                 class="tst-side-link {{ $status === 'aktif' ? 'is-active' : '' }}">
                 <span class="tst-side-lbl">
                     <span class="tst-side-ico tst-ico--ok">●</span>
@@ -65,7 +65,7 @@
                 <span class="tst-side-count tst-side-count--ok">{{ $counts['aktif'] }}</span>
             </a>
 
-            <a href="{{ route('superadmin.testimoni.index', array_filter(['status' => 'nonaktif', 'q' => $q, 'kategori' => $kategori])) }}"
+            <a href="{{ panel_route('testimoni.index', array_filter(['status' => 'nonaktif', 'q' => $q, 'kategori' => $kategori])) }}"
                 class="tst-side-link {{ $status === 'nonaktif' ? 'is-active' : '' }}">
                 <span class="tst-side-lbl">
                     <span class="tst-side-ico">○</span>
@@ -76,7 +76,7 @@
 
             <div class="tst-side-sep"></div>
 
-            <a href="{{ route('superadmin.testimoni.index', array_filter(['status' => 'trash', 'q' => $q, 'kategori' => $kategori])) }}"
+            <a href="{{ panel_route('testimoni.index', array_filter(['status' => 'trash', 'q' => $q, 'kategori' => $kategori])) }}"
                 class="tst-side-link tst-side-link--trash {{ $isTrash ? 'is-active' : '' }}">
                 <span class="tst-side-lbl">
                     <span class="tst-side-ico">⌫</span>
@@ -87,7 +87,6 @@
         </nav>
     </div>
 
-    {{-- Kartu 3: Komposisi Kategori --}}
     <div class="card tst-side-card">
         <div class="tst-side-title">Komposisi Kategori</div>
 
@@ -96,7 +95,7 @@
                 @php
                     $pct = $counts['all'] > 0 ? round(($bar['count'] / $totalMaster) * 100) : 0;
                 @endphp
-                <a href="{{ route('superadmin.testimoni.index', array_filter(['kategori' => $bar['key'], 'status' => $isTrash ? 'trash' : $status, 'q' => $q])) }}"
+                <a href="{{ panel_route('testimoni.index', array_filter(['kategori' => $bar['key'], 'status' => $isTrash ? 'trash' : $status, 'q' => $q])) }}"
                     class="tst-bar-item {{ $kategori === $bar['key'] ? 'is-selected' : '' }}">
                     <div class="tst-bar-meta">
                         <span>{{ $bar['label'] }}</span>
@@ -111,7 +110,6 @@
         </div>
     </div>
 
-    {{-- Kartu 4: Tips Kurasi --}}
     <div class="card tst-tip-card">
         <div class="tst-tip-badge">Panduan Kurasi</div>
         <p>Item dengan <strong>urutan terkecil (#1)</strong> otomatis menjadi <em>Spotlight Utama</em> di bagian paling

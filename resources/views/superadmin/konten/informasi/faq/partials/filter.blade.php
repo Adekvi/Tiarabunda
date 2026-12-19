@@ -1,6 +1,6 @@
 @php
     $filterAction =
-        $isTrash && Route::has('superadmin.faq.trash') ? route('superadmin.faq.trash') : route('superadmin.faq.index');
+        $isTrash && Route::has('superadmin.faq.trash') ? panel_route('faq.trash') : panel_route('faq.index');
 @endphp
 
 <form method="GET" action="{{ $filterAction }}" class="faq-filter {{ $isTrash ? 'is-trash' : '' }}">

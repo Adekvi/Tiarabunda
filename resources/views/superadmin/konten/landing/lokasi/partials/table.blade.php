@@ -72,7 +72,7 @@
                         </div>
                     </td>
                     <td>
-                        <form action="{{ route('superadmin.lokasi.toggle', $item) }}" method="POST">
+                        <form action="{{ panel_route('lokasi.toggle', $item) }}" method="POST">
                             @csrf
                             @method('PATCH')
                             <button type="submit"
@@ -85,9 +85,8 @@
                     </td>
                     <td style="text-align: right;">
                         <div class="lok-actions">
-                            <a href="{{ route('superadmin.lokasi.edit', $item) }}"
-                                class="lok-icon-btn lok-icon-btn--edit" data-tip="Edit Lokasi"
-                                aria-label="Edit {{ $item->nama }}">
+                            <a href="{{ panel_route('lokasi.edit', $item) }}" class="lok-icon-btn lok-icon-btn--edit"
+                                data-tip="Edit Lokasi" aria-label="Edit {{ $item->nama }}">
                                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none"
                                     stroke="currentColor" stroke-width="2.1" stroke-linecap="round"
                                     stroke-linejoin="round" aria-hidden="true">
@@ -98,7 +97,7 @@
 
                             <button type="button" class="lok-icon-btn lok-icon-btn--delete" data-tip="Hapus"
                                 aria-label="Hapus {{ $item->nama }}" data-confir-open
-                                data-action="{{ route('superadmin.lokasi.destroy', $item) }}" data-method="DELETE"
+                                data-action="{{ panel_route('lokasi.destroy', $item) }}" data-method="DELETE"
                                 data-title="Pindahkan ke Tong Sampah?"
                                 data-message="Data {{ $item->nama }} akan disembunyikan dari beranda dan dipindahkan ke tong sampah."
                                 data-btn-class="lok-btn lok-btn--danger" data-btn-text="Ya, Pindahkan">

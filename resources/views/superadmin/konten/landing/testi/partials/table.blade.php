@@ -76,7 +76,7 @@
                         </div>
                     </td>
                     <td>
-                        <form action="{{ route('superadmin.testimoni.toggle', $item) }}" method="POST">
+                        <form action="{{ panel_route('testimoni.toggle', $item) }}" method="POST">
                             @csrf
                             @method('PATCH')
                             <button type="submit" class="tst-status-btn {{ $item->urip ? 'is-on' : 'is-off' }}"
@@ -98,7 +98,7 @@
                                 data-kutipan="{{ strip_tags((string) $item->kutipan) }}"
                                 data-rating="{{ $item->rating }}" data-foto="{{ $item->foto_url }}"
                                 data-inisial="{{ $item->inisial }}"
-                                data-edit-url="{{ route('superadmin.testimoni.edit', $item) }}">
+                                data-edit-url="{{ panel_route('testimoni.edit', $item) }}">
                                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
                                     stroke="currentColor" stroke-width="2.1">
                                     <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
@@ -106,7 +106,7 @@
                                 </svg>
                             </button>
 
-                            <a href="{{ route('superadmin.testimoni.edit', $item) }}"
+                            <a href="{{ panel_route('testimoni.edit', $item) }}"
                                 class="lok-btn lok-btn--ghost tst-btn-sm">
                                 Edit
                             </a>
@@ -114,7 +114,7 @@
                             <button type="button" class="lok-btn lok-btn--danger tst-btn-sm" data-confirm-open
                                 data-confirm-title="Hapus Testimoni?"
                                 data-confirm-message="Testimoni dari {{ $displayName }} akan dipindahkan ke tong sampah dan disembunyikan dari beranda."
-                                data-confirm-action="{{ route('superadmin.testimoni.destroy', $item) }}"
+                                data-confirm-action="{{ panel_route('testimoni.destroy', $item) }}"
                                 data-confirm-method="DELETE" data-confirm-btn="Pindahkan ke Sampah"
                                 data-confirm-variant="danger">
                                 Hapus

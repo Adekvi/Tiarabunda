@@ -1,7 +1,7 @@
 @php
     $isEdit = $akademik->exists;
     $pageTitle = $isEdit ? 'Edit Dokumen Akademik' : 'Tambah Dokumen Akademik';
-    $formAction = $isEdit ? route('superadmin.akademik.update', $akademik) : route('superadmin.akademik.store');
+    $formAction = $isEdit ? panel_route('akademik.update', $akademik) : panel_route('akademik.store');
 
     $currentKategori = old('kategori', $akademik->kategori ?: 'Umum');
     $kategoriOptions = collect($categories ?? ['Umum'])
@@ -206,7 +206,7 @@
                 </div>
 
                 <div class="aka-form-foot">
-                    <a href="{{ route('superadmin.akademik.index') }}" class="aka-btn-ghost">Batal</a>
+                    <a href="{{ panel_route('akademik.index') }}" class="aka-btn-ghost">Batal</a>
                     <button type="submit" class="btn">
                         {{ $isEdit ? 'Simpan Perubahan' : 'Simpan Dokumen' }}
                     </button>

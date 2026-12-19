@@ -68,7 +68,7 @@
                         <td class="is-actions">
                             <div class="pop-actions">
                                 {{-- Pulihkan --}}
-                                <form action="{{ route('superadmin.popup.restore', $row->id) }}" method="POST">
+                                <form action="{{ panel_route('popup.restore', $row->id) }}" method="POST">
                                     @csrf
                                     <button type="submit" class="pop-act is-icon is-ok" title="Pulihkan"
                                         aria-label="Pulihkan slide">
@@ -82,7 +82,7 @@
                                 </form>
 
                                 {{-- Hapus Permanen --}}
-                                <form action="{{ route('superadmin.popup.force-destroy', $row->id) }}" method="POST"
+                                <form action="{{ panel_route('popup.force-destroy', $row->id) }}" method="POST"
                                     data-confirm-title="Hapus Permanen"
                                     data-confirm-message="Hapus permanen slide '{{ $row->judul }}'? File gambar juga akan dihapus dan tidak dapat dikembalikan."
                                     data-confirm-btn="Hapus Permanen">

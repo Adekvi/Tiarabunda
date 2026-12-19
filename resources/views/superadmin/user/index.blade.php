@@ -1,13 +1,13 @@
 @php
     $currentUserId = auth()->id();
     $totalUsers = $users->count();
-    $superadminCount = $users->where('role', 'superadmin')->count();
-    $adminCount = $users->where('role', 'admin')->count();
+
+    $superadminCount = $users->where('role_value', 'superadmin')->count();
+    $adminCount = $users->whereIn('role_value', ['admin_umum', 'admin_berita', 'admin_lpm', 'admin_lppm'])->count();
 @endphp
 
 <x-dashboard.layout.app title="Manajemen Pengguna" page-title="Pengguna & Riwayat Login">
     <div class="usr-wrap">
-        {{-- NOTIFIKASI FLASH --}}
         @if (session('ok'))
             <div class="usr-alert is-ok" role="status">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -50,7 +50,6 @@
             </div>
         @endif
 
-        {{-- HEADER --}}
         <div class="card usr-card">
             <div class="usr-header">
                 <div class="usr-header__lead">
@@ -84,7 +83,6 @@
             </div>
         </div>
 
-        {{-- KPI RINGKASAN --}}
         <div class="usr-kpis">
             <button type="button" class="card usr-kpi is-active" data-kpi-filter="all" title="Tampilkan semua akun">
                 <div class="usr-kpi__top">
@@ -102,7 +100,7 @@
                 <div class="usr-kpi__body">
                     <span class="usr-eyebrow">TOTAL AKUN</span>
                     <div class="usr-kpi__value">{{ number_format($totalUsers) }}</div>
-                    <p class="usr-kpi__sub">{{ $superadminCount }} Super Admin · {{ $adminCount }} Admin</p>
+                    <p class="usr-kpi__sub">{{ $superadminCount }} Super Admin · {{ $adminCount }} Admin panel</p>
                 </div>
             </button>
 
@@ -144,7 +142,6 @@
             </div>
         </div>
 
-        {{-- TABEL DAFTAR AKUN PENGGUNA (LEBAR PENUH) --}}
         <div class="card usr-card">
             <div class="usr-card__head">
                 <div class="usr-section-title">
@@ -210,13 +207,14 @@
                             @php
                                 $initials = strtoupper(mb_substr($u->name, 0, 2));
                                 $isSelf = $u->id === $currentUserId;
+                                $roleKey = $u->role instanceof \App\Auth\UserRole ? $u->role->value : (string) $u->role;
                             @endphp
                             <tr data-search="{{ strtolower($u->name . ' ' . $u->email) }}"
-                                data-role="{{ $u->role }}"
+                                data-role="{{ $roleKey }}"
                                 data-status="{{ $u->is_online ? 'online' : 'offline' }}">
                                 <td>
                                     <div class="usr-person">
-                                        <span class="usr-avatar is-{{ $u->role }}">
+                                        <span class="usr-avatar is-{{ $roleKey }}">
                                             @if ($u->avatar_url)
                                                 <img src="{{ $u->avatar_url }}" alt="{{ $u->name }}"
                                                     class="tb-av-img" loading="lazy">
@@ -249,15 +247,15 @@
                                     </div>
                                 </td>
                                 <td>
-                                    <form method="POST" action="{{ route('superadmin.users.role', $u->id) }}"
+                                    <form method="POST" action="{{ panel_route('users.role', $u->id) }}"
                                         class="usr-inline-form">
                                         @csrf
                                         @method('PATCH')
-                                        <select name="role" class="usr-role-select is-{{ $u->role }}"
+                                        <select name="role" class="usr-role-select is-{{ $roleKey }}"
                                             data-auto-submit {{ $isSelf ? 'disabled' : '' }}
                                             aria-label="Ubah role {{ $u->name }}">
                                             @foreach ($roles as $rKey => $rLabel)
-                                                <option value="{{ $rKey }}" @selected($u->role === $rKey)>
+                                                <option value="{{ $rKey }}" @selected($roleKey === $rKey)>
                                                     {{ $rLabel }}
                                                 </option>
                                             @endforeach
@@ -318,7 +316,7 @@
                                     <div class="usr-actions">
                                         <button type="button" class="usr-act-btn" data-open-password
                                             data-user-name="{{ $u->name }}"
-                                            data-action="{{ route('superadmin.users.password', $u->id) }}"
+                                            data-action="{{ panel_route('users.password', $u->id) }}"
                                             title="Ubah kata sandi">
                                             <svg width="13" height="13" viewBox="0 0 24 24" fill="none"
                                                 stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
@@ -330,8 +328,7 @@
                                         </button>
 
                                         @if (!$isSelf && $u->is_online)
-                                            <form method="POST"
-                                                action="{{ route('superadmin.users.revoke', $u->id) }}"
+                                            <form method="POST" action="{{ panel_route('users.revoke', $u->id) }}"
                                                 class="usr-inline-form">
                                                 @csrf
                                                 @method('DELETE')
@@ -355,7 +352,7 @@
                                             <button type="button" class="usr-act-btn is-danger" data-open-delete
                                                 data-user-name="{{ $u->name }}"
                                                 data-user-email="{{ $u->email }}"
-                                                data-action="{{ route('superadmin.users.destroy', $u->id) }}"
+                                                data-action="{{ panel_route('users.destroy', $u->id) }}"
                                                 title="Hapus akun">
                                                 <svg width="13" height="13" viewBox="0 0 24 24"
                                                     fill="none" stroke="currentColor" stroke-width="2.2"
@@ -386,7 +383,6 @@
             </div>
         </div>
 
-        {{-- RIWAYAT LOGIN TERBARU --}}
         <section class="card usr-card">
             <div class="usr-card__head">
                 <div class="usr-section-title">

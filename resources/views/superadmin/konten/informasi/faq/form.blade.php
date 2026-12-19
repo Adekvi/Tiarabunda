@@ -10,7 +10,7 @@
             <div class="ch2" style="margin-bottom: 0;">
                 <div>
                     <p style="margin: 0 0 2px; font-size: 0.75rem; color: var(--mut);">
-                        <a href="{{ route('superadmin.faq.index') }}" style="color: var(--pri); font-weight: 600;">FAQ</a>
+                        <a href="{{ panel_route('faq.index') }}" style="color: var(--pri); font-weight: 600;">FAQ</a>
                         <span style="opacity: 0.5;"> / </span>
                         {{ $isEdit ? 'Ubah' : 'Tambah' }}
                     </p>
@@ -18,7 +18,7 @@
                         {{ $isEdit ? 'Ubah FAQ' : 'FAQ baru' }}
                     </h2>
                 </div>
-                <a href="{{ route('superadmin.faq.index') }}" class="btn gh">← Kembali ke daftar</a>
+                <a href="{{ panel_route('faq.index') }}" class="btn gh">← Kembali ke daftar</a>
             </div>
         </div>
 
@@ -42,7 +42,7 @@
                 </p>
 
                 <form method="POST" id="faqForm"
-                    action="{{ $isEdit ? route('superadmin.faq.update', $item) : route('superadmin.faq.store') }}">
+                    action="{{ $isEdit ? panel_route('faq.update', $item) : panel_route('faq.store') }}">
                     @csrf
                     @if ($isEdit)
                         @method('PUT')
@@ -114,7 +114,7 @@
                         <button type="submit" class="btn">
                             {{ $isEdit ? 'Simpan perubahan' : 'Simpan FAQ' }}
                         </button>
-                        <a href="{{ route('superadmin.faq.index') }}" class="btn gh">Batal</a>
+                        <a href="{{ panel_route('faq.index') }}" class="btn gh">Batal</a>
                     </div>
                 </form>
             </div>
@@ -167,7 +167,7 @@
                         <p style="margin: 0 0 14px; font-size: 0.85rem; color: var(--mut);">
                             Menghapus akan soft-delete data. Tidak tampil di landing maupun daftar aktif.
                         </p>
-                        <form method="POST" action="{{ route('superadmin.faq.destroy', $item) }}"
+                        <form method="POST" action="{{ panel_route('faq.destroy', $item) }}"
                             data-confirm="Yakin hapus FAQ ini?">
                             @csrf
                             @method('DELETE')

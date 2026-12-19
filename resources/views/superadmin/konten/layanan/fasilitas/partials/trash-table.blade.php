@@ -10,11 +10,11 @@
         </div>
         <p class="faq-empty__title">Sampah kosong</p>
         <p class="faq-empty__desc">Tidak ada fasilitas yang dihapus.</p>
-        <a href="{{ route('superadmin.fasilitas.index') }}" class="btn gh">Kembali ke daftar</a>
+        <a href="{{ panel_route('fasilitas.index') }}" class="btn gh">Kembali ke daftar</a>
     </div>
 @else
     <div class="trash-actions-bar">
-        <form method="POST" action="{{ route('superadmin.fasilitas.empty-trash') }}" data-confirm
+        <form method="POST" action="{{ panel_route('fasilitas.empty-trash') }}" data-confirm
             data-confirm-title="Kosongkan sampah?"
             data-confirm-message="SEMUA fasilitas di sampah akan dihapus permanen beserta file gambarnya. Tindakan ini tidak dapat dibatalkan."
             data-confirm-ok="Ya, kosongkan" data-confirm-tone="danger">
@@ -94,7 +94,7 @@
 
                         <td class="fas-cell-actions">
                             <div class="fas-actions" role="group" aria-label="Aksi untuk {{ $item->jeneng }}">
-                                <form method="POST" action="{{ route('superadmin.fasilitas.restore', $item->id) }}">
+                                <form method="POST" action="{{ panel_route('fasilitas.restore', $item->id) }}">
                                     @csrf @method('PATCH')
                                     <button type="submit" class="fa-btn fa-btn--ok" title="Pulihkan"
                                         aria-label="Pulihkan {{ $item->jeneng }}">
@@ -107,9 +107,8 @@
                                     </button>
                                 </form>
 
-                                <form method="POST"
-                                    action="{{ route('superadmin.fasilitas.force-delete', $item->id) }}" data-confirm
-                                    data-confirm-title="Hapus permanen?"
+                                <form method="POST" action="{{ panel_route('fasilitas.force-delete', $item->id) }}"
+                                    data-confirm data-confirm-title="Hapus permanen?"
                                     data-confirm-message="Fasilitas &quot;{{ $item->jeneng }}&quot; akan dihapus PERMANEN beserta file gambarnya. Tindakan ini tidak dapat dibatalkan."
                                     data-confirm-ok="Ya, hapus permanen" data-confirm-tone="danger">
                                     @csrf @method('DELETE')

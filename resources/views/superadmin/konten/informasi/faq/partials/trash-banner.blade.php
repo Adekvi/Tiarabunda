@@ -1,8 +1,8 @@
 @php
     $count = $trashedCount ?? 0;
-    $trashUrl = \Illuminate\Support\Facades\Route::has('superadmin.faq.trash')
-        ? route('superadmin.faq.trash')
-        : route('superadmin.faq.index', ['trash' => 1]);
+    $trashUrl = \Illuminate\Support\Facades\Route::has('faq.trash')
+        ? panel_route('faq.trash')
+        : panel_route('faq.index', ['trash' => 1]);
 @endphp
 
 @if ($count > 0)

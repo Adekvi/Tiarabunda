@@ -14,9 +14,9 @@
         <div class="lok-head">
             <div>
                 <nav class="lok-crumb" aria-label="Breadcrumb">
-                    <a href="{{ route('superadmin.dashboard') }}">Dashboard</a>
+                    <a href="{{ panel_route('dashboard') }}">Dashboard</a>
                     <span>/</span>
-                    <a href="{{ route('superadmin.lokasi.index') }}">Lokasi Kampus</a>
+                    <a href="{{ panel_route('lokasi.index') }}">Lokasi Kampus</a>
                     <span>/</span>
                     <span>{{ $isEdit ? 'Edit' : 'Tambah' }}</span>
                 </nav>
@@ -25,7 +25,7 @@
             </div>
 
             <div class="lok-head-actions">
-                <a href="{{ route('superadmin.lokasi.index') }}" class="lok-btn lok-btn--ghost">
+                <a href="{{ panel_route('lokasi.index') }}" class="lok-btn lok-btn--ghost">
                     &larr; Kembali ke Daftar
                 </a>
             </div>
@@ -47,8 +47,8 @@
         @endif
 
         <form id="lokasiMainForm"
-            action="{{ $isEdit ? route('superadmin.lokasi.update', $lokasi) : route('superadmin.lokasi.store') }}"
-            method="POST" enctype="multipart/form-data">
+            action="{{ $isEdit ? panel_route('lokasi.update', $lokasi) : panel_route('lokasi.store') }}" method="POST"
+            enctype="multipart/form-data">
             @csrf
             @if ($isEdit)
                 @method('PUT')
@@ -421,7 +421,7 @@
                             <button type="submit" class="lok-btn lok-btn--primary" style="width: 100%;">
                                 {{ $isEdit ? 'Simpan Perubahan' : 'Simpan Lokasi Kampus' }}
                             </button>
-                            <a href="{{ route('superadmin.lokasi.index') }}" class="lok-btn lok-btn--ghost"
+                            <a href="{{ panel_route('lokasi.index') }}" class="lok-btn lok-btn--ghost"
                                 style="width: 100%;">
                                 Batal
                             </a>

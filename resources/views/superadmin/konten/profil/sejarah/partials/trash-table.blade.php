@@ -12,7 +12,7 @@
         <p class="sej-empty__desc">
             Tidak ada data yang dihapus. Item yang Anda hapus dari daftar akan muncul di sini.
         </p>
-        <a href="{{ route('superadmin.sejarah.index') }}" class="btn gh">
+        <a href="{{ panel_route('sejarah.index') }}" class="btn gh">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                 stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
                 <path d="M19 12H5" />
@@ -31,7 +31,7 @@
         <button type="button" class="btn btn-danger btn-danger--outline" data-modal-open data-modal-type="danger"
             data-modal-title="Kosongkan sampah?"
             data-modal-message="SEMUA data di sampah akan dihapus permanen. Tindakan ini tidak dapat dibatalkan."
-            data-modal-confirm="Ya, kosongkan" data-modal-action="{{ route('superadmin.sejarah.empty-trash') }}"
+            data-modal-confirm="Ya, kosongkan" data-modal-action="{{ panel_route('sejarah.empty-trash') }}"
             data-modal-method="DELETE">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-right: 6px;">
@@ -85,7 +85,7 @@
                         <td class="is-actions">
                             <div class="sej-actions">
                                 {{-- Restore --}}
-                                <form method="POST" action="{{ route('superadmin.sejarah.restore', $item->id) }}">
+                                <form method="POST" action="{{ panel_route('sejarah.restore', $item->id) }}">
                                     @csrf
                                     @method('PATCH')
                                     <button type="submit" class="sej-act is-ok" title="Pulihkan"
@@ -105,7 +105,7 @@
                                     data-modal-type="danger" data-modal-title="Hapus permanen?"
                                     data-modal-message='Konten "{{ $item->judhul }}" akan dihapus permanen dan tidak dapat dikembalikan.'
                                     data-modal-confirm="Ya, hapus permanen"
-                                    data-modal-action="{{ route('superadmin.sejarah.force-delete', $item->id) }}"
+                                    data-modal-action="{{ panel_route('sejarah.force-delete', $item->id) }}"
                                     data-modal-method="DELETE">
                                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
                                         stroke="currentColor" stroke-width="2" stroke-linecap="round"

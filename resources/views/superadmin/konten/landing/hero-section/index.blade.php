@@ -28,7 +28,7 @@
                     </p>
                     <h2 style="margin: 0; font-size: 1.15rem;">Hero Section</h2>
                 </div>
-                <a href="{{ route('superadmin.hero.edit') }}" class="btn-hero-primary">
+                <a href="{{ panel_route('hero.edit') }}" class="btn-hero-primary">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                         stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                         @if ($item)
@@ -61,7 +61,7 @@
                     style="font-size: 0.95rem; color: var(--mut); max-width: 420px; margin: 0 auto 22px; line-height: 1.6;">
                     Anda belum mengatur teks atau media untuk bagian paling atas halaman beranda.
                 </p>
-                <a href="{{ route('superadmin.hero.edit') }}" class="btn-hero-primary">
+                <a href="{{ panel_route('hero.edit') }}" class="btn-hero-primary">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                         stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M12 5v14"></path>

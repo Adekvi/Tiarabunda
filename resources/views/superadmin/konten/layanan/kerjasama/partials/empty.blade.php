@@ -8,6 +8,6 @@
             : 'Tambahkan mitra instansi/perusahaan atau skema penawaran kerjasama untuk dipublikasikan.' }}
     </p>
     @unless ($isTrash)
-        <a href="{{ route('superadmin.kerjasama.create') }}" class="btn">+ Tambah Kerjasama Pertama</a>
+        <a href="{{ panel_route('kerjasama.create') }}" class="btn">+ Tambah Kerjasama Pertama</a>
     @endunless
 </div>

@@ -88,7 +88,7 @@ class PopupController extends Controller
         Popup::create($data);
 
         return redirect()
-            ->route('superadmin.popup.index')
+            ->panel_route('popup.index')
             ->with('success', 'Slide pop-up berhasil ditambahkan.');
     }
 
@@ -124,7 +124,7 @@ class PopupController extends Controller
         $popup->update($data);
 
         return redirect()
-            ->route('superadmin.popup.index')
+            ->panel_route('popup.index')
             ->with('success', 'Slide pop-up berhasil diperbarui.');
     }
 
@@ -148,7 +148,7 @@ class PopupController extends Controller
         $popup->restore();
 
         return redirect()
-            ->route('superadmin.popup.index', ['view' => 'trashed'])
+            ->panel_route('popup.index', ['view' => 'trashed'])
             ->with('success', 'Slide pop-up berhasil dipulihkan.');
     }
 
@@ -159,7 +159,7 @@ class PopupController extends Controller
         $popup->forceDelete();
 
         return redirect()
-            ->route('superadmin.popup.index', ['view' => 'trashed'])
+            ->panel_route('popup.index', ['view' => 'trashed'])
             ->with('success', 'Slide pop-up dihapus permanen.');
     }
 

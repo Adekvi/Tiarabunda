@@ -49,7 +49,7 @@
                         <div class="vis-actions-wrap">
                             <div class="vis-actions" role="group" aria-label="Aksi untuk {{ $item->judhul }}">
 
-                                <form method="POST" action="{{ route('superadmin.visimisi.toggle', $item) }}">
+                                <form method="POST" action="{{ panel_route('visimisi.toggle', $item) }}">
                                     @csrf @method('PATCH')
                                     <button type="submit" class="vis-act {{ $item->urip ? 'is-mute' : 'is-ok' }}"
                                         title="{{ $item->urip ? 'Nonaktifkan' : 'Aktifkan' }}"
@@ -76,7 +76,7 @@
                                     </button>
                                 </form>
 
-                                <a href="{{ route('superadmin.visimisi.edit', $item) }}" class="vis-act" title="Edit"
+                                <a href="{{ panel_route('visimisi.edit', $item) }}" class="vis-act" title="Edit"
                                     aria-label="Edit {{ $item->judhul }}">
                                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
                                         stroke="currentColor" stroke-width="2" stroke-linecap="round"
@@ -88,7 +88,7 @@
 
                                 <button type="button" class="vis-act is-danger" title="Hapus"
                                     aria-label="Hapus {{ $item->judhul }}" data-modal-open
-                                    data-modal-action="{{ route('superadmin.visimisi.destroy', $item) }}"
+                                    data-modal-action="{{ panel_route('visimisi.destroy', $item) }}"
                                     data-modal-method="DELETE" data-modal-type="danger"
                                     data-modal-title="Hapus data {{ $isVisi ? 'visi' : 'misi' }}?"
                                     data-modal-message="Data &laquo;{{ $item->judhul }}&raquo; akan dipindahkan ke sampah. Anda masih bisa memulihkannya nanti."

@@ -8,6 +8,6 @@
             : 'Mulai tambahkan profil LPM, dokumen SPMI (PPEPP), laporan AMI, atau sertifikat akreditasi.' }}
     </p>
     @unless ($isTrash)
-        <a href="{{ route('superadmin.lpm.create') }}" class="btn">+ Tambah Konten LPM</a>
+        <a href="{{ panel_route('lpm.create') }}" class="btn">+ Tambah Konten LPM</a>
     @endunless
 </div>

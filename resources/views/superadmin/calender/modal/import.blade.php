@@ -21,7 +21,7 @@
                     <strong>Gunakan Template Resmi Sistem</strong>
                     <p>Pastikan urutan dan nama header kolom sesuai dengan struktur database kalender akademik.</p>
                 </div>
-                <a href="{{ Route::has('superadmin.calendar.template') ? route('superadmin.calendar.template') : '#' }}"
+                <a href="{{ Route::has('superadmin.calendar.template') ? panel_route('calendar.template') : '#' }}"
                     class="cal-tpl-btn" id="calDownloadTemplateBtn">
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                         stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -48,17 +48,20 @@
 
             <ul class="cal-import-rules">
                 <li><strong>category:</strong> <code>perkuliahan</code>, <code>ujian</code>, <code>pmb</code>,
-                    <code>wisuda</code>, <code>libur</code>, atau <code>kegiatan</code></li>
+                    <code>wisuda</code>, <code>libur</code>, atau <code>kegiatan</code>
+                </li>
                 <li><strong>semester:</strong> <code>ganjil</code>, <code>genap</code>, atau <code>pendek</code> ·
-                    <strong>academic_year:</strong> format <code>2026/2027</code></li>
+                    <strong>academic_year:</strong> format <code>2026/2027</code>
+                </li>
                 <li><strong>start_date / end_date:</strong> format <code>YYYY-MM-DD</code> (contoh:
                     <code>2026-12-28</code>) · <strong>is_holiday / is_public:</strong> <code>1</code> atau
-                    <code>0</code></li>
+                    <code>0</code>
+                </li>
             </ul>
         </div>
 
         <form method="POST"
-            action="{{ Route::has('superadmin.calendar.import') ? route('superadmin.calendar.import') : '#' }}"
+            action="{{ Route::has('superadmin.calendar.import') ? panel_route('calendar.import') : '#' }}"
             enctype="multipart/form-data" id="calImportForm" class="cal-form">
             @csrf
 

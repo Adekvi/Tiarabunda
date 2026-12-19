@@ -71,7 +71,7 @@
             </div>
 
             <div class="tb-account__list">
-                <a href="{{ route('superadmin.account.index') }}" class="tb-account__item">
+                <a href="{{ panel_route('account.index') }}" class="tb-account__item">
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                         stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
@@ -80,7 +80,7 @@
                     <span>Profil & Akun</span>
                 </a>
 
-                <a href="{{ route('superadmin.settings.index') }}" class="tb-account__item">
+                <a href="{{ panel_route('settings.index') }}" class="tb-account__item">
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                         stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <circle cx="12" cy="12" r="3" />

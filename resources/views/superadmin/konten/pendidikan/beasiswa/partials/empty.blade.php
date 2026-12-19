@@ -10,7 +10,7 @@
         Tambahkan skema beasiswa seperti KIP Kuliah, beasiswa prestasi, atau keringanan
         agar tampil di halaman publik.
     </p>
-    <a href="{{ route('superadmin.beasiswa.create') }}" class="btn">
+    <a href="{{ panel_route('beasiswa.create') }}" class="btn">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
             stroke-linecap="round" aria-hidden="true">
             <path d="M12 5v14" />

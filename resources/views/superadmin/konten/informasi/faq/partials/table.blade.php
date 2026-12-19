@@ -30,7 +30,7 @@
                     </td>
                     <td>
                         <div class="row-actions" role="group" aria-label="Aksi FAQ">
-                            <form method="POST" action="{{ route('superadmin.faq.toggle', $item) }}">
+                            <form method="POST" action="{{ panel_route('faq.toggle', $item) }}">
                                 @csrf
                                 @method('PATCH')
                                 <button type="submit" class="ia {{ $item->urip ? 'ia-mute' : 'ia-ok' }}"
@@ -58,7 +58,7 @@
                                 </button>
                             </form>
 
-                            <a href="{{ route('superadmin.faq.edit', $item) }}" class="ia" title="Edit"
+                            <a href="{{ panel_route('faq.edit', $item) }}" class="ia" title="Edit"
                                 aria-label="Edit FAQ">
                                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
                                     stroke="currentColor" stroke-width="2" stroke-linecap="round"
@@ -68,8 +68,8 @@
                                 </svg>
                             </a>
 
-                            <form method="POST" action="{{ route('superadmin.faq.destroy', $item) }}"
-                                data-faq-confirm-form data-confirm-title="Hapus FAQ?"
+                            <form method="POST" action="{{ panel_route('faq.destroy', $item) }}" data-faq-confirm-form
+                                data-confirm-title="Hapus FAQ?"
                                 data-confirm-message="Pertanyaan &ldquo;{{ \Illuminate\Support\Str::limit($item->pitakon, 70) }}&rdquo; akan dipindahkan ke sampah."
                                 data-confirm-btn="Ya, Hapus">
                                 @csrf

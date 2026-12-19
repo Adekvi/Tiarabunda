@@ -74,7 +74,7 @@
 
                     <td class="is-actions">
                         <div class="akr-actions" role="group" aria-label="Aksi untuk {{ $item->jeneng }}">
-                            <a href="{{ route('superadmin.akreditasi.edit', $item) }}" class="akr-act" title="Edit">
+                            <a href="{{ panel_route('akreditasi.edit', $item) }}" class="akr-act" title="Edit">
                                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
                                     stroke="currentColor" stroke-width="2" stroke-linecap="round"
                                     stroke-linejoin="round">
@@ -83,7 +83,7 @@
                                 </svg>
                             </a>
 
-                            <form method="POST" action="{{ route('superadmin.akreditasi.toggle', $item) }}">
+                            <form method="POST" action="{{ panel_route('akreditasi.toggle', $item) }}">
                                 @csrf @method('PATCH')
                                 <button type="submit" class="akr-act {{ $item->urip ? 'is-mute' : 'is-ok' }}"
                                     title="{{ $item->urip ? 'Nonaktifkan' : 'Aktifkan' }}">
@@ -110,7 +110,7 @@
                             </form>
 
                             <button type="button" class="akr-act is-danger" title="Hapus" data-modal-open
-                                data-modal-action="{{ route('superadmin.akreditasi.destroy', $item) }}"
+                                data-modal-action="{{ panel_route('akreditasi.destroy', $item) }}"
                                 data-modal-method="DELETE" data-modal-type="danger" data-modal-title="Hapus Akreditasi?"
                                 data-modal-message='Data "{{ $item->jeneng }}" akan dipindahkan ke sampah.'
                                 data-modal-confirm="Ya, hapus">

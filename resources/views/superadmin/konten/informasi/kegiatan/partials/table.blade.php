@@ -13,9 +13,9 @@
              {{ $filtered ?? false ? 'Coba ubah kata kunci atau reset filter.' : 'Mulai dengan menulis berita pertama kampus.' }}
          </p>
          @if ($filtered ?? false)
-             <a href="{{ route('superadmin.berita.index') }}" class="btn gh">Reset filter</a>
+             <a href="{{ panel_route('berita.index') }}" class="btn gh">Reset filter</a>
          @else
-             <a href="{{ route('superadmin.berita.create') }}" class="btn">Tambah berita</a>
+             <a href="{{ panel_route('berita.create') }}" class="btn">Tambah berita</a>
          @endif
      </div>
  @else
@@ -89,7 +89,7 @@
                          </td>
                          <td>
                              <div class="row-actions" role="group">
-                                 <a href="{{ route('superadmin.kegiatan.edit', $item) }}" class="ia" title="Edit"
+                                 <a href="{{ panel_route('kegiatan.edit', $item) }}" class="ia" title="Edit"
                                      aria-label="Edit">
                                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
                                          stroke="currentColor" stroke-width="2" stroke-linecap="round"
@@ -98,7 +98,7 @@
                                          <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5z" />
                                      </svg>
                                  </a>
-                                 <form method="POST" action="{{ route('superadmin.kegiatan.toggle', $item) }}">
+                                 <form method="POST" action="{{ panel_route('kegiatan.toggle', $item) }}">
                                      @csrf @method('PATCH')
                                      <button type="submit" class="ia {{ $item->urip ? 'ia-mute' : 'ia-ok' }}"
                                          title="{{ $item->urip ? 'Nonaktifkan' : 'Aktifkan' }}">
@@ -123,7 +123,7 @@
                                          @endif
                                      </button>
                                  </form>
-                                 <form method="POST" action="{{ route('superadmin.kegiatan.destroy', $item) }}"
+                                 <form method="POST" action="{{ panel_route('kegiatan.destroy', $item) }}"
                                      data-confirm="Hapus kegiatan ini?">
                                      @csrf @method('DELETE')
                                      <button type="submit" class="ia ia-danger" title="Hapus">

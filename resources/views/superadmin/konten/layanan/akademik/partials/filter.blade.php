@@ -2,7 +2,7 @@
     $hasFilter = !empty(array_filter($filters ?? [], fn($v) => $v !== null && $v !== ''));
 @endphp
 
-<form method="GET" action="{{ route('superadmin.akademik.index') }}" class="card aka-filter">
+<form method="GET" action="{{ panel_route('akademik.index') }}" class="card aka-filter">
     <input type="search" name="q" value="{{ $filters['q'] ?? '' }}" class="aka-input" style="flex: 1;"
         placeholder="Cari nama dokumen, slug tandha, atau keterangan...">
 
@@ -22,6 +22,6 @@
     <button type="submit" class="btn">Filter</button>
 
     @if ($hasFilter)
-        <a href="{{ route('superadmin.akademik.index') }}" class="aka-btn-ghost">Reset</a>
+        <a href="{{ panel_route('akademik.index') }}" class="aka-btn-ghost">Reset</a>
     @endif
 </form>

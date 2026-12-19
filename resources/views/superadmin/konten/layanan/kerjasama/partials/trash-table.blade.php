@@ -29,7 +29,7 @@
                     </td>
                     <td>
                         <div class="kjs-acts">
-                            <form method="POST" action="{{ route('superadmin.kerjasama.restore', $item->id) }}">
+                            <form method="POST" action="{{ panel_route('kerjasama.restore', $item->id) }}">
                                 @csrf
                                 @method('PATCH')
                                 <button type="submit" class="kjs-act">Pulihkan</button>
@@ -38,7 +38,7 @@
                             <button type="button" class="kjs-act danger" data-confirm-trigger
                                 data-confirm-title="Hapus Permanen Data Kerjasama?"
                                 data-confirm-message="Data '{{ $item->jeneng }}' beserta logo dan berkasnya akan dihapus permanen."
-                                data-confirm-action="{{ route('superadmin.kerjasama.force-delete', $item->id) }}"
+                                data-confirm-action="{{ panel_route('kerjasama.force-delete', $item->id) }}"
                                 data-confirm-method="DELETE">
                                 Hapus Permanen
                             </button>

@@ -12,7 +12,7 @@
         <p class="str-empty__desc">
             Tidak ada unit struktur yang dihapus. Item yang Anda hapus akan muncul di sini.
         </p>
-        <a href="{{ route('superadmin.struktur.index') }}" class="btn gh">
+        <a href="{{ panel_route('struktur.index') }}" class="btn gh">
             &larr; Kembali ke daftar
         </a>
     </div>
@@ -25,7 +25,7 @@
         <button type="button" class="btn btn-danger btn-danger--outline" data-modal-open data-modal-type="danger"
             data-modal-title="Kosongkan sampah?"
             data-modal-message="SEMUA unit di sampah akan dihapus permanen beserta fotonya. Tindakan ini tidak dapat dibatalkan."
-            data-modal-confirm="Ya, kosongkan" data-modal-action="{{ route('superadmin.struktur.empty-trash') }}"
+            data-modal-confirm="Ya, kosongkan" data-modal-action="{{ panel_route('struktur.empty-trash') }}"
             data-modal-method="DELETE">
             Kosongkan sampah
         </button>
@@ -87,7 +87,7 @@
 
                         <td class="is-actions">
                             <div class="str-actions">
-                                <form method="POST" action="{{ route('superadmin.struktur.restore', $item->id) }}">
+                                <form method="POST" action="{{ panel_route('struktur.restore', $item->id) }}">
                                     @csrf
                                     @method('PATCH')
                                     <button type="submit" class="str-act is-ok" title="Pulihkan">
@@ -104,7 +104,7 @@
                                     data-modal-type="danger" data-modal-title="Hapus permanen?"
                                     data-modal-message='Unit "{{ $item->judhul }}" akan dihapus permanen.'
                                     data-modal-confirm="Ya, hapus permanen"
-                                    data-modal-action="{{ route('superadmin.struktur.force-delete', $item->id) }}"
+                                    data-modal-action="{{ panel_route('struktur.force-delete', $item->id) }}"
                                     data-modal-method="DELETE">
                                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
                                         stroke="currentColor" stroke-width="2" stroke-linecap="round"

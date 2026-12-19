@@ -2,7 +2,7 @@
     $hasFilter = !empty(array_filter($filters ?? [], fn($v) => $v !== null && $v !== ''));
 @endphp
 
-<form method="GET" action="{{ route('superadmin.kerjasama.index') }}" class="card kjs-filter">
+<form method="GET" action="{{ panel_route('kerjasama.index') }}" class="card kjs-filter">
     <input type="search" name="q" value="{{ $filters['q'] ?? '' }}" class="kjs-input" style="flex: 1;"
         placeholder="Cari nama instansi, penawaran, atau nomor MoU...">
 
@@ -28,6 +28,6 @@
     <button type="submit" class="btn">Filter</button>
 
     @if ($hasFilter)
-        <a href="{{ route('superadmin.kerjasama.index') }}" class="kjs-btn-ghost">Reset</a>
+        <a href="{{ panel_route('kerjasama.index') }}" class="kjs-btn-ghost">Reset</a>
     @endif
 </form>

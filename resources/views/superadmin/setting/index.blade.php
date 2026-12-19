@@ -1,14 +1,32 @@
 @php
-    $roleLabel = match ($user->role ?? 'admin') {
-        'superadmin' => 'Super Admin',
-        'admin' => 'Admin Konten',
-        default => ucfirst($user->role ?? 'User'),
-    };
+    $user = $user ?? auth()->user();
+    $roleLabel =
+        $roleLabel ?? ($user?->role instanceof \App\Auth\UserRole ? $user->role->label() : $user->role_label ?? '—');
+    $sessionLifetime = $sessionLifetime ?? (int) config('session.lifetime', 120);
+
+    if (function_exists('panel_route')) {
+        try {
+            $settingsUrl = panel_route('settings.index');
+            $accountUrl = panel_route('account.index');
+        } catch (\Throwable) {
+            $settingsUrl = null;
+            $accountUrl = null;
+        }
+    }
+
+    if (empty($accountUrl)) {
+        $accountUrl = auth()->user()?->isSuperAdmin()
+            ? (Route::has('superadmin.account.index')
+                ? route('superadmin.account.index')
+                : '#')
+            : (Route::has('admin.account.index')
+                ? route('admin.account.index')
+                : '#');
+    }
 @endphp
 
 <x-dashboard.layout.app title="Pengaturan Panel" page-title="Pengaturan">
     <div class="stg-wrap">
-        {{-- BANNER NOTIFIKASI STATUS CLIENT --}}
         <div class="stg-toast" id="stgToast" role="status" hidden>
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -18,7 +36,6 @@
             <span id="stgToastText">Preferensi berhasil disimpan.</span>
         </div>
 
-        {{-- HEADER PENGATURAN --}}
         <div class="card stg-header">
             <div class="stg-header__lead">
                 <div class="stg-header__icon" aria-hidden="true">
@@ -40,7 +57,7 @@
             </div>
 
             <div class="stg-header__actions">
-                <a href="{{ route('superadmin.account.index') }}" class="btn gh">
+                <a href="{{ $accountUrl }}" class="btn gh">
                     Kelola Profil Akun
                 </a>
                 <button type="button" class="btn gh is-danger" id="stgResetAllBtn">
@@ -50,9 +67,7 @@
         </div>
 
         <div class="stg-grid">
-            {{-- KOLOM UTAMA --}}
             <div class="stg-main">
-                {{-- SECTION 1: TEMA WARNA --}}
                 <section class="card stg-section">
                     <div class="stg-section__head">
                         <span class="stg-eyebrow">VISUAL & WARNA</span>
@@ -93,7 +108,6 @@
                     </div>
                 </section>
 
-                {{-- SECTION 2: KERAPATAN & AKSESIBILITAS --}}
                 <section class="card stg-section">
                     <div class="stg-section__head">
                         <span class="stg-eyebrow">TATA LETAK & KENYAMANAN</span>
@@ -133,7 +147,6 @@
                 </section>
             </div>
 
-            {{-- KOLOM SAMPING: RINGKASAN SESI & PINTASAN --}}
             <aside class="stg-side">
                 <div class="card stg-section">
                     <div class="stg-section__head">

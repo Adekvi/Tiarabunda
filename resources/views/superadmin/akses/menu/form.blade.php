@@ -1,7 +1,7 @@
 @php
     $isEdit = isset($item) && $item->exists;
     $pageHeading = $isEdit ? 'Edit Menu Utama' : 'Tambah Menu Utama';
-    $formAction = $isEdit ? route('superadmin.menu.update', $item) : route('superadmin.menu.store');
+    $formAction = $isEdit ? panel_route('menu.update', $item) : panel_route('menu.store');
 
     $selectedRoles = old(
         'roles',
@@ -37,7 +37,7 @@
                 <p>Konfigurasi identitas menu utama, target visibilitas (Landing / Admin), serta pembatasan role akses.
                 </p>
             </div>
-            <a href="{{ route('superadmin.menu.index') }}" class="btn gh sm">
+            <a href="{{ panel_route('menu.index') }}" class="btn gh sm">
                 &larr; Kembali ke Daftar Menu
             </a>
         </div>
@@ -208,7 +208,7 @@
                 </section>
 
                 <div class="mnf-actions">
-                    <a href="{{ route('superadmin.menu.index') }}" class="btn gh">Batal</a>
+                    <a href="{{ panel_route('menu.index') }}" class="btn gh">Batal</a>
                     <button type="submit" class="btn">
                         {{ $isEdit ? 'Simpan Perubahan' : 'Buat Menu Utama' }}
                     </button>

@@ -39,7 +39,7 @@
                     </td>
                     <td>
                         <div class="row-actions" role="group">
-                            <form method="POST" action="{{ route('superadmin.kemaha.toggle', $item) }}">
+                            <form method="POST" action="{{ panel_route('kemaha.toggle', $item) }}">
                                 @csrf @method('PATCH')
                                 <button type="submit" class="ia {{ $item->urip ? 'ia-mute' : 'ia-ok' }}"
                                     title="{{ $item->urip ? 'Nonaktifkan' : 'Aktifkan' }}">
@@ -65,7 +65,7 @@
                                 </button>
                             </form>
 
-                            <a href="{{ route('superadmin.kemaha.edit', $item) }}" class="ia" title="Edit">
+                            <a href="{{ panel_route('kemaha.edit', $item) }}" class="ia" title="Edit">
                                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
                                     stroke="currentColor" stroke-width="2" stroke-linecap="round"
                                     stroke-linejoin="round" aria-hidden="true">
@@ -75,8 +75,7 @@
                             </a>
 
                             <button type="button" class="ia ia-danger" title="Hapus" data-confirm-delete
-                                data-url="{{ route('superadmin.kemaha.destroy', $item) }}"
-                                data-name="{{ $item->judhul }}">
+                                data-url="{{ panel_route('kemaha.destroy', $item) }}" data-name="{{ $item->judhul }}">
                                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
                                     stroke="currentColor" stroke-width="2" stroke-linecap="round"
                                     stroke-linejoin="round" aria-hidden="true">

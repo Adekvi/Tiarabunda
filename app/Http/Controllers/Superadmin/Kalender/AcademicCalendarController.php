@@ -91,8 +91,8 @@ class AcademicCalendarController extends Controller
             'description' => $ev->description,
             'is_holiday' => $ev->is_holiday,
             'is_public' => $ev->is_public,
-            'update_url' => route('superadmin.calendar.update', $ev->id),
-            'delete_url' => route('superadmin.calendar.destroy', $ev->id),
+            'update_url' => panel_route('calendar.update', $ev->id),
+            'delete_url' => panel_route('calendar.destroy', $ev->id),
         ])->values();
 
         return view('superadmin.calender.index', [
@@ -118,7 +118,7 @@ class AcademicCalendarController extends Controller
         $event = AcademicEvent::query()->create($validated);
 
         return redirect()
-            ->route('superadmin.calendar', [
+            ->panel_route('calendar', [
                 'year' => $event->start_date->year,
                 'month' => $event->start_date->month,
             ])
@@ -139,7 +139,7 @@ class AcademicCalendarController extends Controller
         });
 
         return redirect()
-            ->route('superadmin.calendar', [
+            ->panel_route('calendar', [
                 'year' => Carbon::parse($validated['start_date'])->year,
                 'month' => Carbon::parse($validated['start_date'])->month,
             ])

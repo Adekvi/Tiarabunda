@@ -31,7 +31,7 @@
                     </td>
                     <td>
                         <div class="aka-acts">
-                            <form method="POST" action="{{ route('superadmin.akademik.restore', $item->id) }}">
+                            <form method="POST" action="{{ panel_route('akademik.restore', $item->id) }}">
                                 @csrf
                                 @method('PATCH')
                                 <button type="submit" class="aka-act">Pulihkan</button>
@@ -40,7 +40,7 @@
                             <button type="button" class="aka-act danger" data-confirm-trigger
                                 data-confirm-title="Hapus Permanen Dokumen?"
                                 data-confirm-message="Dokumen '{{ $item->jeneng }}' beserta berkas fisiknya akan dihapus permanen dan tidak bisa dikembalikan."
-                                data-confirm-action="{{ route('superadmin.akademik.force-delete', $item->id) }}"
+                                data-confirm-action="{{ panel_route('akademik.force-delete', $item->id) }}"
                                 data-confirm-method="DELETE">
                                 Hapus Permanen
                             </button>

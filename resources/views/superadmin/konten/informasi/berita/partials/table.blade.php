@@ -13,9 +13,9 @@
             {{ $filtered ?? false ? 'Coba ubah kata kunci atau reset filter.' : 'Mulai dengan menulis berita pertama kampus.' }}
         </p>
         @if ($filtered ?? false)
-            <a href="{{ route('superadmin.berita.index') }}" class="btn gh">Reset filter</a>
+            <a href="{{ panel_route('berita.index') }}" class="btn gh">Reset filter</a>
         @else
-            <a href="{{ route('superadmin.berita.create') }}" class="btn">Tambah berita</a>
+            <a href="{{ panel_route('berita.create') }}" class="btn">Tambah berita</a>
         @endif
     </div>
 @else
@@ -123,7 +123,7 @@
                         @if ($trashed ?? false)
                             <td class="nw-col-aksi">
                                 <div class="row-actions" role="group" aria-label="Aksi berita terhapus">
-                                    <form method="POST" action="{{ route('superadmin.berita.restore', $item->id) }}"
+                                    <form method="POST" action="{{ panel_route('berita.restore', $item->id) }}"
                                         class="ia-form">
                                         @csrf
                                         <button type="submit" class="ia ia-ok" title="Pulihkan"
@@ -138,7 +138,7 @@
                                     </form>
 
                                     <form method="POST"
-                                        action="{{ route('superadmin.berita.force-destroy', $item->id) }}"
+                                        action="{{ panel_route('berita.force-destroy', $item->id) }}"
                                         class="ia-form" data-confirm="Hapus permanen? Tidak bisa dikembalikan.">
                                         @csrf
                                         @method('DELETE')
@@ -161,7 +161,7 @@
                             <td class="nw-col-aksi">
 
                                 <div class="row-actions" role="group" aria-label="Aksi berita">
-                                    <form method="POST" action="{{ route('superadmin.berita.toggle', $item) }}">
+                                    <form method="POST" action="{{ panel_route('berita.toggle', $item) }}">
                                         @csrf @method('PATCH')
                                         <button type="submit" class="ia {{ $item->urip ? 'ia-mute' : 'ia-ok' }}"
                                             title="{{ $item->urip ? 'Nonaktifkan' : 'Aktifkan' }}">
@@ -188,7 +188,7 @@
                                             @endif
                                         </button>
                                     </form>
-                                    <a href="{{ route('superadmin.berita.edit', $item) }}" class="ia"
+                                    <a href="{{ panel_route('berita.edit', $item) }}" class="ia"
                                         title="Edit" aria-label="Edit berita">
                                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
                                             stroke="currentColor" stroke-width="2" stroke-linecap="round"
@@ -197,7 +197,7 @@
                                             <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5z" />
                                         </svg>
                                     </a>
-                                    <form method="POST" action="{{ route('superadmin.berita.destroy', $item) }}"
+                                    <form method="POST" action="{{ panel_route('berita.destroy', $item) }}"
                                         data-confirm="Hapus berita ini?">
                                         @csrf @method('DELETE')
                                         <button type="submit" class="ia ia-danger" title="Hapus">

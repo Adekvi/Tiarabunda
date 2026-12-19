@@ -1,4 +1,4 @@
-<form method="GET" action="{{ route('superadmin.pimpinan.index') }}" class="card pim-filter">
+<form method="GET" action="{{ panel_route('pimpinan.index') }}" class="card pim-filter">
     <div class="f" style="margin-bottom:0;">
         <label for="q">Cari</label>
         <div class="field-icon">
@@ -24,7 +24,7 @@
     <div class="pim-filter__actions">
         <button type="submit" class="btn">Terapkan</button>
         @if (request()->hasAny(['q', 'status']))
-            <a href="{{ route('superadmin.pimpinan.index') }}" class="btn gh">Reset</a>
+            <a href="{{ panel_route('pimpinan.index') }}" class="btn gh">Reset</a>
         @endif
     </div>
 </form>

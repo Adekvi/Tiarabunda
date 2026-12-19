@@ -9,8 +9,7 @@
         <span style="color: var(--mut);">
             Terdapat <b style="color: var(--ink);">{{ $stats['terhapus'] }} data kerjasama</b> di dalam tempat sampah.
         </span>
-        <a href="{{ route('superadmin.kerjasama.trashed') }}"
-            style="font-weight: 700; color: #1f5fbf; text-decoration: none;">
+        <a href="{{ panel_route('kerjasama.trashed') }}" style="font-weight: 700; color: #1f5fbf; text-decoration: none;">
             Kelola Sampah &rarr;
         </a>
     </div>

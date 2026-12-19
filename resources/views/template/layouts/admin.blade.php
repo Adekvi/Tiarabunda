@@ -20,52 +20,51 @@
     <div class="app-shell" id="appShell">
         <div class="sidebar-backdrop" data-sidebar-close></div>
         <aside class="sidebar" id="sidebar">
-            <a class="brand" href="{{ route('superadmin.dashboard') }}">
+            <a class="brand" href="{{ panel_route('dashboard') }}">
                 <span class="brand-mark">TB</span>
                 <span class="brand-copy"><strong>TIARA BUNDA</strong><small>Superadmin Panel</small></span>
             </a>
             <div class="sidebar-label">MENU UTAMA</div>
             <nav class="nav-menu" aria-label="Navigasi utama">
                 <a class="nav-link {{ request()->routeIs('superadmin.dashboard') ? 'active' : '' }}"
-                    href="{{ route('superadmin.dashboard') }}"><span class="nav-icon">▦</span>Dashboard</a>
+                    href="{{ panel_route('dashboard') }}"><span class="nav-icon">▦</span>Dashboard</a>
                 <button class="nav-link nav-toggle {{ request()->is('superpanel/konten*') ? 'active' : '' }}"
                     data-dropdown-toggle="contentMenu"
                     aria-expanded="{{ request()->is('superpanel/konten*') ? 'true' : 'false' }}"><span
                         class="nav-icon">▤</span>Manajemen Konten <span class="chevron">⌄</span></button>
                 <div class="nav-submenu {{ request()->is('superpanel/konten*') ? 'open' : '' }}" id="contentMenu">
-                    <a href="{{ route('superadmin.content') }}">Semua Konten</a>
-                    <a href="{{ route('superadmin.content') }}#hero">Hero & Banner</a>
-                    <a href="{{ route('superadmin.content') }}#berita">Berita & Artikel</a>
-                    <a href="{{ route('superadmin.content') }}#program">Program Studi</a>
+                    <a href="{{ panel_route('content') }}">Semua Konten</a>
+                    <a href="{{ panel_route('content') }}#hero">Hero & Banner</a>
+                    <a href="{{ panel_route('content') }}#berita">Berita & Artikel</a>
+                    <a href="{{ panel_route('content') }}#program">Program Studi</a>
                 </div>
                 <button class="nav-link nav-toggle" data-dropdown-toggle="pmbMenu" aria-expanded="false"><span
                         class="nav-icon">♙</span>Penerimaan Mahasiswa <span class="chevron">⌄</span></button>
                 <div class="nav-submenu" id="pmbMenu">
-                    <a href="{{ route('superadmin.admissions') }}">Data Pendaftar</a>
-                    <a href="{{ route('superadmin.admissions') }}#program">Program PMB</a>
-                    <a href="{{ route('superadmin.admissions') }}#pengumuman">Pengumuman</a>
+                    <a href="{{ panel_route('admissions') }}">Data Pendaftar</a>
+                    <a href="{{ panel_route('admissions') }}#program">Program PMB</a>
+                    <a href="{{ panel_route('admissions') }}#pengumuman">Pengumuman</a>
                 </div>
                 <a class="nav-link {{ request()->routeIs('superadmin.calendar') ? 'active' : '' }}"
-                    href="{{ route('superadmin.calendar') }}"><span class="nav-icon">▦</span>Kalender Akademik</a>
+                    href="{{ panel_route('calendar') }}"><span class="nav-icon">▦</span>Kalender Akademik</a>
                 <a class="nav-link {{ request()->routeIs('superadmin.faq.index') ? 'active' : '' }}"
-                    href="{{ route('superadmin.faq.index') }}"><span class="nav-icon">?</span>FAQ & Bantuan</a>
+                    href="{{ panel_route('faq.index') }}"><span class="nav-icon">?</span>FAQ & Bantuan</a>
                 <div class="sidebar-label">PENGELOLAAN</div>
                 <a class="nav-link {{ request()->routeIs('superadmin.users') ? 'active' : '' }}"
-                    href="{{ route('superadmin.users') }}"><span class="nav-icon">♧</span>Pengguna & Role</a>
+                    href="{{ panel_route('users') }}"><span class="nav-icon">♧</span>Pengguna & Role</a>
                 <a class="nav-link {{ request()->routeIs('superadmin.settings') ? 'active' : '' }}"
-                    href="{{ route('superadmin.settings') }}"><span class="nav-icon">⚙</span>Pengaturan</a>
+                    href="{{ panel_route('settings') }}"><span class="nav-icon">⚙</span>Pengaturan</a>
             </nav>
             <div class="sidebar-bottom">
                 <div class="support-card"><span class="support-icon">✦</span><strong>Butuh bantuan?</strong>
-                    <p>Kelola website kampus dengan mudah.</p><a href="{{ route('superadmin.faq') }}">Pusat bantuan
+                    <p>Kelola website kampus dengan mudah.</p><a href="{{ panel_route('faq') }}">Pusat bantuan
                         →</a>
                 </div>
                 <div class="user-mini"><span class="avatar">SA</span><span class="user-mini-copy"><strong>Super
                             Admin</strong><small>Administrator</small></span><button class="icon-button"
                         aria-label="Menu akun" data-dropdown-toggle="accountMenu">•••</button></div>
-                <div class="nav-submenu account-menu" id="accountMenu"><a
-                        href="{{ route('superadmin.settings') }}">Profil & Pengaturan</a><a
-                        href="{{ route('admin.sign-in') }}">Keluar (demo)</a></div>
+                <div class="nav-submenu account-menu" id="accountMenu"><a href="{{ panel_route('settings') }}">Profil &
+                        Pengaturan</a><a href="{{ route('admin.sign-in') }}">Keluar (demo)</a></div>
             </div>
         </aside>
 

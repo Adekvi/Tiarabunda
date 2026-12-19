@@ -17,9 +17,9 @@
         <div class="lok-head">
             <div>
                 <nav class="lok-crumb" aria-label="Breadcrumb">
-                    <a href="{{ route('superadmin.dashboard') }}">Dashboard</a>
+                    <a href="{{ panel_route('dashboard') }}">Dashboard</a>
                     <span>/</span>
-                    <a href="{{ route('superadmin.testimoni.index') }}">Testimoni</a>
+                    <a href="{{ panel_route('testimoni.index') }}">Testimoni</a>
                     <span>/</span>
                     <span>{{ $isEdit ? 'Edit' : 'Tambah' }}</span>
                 </nav>
@@ -31,7 +31,7 @@
             </div>
 
             <div class="lok-head-actions">
-                <a href="{{ route('superadmin.testimoni.index') }}" class="lok-btn lok-btn--ghost">
+                <a href="{{ panel_route('testimoni.index') }}" class="lok-btn lok-btn--ghost">
                     &larr; Kembali ke Daftar
                 </a>
             </div>
@@ -53,7 +53,7 @@
         @endif
 
         <form id="testimoniMainForm"
-            action="{{ $isEdit ? route('superadmin.testimoni.update', $testimoni) : route('superadmin.testimoni.store') }}"
+            action="{{ $isEdit ? panel_route('testimoni.update', $testimoni) : panel_route('testimoni.store') }}"
             method="POST" enctype="multipart/form-data">
             @csrf
             @if ($isEdit)
@@ -325,7 +325,7 @@
                             <button type="submit" class="lok-btn lok-btn--primary" style="width: 100%;">
                                 {{ $isEdit ? 'Simpan Perubahan' : 'Simpan Testimoni' }}
                             </button>
-                            <a href="{{ route('superadmin.testimoni.index') }}" class="lok-btn lok-btn--ghost"
+                            <a href="{{ panel_route('testimoni.index') }}" class="lok-btn lok-btn--ghost"
                                 style="width: 100%;">
                                 Batal
                             </a>

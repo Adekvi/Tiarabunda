@@ -34,7 +34,7 @@
                                     publik.
                                 </p>
                             </div>
-                            <a href="{{ route('superadmin.berita.create') }}" class="btn">
+                            <a href="{{ panel_route('berita.create') }}" class="btn">
                                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
                                     stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
                                     <path d="M12 5v14" />
@@ -44,7 +44,7 @@
                             </a>
                         </div>
 
-                        <form method="GET" action="{{ route('superadmin.berita.index') }}" class="faq-filter">
+                        <form method="GET" action="{{ panel_route('berita.index') }}" class="faq-filter">
                             <div class="f" style="margin-bottom:0;">
                                 <label for="q">Cari</label>
                                 <div class="field-icon">
@@ -75,7 +75,7 @@
                             <div class="faq-filter__actions">
                                 <button type="submit" class="btn">Terapkan</button>
                                 @if ($filtered)
-                                    <a href="{{ route('superadmin.berita.index') }}" class="btn gh">Reset</a>
+                                    <a href="{{ panel_route('berita.index') }}" class="btn gh">Reset</a>
                                 @endif
                             </div>
                         </form>
@@ -283,7 +283,7 @@
                         <li>Gunakan gambar sampul landscape agar rapi.</li>
                         <li>Atur tanggal terbit untuk publikasi terjadwal.</li>
                     </ul>
-                    <a href="{{ route('superadmin.berita.create') }}" class="btn nw-cta">
+                    <a href="{{ panel_route('berita.create') }}" class="btn nw-cta">
                         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                             stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
                             <path d="M12 5v14" />

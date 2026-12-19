@@ -2,6 +2,7 @@
 
 namespace App\Listeners\Pengguna;
 
+use App\Models\User;
 use Illuminate\Auth\Events\Login;
 use Illuminate\Support\Facades\DB;
 
@@ -11,16 +12,18 @@ class RecordUserLogin
     {
         $user = $event->user;
 
-        // Jangan catat jika role bukan pengelola panel (akan langsung di-logout oleh LoginController)
-        if (! in_array($user->role ?? 'user', ['superadmin', 'admin'], true)) {
+        if (! $user instanceof User) {
+            return;
+        }
+
+        if (! $user->canAccessPanel()) {
             return;
         }
 
         $request = request();
-        $userId = $user->getAuthIdentifier();
-        $now = now();
+        $userId  = $user->getAuthIdentifier();
+        $now     = now();
 
-        // Cegah duplikasi log jika event terpanggil berulang dalam 5 detik
         $alreadyLogged = DB::table('userloginlogs')
             ->where('user_id', $userId)
             ->where('logged_in_at', '>=', $now->copy()->subSeconds(5))
@@ -42,6 +45,11 @@ class RecordUserLogin
             'created_at'   => $now,
             'updated_at'   => $now,
         ]);
+
+        $user->forceFill([
+            'last_login_at' => $now,
+            'last_login_ip' => $request?->ip(),
+        ])->saveQuietly();
     }
 
     private function detectDevice(string $ua): string
@@ -58,7 +66,7 @@ class RecordUserLogin
         return match (true) {
             str_contains($ua, 'Edg/') => 'Microsoft Edge',
             str_contains($ua, 'OPR/'), str_contains($ua, 'Opera') => 'Opera',
-            str_contains($ua, 'Chrome/') => 'Google Chrome',
+            str_contains($ua, 'Chrome/') && ! str_contains($ua, 'Edg/') => 'Google Chrome',
             str_contains($ua, 'Firefox/') => 'Mozilla Firefox',
             str_contains($ua, 'Safari/') && ! str_contains($ua, 'Chrome/') => 'Safari',
             default => 'Lainnya',

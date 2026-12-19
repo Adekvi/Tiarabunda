@@ -27,7 +27,7 @@
             <ul class="kjs-cat-list">
                 @foreach ($categoryCounts as $namaKategori => $jumlah)
                     <li>
-                        <a href="{{ route('superadmin.kerjasama.index', ['kategori' => $namaKategori]) }}"
+                        <a href="{{ panel_route('kerjasama.index', ['kategori' => $namaKategori]) }}"
                             style="color: var(--ink); text-decoration: none; font-weight: 600;">
                             {{ $namaKategori }}
                         </a>

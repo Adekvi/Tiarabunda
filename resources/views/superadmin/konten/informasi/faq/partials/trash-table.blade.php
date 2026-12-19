@@ -27,7 +27,7 @@
                     <td>
                         <div class="row-actions" role="group" aria-label="Aksi Sampah FAQ">
                             @if (Route::has('superadmin.faq.restore'))
-                                <form method="POST" action="{{ route('superadmin.faq.restore', $item->id) }}">
+                                <form method="POST" action="{{ panel_route('faq.restore', $item->id) }}">
                                     @csrf
                                     @method('PATCH')
                                     <button type="submit" class="ia ia-ok" title="Pulihkan FAQ"
@@ -43,7 +43,7 @@
                             @endif
 
                             @if (Route::has('superadmin.faq.force-delete'))
-                                <form method="POST" action="{{ route('superadmin.faq.force-delete', $item->id) }}"
+                                <form method="POST" action="{{ panel_route('faq.force-delete', $item->id) }}"
                                     data-faq-confirm-form data-confirm-title="Hapus Permanen?"
                                     data-confirm-message="Pertanyaan &ldquo;{{ \Illuminate\Support\Str::limit($item->pitakon, 70) }}&rdquo; akan dihapus permanen dan tidak bisa dikembalikan."
                                     data-confirm-btn="Hapus Permanen">

@@ -44,8 +44,8 @@
             </button>
         </div>
 
-        <form method="POST" action="{{ route('superadmin.account.profile') }}" enctype="multipart/form-data"
-            class="tb-form" data-tb-panel="info">
+        <form method="POST" action="{{ panel_route('account.profile') }}" enctype="multipart/form-data" class="tb-form"
+            data-tb-panel="info">
             @csrf
             @method('PATCH')
             <input type="hidden" name="remove_avatar" id="tbRemoveAvatarInput" value="0">
@@ -136,7 +136,7 @@
             </div>
         </form>
 
-        <form method="POST" action="{{ route('superadmin.account.password') }}" class="tb-form"
+        <form method="POST" action="{{ panel_route('account.password') }}" class="tb-form"
             data-tb-panel="security" hidden>
             @csrf
             @method('PATCH')

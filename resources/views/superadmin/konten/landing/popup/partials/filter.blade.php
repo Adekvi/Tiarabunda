@@ -1,4 +1,4 @@
-<form method="GET" action="{{ route('superadmin.popup.index') }}" class="card pop-filter">
+<form method="GET" action="{{ panel_route('popup.index') }}" class="card pop-filter">
     @if ($isTrashed)
         <input type="hidden" name="view" value="trashed">
     @endif
@@ -21,7 +21,7 @@
 
     <div class="pop-filter__actions">
         <button type="submit" class="btn">Filter</button>
-        <a href="{{ route('superadmin.popup.index', $isTrashed ? ['view' => 'trashed'] : []) }}"
+        <a href="{{ panel_route('popup.index', $isTrashed ? ['view' => 'trashed'] : []) }}"
             class="btn pop-btn-ghost">Reset</a>
     </div>
 </form>

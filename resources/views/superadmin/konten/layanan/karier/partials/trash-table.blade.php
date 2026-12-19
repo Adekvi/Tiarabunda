@@ -7,7 +7,7 @@
     <button type="button" class="btn btn-danger btn-danger--outline" data-modal-open data-modal-type="danger"
         data-modal-title="Kosongkan sampah?"
         data-modal-message="SEMUA data di sampah akan dihapus permanen. Tindakan ini tidak dapat dibatalkan."
-        data-modal-confirm="Ya, kosongkan" data-modal-action="{{ route('superadmin.karir.empty-trash') }}"
+        data-modal-confirm="Ya, kosongkan" data-modal-action="{{ panel_route('karir.empty-trash') }}"
         data-modal-method="DELETE">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-right:6px;">
@@ -63,7 +63,7 @@
                                 data-modal-type="restore" data-modal-title="Pulihkan data?"
                                 data-modal-message='Data "{{ $item->judhul }}" akan dikembalikan ke daftar aktif.'
                                 data-modal-confirm="Ya, pulihkan"
-                                data-modal-action="{{ route('superadmin.karir.restore', $item->id) }}"
+                                data-modal-action="{{ panel_route('karir.restore', $item->id) }}"
                                 data-modal-method="PATCH">
                                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
                                     stroke="currentColor" stroke-width="2" stroke-linecap="round"
@@ -77,7 +77,7 @@
                                 data-modal-type="danger" data-modal-title="Hapus permanen?"
                                 data-modal-message='Data "{{ $item->judhul }}" akan dihapus permanen dan tidak dapat dikembalikan.'
                                 data-modal-confirm="Ya, hapus permanen"
-                                data-modal-action="{{ route('superadmin.karir.force-delete', $item->id) }}"
+                                data-modal-action="{{ panel_route('karir.force-delete', $item->id) }}"
                                 data-modal-method="DELETE">
                                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
                                     stroke="currentColor" stroke-width="2" stroke-linecap="round"

@@ -6,7 +6,7 @@
             : 'Tambahkan lokasi kampus pertama untuk ditampilkan pada section Lokasi & Lingkungan Kampus.' }}
     </p>
     @unless ($isTrashed)
-        <a href="{{ route('superadmin.lokasi.create') }}" class="lok-btn lok-btn--primary">
+        <a href="{{ panelroute('lokasi.create') }}" class="lok-btn lok-btn--primary">
             + Tambah Lokasi Kampus
         </a>
     @endunless

@@ -16,7 +16,7 @@
                                 Agenda dan acara kampus yang tampil di menu Informasi → Kegiatan.
                             </p>
                         </div>
-                        <a href="{{ route('superadmin.kegiatan.create') }}" class="btn">
+                        <a href="{{ panel_route('kegiatan.create') }}" class="btn">
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                 stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
                                 <path d="M12 5v14" />
@@ -26,7 +26,7 @@
                         </a>
                     </div>
 
-                    <form method="GET" action="{{ route('superadmin.kegiatan.index') }}" class="faq-filter">
+                    <form method="GET" action="{{ panel_route('kegiatan.index') }}" class="faq-filter">
                         <div class="f" style="margin-bottom:0;">
                             <label for="q">Cari</label>
                             <div class="field-icon">
@@ -51,7 +51,7 @@
                         <div class="faq-filter__actions">
                             <button type="submit" class="btn">Terapkan</button>
                             @if (request()->hasAny(['q', 'status']))
-                                <a href="{{ route('superadmin.kegiatan.index') }}" class="btn gh">Reset</a>
+                                <a href="{{ panel_route('kegiatan.index') }}" class="btn gh">Reset</a>
                             @endif
                         </div>
                     </form>
@@ -116,7 +116,7 @@
 
                             <span class="nw-toolbar__divider" aria-hidden="true"></span>
 
-                            <form method="GET" action="{{ route('superadmin.kegiatan.index') }}" class="nw-page-size">
+                            <form method="GET" action="{{ panel_route('kegiatan.index') }}" class="nw-page-size">
                                 @if (request()->filled('q'))
                                     <input type="hidden" name="q" value="{{ request('q') }}">
                                 @endif

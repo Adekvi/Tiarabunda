@@ -1,5 +1,5 @@
 <div class="card lok-filter">
-    <form action="{{ $isTrashed ? route('superadmin.lokasi.trashed') : route('superadmin.lokasi.index') }}" method="GET"
+    <form action="{{ $isTrashed ? panel_route('lokasi.trashed') : panel_route('lokasi.index') }}" method="GET"
         class="lok-filter-form">
         <input type="text" name="search" class="lok-input lok-filter-search"
             placeholder="Cari kode, nama kampus, badge, atau alamat..." value="{{ request('search') }}">
@@ -15,7 +15,7 @@
         <button type="submit" class="lok-btn lok-btn--primary">Filter</button>
 
         @if (request()->hasAny(['search', 'status']))
-            <a href="{{ $isTrashed ? route('superadmin.lokasi.trashed') : route('superadmin.lokasi.index') }}"
+            <a href="{{ $isTrashed ? panel_route('lokasi.trashed') : panel_route('lokasi.index') }}"
                 class="lok-btn lok-btn--ghost">Reset</a>
         @endif
     </form>

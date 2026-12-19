@@ -11,9 +11,9 @@
              </p>
          </div>
          @if ($trashed)
-             <a href="{{ route('superadmin.fakultas.index') }}" class="btn gh">← Kembali</a>
+             <a href="{{ panel_route('fakultas.index') }}" class="btn gh">← Kembali</a>
          @else
-             <a href="{{ route('superadmin.fakultas.create') }}" class="btn">
+             <a href="{{ panel_route('fakultas.create') }}" class="btn">
                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                      stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
                      <path d="M12 5v14" />
@@ -24,8 +24,7 @@
          @endif
      </div>
 
-     <form method="GET"
-         action="{{ $trashed ? route('superadmin.fakultas.trashed') : route('superadmin.fakultas.index') }}"
+     <form method="GET" action="{{ $trashed ? panel_route('fakultas.trashed') : panel_route('fakultas.index') }}"
          class="faq-filter">
          <div class="f" style="margin-bottom:0;">
              <label for="q">Cari</label>
@@ -52,7 +51,7 @@
          <div class="faq-filter__actions">
              <button type="submit" class="btn">Terapkan</button>
              @if (request()->hasAny(['q', 'status']))
-                 <a href="{{ $trashed ? route('superadmin.fakultas.trashed') : route('superadmin.fakultas.index') }}"
+                 <a href="{{ $trashed ? panel_route('fakultas.trashed') : panel_route('fakultas.index') }}"
                      class="btn gh">Reset</a>
              @endif
          </div>

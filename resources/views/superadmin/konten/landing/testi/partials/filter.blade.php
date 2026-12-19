@@ -1,5 +1,5 @@
 <div class="card tst-filter-card">
-    <form method="GET" action="{{ route('superadmin.testimoni.index') }}" class="tst-filter-form">
+    <form method="GET" action="{{ panel_route('testimoni.index') }}" class="tst-filter-form">
         @if ($status !== '')
             <input type="hidden" name="status" value="{{ $status }}">
         @endif
@@ -17,7 +17,7 @@
         <div class="tst-filter-btns">
             <button type="submit" class="lok-btn lok-btn--primary">Cari</button>
             @if ($q !== '' || $kategori !== '')
-                <a href="{{ route('superadmin.testimoni.index', $status !== '' ? ['status' => $status] : []) }}"
+                <a href="{{ panel_route('testimoni.index', $status !== '' ? ['status' => $status] : []) }}"
                     class="lok-btn lok-btn--ghost">
                     Reset
                 </a>

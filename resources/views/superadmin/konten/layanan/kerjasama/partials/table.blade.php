@@ -69,7 +69,7 @@
                         </div>
                     </td>
                     <td>
-                        <form method="POST" action="{{ route('superadmin.kerjasama.toggle', $item) }}">
+                        <form method="POST" action="{{ panel_route('kerjasama.toggle', $item) }}">
                             @csrf
                             @method('PATCH')
                             <button type="submit" class="kjs-badge {{ $item->urip ? 'ok' : 'off' }}"
@@ -80,7 +80,7 @@
                     </td>
                     <td>
                         <div class="kjs-acts" style="justify-content: center;">
-                            <a href="{{ route('superadmin.kerjasama.edit', $item) }}" class="kjs-act icon"
+                            <a href="{{ panel_route('kerjasama.edit', $item) }}" class="kjs-act icon"
                                 title="Edit data kerjasama" aria-label="Edit {{ $item->jeneng }}">
                                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none"
                                     stroke="currentColor" stroke-width="2" stroke-linecap="round"
@@ -94,7 +94,7 @@
                                 aria-label="Hapus {{ $item->jeneng }}" data-confirm-trigger
                                 data-confirm-title="Pindahkan ke Tempat Sampah?"
                                 data-confirm-message="Data '{{ $item->jeneng }}' akan disembunyikan dari publik dan dipindahkan ke tempat sampah."
-                                data-confirm-action="{{ route('superadmin.kerjasama.destroy', $item) }}"
+                                data-confirm-action="{{ panel_route('kerjasama.destroy', $item) }}"
                                 data-confirm-method="DELETE">
                                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none"
                                     stroke="currentColor" stroke-width="2" stroke-linecap="round"

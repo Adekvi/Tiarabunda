@@ -8,6 +8,6 @@
             : 'Mulai tambahkan profil lembaga, program penelitian, pengabdian masyarakat, jurnal, atau HKI.' }}
     </p>
     @unless ($isTrash)
-        <a href="{{ route('superadmin.lppm.create') }}" class="btn">+ Tambah Konten LPPM</a>
+        <a href="{{ panel_route('lppm.create') }}" class="btn">+ Tambah Konten LPPM</a>
     @endunless
 </div>

@@ -9,7 +9,7 @@
         <span style="color: var(--mut);">
             Terdapat <b style="color: var(--ink);">{{ $stats['terhapus'] }} konten LPPM</b> di dalam tempat sampah.
         </span>
-        <a href="{{ route('superadmin.lppm.trashed') }}" style="font-weight: 700; color: #1f5fbf; text-decoration: none;">
+        <a href="{{ panel_route('lppm.trashed') }}" style="font-weight: 700; color: #1f5fbf; text-decoration: none;">
             Kelola Sampah &rarr;
         </a>
     </div>

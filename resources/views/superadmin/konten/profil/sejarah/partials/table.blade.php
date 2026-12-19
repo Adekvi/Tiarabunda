@@ -79,7 +79,7 @@
 
                     <td class="is-actions">
                         <div class="sej-actions" role="group" aria-label="Aksi untuk {{ $item->judhul }}">
-                            <form method="POST" action="{{ route('superadmin.sejarah.toggle', $item) }}">
+                            <form method="POST" action="{{ panel_route('sejarah.toggle', $item) }}">
                                 @csrf @method('PATCH')
                                 <button type="submit" class="sej-act {{ $item->urip ? 'is-mute' : 'is-ok' }}"
                                     title="{{ $item->urip ? 'Nonaktifkan' : 'Aktifkan' }}"
@@ -106,7 +106,7 @@
                                 </button>
                             </form>
 
-                            <a href="{{ route('superadmin.sejarah.edit', $item) }}" class="sej-act" title="Edit"
+                            <a href="{{ panel_route('sejarah.edit', $item) }}" class="sej-act" title="Edit"
                                 aria-label="Edit {{ $item->judhul }}">
                                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
                                     stroke="currentColor" stroke-width="2" stroke-linecap="round"
@@ -118,7 +118,7 @@
 
                             <button type="button" class="sej-act is-danger" title="Hapus"
                                 aria-label="Hapus {{ $item->judhul }}" data-modal-open
-                                data-modal-action="{{ route('superadmin.sejarah.destroy', $item) }}"
+                                data-modal-action="{{ panel_route('sejarah.destroy', $item) }}"
                                 data-modal-method="DELETE" data-modal-type="danger"
                                 data-modal-title="Hapus konten sejarah?"
                                 data-modal-message="Konten &laquo;{{ $item->judhul }}&raquo; akan dipindahkan ke sampah. Anda masih bisa memulihkannya nanti."

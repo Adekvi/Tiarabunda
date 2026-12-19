@@ -2,7 +2,7 @@
     @php
         $paginator =
             $isTrash && \Illuminate\Support\Facades\Route::has('superadmin.faq.trash')
-                ? $items->withPath(route('superadmin.faq.trash'))
+                ? $items->withPath(panel_route('faq.trash'))
                 : $items;
     @endphp
 

@@ -16,16 +16,16 @@
                 : 'Tidak ada data FAQ yang dihapus sementara saat ini.' }}
         </p>
         @if (request()->filled('q') && \Illuminate\Support\Facades\Route::has('superadmin.faq.trash'))
-            <a href="{{ route('superadmin.faq.trash') }}" class="btn gh">Reset Pencarian Sampah</a>
+            <a href="{{ panel_route('faq.trash') }}" class="btn gh">Reset Pencarian Sampah</a>
         @else
-            <a href="{{ route('superadmin.faq.index') }}" class="btn gh">← Kembali ke Daftar FAQ</a>
+            <a href="{{ panel_route('faq.index') }}" class="btn gh">← Kembali ke Daftar FAQ</a>
         @endif
     @elseif (request()->hasAny(['q', 'status']))
         <p class="faq-empty__title">Data tidak ditemukan</p>
         <p class="faq-empty__desc">
             Tidak ada pertanyaan atau jawaban yang cocok dengan kata kunci maupun filter status saat ini.
         </p>
-        <a href="{{ route('superadmin.faq.index') }}" class="btn gh">
+        <a href="{{ panel_route('faq.index') }}" class="btn gh">
             Reset Filter
         </a>
     @else
@@ -33,7 +33,7 @@
         <p class="faq-empty__desc">
             Tambahkan pertanyaan yang sering diajukan calon mahasiswa.
         </p>
-        <a href="{{ route('superadmin.faq.create') }}" class="btn">
+        <a href="{{ panel_route('faq.create') }}" class="btn">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                 stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
                 <path d="M12 5v14" />

@@ -78,7 +78,7 @@
 
                     <td class="is-actions">
                         <div class="str-actions" role="group" aria-label="Aksi untuk {{ $item->judhul }}">
-                            <a href="{{ route('superadmin.struktur.edit', $item) }}" class="str-act" title="Edit">
+                            <a href="{{ panel_route('struktur.edit', $item) }}" class="str-act" title="Edit">
                                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
                                     stroke="currentColor" stroke-width="2" stroke-linecap="round"
                                     stroke-linejoin="round" aria-hidden="true">
@@ -87,7 +87,7 @@
                                 </svg>
                             </a>
 
-                            <form method="POST" action="{{ route('superadmin.struktur.toggle', $item) }}">
+                            <form method="POST" action="{{ panel_route('struktur.toggle', $item) }}">
                                 @csrf @method('PATCH')
                                 <button type="submit" class="str-act {{ $item->urip ? 'is-mute' : 'is-ok' }}"
                                     title="{{ $item->urip ? 'Nonaktifkan' : 'Aktifkan' }}">
@@ -114,7 +114,7 @@
                             </form>
 
                             <button type="button" class="str-act is-danger" title="Hapus" data-modal-open
-                                data-modal-action="{{ route('superadmin.struktur.destroy', $item) }}"
+                                data-modal-action="{{ panel_route('struktur.destroy', $item) }}"
                                 data-modal-method="DELETE" data-modal-type="danger"
                                 data-modal-title="Hapus Unit Struktur?"
                                 data-modal-message='Unit "{{ $item->judhul }}" akan dipindahkan ke sampah.'

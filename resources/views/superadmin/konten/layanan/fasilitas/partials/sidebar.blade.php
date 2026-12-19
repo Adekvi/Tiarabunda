@@ -182,7 +182,7 @@
         </div>
 
         <div class="fs-actions">
-            <a href="{{ route('superadmin.fasilitas.create') }}" class="fs-action fs-action--primary">
+            <a href="{{ panel_route('fasilitas.create') }}" class="fs-action fs-action--primary">
                 <span class="fs-action__icon">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                         stroke-width="2.2" stroke-linecap="round">
@@ -199,7 +199,7 @@
                 </svg>
             </a>
 
-            <a href="{{ route('superadmin.fasilitas.index', ['status' => 'active']) }}" class="fs-action">
+            <a href="{{ panel_route('fasilitas.index', ['status' => 'active']) }}" class="fs-action">
                 <span class="fs-action__icon">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                         stroke-width="2" stroke-linecap="round">
@@ -217,7 +217,7 @@
                 </svg>
             </a>
 
-            <a href="{{ route('superadmin.fasilitas.index', ['status' => 'inactive']) }}" class="fs-action">
+            <a href="{{ panel_route('fasilitas.index', ['status' => 'inactive']) }}" class="fs-action">
                 <span class="fs-action__icon">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                         stroke-width="2" stroke-linecap="round">
@@ -235,7 +235,7 @@
                 </svg>
             </a>
 
-            <a href="{{ route('superadmin.fasilitas.trashed') }}" class="fs-action">
+            <a href="{{ panel_route('fasilitas.trashed') }}" class="fs-action">
                 <span class="fs-action__icon">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                         stroke-width="2" stroke-linecap="round">

@@ -19,7 +19,7 @@
             <div class="ch2" style="margin-bottom:0;">
                 <div>
                     <p class="str-hero__crumb">
-                        <a href="{{ route('superadmin.struktur.index') }}" style="color:var(--pri);font-weight:700;">
+                        <a href="{{ panel_route('struktur.index') }}" style="color:var(--pri);font-weight:700;">
                             Struktur Organisasi
                         </a>
                         <span>/</span>
@@ -27,7 +27,7 @@
                     </p>
                     <h2 style="margin:0;font-size:1.18rem;">{{ $pageTitle }}</h2>
                 </div>
-                <a href="{{ route('superadmin.struktur.index') }}" class="btn gh">&larr; Kembali ke Daftar</a>
+                <a href="{{ panel_route('struktur.index') }}" class="btn gh">&larr; Kembali ke Daftar</a>
             </div>
         </div>
 
@@ -43,7 +43,7 @@
         @endif
 
         <form method="POST" enctype="multipart/form-data" id="strukturForm"
-            action="{{ $isEdit ? route('superadmin.struktur.update', $item) : route('superadmin.struktur.store') }}">
+            action="{{ $isEdit ? panel_route('struktur.update', $item) : panel_route('struktur.store') }}">
             @csrf
             @if ($isEdit)
                 @method('PUT')
@@ -149,7 +149,7 @@
                             Pastikan jabatan dan posisi atasan sudah sesuai sebelum menyimpan.
                         </div>
                         <div class="str-form-footer__btns">
-                            <a href="{{ route('superadmin.struktur.index') }}" class="btn gh">Batal</a>
+                            <a href="{{ panel_route('struktur.index') }}" class="btn gh">Batal</a>
                             <button type="submit" class="btn str-btn-submit">
                                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none"
                                     stroke="currentColor" stroke-width="2.4" stroke-linecap="round"

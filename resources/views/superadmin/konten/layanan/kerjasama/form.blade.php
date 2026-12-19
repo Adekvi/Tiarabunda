@@ -1,7 +1,7 @@
 @php
     $isEdit = $kerjasama->exists;
     $pageTitle = $isEdit ? 'Edit Data Kerjasama' : 'Tambah Data Kerjasama';
-    $formAction = $isEdit ? route('superadmin.kerjasama.update', $kerjasama) : route('superadmin.kerjasama.store');
+    $formAction = $isEdit ? panel_route('kerjasama.update', $kerjasama) : panel_route('kerjasama.store');
     $selectedJenis = old('jenis', $kerjasama->jenis ?: 'mitra');
 
     $currentKategori = old('kategori', $kerjasama->kategori ?: 'Industri & Perusahaan');
@@ -304,7 +304,7 @@
                 </div>
 
                 <div class="kjs-form-foot">
-                    <a href="{{ route('superadmin.kerjasama.index') }}" class="kjs-btn-ghost">Batal</a>
+                    <a href="{{ panel_route('kerjasama.index') }}" class="kjs-btn-ghost">Batal</a>
                     <button type="submit" class="btn">
                         {{ $isEdit ? 'Simpan Perubahan' : 'Simpan Data Kerjasama' }}
                     </button>

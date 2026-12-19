@@ -41,13 +41,13 @@
                             <p class="pop-card__sub">Atur konten informasi, format deskripsi, serta banner ilustrasi
                                 teroptimasi untuk halaman utama.</p>
                         </div>
-                        <a href="{{ route('superadmin.popup.index') }}" class="btn pop-btn-ghost">
+                        <a href="{{ panel_route('popup.index') }}" class="btn pop-btn-ghost">
                             &larr; Kembali
                         </a>
                     </div>
 
                     <form id="popupMainForm"
-                        action="{{ $isEdit ? route('superadmin.popup.update', $popup->id) : route('superadmin.popup.store') }}"
+                        action="{{ $isEdit ? panel_route('popup.update', $popup->id) : panel_route('popup.store') }}"
                         method="POST" enctype="multipart/form-data" class="pop-form">
                         @csrf
                         @if ($isEdit)
@@ -366,7 +366,7 @@
                         </div>
 
                         <div class="pop-form__foot">
-                            <a href="{{ route('superadmin.popup.index') }}" class="btn pop-btn-ghost">Batal</a>
+                            <a href="{{ panel_route('popup.index') }}" class="btn pop-btn-ghost">Batal</a>
                             <button type="submit" class="btn pop-btn-primary">
                                 {{ $isEdit ? 'Simpan Perubahan' : 'Simpan Slide' }}
                             </button>

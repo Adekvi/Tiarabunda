@@ -1,6 +1,7 @@
 <?php
 
 use App\Auth\UserRole;
+use App\Http\Controllers\Admin\DashboardAdminController;
 use App\Http\Controllers\Superadmin\Account\AccountController;
 use App\Http\Controllers\Superadmin\Kalender\AcademicCalendarController;
 use App\Http\Controllers\Superadmin\Konten\Informasi\BeritaController;
@@ -28,6 +29,8 @@ use App\Http\Controllers\Superadmin\Konten\Profil\PimpinanController;
 use App\Http\Controllers\Superadmin\Konten\Profil\SejarahController;
 use App\Http\Controllers\Superadmin\Konten\Profil\StrukturController;
 use App\Http\Controllers\Superadmin\Konten\Profil\VisimisiController;
+use App\Http\Controllers\Superadmin\Pengaturan\SettingController;
+use App\Http\Controllers\Superadmin\Popup\PopupController;
 use App\Http\Controllers\Superadmin\Report\ReportController;
 use App\Http\Middleware\Security\SanitizeAdminInput;
 use Illuminate\Support\Facades\Route;
@@ -70,7 +73,7 @@ Route::middleware(['auth', 'panel.auth', SanitizeAdminInput::class])
     ->prefix('admin')
     ->name('admin.')
     ->group(function () use ($registerCrud, $roleGate) {
-        Route::view('/', 'admin.index')->name('dashboard');
+        Route::get('/', DashboardAdminController::class)->name('dashboard');
 
         // Akun sendiri (semua admin panel)
         Route::prefix('account')->name('account.')->group(function () {
@@ -84,6 +87,9 @@ Route::middleware(['auth', 'panel.auth', SanitizeAdminInput::class])
             Route::get('/', [ReportController::class, 'index'])->name('index');
             Route::get('/export', [ReportController::class, 'export'])->middleware('throttle:10,1')->name('export');
         });
+
+        // Setting panel 
+        Route::get('/setting', [SettingController::class, 'index'])->name('settings.index');
 
         // =========================================================
         // ADMIN UMUM
@@ -123,6 +129,19 @@ Route::middleware(['auth', 'panel.auth', SanitizeAdminInput::class])
                 Route::get('/', [HeroController::class, 'index'])->name('index');
                 Route::get('/edit', [HeroController::class, 'edit'])->name('edit');
                 Route::put('/', [HeroController::class, 'update'])->name('update');
+            });
+
+            // Popup
+            Route::prefix('popup')->name('popup.')->group(function () {
+                Route::get('/', [PopupController::class, 'index'])->name('index');
+                Route::get('/create', [PopupController::class, 'create'])->name('create');
+                Route::post('/', [PopupController::class, 'store'])->name('store');
+                Route::get('/{popup}/edit', [PopupController::class, 'edit'])->name('edit');
+                Route::put('/{popup}', [PopupController::class, 'update'])->name('update');
+                Route::patch('/{popup}/toggle', [PopupController::class, 'toggleStatus'])->name('toggle');
+                Route::delete('/{popup}', [PopupController::class, 'destroy'])->name('destroy');
+                Route::post('/{id}/restore', [PopupController::class, 'restore'])->name('restore');
+                Route::delete('/{id}/force', [PopupController::class, 'forceDestroy'])->name('force-destroy');
             });
 
             // Lokasi & Testimoni

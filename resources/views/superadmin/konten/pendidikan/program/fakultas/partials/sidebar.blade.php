@@ -39,7 +39,7 @@
      <div class="fac-card">
          <h3 class="fac-card__title">Aksi cepat</h3>
          <div class="fac-actions">
-             <a href="{{ route('superadmin.fakultas.create') }}" class="fac-action">
+             <a href="{{ panel_route('fakultas.create') }}" class="fac-action">
                  <span class="fac-action__ico" style="--c:var(--pri)">
                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                          stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
@@ -54,7 +54,7 @@
              </a>
 
              @if ($stats['terhapus'] > 0 && !$trashed)
-                 <a href="{{ route('superadmin.fakultas.trashed') }}" class="fac-action">
+                 <a href="{{ panel_route('fakultas.trashed') }}" class="fac-action">
                      <span class="fac-action__ico" style="--c:var(--err)">
                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                              stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -72,7 +72,7 @@
              @endif
 
              @if ($trashed)
-                 <a href="{{ route('superadmin.fakultas.index') }}" class="fac-action">
+                 <a href="{{ panel_route('fakultas.index') }}" class="fac-action">
                      <span class="fac-action__ico" style="--c:var(--mut)">
                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                              stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -124,7 +124,7 @@
              <p class="fac-card__desc">
                  Hapus permanen seluruh fakultas di sampah. Prodi terkait akan dilewati otomatis.
              </p>
-             <form method="POST" action="{{ route('superadmin.fakultas.empty-trash') }}"
+             <form method="POST" action="{{ panel_route('fakultas.empty-trash') }}"
                  data-confirm="Kosongkan semua sampah fakultas? Tidak bisa dibatalkan.">
                  @csrf @method('DELETE')
                  <button type="submit" class="fac-btn-danger">Kosongkan sampah</button>

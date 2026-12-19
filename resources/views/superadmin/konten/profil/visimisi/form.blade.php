@@ -16,13 +16,13 @@
             <div class="ch2" style="margin-bottom:0;">
                 <div>
                     <p style="margin:0 0 2px;font-size:0.75rem;color:var(--mut);">
-                        <a href="{{ route('superadmin.visimisi.index') }}" style="color:var(--pri);font-weight:600;">Visi
+                        <a href="{{ panel_route('visimisi.index') }}" style="color:var(--pri);font-weight:600;">Visi
                             & Misi</a>
                         <span style="opacity:.5;"> / </span>{{ $isEdit ? 'Ubah' : 'Tambah' }}
                     </p>
                     <h2 style="margin:0;font-size:1.15rem;">{{ $pageTitle }}</h2>
                 </div>
-                <a href="{{ route('superadmin.visimisi.index') }}" class="btn gh">&larr; Kembali</a>
+                <a href="{{ panel_route('visimisi.index') }}" class="btn gh">&larr; Kembali</a>
             </div>
         </div>
 
@@ -45,7 +45,7 @@
                 </p>
 
                 <form method="POST" id="visimisiForm"
-                    action="{{ $isEdit ? route('superadmin.visimisi.update', $item) : route('superadmin.visimisi.store') }}">
+                    action="{{ $isEdit ? panel_route('visimisi.update', $item) : panel_route('visimisi.store') }}">
                     @csrf
                     @if ($isEdit)
                         @method('PUT')
@@ -188,7 +188,7 @@
                     <div
                         style="display:flex;gap:10px;margin-top:24px;padding-top:20px;border-top:1px solid var(--line);flex-wrap:wrap;">
                         <button type="submit" class="btn">{{ $isEdit ? 'Simpan perubahan' : 'Simpan' }}</button>
-                        <a href="{{ route('superadmin.visimisi.index') }}" class="btn gh">Batal</a>
+                        <a href="{{ panel_route('visimisi.index') }}" class="btn gh">Batal</a>
                     </div>
                 </form>
             </div>
@@ -287,10 +287,10 @@
                             Data akan dipindahkan ke <strong>sampah</strong>. Anda masih bisa memulihkannya
                             dari halaman daftar sampah.
                         </p>
-                        <form method="POST" action="{{ route('superadmin.visimisi.destroy', $item) }}"
-                            data-confirm-form data-confirm-title="Pindahkan ke sampah?"
+                        <form method="POST" action="{{ panel_route('visimisi.destroy', $item) }}" data-confirm-form
+                            data-confirm-title="Pindahkan ke sampah?"
                             data-confirm-message="Data &laquo;{{ $item->judhul }}&raquo; akan dipindahkan ke sampah. Anda masih bisa memulihkannya nanti."
-                            data-confirm-action="{{ route('superadmin.visimisi.destroy', $item) }}"
+                            data-confirm-action="{{ panel_route('visimisi.destroy', $item) }}"
                             data-confirm-method="DELETE" data-confirm-type="danger"
                             data-confirm-label="Ya, pindahkan">
                             @csrf @method('DELETE')

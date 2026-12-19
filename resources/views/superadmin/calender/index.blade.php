@@ -166,7 +166,7 @@
             <div class="card cal-board">
                 <div class="cal-board__bar">
                     <div class="cal-nav">
-                        <a href="{{ route('superadmin.calendar', ['year' => $prevMonth->year, 'month' => $prevMonth->month]) }}"
+                        <a href="{{ panel_route('calendar', ['year' => $prevMonth->year, 'month' => $prevMonth->month]) }}"
                             class="cal-nav__btn" title="Bulan sebelumnya" aria-label="Bulan sebelumnya">
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
                                 stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
@@ -179,7 +179,7 @@
                             <h3>{{ $currentMonth->translatedFormat('F Y') }}</h3>
                         </div>
 
-                        <a href="{{ route('superadmin.calendar', ['year' => $nextMonth->year, 'month' => $nextMonth->month]) }}"
+                        <a href="{{ panel_route('calendar', ['year' => $nextMonth->year, 'month' => $nextMonth->month]) }}"
                             class="cal-nav__btn" title="Bulan berikutnya" aria-label="Bulan berikutnya">
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
                                 stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
@@ -188,7 +188,7 @@
                             </svg>
                         </a>
 
-                        <a href="{{ route('superadmin.calendar') }}" class="cal-today-btn">
+                        <a href="{{ panel_route('calendar') }}" class="cal-today-btn">
                             Hari Ini
                         </a>
                     </div>
@@ -332,8 +332,8 @@
                 </button>
             </div>
 
-            <form method="POST" action="{{ route('superadmin.calendar.store') }}" id="calEventForm"
-                data-store-action="{{ route('superadmin.calendar.store') }}" class="cal-form">
+            <form method="POST" action="{{ panel_route('calendar.store') }}" id="calEventForm"
+                data-store-action="{{ panel_route('calendar.store') }}" class="cal-form">
                 @csrf
                 <input type="hidden" name="_method" id="calFormMethod" value="POST">
 

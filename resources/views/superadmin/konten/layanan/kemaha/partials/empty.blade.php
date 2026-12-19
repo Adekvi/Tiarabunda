@@ -16,6 +16,6 @@
             : 'Tambahkan informasi kemahasiswaan untuk halaman publik.' }}
     </p>
     @unless ($trashed ?? false)
-        <a href="{{ route('superadmin.kemaha.create') }}" class="btn">Tambah</a>
+        <a href="{{ panel_route('kemaha.create') }}" class="btn">Tambah</a>
     @endunless
 </div>

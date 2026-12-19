@@ -28,7 +28,7 @@
                     </td>
                     <td>
                         <div class="row-actions" role="group" aria-label="Aksi {{ $item->jeneng }}">
-                            <form method="POST" action="{{ route('superadmin.prodi.toggle', $item) }}">
+                            <form method="POST" action="{{ panel_route('prodi.toggle', $item) }}">
                                 @csrf
                                 @method('PATCH')
                                 <button type="submit" class="ia {{ $item->urip ? 'ia-mute' : 'ia-ok' }}"
@@ -54,7 +54,7 @@
                                 </button>
                             </form>
 
-                            <a href="{{ route('superadmin.prodi.edit', $item) }}" class="ia" title="Edit"
+                            <a href="{{ panel_route('prodi.edit', $item) }}" class="ia" title="Edit"
                                 aria-label="Edit {{ $item->jeneng }}">
                                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
                                     stroke="currentColor" stroke-width="2" stroke-linecap="round"
@@ -64,7 +64,7 @@
                                 </svg>
                             </a>
 
-                            <form method="POST" action="{{ route('superadmin.prodi.destroy', $item) }}"
+                            <form method="POST" action="{{ panel_route('prodi.destroy', $item) }}"
                                 data-confirm="Hapus program studi ini?">
                                 @csrf
                                 @method('DELETE')
@@ -73,7 +73,7 @@
                                     data-modal-title="Pindahkan ke sampah?"
                                     data-modal-message='Program studi "{{ $item->jeneng }}" akan dipindahkan ke sampah.'
                                     data-modal-confirm="Ya, pindahkan"
-                                    data-modal-action="{{ route('superadmin.prodi.destroy', $item) }}"
+                                    data-modal-action="{{ panel_route('prodi.destroy', $item) }}"
                                     data-modal-method="DELETE">
                                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
                                         stroke="currentColor" stroke-width="2" aria-hidden="true">

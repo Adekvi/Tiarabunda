@@ -1,7 +1,7 @@
 @php
     $isEdit = $lppm->exists;
     $pageTitle = $isEdit ? 'Edit Konten LPPM' : 'Tambah Konten LPPM';
-    $formAction = $isEdit ? route('superadmin.lppm.update', $lppm) : route('superadmin.lppm.store');
+    $formAction = $isEdit ? panel_route('lppm.update', $lppm) : panel_route('lppm.store');
     $selectedKat = old('kategori', $lppm->kategori ?: 'penelitian');
     $meta = old('data_tambahan', $lppm->data_tambahan ?? []);
 @endphp
@@ -300,7 +300,7 @@
                 </div>
 
                 <div class="lppm-form-foot">
-                    <a href="{{ route('superadmin.lppm.index') }}" class="lppm-btn-ghost">Batal</a>
+                    <a href="{{ panel_route('lppm.index') }}" class="lppm-btn-ghost">Batal</a>
                     <button type="submit" class="btn">
                         {{ $isEdit ? 'Simpan Perubahan' : 'Simpan Konten LPPM' }}
                     </button>

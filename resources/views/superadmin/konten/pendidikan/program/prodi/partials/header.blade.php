@@ -16,9 +16,9 @@
         </div>
 
         @if ($trashed)
-            <a href="{{ route('superadmin.prodi.index') }}" class="btn gh">← Kembali ke daftar</a>
+            <a href="{{ panel_route('prodi.index') }}" class="btn gh">← Kembali ke daftar</a>
         @else
-            <a href="{{ route('superadmin.prodi.create') }}" class="btn">
+            <a href="{{ panel_route('prodi.create') }}" class="btn">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                     stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
                     <path d="M12 5v14" />
@@ -29,7 +29,7 @@
         @endif
     </div>
 
-    <form method="GET" action="{{ $trashed ? route('superadmin.prodi.trashed') : route('superadmin.prodi.index') }}"
+    <form method="GET" action="{{ $trashed ? panel_route('prodi.trashed') : panel_route('prodi.index') }}"
         class="prodi-filter">
         <div class="f" style="margin-bottom:0;">
             <label for="q">Cari</label>
@@ -70,7 +70,7 @@
         <div class="prodi-filter__actions">
             <button type="submit" class="btn">Terapkan</button>
             @if (request()->hasAny(['q', 'status', 'fakultas_id']))
-                <a href="{{ $trashed ? route('superadmin.prodi.trashed') : route('superadmin.prodi.index') }}"
+                <a href="{{ $trashed ? panel_route('prodi.trashed') : panel_route('prodi.index') }}"
                     class="btn gh">Reset</a>
             @endif
         </div>

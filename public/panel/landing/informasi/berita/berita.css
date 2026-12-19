@@ -30,7 +30,7 @@
     box-shadow: 0 0 0 3px var(--pri-t);
 }
 
-.f .dz input[type='file'] {
+.f .dz input[type="file"] {
     position: absolute;
     inset: 0;
     width: 100%;
@@ -220,7 +220,7 @@ input[readonly] {
 }
 
 .sw-track::after {
-    content: '';
+    content: "";
     position: absolute;
     top: 3px;
     left: 3px;
@@ -290,6 +290,11 @@ input[readonly] {
 
 /* ---------- Rich text editor ---------- */
 .rte {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    max-height: 640px;
+    overflow-y: auto;
     border: 1px solid var(--line);
     border-radius: 10px;
     background: var(--card);
@@ -309,8 +314,9 @@ input[readonly] {
 
 .rte-bar {
     position: sticky;
-    top: var(--top);
+    top: 0;
     z-index: 5;
+    flex: none;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -359,9 +365,10 @@ input[readonly] {
 }
 
 .rte-area {
+    flex: 1 0 auto;
     min-height: 300px;
-    max-height: 640px;
-    overflow-y: auto;
+    max-height: none;
+    overflow-y: visible;
     padding: 16px 18px;
     font-size: 0.95rem;
     line-height: 1.75;
@@ -407,10 +414,15 @@ input[readonly] {
 }
 
 .rte-foot {
+    position: sticky;
+    bottom: 0;
+    z-index: 4;
     display: flex;
     justify-content: flex-end;
     padding: 6px 12px;
+    background: var(--card);
     border-top: 1px solid var(--line);
+    border-radius: 0 0 10px 10px;
     color: var(--mut);
     font-size: 0.76rem;
 }
@@ -533,7 +545,7 @@ input[readonly] {
 }
 
 .ck li.done i::after {
-    content: '';
+    content: "";
     position: absolute;
     left: 5px;
     top: 2px;

@@ -44,7 +44,7 @@
                 </div>
 
                 <div class="mn-header__actions">
-                    <a href="{{ route('superadmin.menu.trashed') }}" class="btn gh sm">
+                    <a href="{{ panel_route('menu.trashed') }}" class="btn gh sm">
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                             stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <polyline points="3 6 5 6 21 6" />
@@ -56,7 +56,7 @@
                         @endif
                     </a>
 
-                    <a href="{{ route('superadmin.menu.create') }}" class="btn sm">
+                    <a href="{{ panel_route('menu.create') }}" class="btn sm">
                         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                             stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <line x1="12" y1="5" x2="12" y2="19" />
@@ -242,7 +242,7 @@
                         <div class="mn-empty">
                             <h3>Belum ada menu yang dibuat</h3>
                             <p>Tambahkan menu utama pertama untuk mulai mengatur navigasi portal dan panel admin.</p>
-                            <a href="{{ route('superadmin.menu.create') }}" class="btn sm">Tambah Menu Utama</a>
+                            <a href="{{ panel_route('menu.create') }}" class="btn sm">Tambah Menu Utama</a>
                         </div>
                     @else
                         <div class="mn-tree-scroll">
@@ -348,7 +348,7 @@
                                                 <label class="mn-switch-pill"
                                                     title="Aktifkan / Nonaktifkan Menu Global">
                                                     <input type="checkbox" data-mn-toggle
-                                                        data-url="{{ route('superadmin.menu.toggle', $menu) }}"
+                                                        data-url="{{ panel_route('menu.toggle', $menu) }}"
                                                         data-field="urip" @checked($menu->urip)>
                                                     <span>Aktif</span>
                                                 </label>
@@ -357,7 +357,7 @@
                                                     <label class="mn-switch-pill is-ngarep mn-switch-ngarep"
                                                         title="Tampilkan di Portal Landing Page">
                                                         <input type="checkbox" data-mn-toggle
-                                                            data-url="{{ route('superadmin.menu.toggle', $menu) }}"
+                                                            data-url="{{ panel_route('menu.toggle', $menu) }}"
                                                             data-field="tampil_ngarep" @checked($menu->tampil_ngarep)>
                                                         <span>Landing</span>
                                                     </label>
@@ -366,7 +366,7 @@
                                                 <label class="mn-switch-pill is-admin mn-switch-admin"
                                                     title="Tampilkan di Sidebar Panel Admin">
                                                     <input type="checkbox" data-mn-toggle
-                                                        data-url="{{ route('superadmin.menu.toggle', $menu) }}"
+                                                        data-url="{{ panel_route('menu.toggle', $menu) }}"
                                                         data-field="tampil_admin" @checked($menu->tampil_admin)>
                                                     <span>Admin</span>
                                                 </label>
@@ -374,13 +374,13 @@
 
                                             <div class="row-actions">
                                                 @if (!$isSep)
-                                                    <a href="{{ route('superadmin.menu.edit', $menu) }}"
+                                                    <a href="{{ panel_route('menu.edit', $menu) }}"
                                                         class="mn-edit-link mn-role-only"
                                                         title="Atur izin role untuk {{ $menu->judhul }}">
                                                         Atur Izin
                                                     </a>
 
-                                                    <a href="{{ route('superadmin.menu.submenu.create', $menu) }}"
+                                                    <a href="{{ panel_route('menu.submenu.create', $menu) }}"
                                                         class="ia ia-ok mn-master-action"
                                                         title="Tambah Submenu ke {{ $menu->judhul }}">
                                                         <svg width="14" height="14" viewBox="0 0 24 24"
@@ -394,7 +394,7 @@
                                                     </a>
                                                 @endif
 
-                                                <a href="{{ route('superadmin.menu.edit', $menu) }}"
+                                                <a href="{{ panel_route('menu.edit', $menu) }}"
                                                     class="ia mn-master-action" title="Edit Menu & Hak Akses Role">
                                                     <svg width="14" height="14" viewBox="0 0 24 24"
                                                         fill="none" stroke="currentColor" stroke-width="2"
@@ -407,7 +407,7 @@
                                                 </a>
 
                                                 <form method="POST" class="mn-master-action"
-                                                    action="{{ route('superadmin.menu.destroy', $menu) }}"
+                                                    action="{{ panel_route('menu.destroy', $menu) }}"
                                                     data-confirm="Pindahkan menu '{{ $menu->judhul }}' beserta seluruh submenunya ke sampah?">
                                                     @csrf
                                                     @method('DELETE')
@@ -430,7 +430,7 @@
                                                         <span>Belum ada submenu di bawah
                                                             <strong>{{ $menu->judhul }}</strong>.</span>
                                                         <a class="mn-master-action"
-                                                            href="{{ route('superadmin.menu.submenu.create', $menu) }}">+
+                                                            href="{{ panel_route('menu.submenu.create', $menu) }}">+
                                                             Tambah Submenu</a>
                                                     </div>
                                                 @else
@@ -493,7 +493,7 @@
                                                                     <label class="mn-switch-pill"
                                                                         title="Aktifkan Submenu Global">
                                                                         <input type="checkbox" data-mn-toggle
-                                                                            data-url="{{ route('superadmin.menu.submenu.toggle', [$menu, $sub]) }}"
+                                                                            data-url="{{ panel_route('menu.submenu.toggle', [$menu, $sub]) }}"
                                                                             data-field="urip"
                                                                             @checked($sub->urip)>
                                                                         <span>Aktif</span>
@@ -503,7 +503,7 @@
                                                                         class="mn-switch-pill is-ngarep mn-switch-ngarep"
                                                                         title="Tampilkan di Landing Page">
                                                                         <input type="checkbox" data-mn-toggle
-                                                                            data-url="{{ route('superadmin.menu.submenu.toggle', [$menu, $sub]) }}"
+                                                                            data-url="{{ panel_route('menu.submenu.toggle', [$menu, $sub]) }}"
                                                                             data-field="tampil_ngarep"
                                                                             @checked($sub->tampil_ngarep)>
                                                                         <span>Landing</span>
@@ -513,7 +513,7 @@
                                                                         class="mn-switch-pill is-admin mn-switch-admin"
                                                                         title="Tampilkan di Panel Admin">
                                                                         <input type="checkbox" data-mn-toggle
-                                                                            data-url="{{ route('superadmin.menu.submenu.toggle', [$menu, $sub]) }}"
+                                                                            data-url="{{ panel_route('menu.submenu.toggle', [$menu, $sub]) }}"
                                                                             data-field="tampil_admin"
                                                                             @checked($sub->tampil_admin)>
                                                                         <span>Admin</span>
@@ -521,13 +521,13 @@
                                                                 </div>
 
                                                                 <div class="row-actions">
-                                                                    <a href="{{ route('superadmin.menu.submenu.edit', [$menu, $sub]) }}"
+                                                                    <a href="{{ panel_route('menu.submenu.edit', [$menu, $sub]) }}"
                                                                         class="mn-edit-link mn-role-only"
                                                                         title="Atur izin role untuk {{ $sub->judhul }}">
                                                                         Atur Izin
                                                                     </a>
 
-                                                                    <a href="{{ route('superadmin.menu.submenu.edit', [$menu, $sub]) }}"
+                                                                    <a href="{{ panel_route('menu.submenu.edit', [$menu, $sub]) }}"
                                                                         class="ia mn-master-action"
                                                                         title="Edit Submenu">
                                                                         <svg width="13" height="13"
@@ -542,7 +542,7 @@
                                                                     </a>
 
                                                                     <form method="POST" class="mn-master-action"
-                                                                        action="{{ route('superadmin.menu.submenu.destroy', [$menu, $sub]) }}"
+                                                                        action="{{ panel_route('menu.submenu.destroy', [$menu, $sub]) }}"
                                                                         data-confirm="Hapus submenu '{{ $sub->judhul }}'?">
                                                                         @csrf
                                                                         @method('DELETE')

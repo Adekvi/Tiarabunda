@@ -2,7 +2,7 @@
     $hasFilter = !empty(array_filter($filters ?? [], fn($v) => $v !== null && $v !== ''));
 @endphp
 
-<form method="GET" action="{{ route('superadmin.lppm.index') }}" class="card lppm-filter">
+<form method="GET" action="{{ panel_route('lppm.index') }}" class="card lppm-filter">
     <input type="search" name="q" value="{{ $filters['q'] ?? '' }}" class="lppm-input" style="flex: 1;"
         placeholder="Cari judul penelitian, pengabdian, atau isi konten...">
 
@@ -22,6 +22,6 @@
     <button type="submit" class="btn">Filter</button>
 
     @if ($hasFilter)
-        <a href="{{ route('superadmin.lppm.index') }}" class="lppm-btn-ghost">Reset</a>
+        <a href="{{ panel_route('lppm.index') }}" class="lppm-btn-ghost">Reset</a>
     @endif
 </form>

@@ -9,7 +9,7 @@
         <div class="card akr-form-hero">
             <div class="akr-form-hero__main">
                 <p class="akr-form-hero__crumb">
-                    <a href="{{ route('superadmin.akreditasi.index') }}">Akreditasi</a>
+                    <a href="{{ panel_route('akreditasi.index') }}">Akreditasi</a>
                     <span aria-hidden="true">/</span>
                     <span class="is-current">{{ $isEdit ? 'Ubah' : 'Tambah' }}</span>
                 </p>
@@ -18,7 +18,7 @@
                     Unggah sertifikat dan tentukan status akreditasi untuk institusi atau program studi.
                 </p>
             </div>
-            <a href="{{ route('superadmin.akreditasi.index') }}" class="btn gh">← Kembali</a>
+            <a href="{{ panel_route('akreditasi.index') }}" class="btn gh">← Kembali</a>
         </div>
 
         {{-- ===== Error ===== --}}
@@ -42,7 +42,7 @@
                 </p>
 
                 <form method="POST" id="akrForm" enctype="multipart/form-data"
-                    action="{{ $isEdit ? route('superadmin.akreditasi.update', $item) : route('superadmin.akreditasi.store') }}">
+                    action="{{ $isEdit ? panel_route('akreditasi.update', $item) : panel_route('akreditasi.store') }}">
                     @csrf
                     @if ($isEdit)
                         @method('PUT')
@@ -170,7 +170,7 @@
                     <div class="akr-form-actions">
                         <button type="submit"
                             class="btn">{{ $isEdit ? 'Simpan perubahan' : 'Simpan akreditasi' }}</button>
-                        <a href="{{ route('superadmin.akreditasi.index') }}" class="btn gh">Batal</a>
+                        <a href="{{ panel_route('akreditasi.index') }}" class="btn gh">Batal</a>
                     </div>
                 </form>
             </div>

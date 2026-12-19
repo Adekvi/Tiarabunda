@@ -10,7 +10,7 @@
             Informasi unit kemahasiswaan, UKM, dan layanan mahasiswa di landing page.
         </p>
     </div>
-    <a href="{{ route('superadmin.kemaha.create') }}" class="btn kmh-hero__cta">
+    <a href="{{ panel_route('kemaha.create') }}" class="btn kmh-hero__cta">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
             stroke-linecap="round" aria-hidden="true">
             <path d="M12 5v14" />

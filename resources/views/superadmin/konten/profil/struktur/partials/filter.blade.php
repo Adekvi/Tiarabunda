@@ -1,4 +1,4 @@
-<form method="GET" action="{{ route('superadmin.struktur.index') }}" class="card str-filter" role="search">
+<form method="GET" action="{{ panel_route('struktur.index') }}" class="card str-filter" role="search">
     <div class="f str-filter__search">
         <label for="q">Cari Jabatan / Pejabat</label>
         <div class="field-icon">
@@ -49,7 +49,7 @@
             Terapkan
         </button>
         @if (request()->hasAny(['q', 'status', 'parent']))
-            <a href="{{ route('superadmin.struktur.index') }}" class="btn gh str-filter__btn">Reset</a>
+            <a href="{{ panel_route('struktur.index') }}" class="btn gh str-filter__btn">Reset</a>
         @endif
     </div>
 </form>

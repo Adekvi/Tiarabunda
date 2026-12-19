@@ -8,5 +8,5 @@
     </div>
     <h3 class="prp-empty__title">Belum Ada Konten</h3>
     <p class="prp-empty__desc">Tambahkan profil perpustakaan, jam layanan, atau tautan ke portal perpus.</p>
-    <a href="{{ route('superadmin.perpus.create') }}" class="btn">Tambah Konten Pertama</a>
+    <a href="{{ panel_route('perpus.create') }}" class="btn">Tambah Konten Pertama</a>
 </div>

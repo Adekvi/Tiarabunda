@@ -10,7 +10,7 @@
         </div>
         <h3 class="krr-empty__title">Sampah kosong</h3>
         <p class="krr-empty__desc">Tidak ada data yang dihapus. Item yang Anda hapus akan muncul di sini.</p>
-        <a href="{{ route('superadmin.karir.index') }}" class="btn gh">Kembali ke daftar</a>
+        <a href="{{ panel_route('karir.index') }}" class="btn gh">Kembali ke daftar</a>
     </div>
 @else
     <div class="krr-empty">
@@ -23,6 +23,6 @@
         </div>
         <h3 class="krr-empty__title">Belum Ada Data</h3>
         <p class="krr-empty__desc">Tambahkan profil data, jam layanan, atau tautan.</p>
-        <a href="{{ route('superadmin.karir.create') }}" class="btn">Tambah Data</a>
+        <a href="{{ panel_route('karir.create') }}" class="btn">Tambah Data</a>
     </div>
 @endif

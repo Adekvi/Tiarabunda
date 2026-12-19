@@ -1,4 +1,4 @@
-<form method="GET" action="{{ route('superadmin.karir.index') }}" class="krr-filter card">
+<form method="GET" action="{{ panel_route('karir.index') }}" class="krr-filter card">
     <div class="f" style="margin-bottom:0;">
         <label for="q">Cari</label>
         <div class="field-icon">
@@ -22,7 +22,7 @@
     <div class="krr-filter__actions">
         <button type="submit" class="btn">Terapkan</button>
         @if (request()->hasAny(['q', 'status']))
-            <a href="{{ route('superadmin.karir.index') }}" class="btn gh">Reset</a>
+            <a href="{{ panel_route('karir.index') }}" class="btn gh">Reset</a>
         @endif
     </div>
 </form>

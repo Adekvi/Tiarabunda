@@ -11,7 +11,7 @@
                 <div class="krr-hero">
                     <div>
                         <div class="krr-hero__crumb">
-                            <a href="{{ route('superadmin.karir.index') }}">Pusat Karir</a>
+                            <a href="{{ panel_route('karir.index') }}">Pusat Karir</a>
                             <span>/</span>
                             <span class="is-current">{{ $isEdit ? 'Ubah' : 'Tambah' }}</span>
                         </div>
@@ -22,7 +22,7 @@
                                 : 'Tambahkan layanan karier, magang, atau lowongan baru.' }}
                         </p>
                     </div>
-                    <a href="{{ route('superadmin.karir.index') }}" class="btn gh krr-hero__cta">
+                    <a href="{{ panel_route('karir.index') }}" class="btn gh krr-hero__cta">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                             stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <path d="M19 12H5" />
@@ -55,7 +55,7 @@
                     </div>
 
                     <form method="POST" class="krr-form"
-                        action="{{ $isEdit ? route('superadmin.karir.update', $item) : route('superadmin.karir.store') }}">
+                        action="{{ $isEdit ? panel_route('karir.update', $item) : panel_route('karir.store') }}">
                         @csrf
                         @if ($isEdit)
                             @method('PUT')
@@ -282,7 +282,7 @@
                             <button type="submit" class="btn">
                                 {{ $isEdit ? 'Simpan perubahan' : 'Simpan' }}
                             </button>
-                            <a href="{{ route('superadmin.karir.index') }}" class="btn gh">Batal</a>
+                            <a href="{{ panel_route('karir.index') }}" class="btn gh">Batal</a>
                         </div>
                     </form>
                 </div>

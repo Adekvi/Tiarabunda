@@ -50,8 +50,7 @@
 
         <span class="nw-toolbar__divider" aria-hidden="true"></span>
 
-        <form method="GET"
-            action="{{ $trashed ? route('superadmin.fasilitas.trashed') : route('superadmin.fasilitas.index') }}"
+        <form method="GET" action="{{ $trashed ? panel_route('fasilitas.trashed') : panel_route('fasilitas.index') }}"
             class="nw-page-size">
             @foreach (['q', 'status'] as $key)
                 @if (request()->filled($key))

@@ -8,6 +8,6 @@
             : 'Tambahkan formulir KRS, cuti, surat keterangan, atau panduan akademik untuk mahasiswa.' }}
     </p>
     @unless ($isTrash)
-        <a href="{{ route('superadmin.akademik.create') }}" class="btn">+ Tambah Dokumen Pertama</a>
+        <a href="{{ panel_route('akademik.create') }}" class="btn">+ Tambah Dokumen Pertama</a>
     @endunless
 </div>

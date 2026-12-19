@@ -8,7 +8,7 @@
         <div class="card pim-form-hero">
             <div class="pim-form-hero__main">
                 <p class="pim-form-hero__crumb">
-                    <a href="{{ route('superadmin.pimpinan.index') }}">Sambutan</a>
+                    <a href="{{ panel_route('pimpinan.index') }}">Sambutan</a>
                     <span aria-hidden="true">/</span>
                     <span class="is-current">{{ $isEdit ? 'Ubah' : 'Tambah' }}</span>
                 </p>
@@ -17,7 +17,7 @@
                     Lengkapi profil, unggah foto formal, dan atur urutan hierarki tampilannya.
                 </p>
             </div>
-            <a href="{{ route('superadmin.pimpinan.index') }}" class="btn gh">← Kembali</a>
+            <a href="{{ panel_route('pimpinan.index') }}" class="btn gh">← Kembali</a>
         </div>
 
         @if ($errors->any())
@@ -39,7 +39,7 @@
                 </p>
 
                 <form method="POST" id="pimForm" enctype="multipart/form-data"
-                    action="{{ $isEdit ? route('superadmin.pimpinan.update', $item) : route('superadmin.pimpinan.store') }}">
+                    action="{{ $isEdit ? panel_route('pimpinan.update', $item) : panel_route('pimpinan.store') }}">
                     @csrf
                     @if ($isEdit)
                         @method('PUT')
@@ -147,7 +147,7 @@
                         <button type="submit" class="btn">
                             {{ $isEdit ? 'Simpan perubahan' : 'Simpan pimpinan' }}
                         </button>
-                        <a href="{{ route('superadmin.pimpinan.index') }}" class="btn gh">Batal</a>
+                        <a href="{{ panel_route('pimpinan.index') }}" class="btn gh">Batal</a>
                     </div>
                 </form>
             </div>

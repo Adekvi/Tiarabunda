@@ -32,7 +32,7 @@
                     </td>
                     <td>
                         <div class="row-actions" role="group" aria-label="Aksi fakultas">
-                            <form method="POST" action="{{ route('superadmin.fakultas.toggle', $item) }}">
+                            <form method="POST" action="{{ panel_route('fakultas.toggle', $item) }}">
                                 @csrf @method('PATCH')
                                 <button type="submit" class="ia {{ $item->urip ? 'ia-mute' : 'ia-ok' }}"
                                     title="{{ $item->urip ? 'Nonaktifkan' : 'Aktifkan' }}">
@@ -44,7 +44,7 @@
                                 </button>
                             </form>
 
-                            <a href="{{ route('superadmin.fakultas.edit', $item) }}" class="ia" title="Edit">
+                            <a href="{{ panel_route('fakultas.edit', $item) }}" class="ia" title="Edit">
                                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
                                     stroke="currentColor" stroke-width="2">
                                     <path d="M12 20h9" />
@@ -56,7 +56,7 @@
                                 data-modal-type="danger" data-modal-title="Pindahkan ke sampah?"
                                 data-modal-message="&quot;{{ e($item->jeneng) }}&quot; akan dipindahkan ke sampah. Bisa dipulihkan kapan saja."
                                 data-modal-confirm="Ya, pindahkan"
-                                data-modal-action="{{ route('superadmin.fakultas.destroy', $item) }}"
+                                data-modal-action="{{ panel_route('fakultas.destroy', $item) }}"
                                 data-modal-method="DELETE">
                                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
                                     stroke="currentColor" stroke-width="2">

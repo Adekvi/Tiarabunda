@@ -12,7 +12,7 @@
             <strong>Misi</strong> (poin-poin).
         </p>
     </div>
-    <a href="{{ route('superadmin.visimisi.create') }}" class="btn vis-hero__cta">
+    <a href="{{ panel_route('visimisi.create') }}" class="btn vis-hero__cta">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
             stroke-linecap="round" aria-hidden="true">
             <path d="M12 5v14" />

@@ -26,7 +26,7 @@
         <ul class="lppm-cat-list">
             @foreach ($categoryCounts as $key => $info)
                 <li>
-                    <a href="{{ route('superadmin.lppm.index', ['kategori' => $key]) }}"
+                    <a href="{{ panel_route('lppm.index', ['kategori' => $key]) }}"
                         style="color: var(--ink); text-decoration: none; font-weight: 600;">
                         {{ $info['label'] }}
                     </a>

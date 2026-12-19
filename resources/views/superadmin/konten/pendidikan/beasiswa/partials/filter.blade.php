@@ -1,4 +1,4 @@
-<form method="GET" action="{{ route('superadmin.beasiswa.index') }}" class="card beasiswa-filter">
+<form method="GET" action="{{ panel_route('beasiswa.index') }}" class="card beasiswa-filter">
     <div class="f" style="margin-bottom:0;">
         <label for="q">Cari</label>
         <div class="field-icon">
@@ -22,7 +22,7 @@
     <div class="beasiswa-filter__actions">
         <button type="submit" class="btn">Terapkan</button>
         @if (request()->hasAny(['q', 'status']))
-            <a href="{{ route('superadmin.beasiswa.index') }}" class="btn gh">Reset</a>
+            <a href="{{ panel_route('beasiswa.index') }}" class="btn gh">Reset</a>
         @endif
     </div>
 </form>
