@@ -46,10 +46,10 @@
     @include('superadmin.konten.pendidikan.beasiswa.modal.confir')
 
     @push('css')
-        <link rel="stylesheet" href="{{ asset('admin/landing/pendidikan/beasiswa/beasiswa.css') }}">
+        <link rel="stylesheet" href="{{ asset('panel/landing/pendidikan/beasiswa/beasiswa.css') }}">
     @endpush
 
     @push('js')
-        <script src="{{ asset('admin/landing/pendidikan/beasiswa/beasiswa.js') }}" defer></script>
+        <script src="{{ asset('panel/landing/pendidikan/beasiswa/beasiswa.js') }}" defer></script>
     @endpush
 </x-dashboard.layout.app>

@@ -9,22 +9,33 @@ class SubMenuObserver
 {
     public function saved(Submenu $submenu): void
     {
-        app(MenuService::class)->clearCache();
+        $this->flush();
     }
 
     public function deleted(Submenu $submenu): void
     {
-        app(MenuService::class)->clearCache();
+        $this->flush();
     }
 
     public function restored(Submenu $submenu): void
     {
-        app(MenuService::class)->clearCache();
+        $this->flush();
+    }
+
+    public function forceDeleting(Submenu $submenu): void
+    {
+        $submenu->roleAccesses()->delete();
     }
 
     public function forceDeleted(Submenu $submenu): void
     {
-        $submenu->roleAccesses()->delete();
-        app(MenuService::class)->clearCache();
+        $this->flush();
+    }
+
+    private function flush(): void
+    {
+        $service = app(MenuService::class);
+        $service->bumpNavVersion();
+        $service->clearCache();
     }
 }

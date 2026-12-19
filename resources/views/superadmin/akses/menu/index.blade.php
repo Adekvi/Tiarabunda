@@ -1,11 +1,9 @@
 @php
     $menus = $menus ?? collect();
     $trashedCount = (int) ($trashedCount ?? 0);
-    $availableRoles = $availableRoles ?? [
-        'superadmin' => 'Super Admin',
-        'admin' => 'Admin Konten',
-        'operator' => 'Operator',
-    ];
+
+    // Sinkron dengan MenuController::index() yang mengirim $roleLabels
+    $availableRoles = $roleLabels ?? ($availableRoles ?? \App\Auth\UserRole::options(panelOnly: true));
 
     $nonSepMenus = $menus->filter(
         static fn($m) => !(bool) ($m->is_pemisah ?? false) && !str_starts_with((string) $m->tandha, 'sep-'),
@@ -18,8 +16,7 @@
 @endphp
 
 <x-dashboard.layout.app title="Manajemen Menu dan Hak Akses" page-title="Manajemen Menu">
-    <div class="mn-wrap">
-        {{-- TOAST FEEDBACK --}}
+    <div class="mn-wrap" data-mode="idle">
         <div class="mn-toast" id="mnToast" role="status" hidden>
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -28,7 +25,7 @@
             <span id="mnToastText">Perubahan disimpan.</span>
         </div>
 
-        {{-- HEADER & RINGKASAN KPI TERPADU (COMPACT) --}}
+        {{-- Header & Ringkasan Global --}}
         <div class="card mn-top-bar">
             <div class="mn-top-bar__head">
                 <div class="mn-header__lead">
@@ -70,13 +67,12 @@
                 </div>
             </div>
 
-            {{-- STRIP METRIK RINGKAS --}}
             <div class="mn-metrics-strip">
                 <div class="mn-metric">
-                    <span class="mn-eyebrow" id="mnKpiContextLabel">SEMUA MENU</span>
+                    <span class="mn-eyebrow">TOTAL MASTER MENU</span>
                     <div class="mn-metric__row">
-                        <strong id="mnKpiContextMenus">{{ $totalMenus }}</strong>
-                        <small id="mnKpiContextSubs">({{ $totalSubmenus }} submenu)</small>
+                        <strong id="mnKpiTotalMenus">{{ $totalMenus }}</strong>
+                        <small id="mnKpiTotalSubs">{{ $totalSubmenus }} submenu</small>
                     </div>
                 </div>
 
@@ -92,26 +88,131 @@
                     <span class="mn-eyebrow">PANEL ADMIN</span>
                     <div class="mn-metric__row">
                         <strong class="is-ok" id="mnKpiAdminVal">{{ $adminMenusCount }}</strong>
-                        <small>menu sidebar</small>
+                        <small>menu aktif sidebar</small>
                     </div>
                 </div>
 
                 <div class="mn-metric">
-                    <span class="mn-eyebrow">ROLE TERDAFTAR</span>
+                    <span class="mn-eyebrow">ROLE PANEL</span>
                     <div class="mn-metric__row">
                         <strong class="is-acc">{{ count($availableRoles) }}</strong>
-                        <small>{{ implode(', ', array_values($availableRoles)) }}</small>
+                        <small title="{{ implode(', ', array_values($availableRoles)) }}">
+                            {{ implode(', ', array_values($availableRoles)) }}
+                        </small>
                     </div>
                 </div>
             </div>
         </div>
 
-        {{-- WORKSPACE DUA KOLOM PROPORSIONAL --}}
-        <div class="mn-layout">
-            {{-- KOLOM KIRI: DAFTAR MENU DENGAN SCROLL INTERNAL --}}
+        {{-- Bar Pilih Role / Target Tampilan --}}
+        <div class="card mn-selector-bar">
+            <div class="mn-selector-bar__left">
+                <label for="mnViewSelect" class="mn-selector-label">
+                    <span class="mn-eyebrow">TAMPILKAN MENU UNTUK</span>
+                    <small>Pilih role untuk melihat daftar menu aktif dan tidak aktif</small>
+                </label>
+
+                <select id="mnViewSelect" class="mn-select">
+                    <option value="">— Pilih role atau tampilan —</option>
+                    <optgroup label="Hak Akses Role Panel Admin">
+                        @foreach ($availableRoles as $roleKey => $roleLabel)
+                            <option value="role:{{ $roleKey }}" data-role-option="{{ $roleKey }}"
+                                data-label="{{ $roleLabel }}"
+                                data-is-super="{{ $roleKey === 'superadmin' ? '1' : '0' }}">
+                                {{ $roleLabel }}
+                            </option>
+                        @endforeach
+                    </optgroup>
+                    <optgroup label="Navigasi & Pengelolaan">
+                        <option value="landing" data-label="Landing Page (Publik)">Landing Page (Publik)</option>
+                        <option value="master" data-label="Semua Master Menu">Semua Master Menu (Kelola)</option>
+                    </optgroup>
+                </select>
+            </div>
+
+            <div class="mn-selector-bar__right">
+                <button type="button" class="btn gh sm" id="mnBackToPickerBtn" hidden>
+                    ← Ganti Role / Ringkasan
+                </button>
+            </div>
+        </div>
+
+        {{-- Layar Awal: Pilih Kartu Role (tampil sebelum ada pilihan) --}}
+        <section class="card mn-picker-stage" id="mnSelectPrompt">
+            <div class="mn-picker-stage__head">
+                <span class="mn-eyebrow">LANGKAH 1</span>
+                <h3>Pilih role atau tampilan yang ingin diperiksa</h3>
+                <p>Klik salah satu kartu di bawah atau gunakan dropdown di atas untuk menampilkan menu mana saja yang
+                    aktif dan tidak aktif.</p>
+            </div>
+
+            <div class="mn-picker-section">
+                <span class="mn-picker-section__title">Hak Akses per Role Panel Admin</span>
+                <div class="mn-picker-grid">
+                    @foreach ($availableRoles as $roleKey => $roleLabel)
+                        @php $isSuperOption = $roleKey === 'superadmin'; @endphp
+                        <button type="button" class="mn-role-card {{ $isSuperOption ? 'is-super' : '' }}"
+                            data-mn-pick="role:{{ $roleKey }}" data-role-card="{{ $roleKey }}">
+                            <div class="mn-role-card__top">
+                                <strong>{{ $roleLabel }}</strong>
+                                <span class="mn-role-badge {{ $isSuperOption ? 'is-super' : '' }}">
+                                    {{ $isSuperOption ? 'Akses Penuh' : 'Terbatas' }}
+                                </span>
+                            </div>
+                            <div class="mn-role-card__stats" data-role-stat="{{ $roleKey }}">
+                                Menghitung menu…
+                            </div>
+                            <div class="mn-role-card__bar" aria-hidden="true">
+                                <span data-role-bar="{{ $roleKey }}"></span>
+                            </div>
+                            <span class="mn-role-card__cta">Lihat daftar menu →</span>
+                        </button>
+                    @endforeach
+                </div>
+            </div>
+
+            <div class="mn-picker-section">
+                <span class="mn-picker-section__title">Navigasi Publik &amp; Pengelolaan Master</span>
+                <div class="mn-picker-grid mn-picker-grid--modes">
+                    <button type="button" class="mn-role-card is-mode" data-mn-pick="landing">
+                        <div class="mn-role-card__top">
+                            <strong>Landing Page (Publik)</strong>
+                            <span class="mn-role-badge is-pri">Publik</span>
+                        </div>
+                        <div class="mn-role-card__stats" data-mode-stat="landing">
+                            Menghitung menu…
+                        </div>
+                        <span class="mn-role-card__cta">Atur tampil landing →</span>
+                    </button>
+
+                    <button type="button" class="mn-role-card is-mode" data-mn-pick="master">
+                        <div class="mn-role-card__top">
+                            <strong>Semua Master Menu</strong>
+                            <span class="mn-role-badge">Master</span>
+                        </div>
+                        <div class="mn-role-card__stats" data-mode-stat="master">
+                            {{ $totalMenus }} menu · {{ $totalSubmenus }} submenu terdaftar
+                        </div>
+                        <span class="mn-role-card__cta">Kelola sakelar &amp; urutan →</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        {{-- Workspace Daftar Menu (baru tampil setelah role/tampilan dipilih) --}}
+        <div class="mn-layout" id="mnWorkspace" hidden>
             <div class="mn-main">
                 <div class="card mn-card">
-                    {{-- TOOLBAR STICKY --}}
+                    {{-- Banner Konteks Aktif --}}
+                    <div class="mn-context-banner" id="mnContextBanner">
+                        <div class="mn-context-banner__info">
+                            <span class="mn-eyebrow" id="mnContextEyebrow">HAK AKSES ROLE</span>
+                            <h3 id="mnContextTitle">—</h3>
+                            <p id="mnContextDesc"></p>
+                        </div>
+                        <div class="mn-context-banner__stats" id="mnContextStats"></div>
+                    </div>
+
                     <div class="mn-toolbar">
                         <div class="mn-search">
                             <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
@@ -123,12 +224,8 @@
                                 placeholder="Cari menu, submenu, tandha, atau rute…" autocomplete="off">
                         </div>
 
-                        <div class="mn-filter-tabs" role="group" aria-label="Filter visibilitas menu">
-                            <button type="button" class="mn-tab is-active" data-mn-filter="all">Semua</button>
-                            <button type="button" class="mn-tab" data-mn-filter="ngarep">Landing Page</button>
-                            <button type="button" class="mn-tab" data-mn-filter="admin">Panel Admin</button>
-                            <button type="button" class="mn-tab" data-mn-filter="nonaktif">Nonaktif</button>
-                        </div>
+                        <div class="mn-filter-tabs" id="mnFilterTabs" role="group"
+                            aria-label="Filter status menu"></div>
 
                         <div class="mn-expand-actions">
                             <button type="button" class="btn gh sm" id="mnExpandAllBtn" title="Buka semua submenu">
@@ -148,7 +245,6 @@
                             <a href="{{ route('superadmin.menu.create') }}" class="btn sm">Tambah Menu Utama</a>
                         </div>
                     @else
-                        {{-- AREA SCROLLABLE TERKENDALI --}}
                         <div class="mn-tree-scroll">
                             <div class="mn-tree" id="mnTreeList">
                                 @foreach ($menus as $menu)
@@ -157,31 +253,48 @@
                                             (bool) ($menu->is_pemisah ?? false) ||
                                             str_starts_with((string) $menu->tandha, 'sep-');
                                         $menuRoles = $menu->relationLoaded('roleAccesses')
-                                            ? $menu->roleAccesses->pluck('role')->all()
+                                            ? $menu->roleAccesses
+                                                ->pluck('role')
+                                                ->map(static fn($r) => strtolower(trim((string) $r)))
+                                                ->filter()
+                                                ->unique()
+                                                ->values()
+                                                ->all()
                                             : [];
                                         $submenus = $menu->submenus ?? collect();
+                                        $parentSearch = strtolower(
+                                            trim($menu->judhul . ' ' . $menu->tandha . ' ' . ($menu->rute ?? '')),
+                                        );
                                         $searchBlob = strtolower(
-                                            $menu->judhul .
-                                                ' ' .
-                                                $menu->tandha .
-                                                ' ' .
-                                                $menu->rute .
-                                                ' ' .
-                                                $submenus
-                                                    ->map(fn($s) => $s->judhul . ' ' . $s->tandha . ' ' . $s->rute)
-                                                    ->implode(' '),
+                                            trim(
+                                                $parentSearch .
+                                                    ' ' .
+                                                    $submenus
+                                                        ->map(
+                                                            fn($s) => $s->judhul .
+                                                                ' ' .
+                                                                $s->tandha .
+                                                                ' ' .
+                                                                ($s->rute ?? ''),
+                                                        )
+                                                        ->implode(' '),
+                                            ),
                                         );
                                     @endphp
 
                                     <article
                                         class="mn-node {{ $menu->urip ? '' : 'is-disabled' }} {{ $isSep ? 'is-sep' : '' }}"
                                         data-mn-node data-menu-id="{{ $menu->id }}"
-                                        data-sep="{{ $isSep ? '1' : '0' }}" data-search="{{ $searchBlob }}"
+                                        data-sep="{{ $isSep ? '1' : '0' }}"
+                                        data-tandha="{{ strtolower((string) $menu->tandha) }}"
+                                        data-title="{{ $menu->judhul }}"
+                                        data-has-route="{{ filled($menu->rute) ? '1' : '0' }}"
+                                        data-roles="{{ implode(',', $menuRoles) }}"
+                                        data-parent-search="{{ $parentSearch }}" data-search="{{ $searchBlob }}"
                                         data-urip="{{ $menu->urip ? '1' : '0' }}"
                                         data-ngarep="{{ $menu->tampil_ngarep ? '1' : '0' }}"
                                         data-admin="{{ $menu->tampil_admin ? '1' : '0' }}">
 
-                                        {{-- BARIS MENU UTAMA (COMPACT) --}}
                                         <div class="mn-node__head">
                                             @if (!$isSep)
                                                 <button type="button" class="mn-node__toggle" data-mn-accordion
@@ -189,7 +302,8 @@
                                                     title="Buka / tutup {{ $submenus->count() }} submenu">
                                                     <svg width="14" height="14" viewBox="0 0 24 24"
                                                         fill="none" stroke="currentColor" stroke-width="2.4"
-                                                        stroke-linecap="round" stroke-linejoin="round">
+                                                        stroke-linecap="round" stroke-linejoin="round"
+                                                        aria-hidden="true">
                                                         <polyline points="6 9 12 15 18 9" />
                                                     </svg>
                                                 </button>
@@ -211,17 +325,28 @@
                                                     @if ($menu->rute)
                                                         <span class="mn-route">{{ $menu->rute }}</span>
                                                     @endif
-                                                    @if (!$isSep && count($menuRoles) > 0)
-                                                        <span class="mn-role-chip">
-                                                            {{ implode(', ', array_map(fn($r) => $availableRoles[$r] ?? ucfirst($r), $menuRoles)) }}
+                                                    @if (!$isSep)
+                                                        <span class="mn-role-chip mn-master-only">
+                                                            @if (count($menuRoles) > 0)
+                                                                {{ implode(', ', array_map(fn($r) => $availableRoles[$r] ?? ucfirst($r), $menuRoles)) }}
+                                                            @else
+                                                                Belum ada role
+                                                            @endif
                                                         </span>
                                                     @endif
                                                 </div>
+                                                <small class="mn-status-reason" data-mn-reason hidden></small>
                                             </div>
 
-                                            {{-- KONTROL VISIBILITAS --}}
-                                            <div class="mn-switches">
-                                                <label class="mn-switch-pill" title="Aktifkan / Nonaktifkan Menu">
+                                            {{-- Badge Status untuk Mode Role & Landing --}}
+                                            <div class="mn-status-col">
+                                                <span class="mn-status-pill" data-mn-status-pill>—</span>
+                                            </div>
+
+                                            {{-- Sakelar Global (hanya mode Master & Landing) --}}
+                                            <div class="mn-switches mn-global-switches">
+                                                <label class="mn-switch-pill"
+                                                    title="Aktifkan / Nonaktifkan Menu Global">
                                                     <input type="checkbox" data-mn-toggle
                                                         data-url="{{ route('superadmin.menu.toggle', $menu) }}"
                                                         data-field="urip" @checked($menu->urip)>
@@ -229,7 +354,7 @@
                                                 </label>
 
                                                 @if (!$isSep)
-                                                    <label class="mn-switch-pill is-ngarep"
+                                                    <label class="mn-switch-pill is-ngarep mn-switch-ngarep"
                                                         title="Tampilkan di Portal Landing Page">
                                                         <input type="checkbox" data-mn-toggle
                                                             data-url="{{ route('superadmin.menu.toggle', $menu) }}"
@@ -238,7 +363,7 @@
                                                     </label>
                                                 @endif
 
-                                                <label class="mn-switch-pill is-admin"
+                                                <label class="mn-switch-pill is-admin mn-switch-admin"
                                                     title="Tampilkan di Sidebar Panel Admin">
                                                     <input type="checkbox" data-mn-toggle
                                                         data-url="{{ route('superadmin.menu.toggle', $menu) }}"
@@ -247,14 +372,20 @@
                                                 </label>
                                             </div>
 
-                                            {{-- AKSI --}}
                                             <div class="row-actions">
                                                 @if (!$isSep)
+                                                    <a href="{{ route('superadmin.menu.edit', $menu) }}"
+                                                        class="mn-edit-link mn-role-only"
+                                                        title="Atur izin role untuk {{ $menu->judhul }}">
+                                                        Atur Izin
+                                                    </a>
+
                                                     <a href="{{ route('superadmin.menu.submenu.create', $menu) }}"
-                                                        class="ia ia-ok"
+                                                        class="ia ia-ok mn-master-action"
                                                         title="Tambah Submenu ke {{ $menu->judhul }}">
                                                         <svg width="14" height="14" viewBox="0 0 24 24"
-                                                            fill="none" stroke="currentColor" stroke-width="2.2">
+                                                            fill="none" stroke="currentColor" stroke-width="2.2"
+                                                            aria-hidden="true">
                                                             <line x1="12" y1="5" x2="12"
                                                                 y2="19" />
                                                             <line x1="5" y1="12" x2="19"
@@ -263,10 +394,11 @@
                                                     </a>
                                                 @endif
 
-                                                <a href="{{ route('superadmin.menu.edit', $menu) }}" class="ia"
-                                                    title="Edit Menu & Hak Akses Role">
+                                                <a href="{{ route('superadmin.menu.edit', $menu) }}"
+                                                    class="ia mn-master-action" title="Edit Menu & Hak Akses Role">
                                                     <svg width="14" height="14" viewBox="0 0 24 24"
-                                                        fill="none" stroke="currentColor" stroke-width="2">
+                                                        fill="none" stroke="currentColor" stroke-width="2"
+                                                        aria-hidden="true">
                                                         <path
                                                             d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
                                                         <path
@@ -274,14 +406,15 @@
                                                     </svg>
                                                 </a>
 
-                                                <form method="POST"
+                                                <form method="POST" class="mn-master-action"
                                                     action="{{ route('superadmin.menu.destroy', $menu) }}"
                                                     data-confirm="Pindahkan menu '{{ $menu->judhul }}' beserta seluruh submenunya ke sampah?">
                                                     @csrf
                                                     @method('DELETE')
                                                     <button type="submit" class="ia ia-danger" title="Hapus Menu">
                                                         <svg width="14" height="14" viewBox="0 0 24 24"
-                                                            fill="none" stroke="currentColor" stroke-width="2">
+                                                            fill="none" stroke="currentColor" stroke-width="2"
+                                                            aria-hidden="true">
                                                             <polyline points="3 6 5 6 21 6" />
                                                             <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
                                                         </svg>
@@ -290,14 +423,13 @@
                                             </div>
                                         </div>
 
-                                        {{-- DAFTAR SUBMENU (TERTUTUP SECARA DEFAULT AGAR RINGKAS) --}}
                                         @if (!$isSep)
                                             <div class="mn-node__body" data-mn-body hidden>
                                                 @if ($submenus->isEmpty())
                                                     <div class="mn-sub-empty">
                                                         <span>Belum ada submenu di bawah
                                                             <strong>{{ $menu->judhul }}</strong>.</span>
-                                                        <a
+                                                        <a class="mn-master-action"
                                                             href="{{ route('superadmin.menu.submenu.create', $menu) }}">+
                                                             Tambah Submenu</a>
                                                     </div>
@@ -306,12 +438,23 @@
                                                         @foreach ($submenus as $sub)
                                                             @php
                                                                 $subRoles = $sub->relationLoaded('roleAccesses')
-                                                                    ? $sub->roleAccesses->pluck('role')->all()
+                                                                    ? $sub->roleAccesses
+                                                                        ->pluck('role')
+                                                                        ->map(
+                                                                            static fn($r) => strtolower(
+                                                                                trim((string) $r),
+                                                                            ),
+                                                                        )
+                                                                        ->filter()
+                                                                        ->unique()
+                                                                        ->values()
+                                                                        ->all()
                                                                     : [];
                                                             @endphp
                                                             <div class="mn-sub-item {{ $sub->urip ? '' : 'is-disabled' }}"
-                                                                data-mn-sub
-                                                                data-search="{{ strtolower($sub->judhul . ' ' . $sub->tandha . ' ' . $sub->rute) }}"
+                                                                data-mn-sub data-title="{{ $sub->judhul }}"
+                                                                data-roles="{{ implode(',', $subRoles) }}"
+                                                                data-search="{{ strtolower(trim($sub->judhul . ' ' . $sub->tandha . ' ' . ($sub->rute ?? ''))) }}"
                                                                 data-urip="{{ $sub->urip ? '1' : '0' }}"
                                                                 data-ngarep="{{ $sub->tampil_ngarep ? '1' : '0' }}"
                                                                 data-admin="{{ $sub->tampil_admin ? '1' : '0' }}">
@@ -329,17 +472,26 @@
                                                                             <span
                                                                                 class="mn-route">{{ $sub->rute }}</span>
                                                                         @endif
-                                                                        @if (count($subRoles) > 0)
-                                                                            <span class="mn-role-chip">
+                                                                        <span class="mn-role-chip mn-master-only">
+                                                                            @if (count($subRoles) > 0)
                                                                                 {{ implode(', ', array_map(fn($r) => $availableRoles[$r] ?? ucfirst($r), $subRoles)) }}
-                                                                            </span>
-                                                                        @endif
+                                                                            @else
+                                                                                Belum ada role
+                                                                            @endif
+                                                                        </span>
                                                                     </div>
+                                                                    <small class="mn-status-reason" data-mn-reason
+                                                                        hidden></small>
                                                                 </div>
 
-                                                                <div class="mn-switches">
+                                                                <div class="mn-status-col">
+                                                                    <span class="mn-status-pill"
+                                                                        data-mn-status-pill>—</span>
+                                                                </div>
+
+                                                                <div class="mn-switches mn-global-switches">
                                                                     <label class="mn-switch-pill"
-                                                                        title="Aktifkan Submenu">
+                                                                        title="Aktifkan Submenu Global">
                                                                         <input type="checkbox" data-mn-toggle
                                                                             data-url="{{ route('superadmin.menu.submenu.toggle', [$menu, $sub]) }}"
                                                                             data-field="urip"
@@ -347,7 +499,8 @@
                                                                         <span>Aktif</span>
                                                                     </label>
 
-                                                                    <label class="mn-switch-pill is-ngarep"
+                                                                    <label
+                                                                        class="mn-switch-pill is-ngarep mn-switch-ngarep"
                                                                         title="Tampilkan di Landing Page">
                                                                         <input type="checkbox" data-mn-toggle
                                                                             data-url="{{ route('superadmin.menu.submenu.toggle', [$menu, $sub]) }}"
@@ -356,7 +509,8 @@
                                                                         <span>Landing</span>
                                                                     </label>
 
-                                                                    <label class="mn-switch-pill is-admin"
+                                                                    <label
+                                                                        class="mn-switch-pill is-admin mn-switch-admin"
                                                                         title="Tampilkan di Panel Admin">
                                                                         <input type="checkbox" data-mn-toggle
                                                                             data-url="{{ route('superadmin.menu.submenu.toggle', [$menu, $sub]) }}"
@@ -368,10 +522,18 @@
 
                                                                 <div class="row-actions">
                                                                     <a href="{{ route('superadmin.menu.submenu.edit', [$menu, $sub]) }}"
-                                                                        class="ia" title="Edit Submenu">
+                                                                        class="mn-edit-link mn-role-only"
+                                                                        title="Atur izin role untuk {{ $sub->judhul }}">
+                                                                        Atur Izin
+                                                                    </a>
+
+                                                                    <a href="{{ route('superadmin.menu.submenu.edit', [$menu, $sub]) }}"
+                                                                        class="ia mn-master-action"
+                                                                        title="Edit Submenu">
                                                                         <svg width="13" height="13"
                                                                             viewBox="0 0 24 24" fill="none"
-                                                                            stroke="currentColor" stroke-width="2">
+                                                                            stroke="currentColor" stroke-width="2"
+                                                                            aria-hidden="true">
                                                                             <path
                                                                                 d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
                                                                             <path
@@ -379,7 +541,7 @@
                                                                         </svg>
                                                                     </a>
 
-                                                                    <form method="POST"
+                                                                    <form method="POST" class="mn-master-action"
                                                                         action="{{ route('superadmin.menu.submenu.destroy', [$menu, $sub]) }}"
                                                                         data-confirm="Hapus submenu '{{ $sub->judhul }}'?">
                                                                         @csrf
@@ -388,8 +550,8 @@
                                                                             title="Hapus Submenu">
                                                                             <svg width="13" height="13"
                                                                                 viewBox="0 0 24 24" fill="none"
-                                                                                stroke="currentColor"
-                                                                                stroke-width="2">
+                                                                                stroke="currentColor" stroke-width="2"
+                                                                                aria-hidden="true">
                                                                                 <polyline points="3 6 5 6 21 6" />
                                                                                 <path
                                                                                     d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
@@ -416,13 +578,12 @@
                 </div>
             </div>
 
-            {{-- KOLOM KANAN: PRATINJAU STICKY DENGAN SCROLL INTERNAL --}}
             <aside class="mn-aside">
                 <section class="card mn-panel">
                     <div class="mn-panel__head">
                         <div>
-                            <span class="mn-eyebrow">PRATINJAU REAL-TIME</span>
-                            <h3>Simulasi Navigasi</h3>
+                            <span class="mn-eyebrow" id="mnPreviewEyebrow">PRATINJAU REAL-TIME</span>
+                            <h3 id="mnPreviewTitle">Simulasi Navigasi</h3>
                         </div>
 
                         <div class="mn-preview-tabs" role="group" aria-label="Pilih target pratinjau">
@@ -439,24 +600,37 @@
                 </section>
 
                 <section class="card mn-panel mn-legend-card">
-                    <ul class="mn-legend">
+                    <ul class="mn-legend mn-role-only">
+                        <li>
+                            <span class="mn-dot is-ok"></span>
+                            <div><strong>Tampil</strong> — Aktif dan diizinkan untuk role ini.</div>
+                        </li>
+                        <li>
+                            <span class="mn-dot is-warn"></span>
+                            <div><strong>Tertahan</strong> — Terhalang menu induk atau tanpa submenu aktif.</div>
+                        </li>
+                        <li>
+                            <span class="mn-dot is-err"></span>
+                            <div><strong>Tidak Diizinkan</strong> — Role belum diberi akses.</div>
+                        </li>
+                        <li>
+                            <span class="mn-dot is-muted"></span>
+                            <div><strong>Nonaktif Global</strong> — Dimatikan di Master Menu.</div>
+                        </li>
+                    </ul>
+
+                    <ul class="mn-legend mn-non-role-only">
                         <li>
                             <span class="mn-dot is-neutral"></span>
-                            <div>
-                                <strong>Aktif</strong> — Sakelar induk visibilitas menu.
-                            </div>
+                            <div><strong>Aktif</strong> — Sakelar induk visibilitas menu.</div>
                         </li>
                         <li>
                             <span class="mn-dot is-pri"></span>
-                            <div>
-                                <strong>Landing</strong> — Tampil pada navbar portal publik.
-                            </div>
+                            <div><strong>Landing</strong> — Tampil pada navbar portal publik.</div>
                         </li>
                         <li>
                             <span class="mn-dot is-ok"></span>
-                            <div>
-                                <strong>Admin</strong> — Tampil di sidebar dashboard sesuai role.
-                            </div>
+                            <div><strong>Admin</strong> — Tampil di sidebar dashboard sesuai role.</div>
                         </li>
                     </ul>
                 </section>
@@ -464,13 +638,11 @@
         </div>
 
         @push('css')
-            <link rel="stylesheet" href="{{ asset('admin/css/menu/index.css') }}">
+            <link rel="stylesheet" href="{{ asset('panel/css/menu/index.css') }}">
         @endpush
 
         @push('js')
-            <script src="{{ asset('admin/js/menu/index.js') }}" defer></script>
+            <script src="{{ asset('panel/js/menu/index.js') }}" defer></script>
         @endpush
-
     </div>
-
 </x-dashboard.layout.app>

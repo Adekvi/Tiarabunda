@@ -10,7 +10,7 @@
 
 @import url("./logout/logout.css");
 
-/* 2. Beranda & Komponen Global (relatif dari public/admin/css/ ke public/admin/landing/) */
+/* 2. Beranda & Komponen Global (relatif dari public/panel/css/ ke public/panel/landing/) */
 @import url("../landing/popup/popup.css");
 
 @import url("../landing/hero/hero.css");

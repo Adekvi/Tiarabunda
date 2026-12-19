@@ -57,6 +57,6 @@
     @include('superadmin.konten.informasi.faq.modal.confir')
 
     @push('css')
-        <link rel="stylesheet" href="{{ asset('admin/landing/informasi/faq/faq.css') }}">
+        <link rel="stylesheet" href="{{ asset('panel/landing/informasi/faq/faq.css') }}">
     @endpush
 </x-dashboard.layout.app>

@@ -463,10 +463,10 @@
     </div>
 
     @push('css')
-        <link rel="stylesheet" href="{{ asset('admin/landing/layanan/fasilitas/form.css') }}">
+        <link rel="stylesheet" href="{{ asset('panel/landing/layanan/fasilitas/form.css') }}">
     @endpush
 
     @push('js')
-        <script src="{{ asset('admin/landing/layanan/fasilitas/form.js') }}" defer></script>
+        <script src="{{ asset('panel/landing/layanan/fasilitas/form.js') }}" defer></script>
     @endpush
 </x-dashboard.layout.app>

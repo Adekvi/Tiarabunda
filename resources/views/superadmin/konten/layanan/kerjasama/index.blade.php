@@ -5,7 +5,7 @@
 <x-dashboard.layout.app :title="$pageLabel" :pageTitle="$pageLabel">
 
     @push('css')
-        <link rel="stylesheet" href="{{ asset('admin/landing/layanan/kerjasama/krj.css') }}">
+        <link rel="stylesheet" href="{{ asset('panel/landing/layanan/kerjasama/krj.css') }}">
     @endpush
 
     <div class="kjs-shell">

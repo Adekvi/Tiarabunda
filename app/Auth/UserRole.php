@@ -2,6 +2,8 @@
 
 namespace App\Auth;
 
+use InvalidArgumentException;
+
 enum UserRole: string
 {
     case SUPERADMIN   = 'superadmin';
@@ -51,8 +53,6 @@ enum UserRole: string
     }
 
     /**
-     * Daftar role admin yang diatur lewat matriks akses menu (selain Superadmin).
-     *
      * @return list<self>
      */
     public static function managedAdminRoles(): array
@@ -66,8 +66,17 @@ enum UserRole: string
     }
 
     /**
-     * Semua role yang boleh masuk ke dashboard panel.
-     *
+     * @return list<string>
+     */
+    public static function managedAdminRoleValues(): array
+    {
+        return array_map(
+            static fn(self $role): string => $role->value,
+            self::managedAdminRoles()
+        );
+    }
+
+    /**
      * @return list<self>
      */
     public static function panelRoles(): array
@@ -79,8 +88,6 @@ enum UserRole: string
     }
 
     /**
-     * Opsi [value => label] siap pakai untuk dropdown form user & matriks akses menu.
-     *
      * @return array<string, string>
      */
     public static function options(bool $panelOnly = false): array
@@ -95,6 +102,23 @@ enum UserRole: string
         return $out;
     }
 
+    public static function sortOrderCaseSql(string $column = 'role'): string
+    {
+        if (! preg_match('/^[a-z_][a-z0-9_.]*$/i', $column)) {
+            throw new InvalidArgumentException('Nama kolom pengurutan role tidak valid.');
+        }
+
+        $branches = [];
+        $pos      = 1;
+
+        foreach (self::cases() as $role) {
+            $branches[] = "WHEN '{$role->value}' THEN {$pos}";
+            $pos++;
+        }
+
+        return "CASE {$column} " . implode(' ', $branches) . ' ELSE 99 END';
+    }
+
     public static function fromValue(?string $value): ?self
     {
         if ($value === null) {
@@ -102,5 +126,26 @@ enum UserRole: string
         }
 
         return self::tryFrom(mb_strtolower(trim($value)));
+    }
+
+    /**
+     * @return list<string>
+     */
+    public static function rolesWithAccess(string $module): array
+    {
+        return match ($module) {
+            'umum'   => [self::SUPERADMIN->value, self::ADMIN_UMUM->value],
+            'berita' => [self::SUPERADMIN->value, self::ADMIN_BERITA->value],
+            'lpm'    => [self::SUPERADMIN->value, self::ADMIN_LPM->value],
+            'lppm'   => [self::SUPERADMIN->value, self::ADMIN_LPPM->value],
+            'report' => [
+                self::SUPERADMIN->value,
+                self::ADMIN_UMUM->value,
+                self::ADMIN_BERITA->value,
+                self::ADMIN_LPM->value,
+                self::ADMIN_LPPM->value,
+            ],
+            default  => [self::SUPERADMIN->value],
+        };
     }
 }

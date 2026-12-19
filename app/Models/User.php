@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Auth\UserRole;
 use App\Models\Landing\Menu;
 use App\Models\Landing\MenuAccess;
+use App\Models\Landing\Submenu;
 use App\Models\Pengguna\Profile;
 use App\Models\Pengguna\UserLoginLog;
 use Illuminate\Database\Eloquent\Casts\Attribute;
@@ -34,9 +35,15 @@ class User extends Authenticatable
     ];
 
     /**
-     * Cache izin menu per-request: [tandha => [can_view => true, ...]]
+     * Cache izin polymorphic per-request.
      *
-     * @var array<string, array<string, bool>>|null
+     * @var array{
+     *     menu_flags: array<int, array<string, bool>>,
+     *     submenu_flags: array<int, array<string, bool>>,
+     *     submenu_parents: array<int, int>,
+     *     menu_tandhas: array<string, list<int>>,
+     *     submenu_tandhas: array<string, list<int>>
+     * }|null
      */
     private ?array $menuAccessCache = null;
 
@@ -85,9 +92,6 @@ class User extends Authenticatable
         return $this->is_active && ($this->role?->canAccessPanel() ?? false);
     }
 
-    /**
-     * Cek apakah user memiliki izin pada `tandha` menu tertentu (tanpa query berulang).
-     */
     public function hasMenuAccess(string $menuTandha, string $ability = 'can_view'): bool
     {
         if (! $this->canAccessPanel()) {
@@ -102,19 +106,48 @@ class User extends Authenticatable
             return false;
         }
 
-        $key = mb_strtolower(trim($menuTandha));
+        $raw = mb_strtolower(trim($menuTandha));
+        if ($raw === '') {
+            return false;
+        }
+
+        $scope = 'any';
+        $key   = $raw;
+
+        if (str_starts_with($raw, 'menu:')) {
+            $scope = 'menu';
+            $key   = substr($raw, 5);
+        } elseif (str_starts_with($raw, 'submenu:')) {
+            $scope = 'submenu';
+            $key   = substr($raw, 8);
+        }
+
         if ($key === '') {
             return false;
         }
 
         $map = $this->menuAccessMap();
 
-        return (bool) ($map[$key][$ability] ?? false);
+        if ($scope !== 'menu') {
+            foreach ($map['submenu_tandhas'][$key] ?? [] as $subId) {
+                if ($this->flagAllows($map['submenu_flags'][$subId] ?? [], $ability)) {
+                    return true;
+                }
+            }
+        }
+
+        if ($scope !== 'submenu') {
+            foreach ($map['menu_tandhas'][$key] ?? [] as $menuId) {
+                if ($this->flagAllows($map['menu_flags'][$menuId] ?? [], $ability)) {
+                    return true;
+                }
+            }
+        }
+
+        return false;
     }
 
     /**
-     * Cek apakah user memiliki akses ke minimal salah satu `tandha` menu.
-     *
      * @param  list<string>  $menuTandhas
      */
     public function hasAnyMenuAccess(array $menuTandhas, string $ability = 'can_view'): bool
@@ -129,8 +162,82 @@ class User extends Authenticatable
     }
 
     /**
-     * Ambil daftar `tandha` menu aktif yang boleh diakses user.
+     * ID Menu yang boleh tampil (termasuk menu induk dari submenu yang diizinkan).
      *
+     * @return list<int>
+     */
+    public function accessibleMenuIds(string $ability = 'can_view'): array
+    {
+        if (! $this->canAccessPanel()) {
+            return [];
+        }
+
+        if ($this->isSuperAdmin()) {
+            return Menu::query()
+                ->where('urip', true)
+                ->pluck('id')
+                ->map(static fn($id): int => (int)$id)
+                ->all();
+        }
+
+        if (! preg_match('/^can_[a-z_]+$/', $ability)) {
+            return [];
+        }
+
+        $map = $this->menuAccessMap();
+        $ids = [];
+
+        foreach ($map['menu_flags'] as $menuId => $flags) {
+            if ($this->flagAllows($flags, $ability)) {
+                $ids[$menuId] = true;
+            }
+        }
+
+        foreach ($map['submenu_flags'] as $subId => $flags) {
+            if ($this->flagAllows($flags, $ability) && isset($map['submenu_parents'][$subId])) {
+                $ids[$map['submenu_parents'][$subId]] = true;
+            }
+        }
+
+        return array_keys($ids);
+    }
+
+    /**
+     * ID Submenu yang secara eksplisit diizinkan untuk role user.
+     *
+     * @return list<int>
+     */
+    public function accessibleSubmenuIds(string $ability = 'can_view'): array
+    {
+        if (! $this->canAccessPanel()) {
+            return [];
+        }
+
+        if ($this->isSuperAdmin()) {
+            return Submenu::query()
+                ->where('urip', true)
+                ->pluck('id')
+                ->map(static fn($id): int => (int)$id)
+                ->all();
+        }
+
+        if (! preg_match('/^can_[a-z_]+$/', $ability)) {
+            return [];
+        }
+
+        $map = $this->menuAccessMap();
+        $ids = [];
+
+        foreach ($map['submenu_flags'] as $subId => $flags) {
+            if ($this->flagAllows($flags, $ability)) {
+                $ids[] = (int)$subId;
+            }
+        }
+
+        return $ids;
+    }
+
+    /**
      * @return list<string>
      */
     public function accessibleMenuSlugs(string $ability = 'can_view'): array
@@ -140,27 +247,41 @@ class User extends Authenticatable
         }
 
         if ($this->isSuperAdmin()) {
-            return Menu::query()
-                ->where('urip', true)
-                ->orderBy('urutan')
-                ->pluck('tandha')
-                ->map(fn($t) => mb_strtolower(trim((string) $t)))
-                ->values()
-                ->all();
+            $menuTandhas = Menu::query()->where('urip', true)->pluck('tandha')->all();
+            $subTandhas  = Submenu::query()->where('urip', true)->pluck('tandha')->all();
+
+            return array_values(array_unique(array_map(
+                static fn($t): string => mb_strtolower(trim((string) $t)),
+                array_merge($menuTandhas, $subTandhas)
+            )));
         }
 
         if (! preg_match('/^can_[a-z_]+$/', $ability)) {
             return [];
         }
 
+        $map   = $this->menuAccessMap();
         $slugs = [];
-        foreach ($this->menuAccessMap() as $tandha => $perms) {
-            if (! empty($perms[$ability])) {
-                $slugs[] = $tandha;
+
+        foreach ($map['menu_tandhas'] as $tandha => $menuIds) {
+            foreach ($menuIds as $id) {
+                if ($this->flagAllows($map['menu_flags'][$id] ?? [], $ability)) {
+                    $slugs[$tandha] = true;
+                    break;
+                }
             }
         }
 
-        return $slugs;
+        foreach ($map['submenu_tandhas'] as $tandha => $subIds) {
+            foreach ($subIds as $id) {
+                if ($this->flagAllows($map['submenu_flags'][$id] ?? [], $ability)) {
+                    $slugs[$tandha] = true;
+                    break;
+                }
+            }
+        }
+
+        return array_keys($slugs);
     }
 
     public function flushMenuAccessCache(): void
@@ -169,7 +290,13 @@ class User extends Authenticatable
     }
 
     /**
-     * @return array<string, array<string, bool>>
+     * @return array{
+     *     menu_flags: array<int, array<string, bool>>,
+     *     submenu_flags: array<int, array<string, bool>>,
+     *     submenu_parents: array<int, int>,
+     *     menu_tandhas: array<string, list<int>>,
+     *     submenu_tandhas: array<string, list<int>>
+     * }
      */
     private function menuAccessMap(): array
     {
@@ -177,37 +304,114 @@ class User extends Authenticatable
             return $this->menuAccessCache;
         }
 
+        $empty = [
+            'menu_flags'      => [],
+            'submenu_flags'   => [],
+            'submenu_parents' => [],
+            'menu_tandhas'    => [],
+            'submenu_tandhas' => [],
+        ];
+
         $roleValue = $this->role?->value;
         if (! $roleValue) {
-            return $this->menuAccessCache = [];
+            return $this->menuAccessCache = $empty;
         }
 
-        /** @var \Illuminate\Database\Eloquent\Collection<int, MenuAccess> $rows */
+        $menuMorph    = (new Menu())->getMorphClass();
+        $submenuMorph = (new Submenu())->getMorphClass();
+
         $rows = MenuAccess::query()
-            ->with('menu:id,tandha,urip')
             ->where('role', $roleValue)
-            ->whereHas('menu', fn($q) => $q->where('urip', true))
             ->get();
 
-        $map = [];
+        $menuRows    = [];
+        $submenuRows = [];
 
         foreach ($rows as $row) {
-            $tandha = mb_strtolower(trim((string) ($row->menu?->tandha ?? '')));
-            if ($tandha === '') {
-                continue;
-            }
+            $type = (string)$row->menuable_type;
+            $id   = (int)$row->menuable_id;
 
-            $perms = $map[$tandha] ?? [];
-            foreach ($row->getAttributes() as $col => $val) {
-                if (str_starts_with($col, 'can_')) {
-                    $perms[$col] = ($perms[$col] ?? false) || (bool) $val;
-                }
+            if ($type === $menuMorph || $type === Menu::class) {
+                $menuRows[$id] = $row;
+            } elseif ($type === $submenuMorph || $type === Submenu::class) {
+                $submenuRows[$id] = $row;
             }
-
-            $map[$tandha] = $perms;
         }
 
-        return $this->menuAccessCache = $map;
+        $menuFlags      = [];
+        $submenuFlags   = [];
+        $submenuParents = [];
+        $menuTandhas    = [];
+        $submenuTandhas = [];
+
+        if ($menuRows !== []) {
+            $menus = Menu::query()
+                ->whereIn('id', array_keys($menuRows))
+                ->where('urip', true)
+                ->get(['id', 'tandha']);
+
+            foreach ($menus as $menu) {
+                $id  = (int)$menu->id;
+                $key = mb_strtolower(trim((string)$menu->tandha));
+
+                $menuFlags[$id] = $this->extractAccessAbilities($menuRows[$id]);
+                if ($key !== '') {
+                    $menuTandhas[$key][] = $id;
+                }
+            }
+        }
+
+        if ($submenuRows !== []) {
+            $submenus = Submenu::query()
+                ->whereIn('id', array_keys($submenuRows))
+                ->where('urip', true)
+                ->whereHas('menu', static fn($q) => $q->where('urip', true))
+                ->get(['id', 'menu_id', 'tandha']);
+
+            foreach ($submenus as $sub) {
+                $id  = (int)$sub->id;
+                $key = mb_strtolower(trim((string)$sub->tandha));
+
+                $submenuFlags[$id]   = $this->extractAccessAbilities($submenuRows[$id]);
+                $submenuParents[$id] = (int)$sub->menu_id;
+
+                if ($key !== '') {
+                    $submenuTandhas[$key][] = $id;
+                }
+            }
+        }
+
+        return $this->menuAccessCache = [
+            'menu_flags'      => $menuFlags,
+            'submenu_flags'   => $submenuFlags,
+            'submenu_parents' => $submenuParents,
+            'menu_tandhas'    => $menuTandhas,
+            'submenu_tandhas' => $submenuTandhas,
+        ];
+    }
+
+    /**
+     * @return array<string, bool>
+     */
+    private function extractAccessAbilities(MenuAccess $row): array
+    {
+        $flags = [];
+
+        foreach ($row->getAttributes() as $col => $val) {
+            if (str_starts_with($col, 'can_')) {
+                $flags[$col] = (bool)$val;
+            }
+        }
+
+        return $flags;
+    }
+
+    /**
+     * @param  array<string, bool>  $flags
+     */
+    private function flagAllows(array $flags, string $ability): bool
+    {
+        return $flags === [] ? true : (bool) ($flags[$ability] ?? false);
     }
 
     public function loginLogs(): HasMany

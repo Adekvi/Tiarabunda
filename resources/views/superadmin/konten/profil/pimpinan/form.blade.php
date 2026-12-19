@@ -201,10 +201,10 @@
     </div>
 
     @push('css')
-        <link rel="stylesheet" href="{{ asset('admin/landing/profil/pimpinan/form.css') }}">
+        <link rel="stylesheet" href="{{ asset('panel/landing/profil/pimpinan/form.css') }}">
     @endpush
 
     @push('js')
-        <script src="{{ asset('admin/landing/profil/pimpinan/form.js') }}" defer></script>
+        <script src="{{ asset('panel/landing/profil/pimpinan/form.js') }}" defer></script>
     @endpush
 </x-dashboard.layout.app>

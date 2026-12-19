@@ -1,7 +1,7 @@
 @props([
     'title' => 'Universitas Tiara Bunda - Unggul, Terampil dan Berkarakter',
     'description' =>
-        'Universitas Tiara Bunda, kampus vokasi di Kota Depok dengan beragam fakultas dan program studi. Daftar PMB sekarang.',
+        'Universitas Tiara Bunda, kampus di Kota Depok dengan beragam fakultas dan program studi. Daftar PMB sekarang.',
     'image' => null,
     'bundle' => 'home',
 ])

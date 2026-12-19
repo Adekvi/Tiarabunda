@@ -467,10 +467,10 @@
     @include('superadmin.user.modal.hapus-sandi')
 
     @push('css')
-        <link rel="stylesheet" href="{{ asset('admin/css/user/user.css') }}">
+        <link rel="stylesheet" href="{{ asset('panel/css/user/user.css') }}">
     @endpush
 
     @push('js')
-        <script src="{{ asset('admin/js/user/user.js') }}" defer></script>
+        <script src="{{ asset('panel/js/user/user.js') }}" defer></script>
     @endpush
 </x-dashboard.layout.app>

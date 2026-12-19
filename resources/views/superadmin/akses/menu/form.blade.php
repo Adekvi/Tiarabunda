@@ -217,11 +217,11 @@
         </form>
 
         @push('css')
-            <link rel="stylesheet" href="{{ asset('admin/css/menu/form.css') }}">
+            <link rel="stylesheet" href="{{ asset('panel/css/menu/form.css') }}">
         @endpush
 
         @push('js')
-            <script src="{{ asset('admin/js/menu/form.js') }}" defer></script>
+            <script src="{{ asset('panel/js/menu/form.js') }}" defer></script>
         @endpush
     </div>
 </x-dashboard.layout.app>

@@ -28,11 +28,11 @@
             <nav class="nav-menu" aria-label="Navigasi utama">
                 <a class="nav-link {{ request()->routeIs('superadmin.dashboard') ? 'active' : '' }}"
                     href="{{ route('superadmin.dashboard') }}"><span class="nav-icon">▦</span>Dashboard</a>
-                <button class="nav-link nav-toggle {{ request()->is('superadmin/konten*') ? 'active' : '' }}"
+                <button class="nav-link nav-toggle {{ request()->is('superpanel/konten*') ? 'active' : '' }}"
                     data-dropdown-toggle="contentMenu"
-                    aria-expanded="{{ request()->is('superadmin/konten*') ? 'true' : 'false' }}"><span
+                    aria-expanded="{{ request()->is('superpanel/konten*') ? 'true' : 'false' }}"><span
                         class="nav-icon">▤</span>Manajemen Konten <span class="chevron">⌄</span></button>
-                <div class="nav-submenu {{ request()->is('superadmin/konten*') ? 'open' : '' }}" id="contentMenu">
+                <div class="nav-submenu {{ request()->is('superpanel/konten*') ? 'open' : '' }}" id="contentMenu">
                     <a href="{{ route('superadmin.content') }}">Semua Konten</a>
                     <a href="{{ route('superadmin.content') }}#hero">Hero & Banner</a>
                     <a href="{{ route('superadmin.content') }}#berita">Berita & Artikel</a>

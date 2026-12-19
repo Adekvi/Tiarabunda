@@ -5,7 +5,7 @@
 <x-dashboard.layout.app :title="$pageLabel" :pageTitle="$pageLabel">
 
     @push('css')
-        <link rel="stylesheet" href="{{ asset('admin/landing/lembaga/lppm/lppm.css') }}">
+        <link rel="stylesheet" href="{{ asset('panel/landing/lembaga/lppm/lppm.css') }}">
     @endpush
 
     <div class="lppm-shell">

@@ -14,9 +14,9 @@
     <title>Lupa Password — {{ config('app.name', 'Universitas Tiara Bunda') }}</title>
 
     <script nonce="{{ request()->attributes->get('csp_nonce') }}"
-        src="{{ asset('admin/js/theme-boot.js') }}?v={{ filemtime(public_path('admin/js/theme-boot.js')) }}"></script>
+        src="{{ asset('panel/js/theme-boot.js') }}?v={{ filemtime(public_path('panel/js/theme-boot.js')) }}"></script>
 
-    <link rel="stylesheet" href="{{ asset('admin/css/admin.css') }}">
+    <link rel="stylesheet" href="{{ asset('panel/css/admin.css') }}">
     <link rel="icon" href="{{ asset('landing/assets/img/logo.webp') }}">
 </head>
 

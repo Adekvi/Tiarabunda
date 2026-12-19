@@ -353,10 +353,10 @@
     </div>
 
     @push('css')
-        <link rel="stylesheet" href="{{ asset('admin/css/user/account/account.css') }}">
+        <link rel="stylesheet" href="{{ asset('panel/css/user/account/account.css') }}">
     @endpush
 
     @push('js')
-        <script src="{{ asset('admin/js/user/account/account.js') }}" defer></script>
+        <script src="{{ asset('panel/js/user/account/account.js') }}" defer></script>
     @endpush
 </x-dashboard.layout.app>

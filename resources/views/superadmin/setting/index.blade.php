@@ -183,10 +183,10 @@
     </div>
 
     @push('css')
-        <link rel="stylesheet" href="{{ asset('admin/css/user/setting/setting.css') }}">
+        <link rel="stylesheet" href="{{ asset('panel/css/user/setting/setting.css') }}">
     @endpush
 
     @push('js')
-        <script src="{{ asset('admin/js/user/setting/setting.js') }}" defer></script>
+        <script src="{{ asset('panel/js/user/setting/setting.js') }}" defer></script>
     @endpush
 </x-dashboard.layout.app>

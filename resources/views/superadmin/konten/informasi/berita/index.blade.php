@@ -299,7 +299,7 @@
     {{-- @include('superadmin.konten.layanan.fasilitas.modal.confir-modal') --}}
 
     @push('css')
-        <link rel="stylesheet" href="{{ asset('admin/landing/informasi/berita/index.css') }}">
+        <link rel="stylesheet" href="{{ asset('panel/landing/informasi/berita/index.css') }}">
     @endpush
 </x-dashboard.layout.app>
 

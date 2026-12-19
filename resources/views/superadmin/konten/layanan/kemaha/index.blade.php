@@ -46,10 +46,10 @@
     @include('superadmin.konten.layanan.kemaha.modal.confir')
 
     @push('css')
-        <link rel="stylesheet" href="{{ asset('admin/landing/layanan/kemaha/kmh.css') }}">
+        <link rel="stylesheet" href="{{ asset('panel/landing/layanan/kemaha/kmh.css') }}">
     @endpush
 
     @push('js')
-        <script src="{{ asset('admin/landing/layanan/kemaha/kmh.js') }}" defer></script>
+        <script src="{{ asset('panel/landing/layanan/kemaha/kmh.js') }}" defer></script>
     @endpush
 </x-dashboard.layout.app>

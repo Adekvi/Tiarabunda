@@ -4,7 +4,7 @@
 
 <x-dashboard.layout.app :title="$pageLabel" :pageTitle="$pageLabel">
     @push('css')
-        <link rel="stylesheet" href="{{ asset('admin/landing/layanan/akademik/aka.css') }}">
+        <link rel="stylesheet" href="{{ asset('panel/landing/layanan/akademik/aka.css') }}">
     @endpush
 
     <div class="aka-shell">

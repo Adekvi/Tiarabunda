@@ -2,12 +2,15 @@
 
 namespace App\Services\Landing;
 
+use App\Auth\UserRole;
 use App\Models\Landing\Menu;
+use App\Models\Landing\MenuAccess;
 use App\Models\Landing\Submenu;
 use App\Models\Pendidikan\Program\Fakultas;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Str;
 
 class MenuService
 {
@@ -23,7 +26,15 @@ class MenuService
                 ->active()
                 ->forLanding()
                 ->ordered()
-                ->select(['id', 'judhul', 'tandha', 'urutan', 'urip', 'rute'])
+                ->select([
+                    'id',
+                    'judhul',
+                    'tandha',
+                    'urutan',
+                    'urip',
+                    'rute',
+                    'is_pemisah'
+                ])
                 ->with([
                     'activeSubmenus:id,menu_id,judhul,tandha,sub_judhul,urutan,urip,rute',
                 ])
@@ -31,10 +42,10 @@ class MenuService
 
             return $rows
                 ->filter(function (Menu $m) {
-                    $isSep = (bool) ($m->is_pemisah ?? false) || str_starts_with((string) $m->tandha, 'sep-');
-                    if ($isSep) {
+                    if ($this->isSeparator($m)) {
                         return false;
                     }
+
                     return $m->activeSubmenus->isNotEmpty() || filled($m->rute) || $m->tandha === 'beranda';
                 })
                 ->map(fn(Menu $m) => [
@@ -60,7 +71,7 @@ class MenuService
         });
 
         return collect($menusArray)->map(function ($m) {
-            $menuObj = (object) $m;
+            $menuObj                 = (object) $m;
             $menuObj->activeSubmenus = collect($m['activeSubmenus'])->map(fn($s) => (object) $s);
 
             return $menuObj;
@@ -69,65 +80,187 @@ class MenuService
 
     public function adminSidebar(?string $role, bool $showAll = false): Collection
     {
-        $bypass   = $showAll || $role === 'superadmin';
+        $normalizedRole = $role !== null ? mb_strtolower(trim($role)) : '';
+        $bypass         = $showAll || $normalizedRole === UserRole::SUPERADMIN->value;
+
+        if (! $bypass) {
+            $enum = UserRole::fromValue($normalizedRole);
+            if (! $enum || ! $enum->canAccessPanel()) {
+                return collect();
+            }
+        }
+
         $version  = (int) Cache::get(self::VERSION_KEY, 1);
         $cacheKey = $bypass
             ? "admin.nav.v{$version}.all"
-            : "admin.nav.v{$version}.role." . ($role ?? 'guest');
+            : "admin.nav.v{$version}.role.{$normalizedRole}";
 
-        $menusArray = Cache::remember($cacheKey, self::CACHE_TTL, function () use ($role, $bypass) {
-            $query = Menu::query()
+        $menusArray = Cache::remember($cacheKey, self::CACHE_TTL, function () use ($normalizedRole, $bypass) {
+            $allowedMenuMap    = [];
+            $allowedSubmenuMap = [];
+
+            if (! $bypass) {
+                [$allowedMenuMap, $allowedSubmenuMap] = $this->resolveRoleAccessMaps($normalizedRole);
+
+                if ($allowedMenuMap === []) {
+                    return [];
+                }
+            }
+
+            $rows = Menu::query()
                 ->active()
                 ->forAdmin()
                 ->ordered()
-                ->select(['id', 'judhul', 'tandha', 'urutan', 'urip', 'ikon', 'rute', 'is_pemisah']);
+                ->select([
+                    'id',
+                    'judhul',
+                    'tandha',
+                    'urutan',
+                    'urip',
+                    'ikon',
+                    'rute',
+                    'is_pemisah'
+                ])
+                ->with([
+                    'adminSubmenus' => static fn($q) => $q->select([
+                        'id',
+                        'menu_id',
+                        'judhul',
+                        'tandha',
+                        'urutan',
+                        'urip',
+                        'tampil_admin',
+                        'ikon',
+                        'rute',
+                    ]),
+                ])
+                ->get();
 
-            if (! $bypass) {
-                $query->accessibleBy($role);
+            $items = [];
+
+            foreach ($rows as $m) {
+                if ($this->isSeparator($m)) {
+                    $items[] = [
+                        'type'   => 'sep',
+                        'judhul' => $m->judhul,
+                        'tandha' => $m->tandha,
+                    ];
+                    continue;
+                }
+
+                if ($m->adminSubmenus->isNotEmpty()) {
+                    if (! $bypass && ! isset($allowedMenuMap[(int) $m->id])) {
+                        continue;
+                    }
+
+                    $children = $bypass
+                        ? $m->adminSubmenus
+                        : $m->adminSubmenus->filter(
+                            static fn($s) => isset($allowedSubmenuMap[(int) $s->id])
+                        );
+
+                    if ($children->isEmpty()) {
+                        continue;
+                    }
+
+                    $items[] = [
+                        'type'     => 'group',
+                        'judhul'   => $m->judhul,
+                        'tandha'   => $m->tandha,
+                        'ikon'     => $m->ikon,
+                        'children' => $children->map(static fn($s) => [
+                            'judhul' => $s->judhul,
+                            'tandha' => $s->tandha,
+                            'ikon'   => $s->ikon,
+                            'rute'   => $s->rute,
+                        ])->values()->toArray(),
+                    ];
+                    continue;
+                }
+
+                if (! filled($m->rute)) {
+                    continue;
+                }
+
+                if (! $bypass && ! isset($allowedMenuMap[(int) $m->id])) {
+                    continue;
+                }
+
+                $items[] = [
+                    'type'   => 'link',
+                    'judhul' => $m->judhul,
+                    'tandha' => $m->tandha,
+                    'ikon'   => $m->ikon,
+                    'rute'   => $m->rute,
+                ];
             }
 
-            $rows = $query->with(['adminSubmenus' => function ($q) use ($role, $bypass) {
-                if (! $bypass) {
-                    $q->accessibleBy($role);
-                }
-            }])->get();
-
-            return $rows
-                ->filter(function (Menu $m) {
-                    $isSep = (bool) ($m->is_pemisah ?? false) || str_starts_with((string) $m->tandha, 'sep-');
-                    return $isSep || $m->adminSubmenus->isNotEmpty() || filled($m->rute);
-                })
-                ->map(function (Menu $m) {
-                    $isSep = (bool) ($m->is_pemisah ?? false) || str_starts_with((string) $m->tandha, 'sep-');
-                    if ($isSep) {
-                        return ['type' => 'sep', 'judhul' => $m->judhul];
-                    }
-
-                    if ($m->adminSubmenus->isNotEmpty()) {
-                        return [
-                            'type'     => 'group',
-                            'judhul'   => $m->judhul,
-                            'ikon'     => $m->ikon,
-                            'children' => $m->adminSubmenus->map(fn($s) => [
-                                'judhul' => $s->judhul,
-                                'ikon'   => $s->ikon,
-                                'rute'   => $s->rute,
-                            ])->values()->toArray(),
-                        ];
-                    }
-
-                    return [
-                        'type'   => 'link',
-                        'judhul' => $m->judhul,
-                        'ikon'   => $m->ikon,
-                        'rute'   => $m->rute,
-                    ];
-                })
-                ->values()
-                ->toArray();
+            return $this->pruneEmptySeparators($items);
         });
 
         return collect($menusArray)->map(fn($item) => $this->decorateNavItem((object) $item));
+    }
+
+    /**
+     * @return array{0: array<int, true>, 1: array<int, true>}
+     */
+    private function resolveRoleAccessMaps(string $role): array
+    {
+        $menuMorph    = (new Menu())->getMorphClass();
+        $submenuMorph = (new Submenu())->getMorphClass();
+
+        $rows = MenuAccess::query()
+            ->where('role', $role)
+            ->get(['menuable_type', 'menuable_id']);
+
+        $menuMap    = [];
+        $submenuMap = [];
+
+        foreach ($rows as $row) {
+            $type = (string) $row->menuable_type;
+            $id   = (int) $row->menuable_id;
+
+            if ($type === $menuMorph || $type === Menu::class) {
+                $menuMap[$id] = true;
+            } elseif ($type === $submenuMorph || $type === Submenu::class) {
+                $submenuMap[$id] = true;
+            }
+        }
+
+        return [$menuMap, $submenuMap];
+    }
+
+    /**
+     * Buang separator kosong (tanpa item yang terlihat di bawahnya), berurutan, atau menggantung di akhir.
+     *
+     * @param  list<array<string, mixed>>  $items
+     * @return list<array<string, mixed>>
+     */
+    private function pruneEmptySeparators(array $items): array
+    {
+        $result     = [];
+        $pendingSep = null;
+
+        foreach ($items as $item) {
+            if (($item['type'] ?? null) === 'sep') {
+                $pendingSep = $item;
+                continue;
+            }
+
+            if ($pendingSep !== null) {
+                $result[]   = $pendingSep;
+                $pendingSep = null;
+            }
+
+            $result[] = $item;
+        }
+
+        return $result;
+    }
+
+    private function isSeparator(Menu $menu): bool
+    {
+        return (bool) ($menu->is_pemisah ?? false) || str_starts_with((string) $menu->tandha, 'sep-');
     }
 
     private function decorateNavItem(object $item): object
@@ -136,6 +269,7 @@ class MenuService
             $item->children = collect($item->children ?? [])
                 ->map(fn($c) => $this->decorateLink((object) $c));
             $item->active = $item->children->contains(fn($c) => $c->active);
+
             return $item;
         }
 
@@ -148,24 +282,54 @@ class MenuService
 
     private function decorateLink(object $link): object
     {
-        $hasRoute   = filled($link->rute) && Route::has($link->rute);
-        $link->href = $hasRoute ? route($link->rute) : '#';
-        $link->active = $hasRoute && request()->routeIs($link->rute . '*');
+        $routeName  = (string) ($link->rute ?? '');
+        $hasRoute   = $routeName !== '' && Route::has($routeName);
+        $link->href = $hasRoute ? route($routeName) : '#';
+
+        if (! $hasRoute) {
+            $link->active = false;
+
+            return $link;
+        }
+
+        $pattern = str_ends_with($routeName, '.index')
+            ? Str::beforeLast($routeName, '.index') . '.*'
+            : $routeName . '.*';
+
+        $link->active = request()->routeIs($routeName, $pattern);
 
         return $link;
     }
+
     public function getNavFakultas(): Collection
     {
         $fakultasArray = Cache::remember(self::FAKULTAS_CACHE_KEY, self::CACHE_TTL, function () {
             $rows = Fakultas::query()
                 ->where('urip', true)
                 ->whereNull('deleted_at')
-                ->select(['id', 'kodhe', 'tandha', 'jeneng', 'path_foto', 'urutan', 'urip'])
+                ->select([
+                    'id',
+                    'kodhe',
+                    'tandha',
+                    'jeneng',
+                    'path_foto',
+                    'urutan',
+                    'urip'
+                ])
                 ->with([
                     'prodis' => fn($q) => $q
                         ->where('urip', true)
                         ->whereNull('deleted_at')
-                        ->select(['id', 'fakultas_id', 'tandha', 'jeneng', 'undhak', 'path_foto', 'urutan', 'urip'])
+                        ->select([
+                            'id',
+                            'fakultas_id',
+                            'tandha',
+                            'jeneng',
+                            'undhak',
+                            'path_foto',
+                            'urutan',
+                            'urip'
+                        ])
                         ->orderBy('urutan'),
                 ])
                 ->orderBy('urutan')
@@ -193,7 +357,7 @@ class MenuService
         });
 
         return collect($fakultasArray)->map(function ($f) {
-            $obj = (object) $f;
+            $obj         = (object) $f;
             $obj->prodis = collect($f['prodis'] ?? [])->map(fn($p) => (object) $p);
 
             return $obj;
@@ -205,7 +369,16 @@ class MenuService
         return Submenu::query()
             ->active()
             ->byTandha($subSlug)
-            ->select(['id', 'menu_id', 'judhul', 'tandha', 'sub_judhul', 'blok_isi', 'urutan', 'urip'])
+            ->select([
+                'id',
+                'menu_id',
+                'judhul',
+                'tandha',
+                'sub_judhul',
+                'blok_isi',
+                'urutan',
+                'urip'
+            ])
             ->whereHas('menu', fn($q) => $q->active()->byTandha($menuSlug)->forLanding())
             ->with(['menu:id,judhul,tandha,urip'])
             ->first();

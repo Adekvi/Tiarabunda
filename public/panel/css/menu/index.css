@@ -88,7 +88,6 @@
     font-weight: 800;
 }
 
-/* Strip Metrik Horizontal */
 .mn-metrics-strip {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -102,6 +101,7 @@
     border-radius: 9px;
     background: var(--bg);
     border: 1px solid var(--line);
+    min-width: 0;
 }
 
 .mn-metric__row {
@@ -117,6 +117,7 @@
     font-weight: 800;
     line-height: 1.1;
     color: var(--ink);
+    flex-shrink: 0;
 }
 
 .mn-metric__row strong.is-pri {
@@ -133,9 +134,231 @@
 
 .mn-metric__row small {
     font-size: 0.72rem;
+    color: var(--mut);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+}
+
+/* ---------- Selector Bar ---------- */
+.mn-selector-bar {
+    padding: 12px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.mn-selector-bar__left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex: 1;
+    min-width: 260px;
+    flex-wrap: wrap;
+}
+
+.mn-selector-label {
+    display: grid;
+    gap: 1px;
+    min-width: 210px;
+}
+
+.mn-selector-label small {
+    font-size: 0.74rem;
+    color: var(--mut);
+}
+
+.mn-select {
+    flex: 1;
+    min-width: 240px;
+    max-width: 380px;
+    height: 38px;
+    padding: 0 34px 0 12px;
+    border-radius: 9px;
+    border: 1.5px solid var(--line);
+    background-color: var(--bg);
+    color: var(--ink);
+    font-size: 0.84rem;
+    font-weight: 650;
+    cursor: pointer;
+    transition:
+        border-color 0.16s ease,
+        box-shadow 0.16s ease;
+}
+
+.mn-select:focus {
+    outline: none;
+    border-color: var(--pri);
+    box-shadow: 0 0 0 3px var(--pri-t);
+}
+
+.mn-selector-bar__right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* ---------- Layar Pilih Kartu Role ---------- */
+.mn-picker-stage {
+    padding: 20px 18px;
+    display: grid;
+    gap: 18px;
+}
+
+.mn-picker-stage__head h3 {
+    margin: 2px 0 4px;
+    font-size: 1rem;
+    font-weight: 780;
+    color: var(--ink);
+}
+
+.mn-picker-stage__head p {
+    margin: 0;
+    font-size: 0.82rem;
+    color: var(--mut);
+    line-height: 1.55;
+}
+
+.mn-picker-section {
+    display: grid;
+    gap: 10px;
+}
+
+.mn-picker-section__title {
+    font-size: 0.74rem;
+    font-weight: 750;
+    color: var(--mut);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.mn-picker-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+    gap: 10px;
+}
+
+.mn-picker-grid--modes {
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+}
+
+.mn-role-card {
+    appearance: none;
+    display: grid;
+    gap: 8px;
+    text-align: left;
+    padding: 13px 14px;
+    border-radius: 11px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--ink);
+    cursor: pointer;
+    transition:
+        border-color 0.16s ease,
+        background-color 0.16s ease,
+        transform 0.16s ease;
+}
+
+.mn-role-card:hover {
+    border-color: var(--pri);
+    background: var(--card);
+    transform: translateY(-1px);
+}
+
+.mn-role-card:focus-visible {
+    outline: 2px solid var(--pri);
+    outline-offset: 2px;
+}
+
+.mn-role-card.is-super {
+    background: color-mix(in srgb, var(--pri-t) 42%, var(--bg));
+    border-color: color-mix(in srgb, var(--pri) 28%, var(--line));
+}
+
+.mn-role-card.is-mode {
+    background: var(--card);
+}
+
+.mn-role-card__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.mn-role-card__top strong {
+    font-size: 0.88rem;
+    font-weight: 760;
+    color: var(--ink);
+}
+
+.mn-role-badge {
+    flex-shrink: 0;
+    padding: 2px 7px;
+    border-radius: 99px;
+    font-size: 0.65rem;
+    font-weight: 750;
+    background: var(--card);
+    border: 1px solid var(--line);
+    color: var(--mut);
+}
+
+.mn-role-badge.is-super,
+.mn-role-badge.is-pri {
+    background: var(--pri-t);
+    border-color: color-mix(in srgb, var(--pri) 30%, transparent);
+    color: var(--pri);
+}
+
+.mn-role-card__stats {
+    font-size: 0.77rem;
+    color: var(--mut);
+    line-height: 1.45;
+}
+
+.mn-role-card__bar {
+    height: 4px;
+    border-radius: 99px;
+    background: var(--line);
+    overflow: hidden;
+}
+
+.mn-role-card__bar span {
+    display: block;
+    height: 100%;
+    width: 0;
+    border-radius: 99px;
+    background: var(--ok);
+    transition: width 0.25s ease;
+}
+
+.mn-role-card__cta {
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--pri);
+}
+
+/* ---------- Mode Visibility Rules ---------- */
+.mn-wrap[data-mode="role"] .mn-global-switches,
+.mn-wrap[data-mode="role"] .mn-master-only,
+.mn-wrap[data-mode="role"] .mn-master-action,
+.mn-wrap[data-mode="role"] .mn-non-role-only,
+.mn-wrap[data-mode="role"] .mn-preview-tabs {
+    display: none;
+}
+
+.mn-wrap[data-mode="landing"] .mn-switch-admin,
+.mn-wrap[data-mode="landing"] .mn-master-only,
+.mn-wrap[data-mode="landing"] .mn-role-only,
+.mn-wrap[data-mode="landing"] .mn-preview-tabs {
+    display: none;
+}
+
+.mn-wrap[data-mode="master"] .mn-role-only,
+.mn-wrap[data-mode="master"] .mn-status-col {
+    display: none;
 }
 
 /* ---------- Workspace Proporsional ---------- */
@@ -155,6 +378,74 @@
 
 .mn-card {
     padding: 14px;
+}
+
+/* ---------- Banner Konteks Aktif ---------- */
+.mn-context-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 12px 14px;
+    margin-bottom: 12px;
+    border-radius: 10px;
+    background: color-mix(in srgb, var(--pri-t) 45%, var(--bg));
+    border: 1px solid color-mix(in srgb, var(--pri) 22%, var(--line));
+}
+
+.mn-context-banner__info {
+    min-width: 0;
+    flex: 1;
+}
+
+.mn-context-banner__info h3 {
+    margin: 1px 0 2px;
+    font-size: 0.96rem;
+    font-weight: 780;
+    color: var(--ink);
+}
+
+.mn-context-banner__info p {
+    margin: 0;
+    font-size: 0.76rem;
+    color: var(--mut);
+    line-height: 1.5;
+}
+
+.mn-context-banner__stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.mn-ctx-chip {
+    padding: 4px 10px;
+    border-radius: 99px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    font-size: 0.73rem;
+    font-weight: 700;
+    color: var(--ink);
+    white-space: nowrap;
+}
+
+.mn-ctx-chip.is-ok {
+    background: var(--ok-t);
+    border-color: color-mix(in srgb, var(--ok) 30%, transparent);
+    color: var(--ok);
+}
+
+.mn-ctx-chip.is-err {
+    background: var(--err-t);
+    border-color: color-mix(in srgb, var(--err) 28%, transparent);
+    color: var(--err);
+}
+
+.mn-ctx-chip.is-pri {
+    background: var(--pri-t);
+    border-color: color-mix(in srgb, var(--pri) 28%, transparent);
+    color: var(--pri);
 }
 
 /* ---------- Toolbar ---------- */
@@ -191,11 +482,13 @@
     border: 0;
     outline: 0;
     background: transparent;
+    color: var(--ink);
     font-size: 0.8rem;
 }
 
 .mn-filter-tabs {
     display: inline-flex;
+    flex-wrap: wrap;
     padding: 2px;
     border-radius: 8px;
     border: 1px solid var(--line);
@@ -206,10 +499,14 @@
 .mn-tab {
     height: 28px;
     padding: 0 10px;
+    border: 0;
     border-radius: 6px;
+    background: transparent;
     font-size: 0.74rem;
     font-weight: 700;
     color: var(--mut);
+    white-space: nowrap;
+    cursor: pointer;
     transition: 0.15s ease;
 }
 
@@ -229,8 +526,8 @@
 
 /* ---------- Scroll Internal Daftar Menu ---------- */
 .mn-tree-scroll {
-    max-height: calc(100vh - 285px);
-    min-height: 360px;
+    max-height: calc(100vh - 280px);
+    min-height: 340px;
     overflow-y: auto;
     padding-right: 4px;
     scrollbar-width: thin;
@@ -256,7 +553,9 @@
     border-radius: 10px;
     background: var(--bg);
     overflow: hidden;
-    transition: border-color 0.16s ease;
+    transition:
+        border-color 0.16s ease,
+        opacity 0.16s ease;
 }
 
 .mn-node:hover {
@@ -271,6 +570,21 @@
     background: color-mix(in srgb, var(--pri-t) 45%, var(--card));
     padding-top: 6px;
     padding-bottom: 6px;
+}
+
+.mn-wrap[data-mode="role"]
+    .mn-node.is-row-active:not(.is-sep)
+    > .mn-node__head {
+    box-shadow: inset 3px 0 0 var(--ok);
+}
+
+.mn-wrap[data-mode="landing"] .mn-node.is-row-active > .mn-node__head {
+    box-shadow: inset 3px 0 0 var(--pri);
+}
+
+.mn-node.is-row-denied > .mn-node__head,
+.mn-node.is-row-inactive > .mn-node__head {
+    opacity: 0.72;
 }
 
 .mn-node__head {
@@ -291,6 +605,7 @@
     color: var(--mut);
     background: var(--bg);
     border: 1px solid var(--line);
+    cursor: pointer;
     transition: transform 0.18s ease;
 }
 
@@ -330,6 +645,14 @@
     font-size: 0.84rem;
     font-weight: 750;
     color: var(--ink);
+}
+
+.mn-status-reason {
+    display: block;
+    margin-top: 2px;
+    font-size: 0.72rem;
+    color: var(--mut);
+    overflow-wrap: anywhere;
 }
 
 .mn-sub-pill {
@@ -374,6 +697,77 @@
     color: var(--ok);
     font-size: 0.66rem;
     font-weight: 700;
+}
+
+/* ---------- Status Pill (Mode Role & Landing) ---------- */
+.mn-status-col {
+    display: inline-flex;
+    align-items: center;
+}
+
+.mn-status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 9px;
+    border-radius: 99px;
+    font-size: 0.7rem;
+    font-weight: 750;
+    white-space: nowrap;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--mut);
+}
+
+.mn-status-pill.is-active {
+    background: var(--ok-t);
+    border-color: color-mix(in srgb, var(--ok) 32%, transparent);
+    color: var(--ok);
+}
+
+.mn-wrap[data-mode="landing"] .mn-status-pill.is-active {
+    background: var(--pri-t);
+    border-color: color-mix(in srgb, var(--pri) 32%, transparent);
+    color: var(--pri);
+}
+
+.mn-status-pill.is-denied {
+    background: var(--err-t);
+    border-color: color-mix(in srgb, var(--err) 28%, transparent);
+    color: var(--err);
+}
+
+.mn-status-pill.is-blocked {
+    background: var(--warn-t, rgba(245, 158, 11, 0.14));
+    border-color: color-mix(in srgb, var(--warn, #b45309) 30%, transparent);
+    color: var(--warn, #b45309);
+}
+
+.mn-status-pill.is-inactive {
+    background: var(--bg);
+    color: var(--mut);
+}
+
+.mn-edit-link {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 7px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--pri);
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    transition:
+        border-color 0.15s ease,
+        background-color 0.15s ease;
+}
+
+.mn-edit-link:hover {
+    border-color: var(--pri);
+    background: var(--pri-t);
 }
 
 /* ---------- Switch Pills ---------- */
@@ -452,8 +846,18 @@
     flex-wrap: wrap;
 }
 
-.mn-sub-item.is-disabled {
-    opacity: 0.62;
+.mn-sub-item.is-disabled,
+.mn-sub-item.is-row-denied,
+.mn-sub-item.is-row-inactive {
+    opacity: 0.7;
+}
+
+.mn-wrap[data-mode="role"] .mn-sub-item.is-row-active {
+    box-shadow: inset 3px 0 0 var(--ok);
+}
+
+.mn-wrap[data-mode="landing"] .mn-sub-item.is-row-active {
+    box-shadow: inset 3px 0 0 var(--pri);
 }
 
 .mn-sub-branch {
@@ -517,10 +921,13 @@
 .mn-preview-btn {
     height: 25px;
     padding: 0 9px;
+    border: 0;
     border-radius: 6px;
+    background: transparent;
     font-size: 0.71rem;
     font-weight: 700;
     color: var(--mut);
+    cursor: pointer;
 }
 
 .mn-preview-btn.is-active {
@@ -542,6 +949,10 @@
     scrollbar-width: thin;
 }
 
+.mn-pv-sep {
+    margin-top: 6px;
+}
+
 .mn-pv-group strong {
     display: block;
     font-size: 0.78rem;
@@ -558,11 +969,18 @@
     color: var(--mut);
 }
 
+.mn-pv-empty {
+    color: var(--mut);
+    font-size: 0.75rem;
+}
+
 /* ---------- Legend Compact ---------- */
 .mn-legend {
     list-style: none;
     display: grid;
     gap: 7px;
+    margin: 0;
+    padding: 0;
     font-size: 0.73rem;
     color: var(--mut);
 }
@@ -594,6 +1012,18 @@
 
 .mn-dot.is-ok {
     background: var(--ok);
+}
+
+.mn-dot.is-warn {
+    background: var(--warn, #b45309);
+}
+
+.mn-dot.is-err {
+    background: var(--err);
+}
+
+.mn-dot.is-muted {
+    background: var(--mut);
 }
 
 /* ---------- Empty State ---------- */
@@ -635,6 +1065,15 @@
 @media (max-width: 640px) {
     .mn-metrics-strip {
         grid-template-columns: 1fr;
+    }
+
+    .mn-selector-bar__left {
+        min-width: 0;
+    }
+
+    .mn-select {
+        max-width: none;
+        width: 100%;
     }
 
     .mn-node__body {

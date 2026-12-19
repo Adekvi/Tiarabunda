@@ -46,10 +46,10 @@
     @include('superadmin.konten.layanan.karier.modal.confir')
 
     @push('css')
-        <link rel="stylesheet" href="{{ asset('admin/landing/layanan/karir/krr.css') }}">
+        <link rel="stylesheet" href="{{ asset('panel/landing/layanan/karir/krr.css') }}">
     @endpush
 
     @push('js')
-        <script src="{{ asset('admin/landing/layanan/karir/krr.js') }}" defer></script>
+        <script src="{{ asset('panel/landing/layanan/karir/krr.js') }}" defer></script>
     @endpush
 </x-dashboard.layout.app>

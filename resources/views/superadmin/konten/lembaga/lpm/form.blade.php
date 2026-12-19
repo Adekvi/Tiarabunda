@@ -429,7 +429,7 @@
     </div>
 
     @push('js')
-        <script src="{{ asset('admin/landing/lembaga/lpm/form.js') }}" nonce="{{ request()->attributes->get('csp_nonce') }}"
+        <script src="{{ asset('panel/landing/lembaga/lpm/form.js') }}" nonce="{{ request()->attributes->get('csp_nonce') }}"
             defer></script>
     @endpush
 </x-dashboard.layout.app>

@@ -402,10 +402,10 @@
     </div>
 
     @push('css')
-        <link rel="stylesheet" href="{{ asset('admin/landing/profil/sejarah/form.css') }}">
+        <link rel="stylesheet" href="{{ asset('panel/landing/profil/sejarah/form.css') }}">
     @endpush
 
     @push('js')
-        <script src="{{ asset('admin/landing/profil/sejarah/form.js') }}" defer></script>
+        <script src="{{ asset('panel/landing/profil/sejarah/form.js') }}" defer></script>
     @endpush
 </x-dashboard.layout.app>

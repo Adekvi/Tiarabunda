@@ -3,8 +3,8 @@
 ])
 
 <link href="{{ asset('landing/assets/img/logo.webp') }}" rel="icon">
+<link rel="icon" href="{{ asset('favicon.ico') }}" sizes="any">
 <link rel="icon" type="image/png" sizes="96x96" href="{{ asset('landing/assets/img/favicon-96x96.png') }}">
-<link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}">
 <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('landing/assets/img/apple-touch-icon.png') }}">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">

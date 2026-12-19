@@ -46,10 +46,10 @@
     @include('superadmin.konten.pendidikan.pmb.modal.confir')
 
     @push('css')
-        <link rel="stylesheet" href="{{ asset('admin/landing/pendidikan/pmb/pmb.css') }}">
+        <link rel="stylesheet" href="{{ asset('panel/landing/pendidikan/pmb/pmb.css') }}">
     @endpush
 
     @push('js')
-        <script src="{{ asset('admin/landing/pendidikan/pmb/pmb.js') }}" defer></script>
+        <script src="{{ asset('panel/landing/pendidikan/pmb/pmb.js') }}" defer></script>
     @endpush
 </x-dashboard.layout.app>

@@ -328,10 +328,10 @@
     </div>
 
     @push('css')
-        <link rel="stylesheet" href="{{ asset('admin/landing/pendidikan/fakultas/form.css') }}">
+        <link rel="stylesheet" href="{{ asset('panel/landing/pendidikan/fakultas/form.css') }}">
     @endpush
 
     @push('js')
-        <script src="{{ asset('admin/landing/pendidikan/fakultas/form.js') }}" defer></script>
+        <script src="{{ asset('panel/landing/pendidikan/fakultas/form.js') }}" defer></script>
     @endpush
 </x-dashboard.layout.app>

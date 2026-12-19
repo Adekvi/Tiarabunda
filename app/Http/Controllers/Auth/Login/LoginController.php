@@ -19,7 +19,7 @@ class LoginController extends Controller
 {
     private const MAX_ATTEMPTS_IP    = 5;
     private const MAX_ATTEMPTS_EMAIL = 15;
-    private const LOCKOUT_SECONDS    = 900; // 15 menit
+    private const LOCKOUT_SECONDS    = 900;
     private const DECAY_SECONDS      = 60;
 
     public function index()

@@ -56,10 +56,10 @@
     @include('superadmin.konten.landing.popup.modal.confir')
 
     @push('css')
-        <link rel="stylesheet" href="{{ asset('admin/landing/popup/popup.css') }}">
+        <link rel="stylesheet" href="{{ asset('panel/landing/popup/popup.css') }}">
     @endpush
 
     @push('js')
-        <script src="{{ asset('admin/landing/popup/popup.js') }}" defer></script>
+        <script src="{{ asset('panel/landing/popup/popup.js') }}" defer></script>
     @endpush
 </x-dashboard.layout.app>

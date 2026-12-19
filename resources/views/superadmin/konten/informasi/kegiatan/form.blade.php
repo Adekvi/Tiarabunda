@@ -545,10 +545,10 @@
     </div>
 
     @push('css')
-        <link rel="stylesheet" href="{{ asset('admin/landing/informasi/kegiatan/keg.css') }}">
+        <link rel="stylesheet" href="{{ asset('panel/landing/informasi/kegiatan/keg.css') }}">
     @endpush
 
     @push('js')
-        <script src="{{ asset('admin/landing/informasi/kegiatan/keg.js') }}" defer></script>
+        <script src="{{ asset('panel/landing/informasi/kegiatan/keg.js') }}" defer></script>
     @endpush
 </x-dashboard.layout.app>

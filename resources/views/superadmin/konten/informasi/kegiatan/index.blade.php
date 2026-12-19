@@ -301,6 +301,6 @@
     </div>
 
     @push('css')
-        <link rel="stylesheet" href="{{ asset('admin/landing/informasi/kegiatan/index.css') }}">
+        <link rel="stylesheet" href="{{ asset('panel/landing/informasi/kegiatan/index.css') }}">
     @endpush
 </x-dashboard.layout.app>

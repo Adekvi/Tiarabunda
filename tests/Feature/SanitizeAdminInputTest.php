@@ -17,7 +17,7 @@ class SanitizeAdminInputTest extends TestCase
 
         /** @var Request|null $captured */
         $captured = null;
-        $request = Request::create('/superadmin/uji', $method, $input);
+        $request = Request::create('/superpanel/uji', $method, $input);
 
         (new SanitizeAdminInput(new JudolDetector))->handle($request, function (Request $r) use (&$captured) {
             $captured = $r;

@@ -1,5 +1,5 @@
 @push('css')
-    <link rel="stylesheet" href="{{ asset('admin/landing/hero/hero.css') }}">
+    <link rel="stylesheet" href="{{ asset('panel/landing/hero/hero.css') }}">
 @endpush
 
 <x-dashboard.layout.app title="Hero Section" page-title="Hero Section">

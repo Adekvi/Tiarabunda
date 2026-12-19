@@ -49,10 +49,10 @@
     @include('superadmin.konten.profil.struktur.modal.confir')
 
     @push('css')
-        <link rel="stylesheet" href="{{ asset('admin/landing/profil/struktur/str.css') }}">
+        <link rel="stylesheet" href="{{ asset('panel/landing/profil/struktur/str.css') }}">
     @endpush
 
     @push('js')
-        <script src="{{ asset('admin/landing/profil/struktur/str.js') }}" defer></script>
+        <script src="{{ asset('panel/landing/profil/struktur/str.js') }}" defer></script>
     @endpush
 </x-dashboard.layout.app>

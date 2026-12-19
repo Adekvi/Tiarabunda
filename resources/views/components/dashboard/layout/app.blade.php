@@ -23,7 +23,7 @@
     <title>{{ $title }} — {{ config('app.name') }}</title>
 
     <meta name="theme-endpoint" content="{{ route('panel.theme.update') }}">
-    <script src="{{ asset('admin/js/theme-boot.js') }}?v={{ filemtime(public_path('admin/js/theme-boot.js')) }}"></script>
+    <script src="{{ asset('panel/js/theme-boot.js') }}?v={{ filemtime(public_path('panel/js/theme-boot.js')) }}"></script>
 
     <x-dashboard.include.css />
     @stack('css')

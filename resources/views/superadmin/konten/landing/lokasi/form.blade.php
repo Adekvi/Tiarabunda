@@ -6,8 +6,8 @@
 
 <x-dashboard.layout.app :title="$title" :page-title="$title">
     @push('css')
-        <link rel="stylesheet" href="{{ asset('admin/landing/lokasi/lok.css') }}">
-        <link rel="stylesheet" href="{{ asset('admin/landing/lokasi/form.css') }}">
+        <link rel="stylesheet" href="{{ asset('panel/landing/lokasi/lok.css') }}">
+        <link rel="stylesheet" href="{{ asset('panel/landing/lokasi/form.css') }}">
     @endpush
 
     <div id="lokasiFormApp" data-existing-foto="{{ $existingFoto }}">
@@ -433,6 +433,6 @@
     </div>
 
     @push('js')
-        <script src="{{ asset('admin/landing/lokasi/form.js') }}" defer></script>
+        <script src="{{ asset('panel/landing/lokasi/form.js') }}" defer></script>
     @endpush
 </x-dashboard.layout.app>

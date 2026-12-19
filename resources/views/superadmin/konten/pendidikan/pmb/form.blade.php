@@ -243,10 +243,10 @@
     </div>
 
     @push('css')
-        <link rel="stylesheet" href="{{ asset('admin/landing/pendidikan/pmb/form.css') }}">
+        <link rel="stylesheet" href="{{ asset('panel/landing/pendidikan/pmb/form.css') }}">
     @endpush
 
     @push('js')
-        <script src="{{ asset('admin/landing/pendidikan/pmb/form.js') }}" defer></script>
+        <script src="{{ asset('panel/landing/pendidikan/pmb/form.js') }}" defer></script>
     @endpush
 </x-dashboard.layout.app>

@@ -47,10 +47,10 @@
     @include('superadmin.konten.profil.visimisi.modal.confir')
 
     @push('css')
-        <link rel="stylesheet" href="{{ asset('admin/landing/profil/visi/vis.css') }}">
+        <link rel="stylesheet" href="{{ asset('panel/landing/profil/visi/vis.css') }}">
     @endpush
 
     @push('js')
-        <script src="{{ asset('admin/landing/profil/visi/vis.js') }}" defer></script>
+        <script src="{{ asset('panel/landing/profil/visi/vis.js') }}" defer></script>
     @endpush
 </x-dashboard.layout.app>

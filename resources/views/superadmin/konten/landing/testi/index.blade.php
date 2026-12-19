@@ -36,7 +36,7 @@
     @include('superadmin.konten.landing.testi.modal.confir')
 
     @push('js')
-        <script src="{{ asset('admin/landing/testi/testi.js') }}" defer></script>
+        <script src="{{ asset('panel/landing/testi/testi.js') }}" defer></script>
     @endpush
 
 </x-dashboard.layout.app>

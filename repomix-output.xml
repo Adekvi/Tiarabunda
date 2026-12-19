@@ -63,7 +63,7 @@ app/
         ThemeController.php
       Security/
         CspReportController.php
-      Superadmin/
+      Superpanel/
         Account/
           AccountController.php
         Analytics/
@@ -126,7 +126,7 @@ app/
       Akses/
         MenuRequest.php
         SubmenuRequest.php
-      Superadmin/
+      Superpanel/
         Account/
           UpdateAccountPasswordRequest.php
           UpdateProfileRequest.php
@@ -287,7 +287,7 @@ app/
       ImageOptimizer.php
     Security/
       JudolDetector.php
-    Superadmin/
+    Superpanel/
       Layanan/
         AkademikService.php
         KerjasamaService.php
@@ -412,7 +412,7 @@ database/
     DatabaseSeeder.php
   .gitignore
 public/
-  admin/
+  panel/
     css/
       logout/
         logout.css
@@ -780,7 +780,7 @@ resources/
   js/
     app.js
   views/
-    admin/
+    panel/
       index.blade.php
     components/
       dashboard/
@@ -861,7 +861,7 @@ resources/
         tracker.blade.php
       page.blade.php
       search.blade.php
-    superadmin/
+    superpanel/
       account/
         index.blade.php
       akses/
@@ -3742,7 +3742,7 @@ class CspReportController extends Controller
 }
 </file>
 
-<file path="app/Http/Controllers/Superadmin/Account/AccountController.php">
+<file path="app/Http/Controllers/Superpanel/Account/AccountController.php">
 <?php
 
 namespace App\Http\Controllers\Superadmin\Account;
@@ -3907,7 +3907,7 @@ class AccountController extends Controller
 }
 </file>
 
-<file path="app/Http/Controllers/Superadmin/Analytics/TrackController.php">
+<file path="app/Http/Controllers/Superpanel/Analytics/TrackController.php">
 <?php
 
 namespace App\Http\Controllers\Superadmin\Analytics;
@@ -3933,7 +3933,7 @@ class TrackController extends Controller
 }
 </file>
 
-<file path="app/Http/Controllers/Superadmin/Kalender/AcademicCalendarController.php">
+<file path="app/Http/Controllers/Superpanel/Kalender/AcademicCalendarController.php">
 <?php
 
 namespace App\Http\Controllers\Superadmin\Kalender;
@@ -4144,7 +4144,7 @@ class AcademicCalendarController extends Controller
 }
 </file>
 
-<file path="app/Http/Controllers/Superadmin/Konten/Landing/LokasiController.php">
+<file path="app/Http/Controllers/Superpanel/Konten/Landing/LokasiController.php">
 <?php
 
 namespace App\Http\Controllers\Superadmin\Konten\Landing;
@@ -4400,7 +4400,7 @@ class LokasiController extends Controller
 }
 </file>
 
-<file path="app/Http/Controllers/Superadmin/Konten/Landing/MenuController.php">
+<file path="app/Http/Controllers/Superpanel/Konten/Landing/MenuController.php">
 <?php
 
 namespace App\Http\Controllers\Superadmin\Konten\Landing;
@@ -4577,7 +4577,7 @@ class MenuController extends Controller
 }
 </file>
 
-<file path="app/Http/Controllers/Superadmin/Konten/Landing/TestiController.php">
+<file path="app/Http/Controllers/Superpanel/Konten/Landing/TestiController.php">
 <?php
 
 namespace App\Http\Controllers\Superadmin\Konten\Landing;
@@ -4795,7 +4795,7 @@ class TestiController extends Controller
 }
 </file>
 
-<file path="app/Http/Controllers/Superadmin/Konten/Layanan/AkademikController.php">
+<file path="app/Http/Controllers/Superpanel/Konten/Layanan/AkademikController.php">
 <?php
 
 namespace App\Http\Controllers\Superadmin\Konten\Layanan;
@@ -4931,7 +4931,7 @@ class AkademikController extends Controller
 }
 </file>
 
-<file path="app/Http/Controllers/Superadmin/Konten/Layanan/KerjasamaController.php">
+<file path="app/Http/Controllers/Superpanel/Konten/Layanan/KerjasamaController.php">
 <?php
 
 namespace App\Http\Controllers\Superadmin\Konten\Layanan;
@@ -5081,7 +5081,7 @@ class KerjasamaController extends Controller
 }
 </file>
 
-<file path="app/Http/Controllers/Superadmin/Konten/Lembaga/LPM/LpmController.php">
+<file path="app/Http/Controllers/Superpanel/Konten/Lembaga/LPM/LpmController.php">
 <?php
 
 namespace App\Http\Controllers\Superadmin\Konten\Lembaga\LPM;
@@ -5224,7 +5224,7 @@ class LpmController extends Controller
 }
 </file>
 
-<file path="app/Http/Controllers/Superadmin/Pengaturan/SettingController.php">
+<file path="app/Http/Controllers/Superpanel/Pengaturan/SettingController.php">
 <?php
 
 namespace App\Http\Controllers\Superadmin\Pengaturan;
@@ -5245,7 +5245,7 @@ class SettingController extends Controller
 }
 </file>
 
-<file path="app/Http/Controllers/Superadmin/Report/ReportController.php">
+<file path="app/Http/Controllers/Superpanel/Report/ReportController.php">
 <?php
 
 namespace App\Http\Controllers\Superadmin\Report;
@@ -5285,7 +5285,7 @@ class ReportController extends Controller
 }
 </file>
 
-<file path="app/Http/Controllers/Superadmin/User/UserManagementController.php">
+<file path="app/Http/Controllers/Superpanel/User/UserManagementController.php">
 <?php
 
 namespace App\Http\Controllers\Superadmin\User;
@@ -5913,7 +5913,7 @@ class SubmenuRequest extends FormRequest
 }
 </file>
 
-<file path="app/Http/Requests/Superadmin/Account/UpdateAccountPasswordRequest.php">
+<file path="app/Http/Requests/Superpanel/Account/UpdateAccountPasswordRequest.php">
 <?php
 
 namespace App\Http\Requests\Superadmin\Account;
@@ -5949,7 +5949,7 @@ class UpdateAccountPasswordRequest extends FormRequest
 }
 </file>
 
-<file path="app/Http/Requests/Superadmin/Account/UpdateProfileRequest.php">
+<file path="app/Http/Requests/Superpanel/Account/UpdateProfileRequest.php">
 <?php
 
 namespace App\Http\Requests\Superadmin\Account;
@@ -6022,7 +6022,7 @@ class UpdateProfileRequest extends FormRequest
 }
 </file>
 
-<file path="app/Http/Requests/Superadmin/Kalender/ImportAcademicEventRequest.php">
+<file path="app/Http/Requests/Superpanel/Kalender/ImportAcademicEventRequest.php">
 <?php
 
 namespace App\Http\Requests\Superadmin\Kalender;
@@ -6068,7 +6068,7 @@ class ImportAcademicEventRequest extends FormRequest
 }
 </file>
 
-<file path="app/Http/Requests/Superadmin/Kalender/StoreAcademicEventRequest.php">
+<file path="app/Http/Requests/Superpanel/Kalender/StoreAcademicEventRequest.php">
 <?php
 
 namespace App\Http\Requests\Superadmin\Kalender;
@@ -6124,7 +6124,7 @@ class StoreAcademicEventRequest extends FormRequest
 }
 </file>
 
-<file path="app/Http/Requests/Superadmin/Landing/Layanan/AkademikRequest.php">
+<file path="app/Http/Requests/Superpanel/Landing/Layanan/AkademikRequest.php">
 <?php
 
 namespace App\Http\Requests\Superadmin\Landing\Layanan;
@@ -6195,7 +6195,7 @@ class AkademikRequest extends FormRequest
 }
 </file>
 
-<file path="app/Http/Requests/Superadmin/Landing/Layanan/FasilitasRequest.php">
+<file path="app/Http/Requests/Superpanel/Landing/Layanan/FasilitasRequest.php">
 <?php
 
 namespace App\Http\Requests\Superadmin\Landing\Layanan;
@@ -6249,7 +6249,7 @@ class FasilitasRequest extends FormRequest
 }
 </file>
 
-<file path="app/Http/Requests/Superadmin/Landing/Pendidikan/PmbRequest.php">
+<file path="app/Http/Requests/Superpanel/Landing/Pendidikan/PmbRequest.php">
 <?php
 
 namespace App\Http\Requests\Superadmin\Landing\Pendidikan;
@@ -6340,7 +6340,7 @@ class PmbRequest extends FormRequest
 }
 </file>
 
-<file path="app/Http/Requests/Superadmin/Landing/Profil/StrukturRequest.php">
+<file path="app/Http/Requests/Superpanel/Landing/Profil/StrukturRequest.php">
 <?php
 
 namespace App\Http\Requests\Superadmin\Landing\Profil;
@@ -10135,7 +10135,7 @@ class GlobalSearchService
 }
 </file>
 
-<file path="app/Services/Superadmin/Layanan/AkademikService.php">
+<file path="app/Services/Superpanel/Layanan/AkademikService.php">
 <?php
 
 namespace App\Services\Superadmin\Layanan;
@@ -10386,7 +10386,7 @@ class AkademikService
 }
 </file>
 
-<file path="app/Services/Superadmin/Layanan/KerjasamaService.php">
+<file path="app/Services/Superpanel/Layanan/KerjasamaService.php">
 <?php
 
 namespace App\Services\Superadmin\Layanan;
@@ -10693,7 +10693,7 @@ class KerjasamaService
 }
 </file>
 
-<file path="app/Services/Superadmin/Lembaga/LpmService.php">
+<file path="app/Services/Superpanel/Lembaga/LpmService.php">
 <?php
 
 namespace App\Services\Superadmin\Lembaga;
@@ -10943,7 +10943,7 @@ class LpmService
 }
 </file>
 
-<file path="app/Services/Superadmin/Lembaga/LppmService.php">
+<file path="app/Services/Superpanel/Lembaga/LppmService.php">
 <?php
 
 namespace App\Services\Superadmin\Lembaga;
@@ -14422,7 +14422,7 @@ class StrukturSeeder extends Seeder
 *.sqlite*
 </file>
 
-<file path="public/admin/css/logout/logout.css">
+<file path="public/panel/css/logout/logout.css">
 .logout-backdrop {
     position: fixed;
     inset: 0;
@@ -14561,7 +14561,7 @@ class StrukturSeeder extends Seeder
 }
 </file>
 
-<file path="public/admin/css/menu/form.css">
+<file path="public/panel/css/menu/form.css">
 .mnf-wrap {
     display: grid;
     gap: 14px;
@@ -14893,7 +14893,7 @@ class StrukturSeeder extends Seeder
 }
 </file>
 
-<file path="public/admin/css/menu/index.css">
+<file path="public/panel/css/menu/index.css">
 .mn-wrap {
     display: grid;
     gap: 14px;
@@ -15539,7 +15539,7 @@ class StrukturSeeder extends Seeder
 }
 </file>
 
-<file path="public/admin/css/partials/01-tokens.css">
+<file path="public/panel/css/partials/01-tokens.css">
 :root {
     --pri: #1f5fbf;
     --pri-d: #154a99;
@@ -15585,7 +15585,7 @@ class StrukturSeeder extends Seeder
 }
 </file>
 
-<file path="public/admin/css/partials/03-layout.css">
+<file path="public/panel/css/partials/03-layout.css">
 /* ============ Sidebar (terang) ============ */
 .side {
     position: fixed;
@@ -15907,7 +15907,7 @@ class StrukturSeeder extends Seeder
 }
 </file>
 
-<file path="public/admin/css/partials/04-components.css">
+<file path="public/panel/css/partials/04-components.css">
 /* ============ Komponen ============ */
 .card {
     background: var(--card);
@@ -16381,7 +16381,7 @@ tbody tr:last-child td {
 }
 </file>
 
-<file path="public/admin/css/partials/05-modules.css">
+<file path="public/panel/css/partials/05-modules.css">
 /* ============ Galeri ============ */
 .gl {
     display: grid;
@@ -16710,7 +16710,7 @@ tbody tr:last-child td {
 }
 </file>
 
-<file path="public/admin/css/partials/07-topbar.css">
+<file path="public/panel/css/partials/07-topbar.css">
 /* ---------- Topbar Account Dropdown ---------- */
 .tb-account {
     position: relative;
@@ -17239,7 +17239,7 @@ html.is-compact th {
 }
 </file>
 
-<file path="public/admin/css/partials/08-topbar-account.css">
+<file path="public/panel/css/partials/08-topbar-account.css">
 .tb-av-img {
     width: 100%;
     height: 100%;
@@ -17411,7 +17411,7 @@ html.is-compact th {
 }
 </file>
 
-<file path="public/admin/css/submenu/form.css">
+<file path="public/panel/css/submenu/form.css">
 .mnf-wrap {
     display: grid;
     gap: 14px;
@@ -17722,7 +17722,7 @@ html.is-compact th {
 }
 </file>
 
-<file path="public/admin/css/user/account/account.css">
+<file path="public/panel/css/user/account/account.css">
 .acc-wrap {
     display: grid;
     gap: 18px;
@@ -18338,7 +18338,7 @@ html.is-compact th {
 }
 </file>
 
-<file path="public/admin/css/user/kalender/calendar.css">
+<file path="public/panel/css/user/kalender/calendar.css">
 .cal-wrap {
     display: grid;
     gap: 18px;
@@ -19487,7 +19487,7 @@ html.is-compact th {
 }
 </file>
 
-<file path="public/admin/css/user/setting/setting.css">
+<file path="public/panel/css/user/setting/setting.css">
 .stg-wrap {
     display: grid;
     gap: 18px;
@@ -19878,7 +19878,7 @@ html.is-font-large {
 }
 </file>
 
-<file path="public/admin/css/user/user.css">
+<file path="public/panel/css/user/user.css">
 /* ==========================================================================
    MANAJEMEN PENGGUNA & RIWAYAT LOGIN — STYLESHEET MANDIRI
    ========================================================================== */
@@ -20818,7 +20818,7 @@ html.is-font-large {
 }
 </file>
 
-<file path="public/admin/js/auth/logout.js">
+<file path="public/panel/js/auth/logout.js">
 (() => {
     const modal = document.querySelector("[data-logout-modal]");
     if (!modal) return;
@@ -20925,7 +20925,7 @@ html.is-font-large {
 })();
 </file>
 
-<file path="public/admin/js/menu/form.js">
+<file path="public/panel/js/menu/form.js">
 (() => {
     const judhulInput = document.getElementById("mnfJudhul");
     const tandhaInput = document.getElementById("mnfTandha");
@@ -21036,7 +21036,7 @@ html.is-font-large {
 })();
 </file>
 
-<file path="public/admin/js/menu/index.js">
+<file path="public/panel/js/menu/index.js">
 (() => {
     const wrap = document.querySelector(".mn-wrap");
     if (!wrap || wrap.dataset.mnBound === "1") return;
@@ -21415,7 +21415,7 @@ html.is-font-large {
 })();
 </file>
 
-<file path="public/admin/js/submenu/form.js">
+<file path="public/panel/js/submenu/form.js">
 (() => {
     const judhulInput = document.getElementById("mnfJudhul");
     const tandhaInput = document.getElementById("mnfTandha");
@@ -21462,7 +21462,7 @@ html.is-font-large {
 })();
 </file>
 
-<file path="public/admin/js/topbar/topbar.js">
+<file path="public/panel/js/topbar/topbar.js">
 (() => {
     const initTopbarAccount = () => {
         const accountWrap = document.querySelector("[data-account-menu]");
@@ -21744,7 +21744,7 @@ html.is-font-large {
 })();
 </file>
 
-<file path="public/admin/js/user/account/account.js">
+<file path="public/panel/js/user/account/account.js">
 (() => {
     const initAccountPage = () => {
         const navButtons = document.querySelectorAll("[data-acc-tab]");
@@ -21917,7 +21917,7 @@ html.is-font-large {
 })();
 </file>
 
-<file path="public/admin/js/user/kalender/calendar.js">
+<file path="public/panel/js/user/kalender/calendar.js">
 (() => {
     const initAcademicCalendar = () => {
         const root = document.getElementById("academicCalendarApp");
@@ -22446,7 +22446,7 @@ html.is-font-large {
 })();
 </file>
 
-<file path="public/admin/js/user/user.js">
+<file path="public/panel/js/user/user.js">
 (() => {
     const initUsersPage = () => {
         const createModal = document.getElementById("usrCreateModal");
@@ -22728,7 +22728,7 @@ html.is-font-large {
 })();
 </file>
 
-<file path="public/admin/js/report.js">
+<file path="public/panel/js/report.js">
 (() => {
     const SVG_NS = "http://www.w3.org/2000/svg";
 
@@ -23269,7 +23269,7 @@ html.is-font-large {
 })();
 </file>
 
-<file path="public/admin/js/theme-boot.js">
+<file path="public/panel/js/theme-boot.js">
 (() => {
     const html = document.documentElement;
     const mediaDark = window.matchMedia?.("(prefers-color-scheme: dark)");
@@ -23419,11 +23419,11 @@ html.is-font-large {
 })();
 </file>
 
-<file path="public/admin/landing/hero/hero.js">
+<file path="public/panel/landing/hero/hero.js">
 
 </file>
 
-<file path="public/admin/landing/informasi/berita/index.css">
+<file path="public/panel/landing/informasi/berita/index.css">
 /* =========================================================
    Berita index — scoped .nw-page (hindari bentrok .g / .g2)
    ========================================================= */
@@ -24038,7 +24038,7 @@ html.is-font-large {
 }
 </file>
 
-<file path="public/admin/landing/informasi/berita/index.js">
+<file path="public/panel/landing/informasi/berita/index.js">
 ;(() => {
     const root = document.getElementById('nwLayout')
     if (!root) return
@@ -24089,7 +24089,7 @@ html.is-font-large {
 })()
 </file>
 
-<file path="public/admin/landing/informasi/faq/faq.css">
+<file path="public/panel/landing/informasi/faq/faq.css">
 /* ==========================================================================
    1. LAYOUT UTAMA & KOLOM
    ========================================================================== */
@@ -24838,7 +24838,7 @@ a.faq-page:hover {
 }
 </file>
 
-<file path="public/admin/landing/informasi/kegiatan/index.css">
+<file path="public/panel/landing/informasi/kegiatan/index.css">
 /* =========================================================
    LAYOUT UTAMA — MAIN (kiri) + ASIDE (kanan)
 ========================================================= */
@@ -25517,7 +25517,7 @@ a.faq-page:hover {
 }
 </file>
 
-<file path="public/admin/landing/layanan/akademik/aka.css">
+<file path="public/panel/landing/layanan/akademik/aka.css">
 .aka-shell {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 310px;
@@ -25771,7 +25771,7 @@ a.faq-page:hover {
 }
 </file>
 
-<file path="public/admin/landing/layanan/fasilitas/fas.css">
+<file path="public/panel/landing/layanan/fasilitas/fas.css">
 /* =========================================
    FACILITAS — LAYOUT UTAMA (KIRI + KANAN)
    ========================================= */
@@ -27685,7 +27685,7 @@ body.has-cmodal {
 }
 </file>
 
-<file path="public/admin/landing/layanan/fasilitas/modal.js">
+<file path="public/panel/landing/layanan/fasilitas/modal.js">
 ;(() => {
     'use strict'
 
@@ -27849,7 +27849,7 @@ body.has-cmodal {
 })()
 </file>
 
-<file path="public/admin/landing/layanan/karir/krr.css">
+<file path="public/panel/landing/layanan/karir/krr.css">
 /* ============================================================
    PUSAT KARIER — Index
    Namespace: .krr-*
@@ -28722,7 +28722,7 @@ a.krr-pager-link:focus-visible {
 }
 </file>
 
-<file path="public/admin/landing/layanan/karir/krr.js">
+<file path="public/panel/landing/layanan/karir/krr.js">
 ;(function () {
     'use strict'
     const modal = document.getElementById('krrConfirm')
@@ -28787,7 +28787,7 @@ a.krr-pager-link:focus-visible {
 })()
 </file>
 
-<file path="public/admin/landing/layanan/kemaha/kmh.css">
+<file path="public/panel/landing/layanan/kemaha/kmh.css">
 /* ============================================================
    KEMAHASISWAAN — Index
    ============================================================ */
@@ -29605,7 +29605,7 @@ a.kmh-pager-link:focus-visible {
 }
 </file>
 
-<file path="public/admin/landing/layanan/kemaha/kmh.js">
+<file path="public/panel/landing/layanan/kemaha/kmh.js">
 ;(function () {
     'use strict'
 
@@ -29719,7 +29719,7 @@ a.kmh-pager-link:focus-visible {
 })()
 </file>
 
-<file path="public/admin/landing/layanan/perpus/prp.css">
+<file path="public/panel/landing/layanan/perpus/prp.css">
 /* ============ Page shell ============ */
 .prp-page {
     width: 100%;
@@ -30924,7 +30924,7 @@ a.prp-pager-link:focus-visible {
 }
 </file>
 
-<file path="public/admin/landing/layanan/perpus/prp.js">
+<file path="public/panel/landing/layanan/perpus/prp.js">
 ;(function () {
     'use strict'
 
@@ -31014,7 +31014,7 @@ a.prp-pager-link:focus-visible {
 })()
 </file>
 
-<file path="public/admin/landing/lembaga/lpm/lpm.css">
+<file path="public/panel/landing/lembaga/lpm/lpm.css">
 .lpm-shell {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 310px;
@@ -31300,7 +31300,7 @@ a.prp-pager-link:focus-visible {
 }
 </file>
 
-<file path="public/admin/landing/lembaga/lppm/lppm.css">
+<file path="public/panel/landing/lembaga/lppm/lppm.css">
 .lppm-shell {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 310px;
@@ -31586,7 +31586,7 @@ a.prp-pager-link:focus-visible {
 }
 </file>
 
-<file path="public/admin/landing/lokasi/form.js">
+<file path="public/panel/landing/lokasi/form.js">
 (function () {
     const app = document.getElementById("lokasiFormApp");
     if (!app) return;
@@ -32067,7 +32067,7 @@ a.prp-pager-link:focus-visible {
 })();
 </file>
 
-<file path="public/admin/landing/pendidikan/akreditasi/akr.css">
+<file path="public/panel/landing/pendidikan/akreditasi/akr.css">
 /* ============ Page shell ============ */
 .akr-page {
     width: 100%;
@@ -33749,7 +33749,7 @@ a.prp-pager-link:focus-visible {
 }
 </file>
 
-<file path="public/admin/landing/pendidikan/akreditasi/akr.js">
+<file path="public/panel/landing/pendidikan/akreditasi/akr.js">
 ;(() => {
     /* ---------- Modal konfirmasi ---------- */
     const modal = document.getElementById('confirmModal')
@@ -33837,7 +33837,7 @@ a.prp-pager-link:focus-visible {
 })()
 </file>
 
-<file path="public/admin/landing/pendidikan/akreditasi/form.css">
+<file path="public/panel/landing/pendidikan/akreditasi/form.css">
 /* ============ Layout ============ */
 .akr-form-page {
     width: 100%;
@@ -34441,7 +34441,7 @@ a.prp-pager-link:focus-visible {
 }
 </file>
 
-<file path="public/admin/landing/pendidikan/akreditasi/form.js">
+<file path="public/panel/landing/pendidikan/akreditasi/form.js">
 document.addEventListener('DOMContentLoaded', () => {
     const form = document.getElementById('akrForm')
     if (!form) return
@@ -34628,7 +34628,7 @@ document.addEventListener('DOMContentLoaded', () => {
 })
 </file>
 
-<file path="public/admin/landing/pendidikan/beasiswa/beasiswa.css">
+<file path="public/panel/landing/pendidikan/beasiswa/beasiswa.css">
 /* ============ Page Shell ============ */
 .beasiswa-page {
     width: 100%;
@@ -35443,7 +35443,7 @@ document.addEventListener('DOMContentLoaded', () => {
 }
 </file>
 
-<file path="public/admin/landing/pendidikan/beasiswa/beasiswa.js">
+<file path="public/panel/landing/pendidikan/beasiswa/beasiswa.js">
 ;(() => {
     /* ---------- Modal konfirmasi (Event Delegation) ---------- */
     const modal = document.getElementById('confirmModal')
@@ -35522,7 +35522,7 @@ document.addEventListener('DOMContentLoaded', () => {
 })()
 </file>
 
-<file path="public/admin/landing/pendidikan/beasiswa/form.css">
+<file path="public/panel/landing/pendidikan/beasiswa/form.css">
 /* ============ Layout ============ */
 .beasiswa-form-page {
     width: 100%;
@@ -36077,7 +36077,7 @@ document.addEventListener('DOMContentLoaded', () => {
 }
 </file>
 
-<file path="public/admin/landing/pendidikan/fakultas/fak.css">
+<file path="public/panel/landing/pendidikan/fakultas/fak.css">
 /* Baris nonaktif */
 table tr.is-muted td:not(:last-child) {
     opacity: 0.65;
@@ -36833,7 +36833,7 @@ table tr.is-muted td:first-child {
 }
 </file>
 
-<file path="public/admin/landing/pendidikan/fakultas/fak.js">
+<file path="public/panel/landing/pendidikan/fakultas/fak.js">
 ;(() => {
     const modal = document.getElementById('confirmModal')
     if (!modal) return
@@ -36926,7 +36926,7 @@ table tr.is-muted td:first-child {
 })()
 </file>
 
-<file path="public/admin/landing/pendidikan/pmb/form.css">
+<file path="public/panel/landing/pendidikan/pmb/form.css">
 /* ============ Layout ============ */
 .pmb-form-page {
     width: 100%;
@@ -37579,7 +37579,7 @@ table tr.is-muted td:first-child {
 }
 </file>
 
-<file path="public/admin/landing/pendidikan/pmb/pmb.css">
+<file path="public/panel/landing/pendidikan/pmb/pmb.css">
 /* ============ Page shell ============ */
 .pmb-page {
     width: 100%;
@@ -38718,7 +38718,7 @@ table tr.is-muted td:first-child {
 }
 </file>
 
-<file path="public/admin/landing/pendidikan/pmb/pmb.js">
+<file path="public/panel/landing/pendidikan/pmb/pmb.js">
 ;(() => {
     /* ---------- Modal konfirmasi ---------- */
     const modal = document.getElementById('confirmModal')
@@ -38798,7 +38798,7 @@ table tr.is-muted td:first-child {
 })()
 </file>
 
-<file path="public/admin/landing/pendidikan/prodi/prodi.css">
+<file path="public/panel/landing/pendidikan/prodi/prodi.css">
 /* ===== Page shell ===== */
 .prodi-page {
     width: 100%;
@@ -39600,7 +39600,7 @@ tr.is-muted td:not(:last-child) {
 }
 </file>
 
-<file path="public/admin/landing/pendidikan/prodi/prodi.js">
+<file path="public/panel/landing/pendidikan/prodi/prodi.js">
 ;(() => {
     const modal = document.getElementById('confirmModal')
     if (!modal) return
@@ -39684,7 +39684,7 @@ tr.is-muted td:not(:last-child) {
 })()
 </file>
 
-<file path="public/admin/landing/popup/popup.js">
+<file path="public/panel/landing/popup/popup.js">
 document.addEventListener("DOMContentLoaded", () => {
     const dialog = document.getElementById("pop-confirm-dialog");
     if (!dialog) return;
@@ -39747,7 +39747,7 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 </file>
 
-<file path="public/admin/landing/profil/pimpinan/form.css">
+<file path="public/panel/landing/profil/pimpinan/form.css">
 /* ============ Layout ============ */
 .pim-form-page {
     width: 100%;
@@ -40319,7 +40319,7 @@ document.addEventListener("DOMContentLoaded", () => {
 }
 </file>
 
-<file path="public/admin/landing/profil/pimpinan/pim.js">
+<file path="public/panel/landing/profil/pimpinan/pim.js">
 ;(() => {
     /* ---------- Modal konfirmasi ---------- */
     const modal = document.getElementById('confirmModal')
@@ -40399,7 +40399,7 @@ document.addEventListener("DOMContentLoaded", () => {
 })()
 </file>
 
-<file path="public/admin/landing/profil/struktur/str.css">
+<file path="public/panel/landing/profil/struktur/str.css">
 /* ============================================================
    Struktur Organisasi — Admin UI (Dark & Light Theme Ready)
    ============================================================ */
@@ -41777,7 +41777,7 @@ document.addEventListener("DOMContentLoaded", () => {
 }
 </file>
 
-<file path="public/admin/landing/profil/struktur/str.js">
+<file path="public/panel/landing/profil/struktur/str.js">
 (() => {
     /* ---------- 1. Modal Konfirmasi ---------- */
     const modal = document.getElementById("confirmModal");
@@ -42050,7 +42050,7 @@ document.addEventListener("DOMContentLoaded", () => {
 })();
 </file>
 
-<file path="public/admin/landing/profil/visi/vis.js">
+<file path="public/panel/landing/profil/visi/vis.js">
 ;(function () {
     'use strict'
 
@@ -42126,7 +42126,7 @@ document.addEventListener("DOMContentLoaded", () => {
 })()
 </file>
 
-<file path="public/admin/landing/testi/testi.js">
+<file path="public/panel/landing/testi/testi.js">
 (function () {
     // ============================================================
     // 1. MODAL KONFIRMASI HAPUS / PULIHKAN
@@ -51221,7 +51221,7 @@ Disallow:
 //
 </file>
 
-<file path="resources/views/admin/index.blade.php">
+<file path="resources/views/panel/index.blade.php">
 
 </file>
 
@@ -52080,7 +52080,7 @@ Disallow:
 </script>
 </file>
 
-<file path="resources/views/superadmin/akses/menu/form.blade.php">
+<file path="resources/views/superpanel/akses/menu/form.blade.php">
 @php
     $isEdit = isset($item) && $item->exists;
     $pageHeading = $isEdit ? 'Edit Menu Utama' : 'Tambah Menu Utama';
@@ -52300,17 +52300,17 @@ Disallow:
         </form>
 
         @push('css')
-            <link rel="stylesheet" href="{{ asset('admin/css/menu/form.css') }}">
+            <link rel="stylesheet" href="{{ asset('panel/css/menu/form.css') }}">
         @endpush
 
         @push('js')
-            <script src="{{ asset('admin/js/menu/form.js') }}" defer></script>
+            <script src="{{ asset('panel/js/menu/form.js') }}" defer></script>
         @endpush
     </div>
 </x-dashboard.layout.app>
 </file>
 
-<file path="resources/views/superadmin/akses/menu/index.blade.php">
+<file path="resources/views/superpanel/akses/menu/index.blade.php">
 @php
     $menus = $menus ?? collect();
     $trashedCount = (int) ($trashedCount ?? 0);
@@ -52777,11 +52777,11 @@ Disallow:
         </div>
 
         @push('css')
-            <link rel="stylesheet" href="{{ asset('admin/css/menu/index.css') }}">
+            <link rel="stylesheet" href="{{ asset('panel/css/menu/index.css') }}">
         @endpush
 
         @push('js')
-            <script src="{{ asset('admin/js/menu/index.js') }}" defer></script>
+            <script src="{{ asset('panel/js/menu/index.js') }}" defer></script>
         @endpush
 
     </div>
@@ -52789,7 +52789,7 @@ Disallow:
 </x-dashboard.layout.app>
 </file>
 
-<file path="resources/views/superadmin/akses/submenu/form.blade.php">
+<file path="resources/views/superpanel/akses/submenu/form.blade.php">
 @php
     $isEdit = isset($item) && $item->exists;
     $parentMenu = $menu ?? $item->menu;
@@ -53018,18 +53018,18 @@ Disallow:
         </form>
 
         @push('css')
-            <link rel="stylesheet" href="{{ asset('admin/css/submenu/form.css') }}">
+            <link rel="stylesheet" href="{{ asset('panel/css/submenu/form.css') }}">
         @endpush
 
         @push('js')
-            <script src="{{ asset('admin/js/submenu/form.js') }}" defer></script>
+            <script src="{{ asset('panel/js/submenu/form.js') }}" defer></script>
         @endpush
 
     </div>
 </x-dashboard.layout.app>
 </file>
 
-<file path="resources/views/superadmin/calender/modal/delete.blade.php">
+<file path="resources/views/superpanel/calender/modal/delete.blade.php">
 <div class="cal-modal-backdrop" id="calDeleteModal" aria-hidden="true">
     <div class="card cal-modal cal-modal--sm" role="dialog" aria-modal="true" aria-labelledby="calDeleteModalTitle"
         aria-describedby="calDeleteModalDesc">
@@ -53070,7 +53070,7 @@ Disallow:
 </div>
 </file>
 
-<file path="resources/views/superadmin/calender/modal/import.blade.php">
+<file path="resources/views/superpanel/calender/modal/import.blade.php">
 <div class="cal-modal-backdrop" id="calImportModal" aria-hidden="true">
     <div class="card cal-modal cal-modal--lg" role="dialog" aria-modal="true" aria-labelledby="calImportModalTitle">
         <div class="cal-modal__head">
@@ -53176,7 +53176,7 @@ Disallow:
 </div>
 </file>
 
-<file path="resources/views/superadmin/konten/informasi/berita/partials/paginate.blade.php">
+<file path="resources/views/superpanel/konten/informasi/berita/partials/paginate.blade.php">
 @if ($items->hasPages())
     <div class="faq-pager nw-pager">
         <p class="nw-pager__info">
@@ -53191,7 +53191,7 @@ Disallow:
 @endif
 </file>
 
-<file path="resources/views/superadmin/konten/informasi/faq/modal/confir.blade.php">
+<file path="resources/views/superpanel/konten/informasi/faq/modal/confir.blade.php">
 <dialog id="faqConfirmDialog" class="faq-modal" aria-labelledby="faqModalTitle" aria-describedby="faqModalDesc">
     <div class="faq-modal__box">
         <div class="faq-modal__icon" aria-hidden="true">
@@ -53294,7 +53294,7 @@ Disallow:
 </script>
 </file>
 
-<file path="resources/views/superadmin/konten/informasi/faq/pagination/faq.blade.php">
+<file path="resources/views/superpanel/konten/informasi/faq/pagination/faq.blade.php">
 @if ($paginator->hasPages())
     <nav class="faq-pagination" role="navigation" aria-label="Navigasi Halaman FAQ">
         {{-- Tombol Sebelumnya --}}
@@ -53339,7 +53339,7 @@ Disallow:
 @endif
 </file>
 
-<file path="resources/views/superadmin/konten/informasi/faq/partials/empty.blade.php">
+<file path="resources/views/superpanel/konten/informasi/faq/partials/empty.blade.php">
 <div class="faq-empty">
     <div class="faq-empty__icon" aria-hidden="true">
         <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
@@ -53387,7 +53387,7 @@ Disallow:
 </div>
 </file>
 
-<file path="resources/views/superadmin/konten/informasi/faq/partials/filter.blade.php">
+<file path="resources/views/superpanel/konten/informasi/faq/partials/filter.blade.php">
 @php
     $filterAction =
         $isTrash && Route::has('superadmin.faq.trash') ? route('superadmin.faq.trash') : route('superadmin.faq.index');
@@ -53441,7 +53441,7 @@ Disallow:
 </form>
 </file>
 
-<file path="resources/views/superadmin/konten/informasi/faq/partials/header.blade.php">
+<file path="resources/views/superpanel/konten/informasi/faq/partials/header.blade.php">
 @php
     $trashCount = $trashedCount ?? 0;
 @endphp
@@ -53477,7 +53477,7 @@ Disallow:
 </div>
 </file>
 
-<file path="resources/views/superadmin/konten/informasi/faq/partials/paginate.blade.php">
+<file path="resources/views/superpanel/konten/informasi/faq/partials/paginate.blade.php">
 @if ($items->hasPages())
     @php
         $paginator =
@@ -53498,7 +53498,7 @@ Disallow:
 @endif
 </file>
 
-<file path="resources/views/superadmin/konten/informasi/faq/partials/table.blade.php">
+<file path="resources/views/superpanel/konten/informasi/faq/partials/table.blade.php">
 <div class="tw">
     <table>
         <thead>
@@ -53596,7 +53596,7 @@ Disallow:
 </div>
 </file>
 
-<file path="resources/views/superadmin/konten/informasi/faq/partials/trash-banner.blade.php">
+<file path="resources/views/superpanel/konten/informasi/faq/partials/trash-banner.blade.php">
 @php
     $count = $trashedCount ?? 0;
     $trashUrl = \Illuminate\Support\Facades\Route::has('superadmin.faq.trash')
@@ -53641,7 +53641,7 @@ Disallow:
 @endif
 </file>
 
-<file path="resources/views/superadmin/konten/informasi/faq/partials/trash-table.blade.php">
+<file path="resources/views/superpanel/konten/informasi/faq/partials/trash-table.blade.php">
 <div class="tw">
     <table>
         <thead>
@@ -53716,7 +53716,7 @@ Disallow:
 </div>
 </file>
 
-<file path="resources/views/superadmin/konten/informasi/kegiatan/partials/paginate.blade.php">
+<file path="resources/views/superpanel/konten/informasi/kegiatan/partials/paginate.blade.php">
 @if ($items->hasPages() || $items->total() > 0)
     <div class="nw-pagination">
 
@@ -53760,7 +53760,7 @@ Disallow:
 @endif
 </file>
 
-<file path="resources/views/superadmin/konten/landing/lokasi/pagination/lokasi.blade.php">
+<file path="resources/views/superpanel/konten/landing/lokasi/pagination/lokasi.blade.php">
 @if ($paginator->hasPages())
     <div>
         Menampilkan <strong>{{ $paginator->firstItem() }}</strong>–<strong>{{ $paginator->lastItem() }}</strong>
@@ -53799,7 +53799,7 @@ Disallow:
 @endif
 </file>
 
-<file path="resources/views/superadmin/konten/landing/lokasi/partials/empty.blade.php">
+<file path="resources/views/superpanel/konten/landing/lokasi/partials/empty.blade.php">
 <div class="lok-empty">
     <h3>{{ $isTrashed ? 'Tong sampah lokasi kosong' : 'Belum ada data lokasi kampus' }}</h3>
     <p>
@@ -53815,7 +53815,7 @@ Disallow:
 </div>
 </file>
 
-<file path="resources/views/superadmin/konten/landing/lokasi/partials/filter.blade.php">
+<file path="resources/views/superpanel/konten/landing/lokasi/partials/filter.blade.php">
 <div class="card lok-filter">
     <form action="{{ $isTrashed ? route('superadmin.lokasi.trashed') : route('superadmin.lokasi.index') }}" method="GET"
         class="lok-filter-form">
@@ -53840,7 +53840,7 @@ Disallow:
 </div>
 </file>
 
-<file path="resources/views/superadmin/konten/landing/lokasi/partials/header.blade.php">
+<file path="resources/views/superpanel/konten/landing/lokasi/partials/header.blade.php">
 <div class="lok-head">
     <div>
         <nav class="lok-crumb" aria-label="Breadcrumb">
@@ -53891,7 +53891,7 @@ Disallow:
 </div>
 </file>
 
-<file path="resources/views/superadmin/konten/landing/lokasi/partials/paginate.blade.php">
+<file path="resources/views/superpanel/konten/landing/lokasi/partials/paginate.blade.php">
 @if ($items->hasPages())
     <div class="lok-pagi-wrap">
         {{ $items->links('superadmin.konten.landing.lokasi.pagination.lok') }}
@@ -53899,7 +53899,7 @@ Disallow:
 @endif
 </file>
 
-<file path="resources/views/superadmin/konten/landing/lokasi/partials/sidebar.blade.php">
+<file path="resources/views/superpanel/konten/landing/lokasi/partials/sidebar.blade.php">
 <div class="card lok-side-card">
     <h2 class="lok-side-title">Ringkasan Lokasi</h2>
     <div class="lok-stat-row">
@@ -53927,7 +53927,7 @@ Disallow:
 </div>
 </file>
 
-<file path="resources/views/superadmin/konten/landing/lokasi/partials/trash-banner.blade.php">
+<file path="resources/views/superpanel/konten/landing/lokasi/partials/trash-banner.blade.php">
 <div class="lok-alert lok-alert--warn" role="status">
     <span><strong>Mode Tong Sampah:</strong> Data di bawah ini tidak tampil di halaman publik sampai dipulihkan
         kembali.</span>
@@ -53937,7 +53937,7 @@ Disallow:
 </div>
 </file>
 
-<file path="resources/views/superadmin/konten/landing/popup/modal/confir.blade.php">
+<file path="resources/views/superpanel/konten/landing/popup/modal/confir.blade.php">
 <dialog id="pop-confirm-dialog" class="pop-modal" aria-labelledby="pop-confirm-title">
     <div class="pop-modal__box">
         <div class="pop-modal__head">
@@ -53952,7 +53952,7 @@ Disallow:
 </dialog>
 </file>
 
-<file path="resources/views/superadmin/konten/landing/popup/pagination/pop.blade.php">
+<file path="resources/views/superpanel/konten/landing/popup/pagination/pop.blade.php">
 @if ($paginator->hasPages())
     <nav class="pop-pagination" aria-label="Navigasi halaman">
         @if ($paginator->onFirstPage())
@@ -53986,7 +53986,7 @@ Disallow:
 @endif
 </file>
 
-<file path="resources/views/superadmin/konten/landing/popup/partials/empty.blade.php">
+<file path="resources/views/superpanel/konten/landing/popup/partials/empty.blade.php">
 <tr>
     <td colspan="{{ $colspan ?? 7 }}" class="pop-empty">
         {{ $message ?? 'Belum ada data slide pop-up.' }}
@@ -53994,7 +53994,7 @@ Disallow:
 </tr>
 </file>
 
-<file path="resources/views/superadmin/konten/landing/popup/partials/filter.blade.php">
+<file path="resources/views/superpanel/konten/landing/popup/partials/filter.blade.php">
 <form method="GET" action="{{ route('superadmin.popup.index') }}" class="card pop-filter">
     @if ($isTrashed)
         <input type="hidden" name="view" value="trashed">
@@ -54024,7 +54024,7 @@ Disallow:
 </form>
 </file>
 
-<file path="resources/views/superadmin/konten/landing/popup/partials/flash.blade.php">
+<file path="resources/views/superpanel/konten/landing/popup/partials/flash.blade.php">
 @if (session('success'))
     <div class="al pop-al" role="status">
         <span>{{ session('success') }}</span>
@@ -54038,7 +54038,7 @@ Disallow:
 @endif
 </file>
 
-<file path="resources/views/superadmin/konten/landing/popup/partials/header.blade.php">
+<file path="resources/views/superpanel/konten/landing/popup/partials/header.blade.php">
 <div class="card pop-hero">
     <div>
         <p class="pop-crumb">
@@ -54078,7 +54078,7 @@ Disallow:
 </div>
 </file>
 
-<file path="resources/views/superadmin/konten/landing/popup/partials/paginate.blade.php">
+<file path="resources/views/superpanel/konten/landing/popup/partials/paginate.blade.php">
 @if ($popups->hasPages())
     <div class="pop-pager">
         <p>Menampilkan {{ $popups->firstItem() }}–{{ $popups->lastItem() }} dari {{ $popups->total() }}</p>
@@ -54087,7 +54087,7 @@ Disallow:
 @endif
 </file>
 
-<file path="resources/views/superadmin/konten/landing/popup/partials/sidebar.blade.php">
+<file path="resources/views/superpanel/konten/landing/popup/partials/sidebar.blade.php">
 <aside class="pop-aside">
     <div class="card pop-stat">
         <div class="pop-stat__head">
@@ -54134,13 +54134,13 @@ Disallow:
 </aside>
 </file>
 
-<file path="resources/views/superadmin/konten/landing/popup/partials/trash-banner.blade.php">
+<file path="resources/views/superpanel/konten/landing/popup/partials/trash-banner.blade.php">
 <div>
     <!-- It is quality rather than quantity that matters. - Lucius Annaeus Seneca -->
 </div>
 </file>
 
-<file path="resources/views/superadmin/konten/landing/testi/modal/confir.blade.php">
+<file path="resources/views/superpanel/konten/landing/testi/modal/confir.blade.php">
 <div class="tst-modal" id="tstConfirmModal" role="dialog" aria-modal="true" aria-labelledby="tstModalTitle" hidden>
     <div class="tst-modal-backdrop" data-confirm-close></div>
 
@@ -54165,7 +54165,7 @@ Disallow:
 </div>
 </file>
 
-<file path="resources/views/superadmin/konten/landing/testi/modal/preview.blade.php">
+<file path="resources/views/superpanel/konten/landing/testi/modal/preview.blade.php">
 <div class="tst-modal" id="tstPreviewModal" role="dialog" aria-modal="true" aria-labelledby="tstPrevTitle" hidden>
     <div class="tst-modal-backdrop" data-preview-close></div>
 
@@ -54214,7 +54214,7 @@ Disallow:
 </div>
 </file>
 
-<file path="resources/views/superadmin/konten/landing/testi/pagination/tes.blade.php">
+<file path="resources/views/superpanel/konten/landing/testi/pagination/tes.blade.php">
 @if ($paginator->hasPages())
     <nav class="tst-pagi" role="navigation" aria-label="Navigasi halaman">
         <div class="tst-pagi-info">
@@ -54255,7 +54255,7 @@ Disallow:
 @endif
 </file>
 
-<file path="resources/views/superadmin/konten/landing/testi/partials/filter.blade.php">
+<file path="resources/views/superpanel/konten/landing/testi/partials/filter.blade.php">
 <div class="card tst-filter-card">
     <form method="GET" action="{{ route('superadmin.testimoni.index') }}" class="tst-filter-form">
         @if ($status !== '')
@@ -54285,7 +54285,7 @@ Disallow:
 </div>
 </file>
 
-<file path="resources/views/superadmin/konten/landing/testi/partials/flash.blade.php">
+<file path="resources/views/superpanel/konten/landing/testi/partials/flash.blade.php">
 @if (session('success'))
     <div class="lok-alert lok-alert--ok" role="status">
         <div>{{ session('success') }}</div>
@@ -54299,7 +54299,7 @@ Disallow:
 @endif
 </file>
 
-<file path="resources/views/superadmin/konten/landing/testi/partials/kpi.blade.php">
+<file path="resources/views/superpanel/konten/landing/testi/partials/kpi.blade.php">
 @php
     $persenAktif = $counts['all'] > 0 ? round(($counts['aktif'] / $counts['all']) * 100) : 0;
 @endphp
@@ -54358,7 +54358,7 @@ Disallow:
 </div>
 </file>
 
-<file path="resources/views/superadmin/konten/landing/testi/partials/paginate.blade.php">
+<file path="resources/views/superpanel/konten/landing/testi/partials/paginate.blade.php">
 @if ($items->hasPages())
     <div class="tst-pagination">
         {{ $items->links('superadmin.konten.landing.testimoni.pagination.tes') }}
@@ -54366,7 +54366,7 @@ Disallow:
 @endif
 </file>
 
-<file path="resources/views/superadmin/konten/landing/testi/partials/sidebar.blade.php">
+<file path="resources/views/superpanel/konten/landing/testi/partials/sidebar.blade.php">
 @php
     $totalMaster = max(1, (int) $counts['all']);
     $katBars = [
@@ -54489,7 +54489,7 @@ Disallow:
 </aside>
 </file>
 
-<file path="resources/views/superadmin/konten/landing/testi/partials/trash-banner.blade.php">
+<file path="resources/views/superpanel/konten/landing/testi/partials/trash-banner.blade.php">
 <div class="tst-trash-banner" role="region" aria-label="Informasi tong sampah">
     <div>
         <strong>Tong Sampah Testimoni</strong>
@@ -54499,7 +54499,7 @@ Disallow:
 </div>
 </file>
 
-<file path="resources/views/superadmin/konten/landing/testi/index.blade.php">
+<file path="resources/views/superpanel/konten/landing/testi/index.blade.php">
 <x-dashboard.layout.app title="Kelola Testimoni" page-title="Testimoni Mahasiswa & Alumni">
 
     @include('superadmin.konten.landing.testi.partials.header')
@@ -54538,13 +54538,13 @@ Disallow:
     @include('superadmin.konten.landing.testi.modal.confir')
 
     @push('js')
-        <script src="{{ asset('admin/landing/testi/testi.js') }}" defer></script>
+        <script src="{{ asset('panel/landing/testi/testi.js') }}" defer></script>
     @endpush
 
 </x-dashboard.layout.app>
 </file>
 
-<file path="resources/views/superadmin/konten/layanan/akademik/modal/confir.blade.php">
+<file path="resources/views/superpanel/konten/layanan/akademik/modal/confir.blade.php">
 <div id="akaConfirmModal" role="dialog" aria-modal="true" aria-labelledby="akaConfirmTitle" hidden
     style="position: fixed; inset: 0; z-index: 90; display: none; align-items: center; justify-content: center; background: rgba(10, 18, 32, .55); padding: 20px;">
     <div class="card" style="width: min(420px, 100%); padding: 22px; box-shadow: 0 20px 50px rgba(0, 0, 0, .2);">
@@ -54606,7 +54606,7 @@ Disallow:
 @endpush
 </file>
 
-<file path="resources/views/superadmin/konten/layanan/akademik/pagination/aka.blade.php">
+<file path="resources/views/superpanel/konten/layanan/akademik/pagination/aka.blade.php">
 @if ($paginator->hasPages())
     <nav role="navigation" aria-label="Navigasi Halaman Akademik"
          style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; font-size: 13px;">
@@ -54650,7 +54650,7 @@ Disallow:
 @endif
 </file>
 
-<file path="resources/views/superadmin/konten/layanan/akademik/partials/empty.blade.php">
+<file path="resources/views/superpanel/konten/layanan/akademik/partials/empty.blade.php">
 <div style="padding: 44px 20px; text-align: center;">
     <h3 style="margin: 0 0 6px; font-size: 1rem; color: var(--ink);">
         {{ $isTrash ? 'Tempat Sampah Akademik Kosong' : 'Belum Ada Dokumen Layanan Akademik' }}
@@ -54666,7 +54666,7 @@ Disallow:
 </div>
 </file>
 
-<file path="resources/views/superadmin/konten/layanan/akademik/partials/filter.blade.php">
+<file path="resources/views/superpanel/konten/layanan/akademik/partials/filter.blade.php">
 @php
     $hasFilter = !empty(array_filter($filters ?? [], fn($v) => $v !== null && $v !== ''));
 @endphp
@@ -54696,7 +54696,7 @@ Disallow:
 </form>
 </file>
 
-<file path="resources/views/superadmin/konten/layanan/akademik/partials/flash.blade.php">
+<file path="resources/views/superpanel/konten/layanan/akademik/partials/flash.blade.php">
 @if (session('success'))
     <div class="card" role="status"
         style="padding: 12px 16px; border-left: 4px solid #16a34a; color: #15803d; font-size: 13.5px;">
@@ -54712,7 +54712,7 @@ Disallow:
 @endif
 </file>
 
-<file path="resources/views/superadmin/konten/layanan/akademik/partials/header.blade.php">
+<file path="resources/views/superpanel/konten/layanan/akademik/partials/header.blade.php">
 <div class="aka-head">
     <div>
         <h2 class="aka-head-title">
@@ -54750,7 +54750,7 @@ Disallow:
 </div>
 </file>
 
-<file path="resources/views/superadmin/konten/layanan/akademik/partials/paginate.blade.php">
+<file path="resources/views/superpanel/konten/layanan/akademik/partials/paginate.blade.php">
 @if ($items->hasPages())
     <div style="padding: 14px 16px; border-top: 1px solid var(--line);">
         {{ $items->links('superadmin.konten.layanan.akademik.pagination.aka') }}
@@ -54758,7 +54758,7 @@ Disallow:
 @endif
 </file>
 
-<file path="resources/views/superadmin/konten/layanan/akademik/partials/sidebar.blade.php">
+<file path="resources/views/superpanel/konten/layanan/akademik/partials/sidebar.blade.php">
 <aside class="aka-side" aria-label="Informasi Layanan Akademik">
     <div class="card aka-side-card">
         <h3 class="aka-side-title">Ringkasan Layanan Akademik</h3>
@@ -54814,7 +54814,7 @@ Disallow:
 </aside>
 </file>
 
-<file path="resources/views/superadmin/konten/layanan/akademik/partials/trash-banner.blade.php">
+<file path="resources/views/superpanel/konten/layanan/akademik/partials/trash-banner.blade.php">
 @if ($isTrash)
     <div class="card" style="padding: 12px 16px; border-left: 4px solid #d97706; font-size: 13px; color: var(--ink);">
         Anda sedang melihat <b>Tempat Sampah Layanan Akademik</b> ({{ $stats['terhapus'] ?? 0 }} item).
@@ -54834,7 +54834,7 @@ Disallow:
 @endif
 </file>
 
-<file path="resources/views/superadmin/konten/layanan/akademik/partials/trash-table.blade.php">
+<file path="resources/views/superpanel/konten/layanan/akademik/partials/trash-table.blade.php">
 <div class="aka-table-wrap">
     <table class="aka-table">
         <thead>
@@ -54890,14 +54890,14 @@ Disallow:
 </div>
 </file>
 
-<file path="resources/views/superadmin/konten/layanan/akademik/index.blade.php">
+<file path="resources/views/superpanel/konten/layanan/akademik/index.blade.php">
 @php
     $pageLabel = $isTrash ? 'Sampah Layanan Akademik' : 'Layanan Akademik';
 @endphp
 
 <x-dashboard.layout.app :title="$pageLabel" :pageTitle="$pageLabel">
     @push('css')
-        <link rel="stylesheet" href="{{ asset('admin/landing/layanan/akademik/aka.css') }}">
+        <link rel="stylesheet" href="{{ asset('panel/landing/layanan/akademik/aka.css') }}">
     @endpush
 
     <div class="aka-shell">
@@ -54930,7 +54930,7 @@ Disallow:
 </x-dashboard.layout.app>
 </file>
 
-<file path="resources/views/superadmin/konten/layanan/fasilitas/modal/confir-modal.blade.php">
+<file path="resources/views/superpanel/konten/layanan/fasilitas/modal/confir-modal.blade.php">
 {{--
     Modal konfirmasi reusable.
     Dipicu oleh: <form data-confirm data-confirm-title="..." data-confirm-message="..." ...>
@@ -54965,7 +54965,7 @@ Disallow:
 </div>
 </file>
 
-<file path="resources/views/superadmin/konten/layanan/fasilitas/partials/header.blade.php">
+<file path="resources/views/superpanel/konten/layanan/fasilitas/partials/header.blade.php">
 <div class="card">
     <div class="fas-header">
         <div class="fas-header__text">
@@ -55046,7 +55046,7 @@ Disallow:
 </div>
 </file>
 
-<file path="resources/views/superadmin/konten/layanan/fasilitas/partials/paginate.blade.php">
+<file path="resources/views/superpanel/konten/layanan/fasilitas/partials/paginate.blade.php">
 @if ($items->hasPages())
     <div class="nw-pagination">
         <div class="nw-pagination__info">
@@ -55062,7 +55062,7 @@ Disallow:
 @endif
 </file>
 
-<file path="resources/views/superadmin/konten/layanan/fasilitas/partials/pagination.blade.php">
+<file path="resources/views/superpanel/konten/layanan/fasilitas/partials/pagination.blade.php">
 @if ($paginator->hasPages())
     <nav class="pg" role="navigation" aria-label="Navigasi halaman">
         {{-- Previous Page Link --}}
@@ -55121,7 +55121,7 @@ Disallow:
 @endif
 </file>
 
-<file path="resources/views/superadmin/konten/layanan/fasilitas/partials/sidebar.blade.php">
+<file path="resources/views/superpanel/konten/layanan/fasilitas/partials/sidebar.blade.php">
 @php
     $total = (int) ($stats['total'] ?? 0);
     $aktif = (int) ($stats['aktif'] ?? 0);
@@ -55537,7 +55537,7 @@ Disallow:
 @endpush
 </file>
 
-<file path="resources/views/superadmin/konten/layanan/fasilitas/partials/trash-table.blade.php">
+<file path="resources/views/superpanel/konten/layanan/fasilitas/partials/trash-table.blade.php">
 @if ($items->isEmpty())
     <div class="faq-empty">
         <div class="faq-empty__icon" aria-hidden="true">
@@ -55676,7 +55676,7 @@ Disallow:
 @endif
 </file>
 
-<file path="resources/views/superadmin/konten/layanan/karier/modal/confir.blade.php">
+<file path="resources/views/superpanel/konten/layanan/karier/modal/confir.blade.php">
 <div class="krr-modal" id="krrConfirm" hidden data-type="danger">
     <div class="krr-modal__backdrop" data-close></div>
     <div class="krr-modal__box" role="dialog" aria-modal="true" aria-labelledby="krrConfirmTitle"
@@ -55715,7 +55715,7 @@ Disallow:
 </div>
 </file>
 
-<file path="resources/views/superadmin/konten/layanan/karier/pagination/krr.blade.php">
+<file path="resources/views/superpanel/konten/layanan/karier/pagination/krr.blade.php">
 @if ($paginator->hasPages())
     <nav role="navigation" aria-label="Pagination" class="krr-pager-nav">
         <ul class="krr-pager-list">
@@ -55795,7 +55795,7 @@ Disallow:
 @endif
 </file>
 
-<file path="resources/views/superadmin/konten/layanan/karier/partials/empty.blade.php">
+<file path="resources/views/superpanel/konten/layanan/karier/partials/empty.blade.php">
 @if ($trashed ?? false)
     <div class="krr-empty">
         <div class="krr-empty__ring">
@@ -55826,7 +55826,7 @@ Disallow:
 @endif
 </file>
 
-<file path="resources/views/superadmin/konten/layanan/karier/partials/filter.blade.php">
+<file path="resources/views/superpanel/konten/layanan/karier/partials/filter.blade.php">
 <form method="GET" action="{{ route('superadmin.karir.index') }}" class="krr-filter card">
     <div class="f" style="margin-bottom:0;">
         <label for="q">Cari</label>
@@ -55857,7 +55857,7 @@ Disallow:
 </form>
 </file>
 
-<file path="resources/views/superadmin/konten/layanan/karier/partials/flash.blade.php">
+<file path="resources/views/superpanel/konten/layanan/karier/partials/flash.blade.php">
 @if (session('success'))
     <div class="al al-success" role="status">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -55870,7 +55870,7 @@ Disallow:
 @endif
 </file>
 
-<file path="resources/views/superadmin/konten/layanan/karier/partials/header.blade.php">
+<file path="resources/views/superpanel/konten/layanan/karier/partials/header.blade.php">
 <div class="krr-hero">
     <div>
         <div class="krr-hero__crumb">
@@ -55894,7 +55894,7 @@ Disallow:
 </div>
 </file>
 
-<file path="resources/views/superadmin/konten/layanan/karier/partials/paginate.blade.php">
+<file path="resources/views/superpanel/konten/layanan/karier/partials/paginate.blade.php">
 @if ($items->hasPages())
     <div class="krr-pager">
         <div class="krr-pager__info">
@@ -55909,7 +55909,7 @@ Disallow:
 @endif
 </file>
 
-<file path="resources/views/superadmin/konten/layanan/karier/partials/table.blade.php">
+<file path="resources/views/superpanel/konten/layanan/karier/partials/table.blade.php">
 <div class="krr-table-wrap">
     <table class="krr-table">
         <thead>
@@ -56026,7 +56026,7 @@ Disallow:
 </div>
 </file>
 
-<file path="resources/views/superadmin/konten/layanan/karier/partials/trash-banner.blade.php">
+<file path="resources/views/superpanel/konten/layanan/karier/partials/trash-banner.blade.php">
 <div class="rec-banner" role="status">
     <div class="rec-banner__main">
         <span class="rec-banner__ico" aria-hidden="true">
@@ -56059,7 +56059,7 @@ Disallow:
 </div>
 </file>
 
-<file path="resources/views/superadmin/konten/layanan/karier/partials/trash-table.blade.php">
+<file path="resources/views/superpanel/konten/layanan/karier/partials/trash-table.blade.php">
 {{-- Toolbar Sampah --}}
 <div class="krr-trash-toolbar">
     <div class="krr-trash-toolbar__info">
@@ -56160,7 +56160,7 @@ Disallow:
 </div>
 </file>
 
-<file path="resources/views/superadmin/konten/layanan/kemaha/modal/confir.blade.php">
+<file path="resources/views/superpanel/konten/layanan/kemaha/modal/confir.blade.php">
 <div class="kmh-modal" id="kmhConfirm" hidden>
     <div class="kmh-modal__backdrop" data-close></div>
     <div class="kmh-modal__box" role="dialog" aria-modal="true" aria-labelledby="kmhConfirmTitle">
@@ -56185,7 +56185,7 @@ Disallow:
 </div>
 </file>
 
-<file path="resources/views/superadmin/konten/layanan/kemaha/pagination/kmh.blade.php">
+<file path="resources/views/superpanel/konten/layanan/kemaha/pagination/kmh.blade.php">
 @if ($paginator->hasPages())
     <nav role="navigation" aria-label="Pagination" class="kmh-pager-nav">
         <ul class="kmh-pager-list">
@@ -56265,7 +56265,7 @@ Disallow:
 @endif
 </file>
 
-<file path="resources/views/superadmin/konten/layanan/kemaha/partials/empty.blade.php">
+<file path="resources/views/superpanel/konten/layanan/kemaha/partials/empty.blade.php">
 <div class="kmh-empty">
     <div class="kmh-empty__icon">
         <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
@@ -56289,7 +56289,7 @@ Disallow:
 </div>
 </file>
 
-<file path="resources/views/superadmin/konten/layanan/kemaha/partials/filter.blade.php">
+<file path="resources/views/superpanel/konten/layanan/kemaha/partials/filter.blade.php">
 <div class="card kmh-filter">
     <form method="GET" action="{{ route('superadmin.kemaha.index') }}" class="kmh-filter__form">
         <div class="f" style="margin-bottom:0;">
@@ -56324,7 +56324,7 @@ Disallow:
 </div>
 </file>
 
-<file path="resources/views/superadmin/konten/layanan/kemaha/partials/flash.blade.php">
+<file path="resources/views/superpanel/konten/layanan/kemaha/partials/flash.blade.php">
 @if (session('success'))
     <div class="al" role="status">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -56342,7 +56342,7 @@ Disallow:
 @endif
 </file>
 
-<file path="resources/views/superadmin/konten/layanan/kemaha/partials/header.blade.php">
+<file path="resources/views/superpanel/konten/layanan/kemaha/partials/header.blade.php">
 <div class="kmh-hero">
     <div>
         <div class="kmh-hero__crumb">
@@ -56366,7 +56366,7 @@ Disallow:
 </div>
 </file>
 
-<file path="resources/views/superadmin/konten/layanan/kemaha/partials/paginate.blade.php">
+<file path="resources/views/superpanel/konten/layanan/kemaha/partials/paginate.blade.php">
 @if ($items->hasPages())
     <div class="kmh-pager">
         <div class="kmh-pager__info">
@@ -56381,7 +56381,7 @@ Disallow:
 @endif
 </file>
 
-<file path="resources/views/superadmin/konten/layanan/kemaha/partials/sidebar.blade.php">
+<file path="resources/views/superpanel/konten/layanan/kemaha/partials/sidebar.blade.php">
 {{-- Tentang --}}
 <div class="card kmh-side-card">
     <h3 class="kmh-side-title">
@@ -56449,7 +56449,7 @@ Disallow:
 </div>
 </file>
 
-<file path="resources/views/superadmin/konten/layanan/kemaha/partials/trash-banner.blade.php">
+<file path="resources/views/superpanel/konten/layanan/kemaha/partials/trash-banner.blade.php">
 <div class="rec-banner" role="status">
     <div class="rec-banner__main">
         <span class="rec-banner__ico" aria-hidden="true">
@@ -56482,7 +56482,7 @@ Disallow:
 </div>
 </file>
 
-<file path="resources/views/superadmin/konten/layanan/kemaha/partials/trash-table.blade.php">
+<file path="resources/views/superpanel/konten/layanan/kemaha/partials/trash-table.blade.php">
 @if ($items->isEmpty())
     <div class="kmh-empty">
         <div class="kmh-empty__ring" aria-hidden="true">
@@ -56613,7 +56613,7 @@ Disallow:
 @endif
 </file>
 
-<file path="resources/views/superadmin/konten/layanan/kerjasama/modal/confir.blade.php">
+<file path="resources/views/superpanel/konten/layanan/kerjasama/modal/confir.blade.php">
 <div id="kjsConfirmModal" role="dialog" aria-modal="true" aria-labelledby="kjsConfirmTitle" hidden
     style="position: fixed; inset: 0; z-index: 90; display: none; align-items: center; justify-content: center; background: rgba(10, 18, 32, .55); padding: 20px;">
     <div class="card" style="width: min(420px, 100%); padding: 22px; box-shadow: 0 20px 50px rgba(0, 0, 0, .2);">
@@ -56675,7 +56675,7 @@ Disallow:
 @endpush
 </file>
 
-<file path="resources/views/superadmin/konten/layanan/kerjasama/pagination/krj.blade.php">
+<file path="resources/views/superpanel/konten/layanan/kerjasama/pagination/krj.blade.php">
 @if ($paginator->hasPages())
     <nav role="navigation" aria-label="Navigasi Halaman Kerjasama"
         style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; font-size: 13px;">
@@ -56719,7 +56719,7 @@ Disallow:
 @endif
 </file>
 
-<file path="resources/views/superadmin/konten/layanan/kerjasama/partials/empty.blade.php">
+<file path="resources/views/superpanel/konten/layanan/kerjasama/partials/empty.blade.php">
 <div style="padding: 44px 20px; text-align: center;">
     <h3 style="margin: 0 0 6px; font-size: 1rem; color: var(--ink);">
         {{ $isTrash ? 'Tempat Sampah Kerjasama Kosong' : 'Belum Ada Data Layanan Kerjasama' }}
@@ -56735,7 +56735,7 @@ Disallow:
 </div>
 </file>
 
-<file path="resources/views/superadmin/konten/layanan/kerjasama/partials/filter.blade.php">
+<file path="resources/views/superpanel/konten/layanan/kerjasama/partials/filter.blade.php">
 @php
     $hasFilter = !empty(array_filter($filters ?? [], fn($v) => $v !== null && $v !== ''));
 @endphp
@@ -56771,7 +56771,7 @@ Disallow:
 </form>
 </file>
 
-<file path="resources/views/superadmin/konten/layanan/kerjasama/partials/flash.blade.php">
+<file path="resources/views/superpanel/konten/layanan/kerjasama/partials/flash.blade.php">
 @if (session('success'))
     <div class="card" role="status"
         style="padding: 12px 16px; border-left: 4px solid #16a34a; color: #15803d; font-size: 13.5px;">
@@ -56787,7 +56787,7 @@ Disallow:
 @endif
 </file>
 
-<file path="resources/views/superadmin/konten/layanan/kerjasama/partials/header.blade.php">
+<file path="resources/views/superpanel/konten/layanan/kerjasama/partials/header.blade.php">
 <div class="kjs-head">
     <div>
         <h2 class="kjs-head-title">
@@ -56825,7 +56825,7 @@ Disallow:
 </div>
 </file>
 
-<file path="resources/views/superadmin/konten/layanan/kerjasama/partials/paginate.blade.php">
+<file path="resources/views/superpanel/konten/layanan/kerjasama/partials/paginate.blade.php">
 @if ($items->hasPages())
     <div style="padding: 14px 16px; border-top: 1px solid var(--line);">
         {{ $items->links('superadmin.konten.layanan.kerjasama.pagination.krj') }}
@@ -56833,7 +56833,7 @@ Disallow:
 @endif
 </file>
 
-<file path="resources/views/superadmin/konten/layanan/kerjasama/partials/sidebar.blade.php">
+<file path="resources/views/superpanel/konten/layanan/kerjasama/partials/sidebar.blade.php">
 <aside class="kjs-side" aria-label="Informasi Layanan Kerjasama">
     <div class="card kjs-side-card">
         <h3 class="kjs-side-title">Ringkasan Kerjasama</h3>
@@ -56889,7 +56889,7 @@ Disallow:
 </aside>
 </file>
 
-<file path="resources/views/superadmin/konten/layanan/kerjasama/partials/trash-banner.blade.php">
+<file path="resources/views/superpanel/konten/layanan/kerjasama/partials/trash-banner.blade.php">
 @if ($isTrash)
     <div class="card" style="padding: 12px 16px; border-left: 4px solid #d97706; font-size: 13px; color: var(--ink);">
         Anda sedang melihat <b>Tempat Sampah Layanan Kerjasama</b> ({{ $stats['terhapus'] ?? 0 }} item).
@@ -56909,7 +56909,7 @@ Disallow:
 @endif
 </file>
 
-<file path="resources/views/superadmin/konten/layanan/kerjasama/partials/trash-table.blade.php">
+<file path="resources/views/superpanel/konten/layanan/kerjasama/partials/trash-table.blade.php">
 <div class="kjs-table-wrap">
     <table class="kjs-table">
         <thead>
@@ -56963,7 +56963,7 @@ Disallow:
 </div>
 </file>
 
-<file path="resources/views/superadmin/konten/layanan/kerjasama/index.blade.php">
+<file path="resources/views/superpanel/konten/layanan/kerjasama/index.blade.php">
 @php
     $pageLabel = $isTrash ? 'Sampah Layanan Kerjasama' : 'Layanan Kerjasama';
 @endphp
@@ -56971,7 +56971,7 @@ Disallow:
 <x-dashboard.layout.app :title="$pageLabel" :pageTitle="$pageLabel">
 
     @push('css')
-        <link rel="stylesheet" href="{{ asset('admin/landing/layanan/kerjasama/krj.css') }}">
+        <link rel="stylesheet" href="{{ asset('panel/landing/layanan/kerjasama/krj.css') }}">
     @endpush
 
     <div class="kjs-shell">
@@ -57004,7 +57004,7 @@ Disallow:
 </x-dashboard.layout.app>
 </file>
 
-<file path="resources/views/superadmin/konten/layanan/perpus/modal/confir.blade.php">
+<file path="resources/views/superpanel/konten/layanan/perpus/modal/confir.blade.php">
 <div class="prp-modal" id="prpConfirm" hidden data-type="danger">
     <div class="prp-modal__backdrop" data-close></div>
     <div class="prp-modal__box" role="dialog" aria-modal="true" aria-labelledby="prpConfirmTitle"
@@ -57043,7 +57043,7 @@ Disallow:
 </div>
 </file>
 
-<file path="resources/views/superadmin/konten/layanan/perpus/pagination/prp.blade.php">
+<file path="resources/views/superpanel/konten/layanan/perpus/pagination/prp.blade.php">
 @if ($paginator->hasPages())
     <nav role="navigation" aria-label="Pagination" class="prp-pager-nav">
         <ul class="prp-pager-list">
@@ -57123,7 +57123,7 @@ Disallow:
 @endif
 </file>
 
-<file path="resources/views/superadmin/konten/layanan/perpus/partials/empty.blade.php">
+<file path="resources/views/superpanel/konten/layanan/perpus/partials/empty.blade.php">
 <div class="prp-empty">
     <div class="prp-empty__ring">
         <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
@@ -57138,7 +57138,7 @@ Disallow:
 </div>
 </file>
 
-<file path="resources/views/superadmin/konten/layanan/perpus/partials/filter.blade.php">
+<file path="resources/views/superpanel/konten/layanan/perpus/partials/filter.blade.php">
 <form method="GET" action="{{ route('superadmin.perpus.index') }}" class="prp-filter card">
     <div class="f" style="margin-bottom:0;">
         <label for="q">Cari</label>
@@ -57169,7 +57169,7 @@ Disallow:
 </form>
 </file>
 
-<file path="resources/views/superadmin/konten/layanan/perpus/partials/flash.blade.php">
+<file path="resources/views/superpanel/konten/layanan/perpus/partials/flash.blade.php">
 @if (session('success'))
     <div class="al al-success" role="status">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -57182,7 +57182,7 @@ Disallow:
 @endif
 </file>
 
-<file path="resources/views/superadmin/konten/layanan/perpus/partials/header.blade.php">
+<file path="resources/views/superpanel/konten/layanan/perpus/partials/header.blade.php">
 <div class="prp-hero">
     <div>
         <div class="prp-hero__crumb">
@@ -57206,7 +57206,7 @@ Disallow:
 </div>
 </file>
 
-<file path="resources/views/superadmin/konten/layanan/perpus/partials/paginate.blade.php">
+<file path="resources/views/superpanel/konten/layanan/perpus/partials/paginate.blade.php">
 @if ($items->hasPages())
     <div class="prp-pager">
         <div class="prp-pager__info">
@@ -57221,7 +57221,7 @@ Disallow:
 @endif
 </file>
 
-<file path="resources/views/superadmin/konten/layanan/perpus/partials/sidebar.blade.php">
+<file path="resources/views/superpanel/konten/layanan/perpus/partials/sidebar.blade.php">
 <div class="prp-aside">
     {{-- Card Statistik Utama --}}
     <div class="card prp-stat">
@@ -57318,7 +57318,7 @@ Disallow:
 </div>
 </file>
 
-<file path="resources/views/superadmin/konten/layanan/perpus/partials/table.blade.php">
+<file path="resources/views/superpanel/konten/layanan/perpus/partials/table.blade.php">
 <div class="tw prp-table-wrap">
     <table class="prp-table">
         <thead>
@@ -57433,7 +57433,7 @@ Disallow:
 </div>
 </file>
 
-<file path="resources/views/superadmin/konten/layanan/perpus/partials/trash-banner.blade.php">
+<file path="resources/views/superpanel/konten/layanan/perpus/partials/trash-banner.blade.php">
 <div class="rec-banner" role="status">
     <div class="rec-banner__main">
         <span class="rec-banner__ico" aria-hidden="true">
@@ -57466,7 +57466,7 @@ Disallow:
 </div>
 </file>
 
-<file path="resources/views/superadmin/konten/layanan/perpus/partials/trash-table.blade.php">
+<file path="resources/views/superpanel/konten/layanan/perpus/partials/trash-table.blade.php">
 @if ($items->isEmpty())
     <div class="prp-empty">
         <div class="prp-empty__ring" aria-hidden="true">
@@ -57597,7 +57597,7 @@ Disallow:
 @endif
 </file>
 
-<file path="resources/views/superadmin/konten/lembaga/lpm/modal/confir.blade.php">
+<file path="resources/views/superpanel/konten/lembaga/lpm/modal/confir.blade.php">
 <div id="lpmConfirmModal" role="dialog" aria-modal="true" aria-labelledby="lpmConfirmTitle" hidden
     style="position: fixed; inset: 0; z-index: 90; display: none; align-items: center; justify-content: center; background: rgba(10, 18, 32, .55); padding: 20px;">
     <div class="card" style="width: min(420px, 100%); padding: 22px; box-shadow: 0 20px 50px rgba(0, 0, 0, .2);">
@@ -57659,7 +57659,7 @@ Disallow:
 @endpush
 </file>
 
-<file path="resources/views/superadmin/konten/lembaga/lpm/pagination/pag.blade.php">
+<file path="resources/views/superpanel/konten/lembaga/lpm/pagination/pag.blade.php">
 @if ($paginator->hasPages())
     <nav role="navigation" aria-label="Navigasi Halaman LPM"
         style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; font-size: 13px;">
@@ -57703,7 +57703,7 @@ Disallow:
 @endif
 </file>
 
-<file path="resources/views/superadmin/konten/lembaga/lpm/partials/empty.blade.php">
+<file path="resources/views/superpanel/konten/lembaga/lpm/partials/empty.blade.php">
 <div style="padding: 44px 20px; text-align: center;">
     <h3 style="margin: 0 0 6px; font-size: 1rem; color: var(--ink);">
         {{ $isTrash ? 'Tempat Sampah LPM Kosong' : 'Belum Ada Konten LPM' }}
@@ -57719,7 +57719,7 @@ Disallow:
 </div>
 </file>
 
-<file path="resources/views/superadmin/konten/lembaga/lpm/partials/filter.blade.php">
+<file path="resources/views/superpanel/konten/lembaga/lpm/partials/filter.blade.php">
 @php
     $hasFilter = !empty(array_filter($filters ?? [], fn($v) => $v !== null && $v !== ''));
 @endphp
@@ -57749,7 +57749,7 @@ Disallow:
 </form>
 </file>
 
-<file path="resources/views/superadmin/konten/lembaga/lpm/partials/flash.blade.php">
+<file path="resources/views/superpanel/konten/lembaga/lpm/partials/flash.blade.php">
 @if (session('success'))
     <div class="card" role="status"
          style="padding: 12px 16px; border-left: 4px solid #16a34a; color: #15803d; font-size: 13.5px;">
@@ -57765,7 +57765,7 @@ Disallow:
 @endif
 </file>
 
-<file path="resources/views/superadmin/konten/lembaga/lpm/partials/header.blade.php">
+<file path="resources/views/superpanel/konten/lembaga/lpm/partials/header.blade.php">
 <div class="lpm-head">
     <div>
         <h2 class="lpm-head-title">
@@ -57803,7 +57803,7 @@ Disallow:
 </div>
 </file>
 
-<file path="resources/views/superadmin/konten/lembaga/lpm/partials/paginate.blade.php">
+<file path="resources/views/superpanel/konten/lembaga/lpm/partials/paginate.blade.php">
 @if ($items->hasPages())
     <div style="padding: 14px 16px; border-top: 1px solid var(--line);">
         {{ $items->links('superadmin.konten.lembaga.lpm.pagination.pag') }}
@@ -57811,7 +57811,7 @@ Disallow:
 @endif
 </file>
 
-<file path="resources/views/superadmin/konten/lembaga/lpm/partials/sidebar.blade.php">
+<file path="resources/views/superpanel/konten/lembaga/lpm/partials/sidebar.blade.php">
 <aside class="lpm-side" aria-label="Informasi LPM">
     <div class="card lpm-side-card">
         <h3 class="lpm-side-title">Ringkasan Mutu (LPM)</h3>
@@ -57863,7 +57863,7 @@ Disallow:
 </aside>
 </file>
 
-<file path="resources/views/superadmin/konten/lembaga/lpm/partials/trash-banner.blade.php">
+<file path="resources/views/superpanel/konten/lembaga/lpm/partials/trash-banner.blade.php">
 @if ($isTrash)
     <div class="card" style="padding: 12px 16px; border-left: 4px solid #d97706; font-size: 13px; color: var(--ink);">
         Anda sedang melihat <b>Tempat Sampah LPM</b> ({{ $stats['terhapus'] ?? 0 }} item).
@@ -57882,7 +57882,7 @@ Disallow:
 @endif
 </file>
 
-<file path="resources/views/superadmin/konten/lembaga/lpm/partials/trash-table.blade.php">
+<file path="resources/views/superpanel/konten/lembaga/lpm/partials/trash-table.blade.php">
 <div class="lpm-table-wrap">
     <table class="lpm-table">
         <thead>
@@ -57932,7 +57932,7 @@ Disallow:
 </div>
 </file>
 
-<file path="resources/views/superadmin/konten/lembaga/lpm/index.blade.php">
+<file path="resources/views/superpanel/konten/lembaga/lpm/index.blade.php">
 @php
     $pageLabel = $isTrash ? 'Sampah Dokumen & Program LPM' : 'Lembaga Penjaminan Mutu (LPM)';
 @endphp
@@ -57968,7 +57968,7 @@ Disallow:
 </x-dashboard.layout.app>
 </file>
 
-<file path="resources/views/superadmin/konten/lembaga/lppm/modal/confir.blade.php">
+<file path="resources/views/superpanel/konten/lembaga/lppm/modal/confir.blade.php">
 <div id="lppmConfirmModal" role="dialog" aria-modal="true" aria-labelledby="lppmConfirmTitle" hidden
     style="position: fixed; inset: 0; z-index: 90; display: none; align-items: center; justify-content: center; background: rgba(10, 18, 32, .55); padding: 20px;">
     <div class="card" style="width: min(420px, 100%); padding: 22px; box-shadow: 0 20px 50px rgba(0, 0, 0, .2);">
@@ -58030,7 +58030,7 @@ Disallow:
 @endpush
 </file>
 
-<file path="resources/views/superadmin/konten/lembaga/lppm/pagination/pag.blade.php">
+<file path="resources/views/superpanel/konten/lembaga/lppm/pagination/pag.blade.php">
 @if ($paginator->hasPages())
     <nav role="navigation" aria-label="Navigasi Halaman LPPM"
         style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; font-size: 13px;">
@@ -58074,7 +58074,7 @@ Disallow:
 @endif
 </file>
 
-<file path="resources/views/superadmin/konten/lembaga/lppm/partials/empty.blade.php">
+<file path="resources/views/superpanel/konten/lembaga/lppm/partials/empty.blade.php">
 <div style="padding: 44px 20px; text-align: center;">
     <h3 style="margin: 0 0 6px; font-size: 1rem; color: var(--ink);">
         {{ $isTrash ? 'Tempat Sampah LPPM Kosong' : 'Belum Ada Konten LPPM' }}
@@ -58090,7 +58090,7 @@ Disallow:
 </div>
 </file>
 
-<file path="resources/views/superadmin/konten/lembaga/lppm/partials/filter.blade.php">
+<file path="resources/views/superpanel/konten/lembaga/lppm/partials/filter.blade.php">
 @php
     $hasFilter = !empty(array_filter($filters ?? [], fn($v) => $v !== null && $v !== ''));
 @endphp
@@ -58120,7 +58120,7 @@ Disallow:
 </form>
 </file>
 
-<file path="resources/views/superadmin/konten/lembaga/lppm/partials/flash.blade.php">
+<file path="resources/views/superpanel/konten/lembaga/lppm/partials/flash.blade.php">
 @if (session('success'))
     <div class="card" role="status"
         style="padding: 12px 16px; border-left: 4px solid #16a34a; color: #15803d; font-size: 13.5px;">
@@ -58136,7 +58136,7 @@ Disallow:
 @endif
 </file>
 
-<file path="resources/views/superadmin/konten/lembaga/lppm/partials/header.blade.php">
+<file path="resources/views/superpanel/konten/lembaga/lppm/partials/header.blade.php">
 <div class="lppm-head">
     <div>
         <h2 class="lppm-head-title">
@@ -58174,7 +58174,7 @@ Disallow:
 </div>
 </file>
 
-<file path="resources/views/superadmin/konten/lembaga/lppm/partials/paginate.blade.php">
+<file path="resources/views/superpanel/konten/lembaga/lppm/partials/paginate.blade.php">
 @if ($items->hasPages())
     <div style="padding: 14px 16px; border-top: 1px solid var(--line);">
         {{ $items->links('superadmin.konten.lembaga.lppm.pagination.pag') }}
@@ -58182,7 +58182,7 @@ Disallow:
 @endif
 </file>
 
-<file path="resources/views/superadmin/konten/lembaga/lppm/partials/trash-banner.blade.php">
+<file path="resources/views/superpanel/konten/lembaga/lppm/partials/trash-banner.blade.php">
 @if ($isTrash)
     <div class="card" style="padding: 12px 16px; border-left: 4px solid #d97706; font-size: 13px; color: var(--ink);">
         Anda sedang melihat <b>Tempat Sampah LPPM</b> ({{ $stats['terhapus'] ?? 0 }} item).
@@ -58201,7 +58201,7 @@ Disallow:
 @endif
 </file>
 
-<file path="resources/views/superadmin/konten/lembaga/lppm/partials/trash-table.blade.php">
+<file path="resources/views/superpanel/konten/lembaga/lppm/partials/trash-table.blade.php">
 <div class="lppm-table-wrap">
     <table class="lppm-table">
         <thead>
@@ -58251,7 +58251,7 @@ Disallow:
 </div>
 </file>
 
-<file path="resources/views/superadmin/konten/lembaga/lppm/index.blade.php">
+<file path="resources/views/superpanel/konten/lembaga/lppm/index.blade.php">
 @php
     $pageLabel = $isTrash ? 'Sampah Program & Layanan LPPM' : 'Program & Layanan LPPM';
 @endphp
@@ -58259,7 +58259,7 @@ Disallow:
 <x-dashboard.layout.app :title="$pageLabel" :pageTitle="$pageLabel">
 
     @push('css')
-        <link rel="stylesheet" href="{{ asset('admin/landing/lembaga/lppm/lppm.css') }}">
+        <link rel="stylesheet" href="{{ asset('panel/landing/lembaga/lppm/lppm.css') }}">
     @endpush
 
     <div class="lppm-shell">
@@ -58292,7 +58292,7 @@ Disallow:
 </x-dashboard.layout.app>
 </file>
 
-<file path="resources/views/superadmin/konten/pendidikan/akreditasi/modal/confir.blade.php">
+<file path="resources/views/superpanel/konten/pendidikan/akreditasi/modal/confir.blade.php">
 <div class="cmodal" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="cmTitle" aria-describedby="cmDesc">
     <div class="cmodal__backdrop" data-modal-close></div>
     <div class="cmodal__panel" role="document">
@@ -58311,7 +58311,7 @@ Disallow:
 </div>
 </file>
 
-<file path="resources/views/superadmin/konten/pendidikan/akreditasi/partials/empty.blade.php">
+<file path="resources/views/superpanel/konten/pendidikan/akreditasi/partials/empty.blade.php">
 <div class="akr-empty">
     <div class="akr-empty__ring" aria-hidden="true">
         <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
@@ -58336,7 +58336,7 @@ Disallow:
 </div>
 </file>
 
-<file path="resources/views/superadmin/konten/pendidikan/akreditasi/partials/filter.blade.php">
+<file path="resources/views/superpanel/konten/pendidikan/akreditasi/partials/filter.blade.php">
 <form method="GET" action="{{ route('superadmin.akreditasi.index') }}" class="card akr-filter">
     <div class="f" style="margin-bottom:0;">
         <label for="q">Cari</label>
@@ -58369,7 +58369,7 @@ Disallow:
 </form>
 </file>
 
-<file path="resources/views/superadmin/konten/pendidikan/akreditasi/partials/flash.blade.php">
+<file path="resources/views/superpanel/konten/pendidikan/akreditasi/partials/flash.blade.php">
 @if (session('success'))
     <div class="al" role="status">{{ session('success') }}</div>
 @endif
@@ -58378,7 +58378,7 @@ Disallow:
 @endif
 </file>
 
-<file path="resources/views/superadmin/konten/pendidikan/akreditasi/partials/header.blade.php">
+<file path="resources/views/superpanel/konten/pendidikan/akreditasi/partials/header.blade.php">
 <div class="card akr-hero">
     <div class="akr-hero__main">
         <p class="akr-hero__crumb">
@@ -58403,7 +58403,7 @@ Disallow:
 </div>
 </file>
 
-<file path="resources/views/superadmin/konten/pendidikan/akreditasi/partials/paginate.blade.php">
+<file path="resources/views/superpanel/konten/pendidikan/akreditasi/partials/paginate.blade.php">
 @if ($items->hasPages())
     <div class="faq-pager">
         <p>
@@ -58418,7 +58418,7 @@ Disallow:
 @endif
 </file>
 
-<file path="resources/views/superadmin/konten/pendidikan/akreditasi/partials/sidebar.blade.php">
+<file path="resources/views/superpanel/konten/pendidikan/akreditasi/partials/sidebar.blade.php">
 @php
     $total = (int) ($stats['total'] ?? 0);
     $pct = fn($n) => $total > 0 ? (int) round(($n / $total) * 100) : 0;
@@ -58536,7 +58536,7 @@ Disallow:
 </aside>
 </file>
 
-<file path="resources/views/superadmin/konten/pendidikan/akreditasi/partials/trash-banner.blade.php">
+<file path="resources/views/superpanel/konten/pendidikan/akreditasi/partials/trash-banner.blade.php">
 <div class="rec-banner" role="status">
     <div class="rec-banner__main">
         <span class="rec-banner__ico" aria-hidden="true">
@@ -58569,7 +58569,7 @@ Disallow:
 </div>
 </file>
 
-<file path="resources/views/superadmin/konten/pendidikan/akreditasi/partials/trash-table.blade.php">
+<file path="resources/views/superpanel/konten/pendidikan/akreditasi/partials/trash-table.blade.php">
 @if ($items->isEmpty())
     <div class="akr-empty">
         <div class="akr-empty__ring" aria-hidden="true">
@@ -58709,7 +58709,7 @@ Disallow:
 @endif
 </file>
 
-<file path="resources/views/superadmin/konten/pendidikan/beasiswa/modal/confir.blade.php">
+<file path="resources/views/superpanel/konten/pendidikan/beasiswa/modal/confir.blade.php">
 <div class="cmodal" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="cmTitle" aria-describedby="cmDesc">
     <div class="cmodal__backdrop" data-modal-close></div>
     <div class="cmodal__panel" role="document">
@@ -58728,7 +58728,7 @@ Disallow:
 </div>
 </file>
 
-<file path="resources/views/superadmin/konten/pendidikan/beasiswa/partials/empty.blade.php">
+<file path="resources/views/superpanel/konten/pendidikan/beasiswa/partials/empty.blade.php">
 <div class="beasiswa-empty">
     <div class="beasiswa-empty__ring" aria-hidden="true">
         <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
@@ -58752,7 +58752,7 @@ Disallow:
 </div>
 </file>
 
-<file path="resources/views/superadmin/konten/pendidikan/beasiswa/partials/filter.blade.php">
+<file path="resources/views/superpanel/konten/pendidikan/beasiswa/partials/filter.blade.php">
 <form method="GET" action="{{ route('superadmin.beasiswa.index') }}" class="card beasiswa-filter">
     <div class="f" style="margin-bottom:0;">
         <label for="q">Cari</label>
@@ -58783,7 +58783,7 @@ Disallow:
 </form>
 </file>
 
-<file path="resources/views/superadmin/konten/pendidikan/beasiswa/partials/paginate.blade.php">
+<file path="resources/views/superpanel/konten/pendidikan/beasiswa/partials/paginate.blade.php">
 @if ($items->hasPages())
     <div class="beasiswa-pager">
         <div class="beasiswa-pager__info">
@@ -58852,7 +58852,7 @@ Disallow:
 @endif
 </file>
 
-<file path="resources/views/superadmin/konten/pendidikan/beasiswa/partials/rte.blade.php">
+<file path="resources/views/superpanel/konten/pendidikan/beasiswa/partials/rte.blade.php">
 @props([
     'name',
     'id' => null,
@@ -58956,7 +58956,7 @@ Disallow:
 </div>
 </file>
 
-<file path="resources/views/superadmin/konten/pendidikan/beasiswa/partials/sidebar.blade.php">
+<file path="resources/views/superpanel/konten/pendidikan/beasiswa/partials/sidebar.blade.php">
 @php
     $total = (int) ($stats['total'] ?? 0);
     $pct = fn($n) => $total > 0 ? (int) round(($n / $total) * 100) : 0;
@@ -59028,7 +59028,7 @@ Disallow:
 </aside>
 </file>
 
-<file path="resources/views/superadmin/konten/pendidikan/beasiswa/partials/trash-banner.blade.php">
+<file path="resources/views/superpanel/konten/pendidikan/beasiswa/partials/trash-banner.blade.php">
 <div class="rec-banner" role="status">
     <div class="rec-banner__main">
         <span class="rec-banner__ico" aria-hidden="true">
@@ -59061,7 +59061,7 @@ Disallow:
 </div>
 </file>
 
-<file path="resources/views/superadmin/konten/pendidikan/beasiswa/partials/trash-table.blade.php">
+<file path="resources/views/superpanel/konten/pendidikan/beasiswa/partials/trash-table.blade.php">
 @if ($items->isEmpty())
     <div class="beasiswa-empty">
         <div class="beasiswa-empty__ring" aria-hidden="true">
@@ -59198,7 +59198,7 @@ Disallow:
 @endif
 </file>
 
-<file path="resources/views/superadmin/konten/pendidikan/pmb/modal/confir.blade.php">
+<file path="resources/views/superpanel/konten/pendidikan/pmb/modal/confir.blade.php">
 <div class="cmodal" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="cmTitle" aria-describedby="cmDesc">
     <div class="cmodal__backdrop" data-modal-close></div>
     <div class="cmodal__panel" role="document">
@@ -59217,7 +59217,7 @@ Disallow:
 </div>
 </file>
 
-<file path="resources/views/superadmin/konten/pendidikan/pmb/partials/form/rte.blade.php">
+<file path="resources/views/superpanel/konten/pendidikan/pmb/partials/form/rte.blade.php">
 @props([
     'name',
     'id' => null,
@@ -59321,7 +59321,7 @@ Disallow:
 </div>
 </file>
 
-<file path="resources/views/superadmin/konten/pendidikan/pmb/partials/empty.blade.php">
+<file path="resources/views/superpanel/konten/pendidikan/pmb/partials/empty.blade.php">
 <div class="pmb-empty">
     <div class="pmb-empty__ring" aria-hidden="true">
         <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
@@ -59347,7 +59347,7 @@ Disallow:
 </div>
 </file>
 
-<file path="resources/views/superadmin/konten/pendidikan/pmb/partials/filter.blade.php">
+<file path="resources/views/superpanel/konten/pendidikan/pmb/partials/filter.blade.php">
 <form method="GET" action="{{ route('superadmin.pmb.index') }}" class="card pmb-filter">
     <div class="f" style="margin-bottom:0;">
         <label for="q">Cari</label>
@@ -59380,7 +59380,7 @@ Disallow:
 </form>
 </file>
 
-<file path="resources/views/superadmin/konten/pendidikan/pmb/partials/flash.blade.php">
+<file path="resources/views/superpanel/konten/pendidikan/pmb/partials/flash.blade.php">
 @if (session('success'))
     <div class="al" role="status">{{ session('success') }}</div>
 @endif
@@ -59389,7 +59389,7 @@ Disallow:
 @endif
 </file>
 
-<file path="resources/views/superadmin/konten/pendidikan/pmb/partials/header.blade.php">
+<file path="resources/views/superpanel/konten/pendidikan/pmb/partials/header.blade.php">
 <div class="card pmb-hero">
     <div class="pmb-hero__main">
         <p class="pmb-hero__crumb">
@@ -59414,7 +59414,7 @@ Disallow:
 </div>
 </file>
 
-<file path="resources/views/superadmin/konten/pendidikan/pmb/partials/table.blade.php">
+<file path="resources/views/superpanel/konten/pendidikan/pmb/partials/table.blade.php">
 <div class="tw pmb-table-wrap">
     <table class="pmb-table">
         <thead>
@@ -59560,7 +59560,7 @@ Disallow:
 </div>
 </file>
 
-<file path="resources/views/superadmin/konten/pendidikan/pmb/partials/trash-banner.blade.php">
+<file path="resources/views/superpanel/konten/pendidikan/pmb/partials/trash-banner.blade.php">
 <div class="rec-banner" role="status">
     <div class="rec-banner__main">
         <span class="rec-banner__ico" aria-hidden="true">
@@ -59593,7 +59593,7 @@ Disallow:
 </div>
 </file>
 
-<file path="resources/views/superadmin/konten/pendidikan/pmb/partials/trash-table.blade.php">
+<file path="resources/views/superpanel/konten/pendidikan/pmb/partials/trash-table.blade.php">
 @if ($items->isEmpty())
     <div class="pmb-empty">
         <div class="pmb-empty__ring" aria-hidden="true">
@@ -59727,7 +59727,7 @@ Disallow:
 @endif
 </file>
 
-<file path="resources/views/superadmin/konten/pendidikan/program/fakultas/modal/confir.blade.php">
+<file path="resources/views/superpanel/konten/pendidikan/program/fakultas/modal/confir.blade.php">
 {{-- partials/confirm-modal.blade.php --}}
 <div id="confirmModal" class="cmodal" hidden>
     <div class="cmodal__backdrop" data-modal-close></div>
@@ -59846,7 +59846,7 @@ Disallow:
 @endpush
 </file>
 
-<file path="resources/views/superadmin/konten/pendidikan/program/fakultas/partials/empty.blade.php">
+<file path="resources/views/superpanel/konten/pendidikan/program/fakultas/partials/empty.blade.php">
 {{-- @vars: $trashed (bool), $filtered (bool) --}}
 <div class="faq-empty">
     @if ($trashed)
@@ -59865,7 +59865,7 @@ Disallow:
 </div>
 </file>
 
-<file path="resources/views/superadmin/konten/pendidikan/program/fakultas/partials/flash.blade.php">
+<file path="resources/views/superpanel/konten/pendidikan/program/fakultas/partials/flash.blade.php">
 @if (session('success'))
     <div class="al" role="status">{{ session('success') }}</div>
 @endif
@@ -59874,7 +59874,7 @@ Disallow:
 @endif
 </file>
 
-<file path="resources/views/superadmin/konten/pendidikan/program/fakultas/partials/header.blade.php">
+<file path="resources/views/superpanel/konten/pendidikan/program/fakultas/partials/header.blade.php">
 <div class="card">
      <div class="ch2">
          <div>
@@ -59937,7 +59937,7 @@ Disallow:
  </div>
 </file>
 
-<file path="resources/views/superadmin/konten/pendidikan/program/fakultas/partials/paginate.blade.php">
+<file path="resources/views/superpanel/konten/pendidikan/program/fakultas/partials/paginate.blade.php">
 @if ($items->hasPages())
     <div class="faq-pager">
         <p>
@@ -59952,7 +59952,7 @@ Disallow:
 @endif
 </file>
 
-<file path="resources/views/superadmin/konten/pendidikan/program/fakultas/partials/trash-banner.blade.php">
+<file path="resources/views/superpanel/konten/pendidikan/program/fakultas/partials/trash-banner.blade.php">
 <div class="rec-banner" role="status">
     <div class="rec-banner__main">
         <span class="rec-banner__ico" aria-hidden="true">
@@ -59985,7 +59985,7 @@ Disallow:
 </div>
 </file>
 
-<file path="resources/views/superadmin/konten/pendidikan/program/fakultas/partials/trash-table.blade.php">
+<file path="resources/views/superpanel/konten/pendidikan/program/fakultas/partials/trash-table.blade.php">
 @if ($items->isEmpty())
     <div class="empty-state">
         <div class="empty-state__visual" aria-hidden="true">
@@ -60121,7 +60121,7 @@ Disallow:
 @endif
 </file>
 
-<file path="resources/views/superadmin/konten/pendidikan/program/prodi/modal/confir.blade.php">
+<file path="resources/views/superpanel/konten/pendidikan/program/prodi/modal/confir.blade.php">
 <div id="confirmModal" class="cmodal" hidden>
     <div class="cmodal__backdrop" data-modal-close></div>
     <div class="cmodal__panel" role="dialog" aria-modal="true" aria-labelledby="cmTitle" aria-describedby="cmDesc">
@@ -60140,11 +60140,11 @@ Disallow:
 </div>
 </file>
 
-<file path="resources/views/superadmin/konten/pendidikan/program/prodi/partials/empty.blade.php">
+<file path="resources/views/superpanel/konten/pendidikan/program/prodi/partials/empty.blade.php">
 
 </file>
 
-<file path="resources/views/superadmin/konten/pendidikan/program/prodi/partials/flash.blade.php">
+<file path="resources/views/superpanel/konten/pendidikan/program/prodi/partials/flash.blade.php">
 @if (session('success'))
     <div class="al" role="status">{{ session('success') }}</div>
 @endif
@@ -60153,7 +60153,7 @@ Disallow:
 @endif
 </file>
 
-<file path="resources/views/superadmin/konten/pendidikan/program/prodi/partials/header.blade.php">
+<file path="resources/views/superpanel/konten/pendidikan/program/prodi/partials/header.blade.php">
 @php
     $trashed = $trashed ?? false;
 @endphp
@@ -60234,7 +60234,7 @@ Disallow:
 </div>
 </file>
 
-<file path="resources/views/superadmin/konten/pendidikan/program/prodi/partials/paginate.blade.php">
+<file path="resources/views/superpanel/konten/pendidikan/program/prodi/partials/paginate.blade.php">
 @if ($items->hasPages())
     <div class="prodi-pager">
 
@@ -60308,7 +60308,7 @@ Disallow:
 @endif
 </file>
 
-<file path="resources/views/superadmin/konten/pendidikan/program/prodi/partials/sidebar.blade.php">
+<file path="resources/views/superpanel/konten/pendidikan/program/prodi/partials/sidebar.blade.php">
 @php
     $total = $stats['total'] ?? $items->total();
     $aktif = $stats['aktif'] ?? null;
@@ -60381,7 +60381,7 @@ Disallow:
 </aside>
 </file>
 
-<file path="resources/views/superadmin/konten/pendidikan/program/prodi/partials/trash-banner.blade.php">
+<file path="resources/views/superpanel/konten/pendidikan/program/prodi/partials/trash-banner.blade.php">
 <div class="rec-banner" role="status">
     <div class="rec-banner__main">
         <span class="rec-banner__ico" aria-hidden="true">
@@ -60414,7 +60414,7 @@ Disallow:
 </div>
 </file>
 
-<file path="resources/views/superadmin/konten/pendidikan/program/prodi/partials/trash-table.blade.php">
+<file path="resources/views/superpanel/konten/pendidikan/program/prodi/partials/trash-table.blade.php">
 @if ($items->isEmpty())
     <div class="empty-state">
         <div class="empty-state__visual" aria-hidden="true">
@@ -60547,7 +60547,7 @@ Disallow:
 @endif
 </file>
 
-<file path="resources/views/superadmin/konten/profil/pimpinan/modal/confir.blade.php">
+<file path="resources/views/superpanel/konten/profil/pimpinan/modal/confir.blade.php">
 <div class="cmodal" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="cmTitle" aria-describedby="cmDesc">
     <div class="cmodal__backdrop" data-modal-close></div>
     <div class="cmodal__panel" role="document">
@@ -60566,7 +60566,7 @@ Disallow:
 </div>
 </file>
 
-<file path="resources/views/superadmin/konten/profil/pimpinan/partials/flash.blade.php">
+<file path="resources/views/superpanel/konten/profil/pimpinan/partials/flash.blade.php">
 @if (session('success'))
     <div class="al" role="status">{{ session('success') }}</div>
 @endif
@@ -60575,7 +60575,7 @@ Disallow:
 @endif
 </file>
 
-<file path="resources/views/superadmin/konten/profil/pimpinan/partials/paginate.blade.php">
+<file path="resources/views/superpanel/konten/profil/pimpinan/partials/paginate.blade.php">
 @if ($items->hasPages())
     <div class="faq-pager">
         <p>
@@ -60590,7 +60590,7 @@ Disallow:
 @endif
 </file>
 
-<file path="resources/views/superadmin/konten/profil/pimpinan/partials/rte.blade.php">
+<file path="resources/views/superpanel/konten/profil/pimpinan/partials/rte.blade.php">
 @props([
     'name',
     'id' => null,
@@ -60672,7 +60672,7 @@ Disallow:
 </div>
 </file>
 
-<file path="resources/views/superadmin/konten/profil/pimpinan/partials/sidebar.blade.php">
+<file path="resources/views/superpanel/konten/profil/pimpinan/partials/sidebar.blade.php">
 @php
     $total = (int) ($stats['total'] ?? 0);
     $pct = fn($n) => $total > 0 ? (int) round(($n / $total) * 100) : 0;
@@ -60789,7 +60789,7 @@ Disallow:
 </aside>
 </file>
 
-<file path="resources/views/superadmin/konten/profil/pimpinan/partials/trash-banner.blade.php">
+<file path="resources/views/superpanel/konten/profil/pimpinan/partials/trash-banner.blade.php">
 <div class="rec-banner" role="status">
     <div class="rec-banner__main">
         <span class="rec-banner__ico" aria-hidden="true">
@@ -60822,7 +60822,7 @@ Disallow:
 </div>
 </file>
 
-<file path="resources/views/superadmin/konten/profil/sejarah/modal/confir.blade.php">
+<file path="resources/views/superpanel/konten/profil/sejarah/modal/confir.blade.php">
 <div class="cmodal" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="cmTitle" aria-describedby="cmDesc"
     aria-hidden="true">
     <div class="cmodal__backdrop" data-modal-close></div>
@@ -60847,7 +60847,7 @@ Disallow:
 </div>
 </file>
 
-<file path="resources/views/superadmin/konten/profil/sejarah/partials/empty.blade.php">
+<file path="resources/views/superpanel/konten/profil/sejarah/partials/empty.blade.php">
 <div class="sej-empty">
     <div class="sej-empty__ring" aria-hidden="true">
         <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
@@ -60872,7 +60872,7 @@ Disallow:
 </div>
 </file>
 
-<file path="resources/views/superadmin/konten/profil/sejarah/partials/filter.blade.php">
+<file path="resources/views/superpanel/konten/profil/sejarah/partials/filter.blade.php">
 <form method="GET" action="{{ route('superadmin.sejarah.index') }}" class="card sej-filter">
     <div class="f" style="margin-bottom:0;">
         <label for="q">Cari</label>
@@ -60905,7 +60905,7 @@ Disallow:
 </form>
 </file>
 
-<file path="resources/views/superadmin/konten/profil/sejarah/partials/flash.blade.php">
+<file path="resources/views/superpanel/konten/profil/sejarah/partials/flash.blade.php">
 @if (session('success'))
     <div class="al" role="status" style="display:flex;align-items:center;gap:10px;">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -60930,7 +60930,7 @@ Disallow:
 @endif
 </file>
 
-<file path="resources/views/superadmin/konten/profil/sejarah/partials/header.blade.php">
+<file path="resources/views/superpanel/konten/profil/sejarah/partials/header.blade.php">
 <div class="card sej-hero">
     <div class="sej-hero__main">
         <p class="sej-hero__crumb">
@@ -60955,7 +60955,7 @@ Disallow:
 </div>
 </file>
 
-<file path="resources/views/superadmin/konten/profil/sejarah/partials/paginate.blade.php">
+<file path="resources/views/superpanel/konten/profil/sejarah/partials/paginate.blade.php">
 @if ($items->hasPages())
     <div class="faq-pager">
         <p>Menampilkan {{ $items->firstItem() }}–{{ $items->lastItem() }} dari {{ $items->total() }}</p>
@@ -60964,7 +60964,7 @@ Disallow:
 @endif
 </file>
 
-<file path="resources/views/superadmin/konten/profil/sejarah/partials/sidebar.blade.php">
+<file path="resources/views/superpanel/konten/profil/sejarah/partials/sidebar.blade.php">
 @php
     $total = (int) ($stats['total'] ?? 0);
     $aktif = (int) ($stats['aktif'] ?? 0);
@@ -61040,7 +61040,7 @@ Disallow:
 </aside>
 </file>
 
-<file path="resources/views/superadmin/konten/profil/sejarah/partials/trash-banner.blade.php">
+<file path="resources/views/superpanel/konten/profil/sejarah/partials/trash-banner.blade.php">
 <div class="rec-banner" role="status">
     <div class="rec-banner__main">
         <span class="rec-banner__ico" aria-hidden="true">
@@ -61073,7 +61073,7 @@ Disallow:
 </div>
 </file>
 
-<file path="resources/views/superadmin/konten/profil/sejarah/partials/trash-table.blade.php">
+<file path="resources/views/superpanel/konten/profil/sejarah/partials/trash-table.blade.php">
 @if ($items->isEmpty())
     <div class="sej-empty">
         <div class="sej-empty__ring" aria-hidden="true">
@@ -61203,13 +61203,13 @@ Disallow:
 @endif
 </file>
 
-<file path="resources/views/superadmin/konten/profil/struktur/modal/confir.blade.php">
+<file path="resources/views/superpanel/konten/profil/struktur/modal/confir.blade.php">
 <div>
     <!-- Simplicity is an acquired taste. - Katharine Gerould -->
 </div>
 </file>
 
-<file path="resources/views/superadmin/konten/profil/struktur/pagination/struktur.blade.php">
+<file path="resources/views/superpanel/konten/profil/struktur/pagination/struktur.blade.php">
 <div class="cmodal" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="cmTitle" aria-describedby="cmDesc">
     <div class="cmodal__backdrop" data-modal-close></div>
     <div class="cmodal__panel" role="document">
@@ -61228,7 +61228,7 @@ Disallow:
 </div>
 </file>
 
-<file path="resources/views/superadmin/konten/profil/struktur/partials/empty.blade.php">
+<file path="resources/views/superpanel/konten/profil/struktur/partials/empty.blade.php">
 <div class="str-empty">
     <div class="str-empty__ring" aria-hidden="true">
         <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
@@ -61249,7 +61249,7 @@ Disallow:
 </div>
 </file>
 
-<file path="resources/views/superadmin/konten/profil/struktur/partials/filter.blade.php">
+<file path="resources/views/superpanel/konten/profil/struktur/partials/filter.blade.php">
 <form method="GET" action="{{ route('superadmin.struktur.index') }}" class="card str-filter" role="search">
     <div class="f str-filter__search">
         <label for="q">Cari Jabatan / Pejabat</label>
@@ -61307,7 +61307,7 @@ Disallow:
 </form>
 </file>
 
-<file path="resources/views/superadmin/konten/profil/struktur/partials/flash.blade.php">
+<file path="resources/views/superpanel/konten/profil/struktur/partials/flash.blade.php">
 @if (session('success'))
     <div class="al" role="status">{{ session('success') }}</div>
 @endif
@@ -61316,7 +61316,7 @@ Disallow:
 @endif
 </file>
 
-<file path="resources/views/superadmin/konten/profil/struktur/partials/header.blade.php">
+<file path="resources/views/superpanel/konten/profil/struktur/partials/header.blade.php">
 <div class="card str-hero">
     <div class="str-hero__main">
         <p class="str-hero__crumb">
@@ -61340,7 +61340,7 @@ Disallow:
 </div>
 </file>
 
-<file path="resources/views/superadmin/konten/profil/struktur/partials/paginate.blade.php">
+<file path="resources/views/superpanel/konten/profil/struktur/partials/paginate.blade.php">
 @if ($items->hasPages())
     <div class="str-pager">
         <p>
@@ -61354,7 +61354,7 @@ Disallow:
 @endif
 </file>
 
-<file path="resources/views/superadmin/konten/profil/struktur/partials/trash-banner.blade.php">
+<file path="resources/views/superpanel/konten/profil/struktur/partials/trash-banner.blade.php">
 <div class="rec-banner" role="status">
     <div class="rec-banner__main">
         <span class="rec-banner__ico" aria-hidden="true">
@@ -61387,7 +61387,7 @@ Disallow:
 </div>
 </file>
 
-<file path="resources/views/superadmin/konten/profil/struktur/partials/trash-table.blade.php">
+<file path="resources/views/superpanel/konten/profil/struktur/partials/trash-table.blade.php">
 @if ($items->isEmpty())
     <div class="str-empty">
         <div class="str-empty__ring" aria-hidden="true">
@@ -61520,7 +61520,7 @@ Disallow:
 @endif
 </file>
 
-<file path="resources/views/superadmin/konten/profil/struktur/index.blade.php">
+<file path="resources/views/superpanel/konten/profil/struktur/index.blade.php">
 <x-dashboard.layout.app title="Struktur Organisasi" page-title="Struktur Organisasi">
     <div class="str-page">
         @include('superadmin.konten.profil.struktur.partials.flash')
@@ -61572,16 +61572,16 @@ Disallow:
     @include('superadmin.konten.profil.struktur.modal.confir')
 
     @push('css')
-        <link rel="stylesheet" href="{{ asset('admin/landing/profil/struktur/str.css') }}">
+        <link rel="stylesheet" href="{{ asset('panel/landing/profil/struktur/str.css') }}">
     @endpush
 
     @push('js')
-        <script src="{{ asset('admin/landing/profil/struktur/str.js') }}" defer></script>
+        <script src="{{ asset('panel/landing/profil/struktur/str.js') }}" defer></script>
     @endpush
 </x-dashboard.layout.app>
 </file>
 
-<file path="resources/views/superadmin/konten/profil/visimisi/modal/confir.blade.php">
+<file path="resources/views/superpanel/konten/profil/visimisi/modal/confir.blade.php">
 <div class="cmodal" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="cmTitle" aria-describedby="cmDesc"
     aria-hidden="true">
     <div class="cmodal__backdrop" data-modal-close></div>
@@ -61606,7 +61606,7 @@ Disallow:
 </div>
 </file>
 
-<file path="resources/views/superadmin/konten/profil/visimisi/partials/filter.blade.php">
+<file path="resources/views/superpanel/konten/profil/visimisi/partials/filter.blade.php">
 <form method="GET" action="{{ route('superadmin.visimisi.index') }}" class="card vis-filter"
     style="grid-template-columns:1fr minmax(120px,150px) minmax(120px,150px) auto;">
     <div class="f" style="margin-bottom:0;">
@@ -61649,7 +61649,7 @@ Disallow:
 </form>
 </file>
 
-<file path="resources/views/superadmin/konten/profil/visimisi/partials/flash.blade.php">
+<file path="resources/views/superpanel/konten/profil/visimisi/partials/flash.blade.php">
 @if (session('success'))
     <div class="al" role="status" style="display:flex;align-items:center;gap:10px;">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -61674,7 +61674,7 @@ Disallow:
 @endif
 </file>
 
-<file path="resources/views/superadmin/konten/profil/visimisi/partials/paginate.blade.php">
+<file path="resources/views/superpanel/konten/profil/visimisi/partials/paginate.blade.php">
 @if ($items->hasPages())
     <div class="faq-pager">
         <p>Menampilkan {{ $items->firstItem() }}–{{ $items->lastItem() }} dari {{ $items->total() }}</p>
@@ -61683,7 +61683,7 @@ Disallow:
 @endif
 </file>
 
-<file path="resources/views/superadmin/konten/profil/visimisi/partials/trash-banner.blade.php">
+<file path="resources/views/superpanel/konten/profil/visimisi/partials/trash-banner.blade.php">
 <div class="rec-banner" role="status">
     <div class="rec-banner__main">
         <span class="rec-banner__ico" aria-hidden="true">
@@ -61716,7 +61716,7 @@ Disallow:
 </div>
 </file>
 
-<file path="resources/views/superadmin/konten/profil/visimisi/partials/trash-table.blade.php">
+<file path="resources/views/superpanel/konten/profil/visimisi/partials/trash-table.blade.php">
 @if ($items->isEmpty())
     <div class="vis-empty">
         <div class="vis-empty__ring" aria-hidden="true">
@@ -61844,7 +61844,7 @@ Disallow:
 @endif
 </file>
 
-<file path="resources/views/superadmin/user/modal/hapus-sandi.blade.php">
+<file path="resources/views/superpanel/user/modal/hapus-sandi.blade.php">
 <div class="usr-modal-backdrop" id="usrDeleteModal" aria-hidden="true">
     <div class="card usr-modal usr-modal--sm" role="dialog" aria-modal="true" aria-labelledby="usrDelTitle">
         <div class="usr-modal__head">
@@ -61881,7 +61881,7 @@ Disallow:
 </div>
 </file>
 
-<file path="resources/views/superadmin/user/modal/kata-sandi.blade.php">
+<file path="resources/views/superpanel/user/modal/kata-sandi.blade.php">
 <div class="usr-modal-backdrop" id="usrPasswordModal" aria-hidden="true">
     <div class="card usr-modal" role="dialog" aria-modal="true" aria-labelledby="usrPassTitle">
         <div class="usr-modal__head">
@@ -62264,7 +62264,7 @@ class SanitizeAdminInputTest extends TestCase
 
         /** @var Request|null $captured */
         $captured = null;
-        $request = Request::create('/superadmin/uji', $method, $input);
+        $request = Request::create('/superpanel/uji', $method, $input);
 
         (new SanitizeAdminInput(new JudolDetector))->handle($request, function (Request $r) use (&$captured) {
             $captured = $r;
@@ -62876,7 +62876,7 @@ class ForgotController extends Controller
 }
 </file>
 
-<file path="app/Http/Controllers/Superadmin/Konten/Informasi/FaqController.php">
+<file path="app/Http/Controllers/Superpanel/Konten/Informasi/FaqController.php">
 <?php
 
 namespace App\Http\Controllers\Superadmin\Konten\Informasi;
@@ -63071,7 +63071,7 @@ class FaqController extends Controller
 }
 </file>
 
-<file path="app/Http/Controllers/Superadmin/Konten/Landing/SubMenuController.php">
+<file path="app/Http/Controllers/Superpanel/Konten/Landing/SubMenuController.php">
 <?php
 
 namespace App\Http\Controllers\Superadmin\Konten\Landing;
@@ -63259,7 +63259,7 @@ class SubMenuController extends Controller
 }
 </file>
 
-<file path="app/Http/Controllers/Superadmin/Konten/Lembaga/LPPM/LppmController.php">
+<file path="app/Http/Controllers/Superpanel/Konten/Lembaga/LPPM/LppmController.php">
 <?php
 
 namespace App\Http\Controllers\Superadmin\Konten\Lembaga\LPPM;
@@ -63395,7 +63395,7 @@ class LppmController extends Controller
 }
 </file>
 
-<file path="app/Http/Controllers/Superadmin/Konten/Profil/PimpinanController.php">
+<file path="app/Http/Controllers/Superpanel/Konten/Profil/PimpinanController.php">
 <?php
 
 namespace App\Http\Controllers\Superadmin\Konten\Profil;
@@ -63624,7 +63624,7 @@ class PimpinanController extends Controller
 }
 </file>
 
-<file path="app/Http/Controllers/Superadmin/Popup/PopupController.php">
+<file path="app/Http/Controllers/Superpanel/Popup/PopupController.php">
 <?php
 
 namespace App\Http\Controllers\Superadmin\Popup;
@@ -63871,7 +63871,7 @@ class RequireOriginSecret
 }
 </file>
 
-<file path="app/Http/Requests/Superadmin/Landing/Layanan/KerjasamaRequest.php">
+<file path="app/Http/Requests/Superpanel/Landing/Layanan/KerjasamaRequest.php">
 <?php
 
 namespace App\Http\Requests\Superadmin\Landing\Layanan;
@@ -63950,7 +63950,7 @@ class KerjasamaRequest extends FormRequest
 }
 </file>
 
-<file path="app/Http/Requests/Superadmin/Landing/Lembaga/LpmRequest.php">
+<file path="app/Http/Requests/Superpanel/Landing/Lembaga/LpmRequest.php">
 <?php
 
 namespace App\Http\Requests\Superadmin\Landing\Lembaga;
@@ -64048,7 +64048,7 @@ class LpmRequest extends FormRequest
 }
 </file>
 
-<file path="app/Http/Requests/Superadmin/Landing/Lembaga/LppmRequest.php">
+<file path="app/Http/Requests/Superpanel/Landing/Lembaga/LppmRequest.php">
 <?php
 
 namespace App\Http\Requests\Superadmin\Landing\Lembaga;
@@ -64131,7 +64131,7 @@ class LppmRequest extends FormRequest
 }
 </file>
 
-<file path="app/Http/Requests/Superadmin/PopupRequest.php">
+<file path="app/Http/Requests/Superpanel/PopupRequest.php">
 <?php
 
 namespace App\Http\Requests\Superadmin;
@@ -67704,7 +67704,7 @@ class LokasiSeeder extends Seeder
 }
 </file>
 
-<file path="public/admin/css/partials/02-base.css">
+<file path="public/panel/css/partials/02-base.css">
 /* ============ Dasar ============ */
 *,
 *::before,
@@ -67773,7 +67773,7 @@ small {
 }
 </file>
 
-<file path="public/admin/css/partials/06-responsive.css">
+<file path="public/panel/css/partials/06-responsive.css">
 /* ============ Responsif ============ */
 @media (min-width: 900px) {
     .account-meta {
@@ -67889,7 +67889,7 @@ small {
 }
 </file>
 
-<file path="public/admin/css/report/report.css">
+<file path="public/panel/css/report/report.css">
 /* ==========================================================================
    REPORT & INSIGHT — STYLESHEET MANDIRI
    ========================================================================== */
@@ -68800,7 +68800,7 @@ small {
 }
 </file>
 
-<file path="public/admin/css/admin.css">
+<file path="public/panel/css/admin.css">
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
 :root {
     color-scheme: light;
@@ -70583,7 +70583,7 @@ td small {
 }
 </file>
 
-<file path="public/admin/js/user/setting/setting.js">
+<file path="public/panel/js/user/setting/setting.js">
 (() => {
     const initSettingsPage = () => {
         const html = document.documentElement;
@@ -70758,7 +70758,7 @@ td small {
 })();
 </file>
 
-<file path="public/admin/landing/hero/form.css">
+<file path="public/panel/landing/hero/form.css">
 @keyframes heroSpin {
     to {
         transform: rotate(360deg);
@@ -70985,7 +70985,7 @@ td small {
 }
 </file>
 
-<file path="public/admin/landing/hero/form.js">
+<file path="public/panel/landing/hero/form.js">
 document.addEventListener("DOMContentLoaded", function () {
     const $ = (id) => document.getElementById(id);
 
@@ -71352,7 +71352,7 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 </file>
 
-<file path="public/admin/landing/hero/hero.css">
+<file path="public/panel/landing/hero/hero.css">
 /* =========================================
    HERO SECTION - SUPERADMIN STYLES (REVISED)
    ========================================= */
@@ -71773,7 +71773,7 @@ document.addEventListener("DOMContentLoaded", function () {
 }
 </file>
 
-<file path="public/admin/landing/informasi/berita/berita.css">
+<file path="public/panel/landing/informasi/berita/berita.css">
 /* ---------- Dropzone gambar sampul ---------- */
 .f .dz {
     position: relative;
@@ -72376,7 +72376,7 @@ input[readonly] {
 }
 </file>
 
-<file path="public/admin/landing/informasi/kegiatan/keg.css">
+<file path="public/panel/landing/informasi/kegiatan/keg.css">
 /* =====================================================
    KEGIATAN - PROFESSIONAL ADMIN FORM
    ===================================================== */
@@ -73651,7 +73651,7 @@ input[readonly] {
 }
 </file>
 
-<file path="public/admin/landing/layanan/akademik/form.css">
+<file path="public/panel/landing/layanan/akademik/form.css">
 /* ============================================================
    AKADEMIK — Form (Tambah & Edit Dokumen Unduhan)
    ============================================================ */
@@ -74282,7 +74282,7 @@ input[readonly] {
 }
 </file>
 
-<file path="public/admin/landing/layanan/akademik/form.js">
+<file path="public/panel/landing/layanan/akademik/form.js">
 (function () {
     const form = document.getElementById("akaForm");
     const jeneng = document.getElementById("jeneng");
@@ -74426,7 +74426,7 @@ input[readonly] {
 })();
 </file>
 
-<file path="public/admin/landing/layanan/fasilitas/form.css">
+<file path="public/panel/landing/layanan/fasilitas/form.css">
 /* ============================================================
    FASILITAS — FORM
    ============================================================ */
@@ -74973,7 +74973,7 @@ input[readonly] {
 }
 </file>
 
-<file path="public/admin/landing/layanan/karir/form.css">
+<file path="public/panel/landing/layanan/karir/form.css">
 /* ============================================================
    HEAD FORM
    ============================================================ */
@@ -75521,7 +75521,7 @@ input[readonly] {
 }
 </file>
 
-<file path="public/admin/landing/layanan/kemaha/form.css">
+<file path="public/panel/landing/layanan/kemaha/form.css">
 /* ============================================================
    KEMAHASISWAAN — Form
    ============================================================ */
@@ -76135,7 +76135,7 @@ input[readonly] {
 }
 </file>
 
-<file path="public/admin/landing/layanan/kerjasama/form.js">
+<file path="public/panel/landing/layanan/kerjasama/form.js">
 (function () {
     const form = document.getElementById("kjsForm");
     const jeneng = document.getElementById("jeneng");
@@ -76395,7 +76395,7 @@ input[readonly] {
 })();
 </file>
 
-<file path="public/admin/landing/layanan/kerjasama/krj.css">
+<file path="public/panel/landing/layanan/kerjasama/krj.css">
 /* ============================================================
    KERJASAMA — Index & Form
    ============================================================ */
@@ -77277,7 +77277,7 @@ input[readonly] {
 }
 </file>
 
-<file path="public/admin/landing/layanan/perpus/form.css">
+<file path="public/panel/landing/layanan/perpus/form.css">
 /* ============================================================
    LAYOUT GRID — Form (kiri) + Sidebar (kanan)
    ============================================================ */
@@ -77963,7 +77963,7 @@ input[readonly] {
 }
 </file>
 
-<file path="public/admin/landing/lembaga/lpm/form.css">
+<file path="public/panel/landing/lembaga/lpm/form.css">
 /* ============================================================
    LEMBAGA — LPM FORM
    ============================================================ */
@@ -78616,7 +78616,7 @@ input[readonly] {
 }
 </file>
 
-<file path="public/admin/landing/lembaga/lppm/form.css">
+<file path="public/panel/landing/lembaga/lppm/form.css">
 /* ============================================================
    LEMBAGA — LPPM FORM
    ============================================================ */
@@ -79042,7 +79042,7 @@ input[readonly] {
 }
 </file>
 
-<file path="public/admin/landing/lokasi/form.css">
+<file path="public/panel/landing/lokasi/form.css">
 /* ============================================================
    PARTIAL: form.css
    Styling Form Lokasi & Studio Ilustrasi (Responsive)
@@ -79775,7 +79775,7 @@ input[readonly] {
 }
 </file>
 
-<file path="public/admin/landing/lokasi/lok.css">
+<file path="public/panel/landing/lokasi/lok.css">
 /* ============================================================
    PARTIAL: lok.css
    Styling Halaman Admin Lokasi & Lingkungan Kampus (Responsive)
@@ -80568,7 +80568,7 @@ input[readonly] {
 }
 </file>
 
-<file path="public/admin/landing/pendidikan/beasiswa/form.js">
+<file path="public/panel/landing/pendidikan/beasiswa/form.js">
 document.addEventListener("DOMContentLoaded", () => {
     const form = document.getElementById("beasiswaForm");
     if (!form) return;
@@ -80973,7 +80973,7 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 </file>
 
-<file path="public/admin/landing/pendidikan/fakultas/form.css">
+<file path="public/panel/landing/pendidikan/fakultas/form.css">
 /* ============================================================
    Fakultas Form — Admin UI (2 Kolom + Upload Foto + RTE)
    ============================================================ */
@@ -81399,7 +81399,7 @@ document.addEventListener("DOMContentLoaded", () => {
 }
 </file>
 
-<file path="public/admin/landing/pendidikan/pmb/form.js">
+<file path="public/panel/landing/pendidikan/pmb/form.js">
 document.addEventListener("DOMContentLoaded", () => {
     const form = document.getElementById("pmbForm");
     if (!form) return;
@@ -81908,7 +81908,7 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 </file>
 
-<file path="public/admin/landing/popup/form.js">
+<file path="public/panel/landing/popup/form.js">
 document.addEventListener("DOMContentLoaded", () => {
     const root = document.getElementById("popupFormApp");
     if (!root) return;
@@ -82424,7 +82424,7 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 </file>
 
-<file path="public/admin/landing/profil/pimpinan/form.js">
+<file path="public/panel/landing/profil/pimpinan/form.js">
 document.addEventListener("DOMContentLoaded", () => {
     const form = document.getElementById("pimForm");
     if (!form) return;
@@ -82726,7 +82726,7 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 </file>
 
-<file path="public/admin/landing/profil/sejarah/sej.js">
+<file path="public/panel/landing/profil/sejarah/sej.js">
 (function () {
     "use strict";
 
@@ -82802,7 +82802,7 @@ document.addEventListener("DOMContentLoaded", () => {
 })();
 </file>
 
-<file path="public/admin/landing/profil/visi/form.css">
+<file path="public/panel/landing/profil/visi/form.css">
 /* ---------- Sidebar: statistik ---------- */
 .side-stat {
     display: grid;
@@ -83138,7 +83138,7 @@ document.addEventListener("DOMContentLoaded", () => {
 }
 </file>
 
-<file path="public/admin/landing/profil/visi/vis.css">
+<file path="public/panel/landing/profil/visi/vis.css">
 /* ============================================================
    VISI & MISI - CLEAN CSS
    ============================================================ */
@@ -84120,7 +84120,7 @@ document.addEventListener("DOMContentLoaded", () => {
 }
 </file>
 
-<file path="public/admin/landing/testi/form.css">
+<file path="public/panel/landing/testi/form.css">
 /* ============================================================
    PRATINJAU KARTU TESTIMONI (NAVY & CHAMPAGNE GOLD)
    ============================================================ */
@@ -84474,7 +84474,7 @@ document.addEventListener("DOMContentLoaded", () => {
 }
 </file>
 
-<file path="public/admin/landing/testi/form.js">
+<file path="public/panel/landing/testi/form.js">
 (function () {
     function initTestimoniForm() {
         const app = document.getElementById("testimoniFormApp");
@@ -85004,7 +85004,7 @@ document.addEventListener("DOMContentLoaded", () => {
 })();
 </file>
 
-<file path="public/admin/landing/testi/testi.css">
+<file path="public/panel/landing/testi/testi.css">
 /* ============================================================
    KPI SUMMARY GRID
    ============================================================ */
@@ -94713,7 +94713,7 @@ document.addEventListener("DOMContentLoaded", () => {
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
     rel="stylesheet">
 
-<link rel="stylesheet" href="{{ asset('admin/css/style.css') }}?v={{ filemtime(public_path('admin/css/style.css')) }}">
+<link rel="stylesheet" href="{{ asset('panel/css/style.css') }}?v={{ filemtime(public_path('panel/css/style.css')) }}">
 </file>
 
 <file path="resources/views/components/landing/section/block/block-split.blade.php">
@@ -96878,7 +96878,7 @@ document.addEventListener("DOMContentLoaded", () => {
 </x-landing.layout.app>
 </file>
 
-<file path="resources/views/superadmin/calender/index.blade.php">
+<file path="resources/views/superpanel/calender/index.blade.php">
 @php
     $monthCount = $events->count();
     $lectureCount = $events->where('category', 'perkuliahan')->count();
@@ -97302,16 +97302,16 @@ document.addEventListener("DOMContentLoaded", () => {
     <script type="application/json" id="calEventsData">@json($eventsPayload)</script>
 
     @push('css')
-        <link rel="stylesheet" href="{{ asset('admin/css/user/kalender/calendar.css') }}">
+        <link rel="stylesheet" href="{{ asset('panel/css/user/kalender/calendar.css') }}">
     @endpush
 
     @push('js')
-        <script src="{{ asset('admin/js/user/kalender/calendar.js') }}" defer></script>
+        <script src="{{ asset('panel/js/user/kalender/calendar.js') }}" defer></script>
     @endpush
 </x-dashboard.layout.app>
 </file>
 
-<file path="resources/views/superadmin/konten/informasi/faq/partials/flash.blade.php">
+<file path="resources/views/superpanel/konten/informasi/faq/partials/flash.blade.php">
 @if (session('success'))
     <div class="al" role="status" style="display: flex; align-items: center; gap: 10px;">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -97335,7 +97335,7 @@ document.addEventListener("DOMContentLoaded", () => {
 @endif
 </file>
 
-<file path="resources/views/superadmin/konten/informasi/faq/partials/sidebar.blade.php">
+<file path="resources/views/superpanel/konten/informasi/faq/partials/sidebar.blade.php">
 <aside class="g faq-aside">
     {{-- IDENTITAS MODUL --}}
     <section class="faq-module">
@@ -97466,7 +97466,7 @@ document.addEventListener("DOMContentLoaded", () => {
 </aside>
 </file>
 
-<file path="resources/views/superadmin/konten/informasi/faq/form.blade.php">
+<file path="resources/views/superpanel/konten/informasi/faq/form.blade.php">
 @php
     $isEdit = $item->exists;
     $pageTitle = $isEdit ? 'Edit FAQ' : 'Tambah FAQ';
@@ -97667,7 +97667,7 @@ document.addEventListener("DOMContentLoaded", () => {
 </x-dashboard.layout.app>
 </file>
 
-<file path="resources/views/superadmin/konten/informasi/kegiatan/partials/table.blade.php">
+<file path="resources/views/superpanel/konten/informasi/kegiatan/partials/table.blade.php">
 @if ($items->isEmpty())
      <div class="faq-empty">
          <div class="faq-empty__icon" aria-hidden="true">
@@ -97825,7 +97825,7 @@ document.addEventListener("DOMContentLoaded", () => {
  @endif
 </file>
 
-<file path="resources/views/superadmin/konten/landing/lokasi/modal/confir.blade.php">
+<file path="resources/views/superpanel/konten/landing/lokasi/modal/confir.blade.php">
 <div class="modal-backdrop" id="modalConfirLokasi" hidden
     style="position: fixed; inset: 0; z-index: 80; display: none; align-items: center; justify-content: center; background: rgba(10,18,32,.55); padding: 20px;">
     <div class="card" role="dialog" aria-modal="true" aria-labelledby="titleConfirLokasi"
@@ -97898,7 +97898,7 @@ document.addEventListener("DOMContentLoaded", () => {
 @endpush
 </file>
 
-<file path="resources/views/superadmin/konten/landing/lokasi/partials/flash.blade.php">
+<file path="resources/views/superpanel/konten/landing/lokasi/partials/flash.blade.php">
 @if (session('success'))
     <div class="lok-alert lok-alert--ok" role="status">
         <span>{{ session('success') }}</span>
@@ -97914,7 +97914,7 @@ document.addEventListener("DOMContentLoaded", () => {
 @endif
 </file>
 
-<file path="resources/views/superadmin/konten/landing/lokasi/partials/table.blade.php">
+<file path="resources/views/superpanel/konten/landing/lokasi/partials/table.blade.php">
 <div class="lok-table-wrap">
     <table class="lok-table">
         <thead>
@@ -98038,7 +98038,7 @@ document.addEventListener("DOMContentLoaded", () => {
 </div>
 </file>
 
-<file path="resources/views/superadmin/konten/landing/lokasi/partials/trash-table.blade.php">
+<file path="resources/views/superpanel/konten/landing/lokasi/partials/trash-table.blade.php">
 <div class="lok-table-wrap">
     <table class="lok-table">
         <thead>
@@ -98096,7 +98096,7 @@ document.addEventListener("DOMContentLoaded", () => {
 </div>
 </file>
 
-<file path="resources/views/superadmin/konten/landing/lokasi/form.blade.php">
+<file path="resources/views/superpanel/konten/landing/lokasi/form.blade.php">
 @php
     $isEdit = $lokasi !== null;
     $title = $isEdit ? 'Edit ' . $lokasi->nama : 'Tambah Lokasi Kampus';
@@ -98105,8 +98105,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
 <x-dashboard.layout.app :title="$title" :page-title="$title">
     @push('css')
-        <link rel="stylesheet" href="{{ asset('admin/landing/lokasi/lok.css') }}">
-        <link rel="stylesheet" href="{{ asset('admin/landing/lokasi/form.css') }}">
+        <link rel="stylesheet" href="{{ asset('panel/landing/lokasi/lok.css') }}">
+        <link rel="stylesheet" href="{{ asset('panel/landing/lokasi/form.css') }}">
     @endpush
 
     <div id="lokasiFormApp" data-existing-foto="{{ $existingFoto }}">
@@ -98532,12 +98532,12 @@ document.addEventListener("DOMContentLoaded", () => {
     </div>
 
     @push('js')
-        <script src="{{ asset('admin/landing/lokasi/form.js') }}" defer></script>
+        <script src="{{ asset('panel/landing/lokasi/form.js') }}" defer></script>
     @endpush
 </x-dashboard.layout.app>
 </file>
 
-<file path="resources/views/superadmin/konten/landing/lokasi/index.blade.php">
+<file path="resources/views/superpanel/konten/landing/lokasi/index.blade.php">
 @php
     $title = $isTrashed ? 'Daftar Sampah Lokasi' : 'Lokasi Kampus';
     $pageTitle = $isTrashed ? 'Daftar Sampah — Lokasi Kampus' : 'Lokasi & Lingkungan Kampus';
@@ -98578,7 +98578,7 @@ document.addEventListener("DOMContentLoaded", () => {
 </x-dashboard.layout.app>
 </file>
 
-<file path="resources/views/superadmin/konten/landing/popup/partials/trash-table.blade.php">
+<file path="resources/views/superpanel/konten/landing/popup/partials/trash-table.blade.php">
 <div class="card pop-card">
     <div class="pop-card__head">
         <h3>Arsip Slide Pop-up</h3>
@@ -98698,7 +98698,7 @@ document.addEventListener("DOMContentLoaded", () => {
 </div>
 </file>
 
-<file path="resources/views/superadmin/konten/landing/popup/index.blade.php">
+<file path="resources/views/superpanel/konten/landing/popup/index.blade.php">
 <x-dashboard.layout.app title="Welcome Pop-up" pageTitle="Master Welcome Pop-up">
     @php
         $isTrashed = ($viewMode ?? '') === 'trashed';
@@ -98757,16 +98757,16 @@ document.addEventListener("DOMContentLoaded", () => {
     @include('superadmin.konten.landing.popup.modal.confir')
 
     @push('css')
-        <link rel="stylesheet" href="{{ asset('admin/landing/popup/popup.css') }}">
+        <link rel="stylesheet" href="{{ asset('panel/landing/popup/popup.css') }}">
     @endpush
 
     @push('js')
-        <script src="{{ asset('admin/landing/popup/popup.js') }}" defer></script>
+        <script src="{{ asset('panel/landing/popup/popup.js') }}" defer></script>
     @endpush
 </x-dashboard.layout.app>
 </file>
 
-<file path="resources/views/superadmin/konten/landing/testi/partials/empty.blade.php">
+<file path="resources/views/superpanel/konten/landing/testi/partials/empty.blade.php">
 <div class="tst-empty">
     @if ($isTrash)
         <div class="tst-empty-ico tst-empty-ico--trash" aria-hidden="true">
@@ -98829,7 +98829,7 @@ document.addEventListener("DOMContentLoaded", () => {
 </div>
 </file>
 
-<file path="resources/views/superadmin/konten/landing/testi/partials/header.blade.php">
+<file path="resources/views/superpanel/konten/landing/testi/partials/header.blade.php">
 <div class="lok-head">
     <div>
         <nav class="lok-crumb" aria-label="Breadcrumb">
@@ -98854,7 +98854,7 @@ document.addEventListener("DOMContentLoaded", () => {
 </div>
 </file>
 
-<file path="resources/views/superadmin/konten/landing/testi/partials/table.blade.php">
+<file path="resources/views/superpanel/konten/landing/testi/partials/table.blade.php">
 <div class="tst-table-wrap">
     <table class="tst-table">
         <thead>
@@ -98985,7 +98985,7 @@ document.addEventListener("DOMContentLoaded", () => {
 </div>
 </file>
 
-<file path="resources/views/superadmin/konten/landing/testi/partials/trash-table.blade.php">
+<file path="resources/views/superpanel/konten/landing/testi/partials/trash-table.blade.php">
 <div class="tst-table-wrap">
     <table class="tst-table">
         <thead>
@@ -99068,7 +99068,7 @@ document.addEventListener("DOMContentLoaded", () => {
 </div>
 </file>
 
-<file path="resources/views/superadmin/konten/layanan/akademik/partials/table.blade.php">
+<file path="resources/views/superpanel/konten/layanan/akademik/partials/table.blade.php">
 <div class="aka-table-wrap">
     <table class="aka-table">
         <thead>
@@ -99159,7 +99159,7 @@ document.addEventListener("DOMContentLoaded", () => {
 </div>
 </file>
 
-<file path="resources/views/superadmin/konten/layanan/akademik/form.blade.php">
+<file path="resources/views/superpanel/konten/layanan/akademik/form.blade.php">
 @php
     $isEdit = $akademik->exists;
     $pageTitle = $isEdit ? 'Edit Dokumen Akademik' : 'Tambah Dokumen Akademik';
@@ -99175,7 +99175,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 <x-dashboard.layout.app :title="$pageTitle" :pageTitle="$pageTitle">
     @push('css')
-        <link rel="stylesheet" href="{{ asset('admin/landing/layanan/akademik/form.css') }}">
+        <link rel="stylesheet" href="{{ asset('panel/landing/layanan/akademik/form.css') }}">
     @endpush
 
     <div class="aka-form-shell">
@@ -99410,13 +99410,13 @@ document.addEventListener("DOMContentLoaded", () => {
     </div>
 
     @push('js')
-        <script src="{{ asset('admin/landing/layanan/akademik/form.js') }}"
+        <script src="{{ asset('panel/landing/layanan/akademik/form.js') }}"
             nonce="{{ request()->attributes->get('csp_nonce') }}" defer></script>
     @endpush
 </x-dashboard.layout.app>
 </file>
 
-<file path="resources/views/superadmin/konten/layanan/fasilitas/partials/table.blade.php">
+<file path="resources/views/superpanel/konten/layanan/fasilitas/partials/table.blade.php">
 @if ($items->isEmpty())
     <div class="faq-empty">
         <div class="faq-empty__icon" aria-hidden="true">
@@ -99604,7 +99604,7 @@ document.addEventListener("DOMContentLoaded", () => {
 @endpush
 </file>
 
-<file path="resources/views/superadmin/konten/layanan/fasilitas/partials/toolbar.blade.php">
+<file path="resources/views/superpanel/konten/layanan/fasilitas/partials/toolbar.blade.php">
 <div class="nw-list__header">
     <div class="nw-list__heading">
         <div class="nw-list__title-row">
@@ -99679,7 +99679,7 @@ document.addEventListener("DOMContentLoaded", () => {
 </div>
 </file>
 
-<file path="resources/views/superadmin/konten/layanan/karier/partials/sidebar.blade.php">
+<file path="resources/views/superpanel/konten/layanan/karier/partials/sidebar.blade.php">
 {{-- Statistik --}}
 <div class="card krr-side-card">
     <h3 class="krr-side-title">
@@ -99746,7 +99746,7 @@ document.addEventListener("DOMContentLoaded", () => {
 </div>
 </file>
 
-<file path="resources/views/superadmin/konten/layanan/kemaha/partials/table.blade.php">
+<file path="resources/views/superpanel/konten/layanan/kemaha/partials/table.blade.php">
 <div class="tw">
     <table>
         <thead>
@@ -99845,7 +99845,7 @@ document.addEventListener("DOMContentLoaded", () => {
 </div>
 </file>
 
-<file path="resources/views/superadmin/konten/layanan/kerjasama/partials/table.blade.php">
+<file path="resources/views/superpanel/konten/layanan/kerjasama/partials/table.blade.php">
 <div class="kjs-table-wrap">
     <table class="kjs-table">
         <thead>
@@ -99963,7 +99963,7 @@ document.addEventListener("DOMContentLoaded", () => {
 </div>
 </file>
 
-<file path="resources/views/superadmin/konten/layanan/kerjasama/form.blade.php">
+<file path="resources/views/superpanel/konten/layanan/kerjasama/form.blade.php">
 @php
     $isEdit = $kerjasama->exists;
     $pageTitle = $isEdit ? 'Edit Data Kerjasama' : 'Tambah Data Kerjasama';
@@ -100316,13 +100316,13 @@ document.addEventListener("DOMContentLoaded", () => {
     </div>
 
     @push('js')
-        <script src="{{ asset('admin/landing/layanan/kerjasama/form.js') }}"
+        <script src="{{ asset('panel/landing/layanan/kerjasama/form.js') }}"
             nonce="{{ request()->attributes->get('csp_nonce') }}" defer></script>
     @endpush
 </x-dashboard.layout.app>
 </file>
 
-<file path="resources/views/superadmin/konten/lembaga/lpm/partials/table.blade.php">
+<file path="resources/views/superpanel/konten/lembaga/lpm/partials/table.blade.php">
 <div class="lpm-table-wrap">
     <table class="lpm-table">
         <thead>
@@ -100447,7 +100447,7 @@ document.addEventListener("DOMContentLoaded", () => {
 </div>
 </file>
 
-<file path="resources/views/superadmin/konten/lembaga/lppm/partials/sidebar.blade.php">
+<file path="resources/views/superpanel/konten/lembaga/lppm/partials/sidebar.blade.php">
 <aside class="lppm-side" aria-label="Informasi LPPM">
     <div class="card lppm-side-card">
         <h3 class="lppm-side-title">Ringkasan Konten LPPM</h3>
@@ -100499,7 +100499,7 @@ document.addEventListener("DOMContentLoaded", () => {
 </aside>
 </file>
 
-<file path="resources/views/superadmin/konten/lembaga/lppm/partials/table.blade.php">
+<file path="resources/views/superpanel/konten/lembaga/lppm/partials/table.blade.php">
 <div class="lppm-table-wrap">
     <table class="lppm-table">
         <thead>
@@ -100611,7 +100611,7 @@ document.addEventListener("DOMContentLoaded", () => {
 </div>
 </file>
 
-<file path="resources/views/superadmin/konten/pendidikan/akreditasi/form.blade.php">
+<file path="resources/views/superpanel/konten/pendidikan/akreditasi/form.blade.php">
 @php
     $isEdit = $item->exists;
     $pageTitle = $isEdit ? 'Edit Akreditasi' : 'Tambah Akreditasi';
@@ -100840,16 +100840,16 @@ document.addEventListener("DOMContentLoaded", () => {
     </div>
 
     @push('css')
-        <link rel="stylesheet" href="{{ asset('admin/landing/pendidikan/akreditasi/form.css') }}">
+        <link rel="stylesheet" href="{{ asset('panel/landing/pendidikan/akreditasi/form.css') }}">
     @endpush
 
     @push('js')
-        <script src="{{ asset('admin/landing/pendidikan/akreditasi/form.js') }}" defer></script>
+        <script src="{{ asset('panel/landing/pendidikan/akreditasi/form.js') }}" defer></script>
     @endpush
 </x-dashboard.layout.app>
 </file>
 
-<file path="resources/views/superadmin/konten/pendidikan/beasiswa/partials/flash.blade.php">
+<file path="resources/views/superpanel/konten/pendidikan/beasiswa/partials/flash.blade.php">
 @if (session('success'))
     <div class="al" role="status">{{ session('success') }}</div>
 @endif
@@ -100858,7 +100858,7 @@ document.addEventListener("DOMContentLoaded", () => {
 @endif
 </file>
 
-<file path="resources/views/superadmin/konten/pendidikan/beasiswa/partials/header.blade.php">
+<file path="resources/views/superpanel/konten/pendidikan/beasiswa/partials/header.blade.php">
 <div class="card beasiswa-hero">
     <div class="beasiswa-hero__main">
         <p class="beasiswa-hero__crumb">
@@ -100882,7 +100882,7 @@ document.addEventListener("DOMContentLoaded", () => {
 </div>
 </file>
 
-<file path="resources/views/superadmin/konten/pendidikan/beasiswa/form.blade.php">
+<file path="resources/views/superpanel/konten/pendidikan/beasiswa/form.blade.php">
 @php
     $isEdit = $item->exists;
     $pageTitle = $isEdit ? 'Edit Beasiswa' : 'Tambah Beasiswa';
@@ -101089,16 +101089,16 @@ document.addEventListener("DOMContentLoaded", () => {
     </div>
 
     @push('css')
-        <link rel="stylesheet" href="{{ asset('admin/landing/pendidikan/beasiswa/form.css') }}">
+        <link rel="stylesheet" href="{{ asset('panel/landing/pendidikan/beasiswa/form.css') }}">
     @endpush
 
     @push('js')
-        <script src="{{ asset('admin/landing/pendidikan/beasiswa/form.js') }}" defer></script>
+        <script src="{{ asset('panel/landing/pendidikan/beasiswa/form.js') }}" defer></script>
     @endpush
 </x-dashboard.layout.app>
 </file>
 
-<file path="resources/views/superadmin/konten/pendidikan/pmb/partials/paginate.blade.php">
+<file path="resources/views/superpanel/konten/pendidikan/pmb/partials/paginate.blade.php">
 @if ($items->hasPages())
     <div class="faq-pager">
         <p>
@@ -101113,7 +101113,7 @@ document.addEventListener("DOMContentLoaded", () => {
 @endif
 </file>
 
-<file path="resources/views/superadmin/konten/pendidikan/pmb/partials/sidebar.blade.php">
+<file path="resources/views/superpanel/konten/pendidikan/pmb/partials/sidebar.blade.php">
 @php
     $total = (int) ($stats['total'] ?? 0);
     $pct = fn($n) => $total > 0 ? (int) round(($n / $total) * 100) : 0;
@@ -101224,7 +101224,7 @@ document.addEventListener("DOMContentLoaded", () => {
 </aside>
 </file>
 
-<file path="resources/views/superadmin/konten/pendidikan/program/fakultas/partials/sidebar.blade.php">
+<file path="resources/views/superpanel/konten/pendidikan/program/fakultas/partials/sidebar.blade.php">
 <aside class="fac-aside">
      <div class="fac-hero">
          <div class="fac-hero__head">
@@ -101361,7 +101361,7 @@ document.addEventListener("DOMContentLoaded", () => {
  </aside>
 </file>
 
-<file path="resources/views/superadmin/konten/pendidikan/program/fakultas/partials/table.blade.php">
+<file path="resources/views/superpanel/konten/pendidikan/program/fakultas/partials/table.blade.php">
 <div class="tw">
     <table>
         <thead>
@@ -101440,7 +101440,7 @@ document.addEventListener("DOMContentLoaded", () => {
 </div>
 </file>
 
-<file path="resources/views/superadmin/konten/pendidikan/program/fakultas/index.blade.php">
+<file path="resources/views/superpanel/konten/pendidikan/program/fakultas/index.blade.php">
 <x-dashboard.layout.app title="Fakultas" page-title="Fakultas">
     <div class="g">
         @include('superadmin.konten.pendidikan.program.fakultas.partials.flash')
@@ -101500,16 +101500,16 @@ document.addEventListener("DOMContentLoaded", () => {
     @include('superadmin.konten.pendidikan.program.fakultas.modal.confir')
 
     @push('css')
-        <link rel="stylesheet" href="{{ asset('admin/landing/pendidikan/fakultas/fak.css') }}">
+        <link rel="stylesheet" href="{{ asset('panel/landing/pendidikan/fakultas/fak.css') }}">
     @endpush
 
     @push('js')
-        <script src="{{ asset('admin/landing/pendidikan/fakultas/fak.js') }}" defer></script>
+        <script src="{{ asset('panel/landing/pendidikan/fakultas/fak.js') }}" defer></script>
     @endpush
 </x-dashboard.layout.app>
 </file>
 
-<file path="resources/views/superadmin/konten/pendidikan/program/prodi/index.blade.php">
+<file path="resources/views/superpanel/konten/pendidikan/program/prodi/index.blade.php">
 <x-dashboard.layout.app title="Program Studi" page-title="Program Studi">
     <div class="prodi-page">
         @include('superadmin.konten.pendidikan.program.prodi.partials.flash')
@@ -101568,16 +101568,16 @@ document.addEventListener("DOMContentLoaded", () => {
     @include('superadmin.konten.pendidikan.program.prodi.modal.confir')
 
     @push('css')
-        <link rel="stylesheet" href="{{ asset('admin/landing/pendidikan/prodi/prodi.css') }}">
+        <link rel="stylesheet" href="{{ asset('panel/landing/pendidikan/prodi/prodi.css') }}">
     @endpush
 
     @push('js')
-        <script src="{{ asset('admin/landing/pendidikan/prodi/prodi.js') }}" defer></script>
+        <script src="{{ asset('panel/landing/pendidikan/prodi/prodi.js') }}" defer></script>
     @endpush
 </x-dashboard.layout.app>
 </file>
 
-<file path="resources/views/superadmin/konten/profil/pimpinan/partials/empty.blade.php">
+<file path="resources/views/superpanel/konten/profil/pimpinan/partials/empty.blade.php">
 <div class="pim-empty">
     <div class="pim-empty__ring" aria-hidden="true">
         <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
@@ -101602,7 +101602,7 @@ document.addEventListener("DOMContentLoaded", () => {
 </div>
 </file>
 
-<file path="resources/views/superadmin/konten/profil/pimpinan/partials/filter.blade.php">
+<file path="resources/views/superpanel/konten/profil/pimpinan/partials/filter.blade.php">
 <form method="GET" action="{{ route('superadmin.pimpinan.index') }}" class="card pim-filter">
     <div class="f" style="margin-bottom:0;">
         <label for="q">Cari</label>
@@ -101635,7 +101635,7 @@ document.addEventListener("DOMContentLoaded", () => {
 </form>
 </file>
 
-<file path="resources/views/superadmin/konten/profil/pimpinan/partials/header.blade.php">
+<file path="resources/views/superpanel/konten/profil/pimpinan/partials/header.blade.php">
 <div class="card pim-hero">
     <div class="pim-hero__main">
         <p class="pim-hero__crumb">
@@ -101660,7 +101660,7 @@ document.addEventListener("DOMContentLoaded", () => {
 </div>
 </file>
 
-<file path="resources/views/superadmin/konten/profil/pimpinan/partials/trash-table.blade.php">
+<file path="resources/views/superpanel/konten/profil/pimpinan/partials/trash-table.blade.php">
 @if ($items->isEmpty())
     <div class="pim-empty">
         <div class="pim-empty__ring" aria-hidden="true">
@@ -101800,7 +101800,7 @@ document.addEventListener("DOMContentLoaded", () => {
 @endif
 </file>
 
-<file path="resources/views/superadmin/konten/profil/pimpinan/index.blade.php">
+<file path="resources/views/superpanel/konten/profil/pimpinan/index.blade.php">
 <x-dashboard.layout.app title="Sambutan" page-title="Sambutan">
     <div class="pim-page">
         @include('superadmin.konten.profil.pimpinan.partials.flash')
@@ -101851,16 +101851,16 @@ document.addEventListener("DOMContentLoaded", () => {
     @include('superadmin.konten.profil.pimpinan.modal.confir')
 
     @push('css')
-        <link rel="stylesheet" href="{{ asset('admin/landing/profil/pimpinan/pim.css') }}">
+        <link rel="stylesheet" href="{{ asset('panel/landing/profil/pimpinan/pim.css') }}">
     @endpush
 
     @push('js')
-        <script src="{{ asset('admin/landing/profil/pimpinan/pim.js') }}" defer></script>
+        <script src="{{ asset('panel/landing/profil/pimpinan/pim.js') }}" defer></script>
     @endpush
 </x-dashboard.layout.app>
 </file>
 
-<file path="resources/views/superadmin/konten/profil/sejarah/partials/table.blade.php">
+<file path="resources/views/superpanel/konten/profil/sejarah/partials/table.blade.php">
 <div class="tw sej-table-wrap">
     <table class="sej-table">
         <thead>
@@ -102005,7 +102005,7 @@ document.addEventListener("DOMContentLoaded", () => {
 </div>
 </file>
 
-<file path="resources/views/superadmin/konten/profil/struktur/partials/sidebar.blade.php">
+<file path="resources/views/superpanel/konten/profil/struktur/partials/sidebar.blade.php">
 @php
     $total = (int) ($stats['total'] ?? 0);
     $pct = fn($n) => $total > 0 ? (int) round(($n / $total) * 100) : 0;
@@ -102116,7 +102116,7 @@ document.addEventListener("DOMContentLoaded", () => {
 </aside>
 </file>
 
-<file path="resources/views/superadmin/konten/profil/struktur/partials/table.blade.php">
+<file path="resources/views/superpanel/konten/profil/struktur/partials/table.blade.php">
 <div class="tw str-table-wrap">
     <table class="str-table">
         <thead>
@@ -102257,7 +102257,7 @@ document.addEventListener("DOMContentLoaded", () => {
 </div>
 </file>
 
-<file path="resources/views/superadmin/konten/profil/struktur/form.blade.php">
+<file path="resources/views/superpanel/konten/profil/struktur/form.blade.php">
 @php
     $isEdit = $item->exists;
     $pageTitle = $isEdit ? 'Edit Unit Struktur' : 'Tambah Unit Struktur';
@@ -102522,16 +102522,16 @@ document.addEventListener("DOMContentLoaded", () => {
     </div>
 
     @push('css')
-        <link rel="stylesheet" href="{{ asset('admin/landing/profil/struktur/str.css') }}">
+        <link rel="stylesheet" href="{{ asset('panel/landing/profil/struktur/str.css') }}">
     @endpush
 
     @push('js')
-        <script src="{{ asset('admin/landing/profil/struktur/str.js') }}" defer></script>
+        <script src="{{ asset('panel/landing/profil/struktur/str.js') }}" defer></script>
     @endpush
 </x-dashboard.layout.app>
 </file>
 
-<file path="resources/views/superadmin/konten/profil/visimisi/partials/empty.blade.php">
+<file path="resources/views/superpanel/konten/profil/visimisi/partials/empty.blade.php">
 <div class="vis-empty">
     <div class="vis-empty__ring" aria-hidden="true">
         <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
@@ -102557,7 +102557,7 @@ document.addEventListener("DOMContentLoaded", () => {
 </div>
 </file>
 
-<file path="resources/views/superadmin/konten/profil/visimisi/partials/header.blade.php">
+<file path="resources/views/superpanel/konten/profil/visimisi/partials/header.blade.php">
 <div class="card vis-hero">
     <div class="vis-hero__main">
         <p class="vis-hero__crumb">
@@ -102583,7 +102583,7 @@ document.addEventListener("DOMContentLoaded", () => {
 </div>
 </file>
 
-<file path="resources/views/superadmin/konten/profil/visimisi/partials/sidebar.blade.php">
+<file path="resources/views/superpanel/konten/profil/visimisi/partials/sidebar.blade.php">
 @php
     $total = (int) ($stats['total'] ?? 0);
     $aktif = (int) ($stats['aktif'] ?? 0);
@@ -102670,7 +102670,7 @@ document.addEventListener("DOMContentLoaded", () => {
 </aside>
 </file>
 
-<file path="resources/views/superadmin/konten/profil/visimisi/partials/table.blade.php">
+<file path="resources/views/superpanel/konten/profil/visimisi/partials/table.blade.php">
 <div class="tw vis-table-wrap">
     <table class="vis-table">
         <thead>
@@ -102786,7 +102786,7 @@ document.addEventListener("DOMContentLoaded", () => {
 </div>
 </file>
 
-<file path="resources/views/superadmin/report/index.blade.php">
+<file path="resources/views/superpanel/report/index.blade.php">
 @php
     $periods = config('analytics.periods', []);
     $currentPeriodCfg = $periods[$period] ?? ['label' => ucfirst($period), 'bucket' => 'periode'];
@@ -103241,16 +103241,16 @@ document.addEventListener("DOMContentLoaded", () => {
     </div>
 
     @push('css')
-        <link rel="stylesheet" href="{{ asset('admin/css/report/report.css') }}">
+        <link rel="stylesheet" href="{{ asset('panel/css/report/report.css') }}">
     @endpush
 
     @push('js')
-        <script src="{{ asset('admin/js/report.js') }}" defer></script>
+        <script src="{{ asset('panel/js/report.js') }}" defer></script>
     @endpush
 </x-dashboard.layout.app>
 </file>
 
-<file path="resources/views/superadmin/setting/index.blade.php">
+<file path="resources/views/superpanel/setting/index.blade.php">
 @php
     $roleLabel = match ($user->role ?? 'admin') {
         'superadmin' => 'Super Admin',
@@ -103436,16 +103436,16 @@ document.addEventListener("DOMContentLoaded", () => {
     </div>
 
     @push('css')
-        <link rel="stylesheet" href="{{ asset('admin/css/user/setting/setting.css') }}">
+        <link rel="stylesheet" href="{{ asset('panel/css/user/setting/setting.css') }}">
     @endpush
 
     @push('js')
-        <script src="{{ asset('admin/js/user/setting/setting.js') }}" defer></script>
+        <script src="{{ asset('panel/js/user/setting/setting.js') }}" defer></script>
     @endpush
 </x-dashboard.layout.app>
 </file>
 
-<file path="resources/views/superadmin/user/modal/daftar-akun.blade.php">
+<file path="resources/views/superpanel/user/modal/daftar-akun.blade.php">
 <div class="usr-modal-backdrop" id="usrCreateModal" aria-hidden="true">
     <div class="card usr-modal" role="dialog" aria-modal="true" aria-labelledby="usrCreateTitle">
         <div class="usr-modal__head">
@@ -103557,7 +103557,7 @@ document.addEventListener("DOMContentLoaded", () => {
 </div>
 </file>
 
-<file path="resources/views/superadmin/user/index.blade.php">
+<file path="resources/views/superpanel/user/index.blade.php">
 @php
     $currentUserId = auth()->id();
     $totalUsers = $users->count();
@@ -104027,11 +104027,11 @@ document.addEventListener("DOMContentLoaded", () => {
     @include('superadmin.user.modal.hapus-sandi')
 
     @push('css')
-        <link rel="stylesheet" href="{{ asset('admin/css/user/user.css') }}">
+        <link rel="stylesheet" href="{{ asset('panel/css/user/user.css') }}">
     @endpush
 
     @push('js')
-        <script src="{{ asset('admin/js/user/user.js') }}" defer></script>
+        <script src="{{ asset('panel/js/user/user.js') }}" defer></script>
     @endpush
 </x-dashboard.layout.app>
 </file>
@@ -104053,9 +104053,9 @@ document.addEventListener("DOMContentLoaded", () => {
     <title>Lupa Password — {{ config('app.name', 'Universitas Tiara Bunda') }}</title>
 
     <script nonce="{{ request()->attributes->get('csp_nonce') }}"
-        src="{{ asset('admin/js/theme-boot.js') }}?v={{ filemtime(public_path('admin/js/theme-boot.js')) }}"></script>
+        src="{{ asset('panel/js/theme-boot.js') }}?v={{ filemtime(public_path('panel/js/theme-boot.js')) }}"></script>
 
-    <link rel="stylesheet" href="{{ asset('admin/css/admin.css') }}">
+    <link rel="stylesheet" href="{{ asset('panel/css/admin.css') }}">
     <link rel="icon" href="{{ asset('landing/assets/img/logo.webp') }}">
 </head>
 
@@ -104135,9 +104135,9 @@ document.addEventListener("DOMContentLoaded", () => {
     <title>Buat Password Baru — {{ config('app.name', 'Universitas Tiara Bunda') }}</title>
 
     <script nonce="{{ request()->attributes->get('csp_nonce') }}"
-        src="{{ asset('admin/js/theme-boot.js') }}?v={{ filemtime(public_path('admin/js/theme-boot.js')) }}"></script>
+        src="{{ asset('panel/js/theme-boot.js') }}?v={{ filemtime(public_path('panel/js/theme-boot.js')) }}"></script>
 
-    <link rel="stylesheet" href="{{ asset('admin/css/admin.css') }}">
+    <link rel="stylesheet" href="{{ asset('panel/css/admin.css') }}">
     <link rel="icon" href="{{ asset('landing/assets/img/logo.webp') }}">
 </head>
 
@@ -104839,7 +104839,7 @@ class Preflight extends Command
 }
 </file>
 
-<file path="app/Http/Controllers/Superadmin/Konten/Informasi/KegiatanController.php">
+<file path="app/Http/Controllers/Superpanel/Konten/Informasi/KegiatanController.php">
 <?php
 
 namespace App\Http\Controllers\Superadmin\Konten\Informasi;
@@ -105130,7 +105130,7 @@ class KegiatanController extends Controller
 }
 </file>
 
-<file path="app/Http/Controllers/Superadmin/Konten/Layanan/KarirController.php">
+<file path="app/Http/Controllers/Superpanel/Konten/Layanan/KarirController.php">
 <?php
 
 namespace App\Http\Controllers\Superadmin\Konten\Layanan;
@@ -105269,7 +105269,7 @@ class KarirController extends Controller
 }
 </file>
 
-<file path="app/Http/Controllers/Superadmin/Konten/Profil/SejarahController.php">
+<file path="app/Http/Controllers/Superpanel/Konten/Profil/SejarahController.php">
 <?php
 
 namespace App\Http\Controllers\Superadmin\Konten\Profil;
@@ -105509,7 +105509,7 @@ class SejarahController extends Controller
 }
 </file>
 
-<file path="app/Http/Controllers/Superadmin/Konten/Profil/StrukturController.php">
+<file path="app/Http/Controllers/Superpanel/Konten/Profil/StrukturController.php">
 <?php
 
 namespace App\Http\Controllers\Superadmin\Konten\Profil;
@@ -105797,7 +105797,7 @@ class StrukturController extends Controller
 }
 </file>
 
-<file path="app/Http/Controllers/Superadmin/Konten/Profil/VisimisiController.php">
+<file path="app/Http/Controllers/Superpanel/Konten/Profil/VisimisiController.php">
 <?php
 
 namespace App\Http\Controllers\Superadmin\Konten\Profil;
@@ -107477,7 +107477,7 @@ class PopupSeeder extends Seeder
 }
 </file>
 
-<file path="public/admin/js/dashboard.js">
+<file path="public/panel/js/dashboard.js">
 (() => {
     const root = document.getElementById("dashboardApp");
     if (!root) return;
@@ -107559,7 +107559,7 @@ class PopupSeeder extends Seeder
 })();
 </file>
 
-<file path="public/admin/landing/informasi/berita/berita.js">
+<file path="public/panel/landing/informasi/berita/berita.js">
 (() => {
     "use strict";
 
@@ -108250,7 +108250,7 @@ class PopupSeeder extends Seeder
 })();
 </file>
 
-<file path="public/admin/landing/informasi/kegiatan/keg.js">
+<file path="public/panel/landing/informasi/kegiatan/keg.js">
 (() => {
     "use strict";
 
@@ -108881,7 +108881,7 @@ class PopupSeeder extends Seeder
 })();
 </file>
 
-<file path="public/admin/landing/layanan/fasilitas/form.js">
+<file path="public/panel/landing/layanan/fasilitas/form.js">
 (() => {
     "use strict";
 
@@ -109472,7 +109472,7 @@ class PopupSeeder extends Seeder
 })();
 </file>
 
-<file path="public/admin/landing/layanan/karir/form.js">
+<file path="public/panel/landing/layanan/karir/form.js">
 (function () {
     "use strict";
 
@@ -109704,7 +109704,7 @@ class PopupSeeder extends Seeder
 })();
 </file>
 
-<file path="public/admin/landing/layanan/kemaha/form.js">
+<file path="public/panel/landing/layanan/kemaha/form.js">
 (function () {
     const form = document.getElementById("kmhForm");
     if (!form) return;
@@ -109963,7 +109963,7 @@ class PopupSeeder extends Seeder
 })();
 </file>
 
-<file path="public/admin/landing/layanan/perpus/form.js">
+<file path="public/panel/landing/layanan/perpus/form.js">
 (function () {
     const form = document.querySelector('form[action*="perpus"]');
     if (!form) return;
@@ -110201,7 +110201,7 @@ class PopupSeeder extends Seeder
 })();
 </file>
 
-<file path="public/admin/landing/lembaga/lpm/form.js">
+<file path="public/panel/landing/lembaga/lpm/form.js">
 (function () {
     "use strict";
 
@@ -110539,7 +110539,7 @@ class PopupSeeder extends Seeder
 })();
 </file>
 
-<file path="public/admin/landing/lembaga/lppm/form.js">
+<file path="public/panel/landing/lembaga/lppm/form.js">
 (function () {
     "use strict";
 
@@ -110800,7 +110800,7 @@ class PopupSeeder extends Seeder
 })();
 </file>
 
-<file path="public/admin/landing/pendidikan/fakultas/form.js">
+<file path="public/panel/landing/pendidikan/fakultas/form.js">
 (() => {
     const form = document.getElementById("fakultasForm");
     if (!form) return;
@@ -111110,7 +111110,7 @@ class PopupSeeder extends Seeder
 })();
 </file>
 
-<file path="public/admin/landing/profil/sejarah/form.css">
+<file path="public/panel/landing/profil/sejarah/form.css">
 /* ---------- Sidebar: statistik ---------- */
 .side-stat {
     display: grid;
@@ -111606,7 +111606,7 @@ class PopupSeeder extends Seeder
 }
 </file>
 
-<file path="public/admin/landing/profil/sejarah/form.js">
+<file path="public/panel/landing/profil/sejarah/form.js">
 (() => {
     const fallback = document.querySelector("[data-rte-fallback]");
     const rte = document.querySelector("[data-rte]");
@@ -111922,7 +111922,7 @@ class PopupSeeder extends Seeder
 })();
 </file>
 
-<file path="public/admin/landing/profil/sejarah/sej.css">
+<file path="public/panel/landing/profil/sejarah/sej.css">
 /* ============ Page shell ============ */
 .sej-page {
     width: 100%;
@@ -113438,7 +113438,7 @@ class PopupSeeder extends Seeder
 }
 </file>
 
-<file path="public/admin/landing/profil/visi/form.js">
+<file path="public/panel/landing/profil/visi/form.js">
 (function () {
     function initVisimisiForm() {
         const form = document.getElementById("visimisiForm");
@@ -118643,7 +118643,7 @@ BACKDROP LUAR (BALOK MELAYANG + AMBIENT PARALLAX)
 </article>
 </file>
 
-<file path="resources/views/superadmin/account/index.blade.php">
+<file path="resources/views/superpanel/account/index.blade.php">
 @php
     $initial = strtoupper(mb_substr($user->name ?? 'A', 0, 2));
     $avatarUrl = $user->avatar_full_url ?: $user->avatar_url;
@@ -118999,16 +118999,16 @@ BACKDROP LUAR (BALOK MELAYANG + AMBIENT PARALLAX)
     </div>
 
     @push('css')
-        <link rel="stylesheet" href="{{ asset('admin/css/user/account/account.css') }}">
+        <link rel="stylesheet" href="{{ asset('panel/css/user/account/account.css') }}">
     @endpush
 
     @push('js')
-        <script src="{{ asset('admin/js/user/account/account.js') }}" defer></script>
+        <script src="{{ asset('panel/js/user/account/account.js') }}" defer></script>
     @endpush
 </x-dashboard.layout.app>
 </file>
 
-<file path="resources/views/superadmin/konten/informasi/kegiatan/form.blade.php">
+<file path="resources/views/superpanel/konten/informasi/kegiatan/form.blade.php">
 @php
     $isEdit = $item->exists;
     $pageTitle = $isEdit ? 'Edit Kegiatan' : 'Tambah Kegiatan';
@@ -119556,16 +119556,16 @@ BACKDROP LUAR (BALOK MELAYANG + AMBIENT PARALLAX)
     </div>
 
     @push('css')
-        <link rel="stylesheet" href="{{ asset('admin/landing/informasi/kegiatan/keg.css') }}">
+        <link rel="stylesheet" href="{{ asset('panel/landing/informasi/kegiatan/keg.css') }}">
     @endpush
 
     @push('js')
-        <script src="{{ asset('admin/landing/informasi/kegiatan/keg.js') }}" defer></script>
+        <script src="{{ asset('panel/landing/informasi/kegiatan/keg.js') }}" defer></script>
     @endpush
 </x-dashboard.layout.app>
 </file>
 
-<file path="resources/views/superadmin/konten/landing/hero-section/form.blade.php">
+<file path="resources/views/superpanel/konten/landing/hero-section/form.blade.php">
 @php
     $isEdit = $item && $item->exists;
     $pageTitle = 'Pengaturan Hero';
@@ -120152,18 +120152,18 @@ BACKDROP LUAR (BALOK MELAYANG + AMBIENT PARALLAX)
     </div>
 
     @push('css')
-        <link rel="stylesheet" href="{{ asset('admin/landing/hero/form.css') }}">
+        <link rel="stylesheet" href="{{ asset('panel/landing/hero/form.css') }}">
     @endpush
 
     @push('js')
-        <script src="{{ asset('admin/landing/hero/form.js') }}" defer></script>
+        <script src="{{ asset('panel/landing/hero/form.js') }}" defer></script>
     @endpush
 </x-dashboard.layout.app>
 </file>
 
-<file path="resources/views/superadmin/konten/landing/hero-section/index.blade.php">
+<file path="resources/views/superpanel/konten/landing/hero-section/index.blade.php">
 @push('css')
-    <link rel="stylesheet" href="{{ asset('admin/landing/hero/hero.css') }}">
+    <link rel="stylesheet" href="{{ asset('panel/landing/hero/hero.css') }}">
 @endpush
 
 <x-dashboard.layout.app title="Hero Section" page-title="Hero Section">
@@ -120447,7 +120447,7 @@ BACKDROP LUAR (BALOK MELAYANG + AMBIENT PARALLAX)
 </x-dashboard.layout.app>
 </file>
 
-<file path="resources/views/superadmin/konten/landing/popup/partials/table.blade.php">
+<file path="resources/views/superpanel/konten/landing/popup/partials/table.blade.php">
 <div class="card pop-card">
     <div class="pop-card__head">
         <h3>Daftar Slide Pop-up</h3>
@@ -120632,7 +120632,7 @@ BACKDROP LUAR (BALOK MELAYANG + AMBIENT PARALLAX)
 </div>
 </file>
 
-<file path="resources/views/superadmin/konten/landing/testi/form.blade.php">
+<file path="resources/views/superpanel/konten/landing/testi/form.blade.php">
 @php
     $isEdit = $testimoni !== null;
     $title = $isEdit ? 'Edit Testimoni — ' . ($testimoni->nama ?: '#' . $testimoni->id) : 'Tambah Testimoni Baru';
@@ -120644,7 +120644,7 @@ BACKDROP LUAR (BALOK MELAYANG + AMBIENT PARALLAX)
 <x-dashboard.layout.app :title="$title" :page-title="$title">
 
     @push('css')
-        <link rel="stylesheet" href="{{ asset('admin/landing/testi/form.css') }}">
+        <link rel="stylesheet" href="{{ asset('panel/landing/testi/form.css') }}">
     @endpush
 
     <div id="testimoniFormApp" data-existing-foto="{{ $existingFoto }}"
@@ -120972,14 +120972,14 @@ BACKDROP LUAR (BALOK MELAYANG + AMBIENT PARALLAX)
     </div>
 
     @push('js')
-        <script src="{{ asset('admin/landing/testi/form.js') }}"
+        <script src="{{ asset('panel/landing/testi/form.js') }}"
             @if ($cspNonce) nonce="{{ $cspNonce }}" @endif defer></script>
     @endpush
 
 </x-dashboard.layout.app>
 </file>
 
-<file path="resources/views/superadmin/konten/layanan/fasilitas/index.blade.php">
+<file path="resources/views/superpanel/konten/layanan/fasilitas/index.blade.php">
 <x-dashboard.layout.app title="Fasilitas" page-title="Fasilitas">
     <div class="g">
         @if (session('success'))
@@ -121034,16 +121034,16 @@ BACKDROP LUAR (BALOK MELAYANG + AMBIENT PARALLAX)
     @include('superadmin.konten.layanan.fasilitas.modal.confir-modal')
 
     @push('css')
-        <link rel="stylesheet" href="{{ asset('admin/landing/layanan/fasilitas/fas.css') }}">
+        <link rel="stylesheet" href="{{ asset('panel/landing/layanan/fasilitas/fas.css') }}">
     @endpush
 
     @push('js')
-        <script src="{{ asset('admin/landing/layanan/fasilitas/modal.js') }}" defer></script>
+        <script src="{{ asset('panel/landing/layanan/fasilitas/modal.js') }}" defer></script>
     @endpush
 </x-dashboard.layout.app>
 </file>
 
-<file path="resources/views/superadmin/konten/layanan/karier/index.blade.php">
+<file path="resources/views/superpanel/konten/layanan/karier/index.blade.php">
 <x-dashboard.layout.app title="Pusat Karier" page-title="Pusat Karier">
     <div class="krr-page">
 
@@ -121092,16 +121092,16 @@ BACKDROP LUAR (BALOK MELAYANG + AMBIENT PARALLAX)
     @include('superadmin.konten.layanan.karier.modal.confir')
 
     @push('css')
-        <link rel="stylesheet" href="{{ asset('admin/landing/layanan/karir/krr.css') }}">
+        <link rel="stylesheet" href="{{ asset('panel/landing/layanan/karir/krr.css') }}">
     @endpush
 
     @push('js')
-        <script src="{{ asset('admin/landing/layanan/karir/krr.js') }}" defer></script>
+        <script src="{{ asset('panel/landing/layanan/karir/krr.js') }}" defer></script>
     @endpush
 </x-dashboard.layout.app>
 </file>
 
-<file path="resources/views/superadmin/konten/layanan/kemaha/index.blade.php">
+<file path="resources/views/superpanel/konten/layanan/kemaha/index.blade.php">
 <x-dashboard.layout.app title="Kemahasiswaan" page-title="Kemahasiswaan">
     <div class="kmh-page">
 
@@ -121150,16 +121150,16 @@ BACKDROP LUAR (BALOK MELAYANG + AMBIENT PARALLAX)
     @include('superadmin.konten.layanan.kemaha.modal.confir')
 
     @push('css')
-        <link rel="stylesheet" href="{{ asset('admin/landing/layanan/kemaha/kmh.css') }}">
+        <link rel="stylesheet" href="{{ asset('panel/landing/layanan/kemaha/kmh.css') }}">
     @endpush
 
     @push('js')
-        <script src="{{ asset('admin/landing/layanan/kemaha/kmh.js') }}" defer></script>
+        <script src="{{ asset('panel/landing/layanan/kemaha/kmh.js') }}" defer></script>
     @endpush
 </x-dashboard.layout.app>
 </file>
 
-<file path="resources/views/superadmin/konten/layanan/perpus/index.blade.php">
+<file path="resources/views/superpanel/konten/layanan/perpus/index.blade.php">
 <x-dashboard.layout.app title="Perpustakaan" page-title="Perpustakaan">
     <div class="prp-page">
         @include('superadmin.konten.layanan.perpus.partials.flash')
@@ -121205,16 +121205,16 @@ BACKDROP LUAR (BALOK MELAYANG + AMBIENT PARALLAX)
     @include('superadmin.konten.layanan.perpus.modal.confir')
 
     @push('css')
-        <link rel="stylesheet" href="{{ asset('admin/landing/layanan/perpus/prp.css') }}">
+        <link rel="stylesheet" href="{{ asset('panel/landing/layanan/perpus/prp.css') }}">
     @endpush
 
     @push('js')
-        <script src="{{ asset('admin/landing/layanan/perpus/prp.js') }}" defer></script>
+        <script src="{{ asset('panel/landing/layanan/perpus/prp.js') }}" defer></script>
     @endpush
 </x-dashboard.layout.app>
 </file>
 
-<file path="resources/views/superadmin/konten/lembaga/lpm/form.blade.php">
+<file path="resources/views/superpanel/konten/lembaga/lpm/form.blade.php">
 @php
     $isEdit = $lpm->exists;
     $pageTitle = $isEdit ? 'Edit Konten LPM' : 'Tambah Konten LPM';
@@ -121646,13 +121646,13 @@ BACKDROP LUAR (BALOK MELAYANG + AMBIENT PARALLAX)
     </div>
 
     @push('js')
-        <script src="{{ asset('admin/landing/lembaga/lpm/form.js') }}" nonce="{{ request()->attributes->get('csp_nonce') }}"
+        <script src="{{ asset('panel/landing/lembaga/lpm/form.js') }}" nonce="{{ request()->attributes->get('csp_nonce') }}"
             defer></script>
     @endpush
 </x-dashboard.layout.app>
 </file>
 
-<file path="resources/views/superadmin/konten/lembaga/lppm/form.blade.php">
+<file path="resources/views/superpanel/konten/lembaga/lppm/form.blade.php">
 @php
     $isEdit = $lppm->exists;
     $pageTitle = $isEdit ? 'Edit Konten LPPM' : 'Tambah Konten LPPM';
@@ -121999,13 +121999,13 @@ BACKDROP LUAR (BALOK MELAYANG + AMBIENT PARALLAX)
     </div>
 
     @push('js')
-        <script src="{{ asset('admin/landing/lembaga/lppm/form.js') }}" nonce="{{ request()->attributes->get('csp_nonce') }}"
+        <script src="{{ asset('panel/landing/lembaga/lppm/form.js') }}" nonce="{{ request()->attributes->get('csp_nonce') }}"
             defer></script>
     @endpush
 </x-dashboard.layout.app>
 </file>
 
-<file path="resources/views/superadmin/konten/pendidikan/akreditasi/partials/table.blade.php">
+<file path="resources/views/superpanel/konten/pendidikan/akreditasi/partials/table.blade.php">
 <div class="tw akr-table-wrap">
     <table class="akr-table">
         <thead>
@@ -122141,7 +122141,7 @@ BACKDROP LUAR (BALOK MELAYANG + AMBIENT PARALLAX)
 </div>
 </file>
 
-<file path="resources/views/superadmin/konten/pendidikan/akreditasi/index.blade.php">
+<file path="resources/views/superpanel/konten/pendidikan/akreditasi/index.blade.php">
 <x-dashboard.layout.app title="Akreditasi" page-title="Akreditasi">
     <div class="akr-page">
         @include('superadmin.konten.pendidikan.akreditasi.partials.flash')
@@ -122192,16 +122192,16 @@ BACKDROP LUAR (BALOK MELAYANG + AMBIENT PARALLAX)
     @include('superadmin.konten.pendidikan.akreditasi.modal.confir')
 
     @push('css')
-        <link rel="stylesheet" href="{{ asset('admin/landing/pendidikan/akreditasi/akr.css') }}">
+        <link rel="stylesheet" href="{{ asset('panel/landing/pendidikan/akreditasi/akr.css') }}">
     @endpush
 
     @push('js')
-        <script src="{{ asset('admin/landing/pendidikan/akreditasi/akr.js') }}" defer></script>
+        <script src="{{ asset('panel/landing/pendidikan/akreditasi/akr.js') }}" defer></script>
     @endpush
 </x-dashboard.layout.app>
 </file>
 
-<file path="resources/views/superadmin/konten/pendidikan/beasiswa/partials/table.blade.php">
+<file path="resources/views/superpanel/konten/pendidikan/beasiswa/partials/table.blade.php">
 <div class="tw beasiswa-table-wrap">
     <table class="beasiswa-table">
         <thead>
@@ -122310,7 +122310,7 @@ BACKDROP LUAR (BALOK MELAYANG + AMBIENT PARALLAX)
 </div>
 </file>
 
-<file path="resources/views/superadmin/konten/pendidikan/pmb/form.blade.php">
+<file path="resources/views/superpanel/konten/pendidikan/pmb/form.blade.php">
 @php
     $isEdit = $item->exists;
     $pageTitle = $isEdit ? 'Edit Jalur PMB' : 'Tambah Jalur PMB';
@@ -122556,16 +122556,16 @@ BACKDROP LUAR (BALOK MELAYANG + AMBIENT PARALLAX)
     </div>
 
     @push('css')
-        <link rel="stylesheet" href="{{ asset('admin/landing/pendidikan/pmb/form.css') }}">
+        <link rel="stylesheet" href="{{ asset('panel/landing/pendidikan/pmb/form.css') }}">
     @endpush
 
     @push('js')
-        <script src="{{ asset('admin/landing/pendidikan/pmb/form.js') }}" defer></script>
+        <script src="{{ asset('panel/landing/pendidikan/pmb/form.js') }}" defer></script>
     @endpush
 </x-dashboard.layout.app>
 </file>
 
-<file path="resources/views/superadmin/konten/pendidikan/pmb/index.blade.php">
+<file path="resources/views/superpanel/konten/pendidikan/pmb/index.blade.php">
 <x-dashboard.layout.app title="PMB" page-title="PMB">
     <div class="pmb-page">
         @include('superadmin.konten.pendidikan.pmb.partials.flash')
@@ -122614,16 +122614,16 @@ BACKDROP LUAR (BALOK MELAYANG + AMBIENT PARALLAX)
     @include('superadmin.konten.pendidikan.pmb.modal.confir')
 
     @push('css')
-        <link rel="stylesheet" href="{{ asset('admin/landing/pendidikan/pmb/pmb.css') }}">
+        <link rel="stylesheet" href="{{ asset('panel/landing/pendidikan/pmb/pmb.css') }}">
     @endpush
 
     @push('js')
-        <script src="{{ asset('admin/landing/pendidikan/pmb/pmb.js') }}" defer></script>
+        <script src="{{ asset('panel/landing/pendidikan/pmb/pmb.js') }}" defer></script>
     @endpush
 </x-dashboard.layout.app>
 </file>
 
-<file path="resources/views/superadmin/konten/profil/pimpinan/partials/table.blade.php">
+<file path="resources/views/superpanel/konten/profil/pimpinan/partials/table.blade.php">
 <div class="tw pim-table-wrap">
     <table class="pim-table">
         <thead>
@@ -122735,7 +122735,7 @@ BACKDROP LUAR (BALOK MELAYANG + AMBIENT PARALLAX)
 </div>
 </file>
 
-<file path="app/Http/Controllers/Superadmin/Konten/Landing/HeroController.php">
+<file path="app/Http/Controllers/Superpanel/Konten/Landing/HeroController.php">
 <?php
 
 namespace App\Http\Controllers\Superadmin\Konten\Landing;
@@ -122935,7 +122935,7 @@ class HeroController extends Controller
 }
 </file>
 
-<file path="app/Http/Controllers/Superadmin/Konten/Layanan/FasilitasController.php">
+<file path="app/Http/Controllers/Superpanel/Konten/Layanan/FasilitasController.php">
 <?php
 
 namespace App\Http\Controllers\Superadmin\Konten\Layanan;
@@ -123177,7 +123177,7 @@ class FasilitasController extends Controller
 }
 </file>
 
-<file path="app/Http/Controllers/Superadmin/Konten/Layanan/KemahaController.php">
+<file path="app/Http/Controllers/Superpanel/Konten/Layanan/KemahaController.php">
 <?php
 
 namespace App\Http\Controllers\Superadmin\Konten\Layanan;
@@ -123344,7 +123344,7 @@ class KemahaController extends Controller
 }
 </file>
 
-<file path="app/Http/Controllers/Superadmin/Konten/Layanan/PerpusController.php">
+<file path="app/Http/Controllers/Superpanel/Konten/Layanan/PerpusController.php">
 <?php
 
 namespace App\Http\Controllers\Superadmin\Konten\Layanan;
@@ -123533,7 +123533,7 @@ class PerpusController extends Controller
 }
 </file>
 
-<file path="app/Http/Controllers/Superadmin/Konten/Pendidikan/Program/FakultasController.php">
+<file path="app/Http/Controllers/Superpanel/Konten/Pendidikan/Program/FakultasController.php">
 <?php
 
 namespace App\Http\Controllers\Superadmin\Konten\Pendidikan\Program;
@@ -123845,7 +123845,7 @@ class FakultasController extends Controller
 }
 </file>
 
-<file path="app/Http/Controllers/Superadmin/Konten/Pendidikan/PmbController.php">
+<file path="app/Http/Controllers/Superpanel/Konten/Pendidikan/PmbController.php">
 <?php
 
 namespace App\Http\Controllers\Superadmin\Konten\Pendidikan;
@@ -125025,7 +125025,7 @@ class FakultasSeeder extends Seeder
 }
 </file>
 
-<file path="public/admin/landing/popup/popup.css">
+<file path="public/panel/landing/popup/popup.css">
 /* =========================================================
    MASTER WELCOME POP-UP — Full Stylesheet (Fixed Table Collision)
    ========================================================= */
@@ -126576,7 +126576,7 @@ class FakultasSeeder extends Seeder
 }
 </file>
 
-<file path="public/admin/landing/profil/pimpinan/pim.css">
+<file path="public/panel/landing/profil/pimpinan/pim.css">
 /* ============================================================
    PARTIAL: pim.css
    Halaman Manajemen Sambutan & Pimpinan (Dark & Light Theme Ready)
@@ -130764,7 +130764,7 @@ class FakultasSeeder extends Seeder
 @endif
 </file>
 
-<file path="resources/views/superadmin/konten/informasi/berita/partials/table.blade.php">
+<file path="resources/views/superpanel/konten/informasi/berita/partials/table.blade.php">
 @if ($items->isEmpty())
     <div class="faq-empty">
         <div class="faq-empty__icon" aria-hidden="true">
@@ -130990,7 +130990,7 @@ class FakultasSeeder extends Seeder
 @endif
 </file>
 
-<file path="resources/views/superadmin/konten/informasi/faq/index.blade.php">
+<file path="resources/views/superpanel/konten/informasi/faq/index.blade.php">
 @php
     $isTrash = (bool) ($isTrash ?? request()->boolean('trash'));
     $totalSemua = $items->total();
@@ -131050,12 +131050,12 @@ class FakultasSeeder extends Seeder
     @include('superadmin.konten.informasi.faq.modal.confir')
 
     @push('css')
-        <link rel="stylesheet" href="{{ asset('admin/landing/informasi/faq/faq.css') }}">
+        <link rel="stylesheet" href="{{ asset('panel/landing/informasi/faq/faq.css') }}">
     @endpush
 </x-dashboard.layout.app>
 </file>
 
-<file path="resources/views/superadmin/konten/informasi/kegiatan/index.blade.php">
+<file path="resources/views/superpanel/konten/informasi/kegiatan/index.blade.php">
 <x-dashboard.layout.app title="Kegiatan" page-title="Kegiatan Kampus">
     <div class="g">
         @if (session('success'))
@@ -131359,12 +131359,12 @@ class FakultasSeeder extends Seeder
     </div>
 
     @push('css')
-        <link rel="stylesheet" href="{{ asset('admin/landing/informasi/kegiatan/index.css') }}">
+        <link rel="stylesheet" href="{{ asset('panel/landing/informasi/kegiatan/index.css') }}">
     @endpush
 </x-dashboard.layout.app>
 </file>
 
-<file path="resources/views/superadmin/konten/landing/popup/form.blade.php">
+<file path="resources/views/superpanel/konten/landing/popup/form.blade.php">
 <x-dashboard.layout.app :title="$isEdit ? 'Edit Slide Pop-up' : 'Tambah Slide Pop-up'" :pageTitle="$isEdit ? 'Edit Slide Pop-up' : 'Tambah Slide Pop-up'">
     @php
         $existingImg = '';
@@ -131805,12 +131805,12 @@ class FakultasSeeder extends Seeder
     </div>
 
     @push('js')
-        <script src="{{ asset('admin/landing/popup/form.js') }}" defer></script>
+        <script src="{{ asset('panel/landing/popup/form.js') }}" defer></script>
     @endpush
 </x-dashboard.layout.app>
 </file>
 
-<file path="resources/views/superadmin/konten/layanan/kemaha/form.blade.php">
+<file path="resources/views/superpanel/konten/layanan/kemaha/form.blade.php">
 @php
     $isEdit = $item->exists;
     $pageTitle = $isEdit ? 'Edit Kemahasiswaan' : 'Tambah Kemahasiswaan';
@@ -132212,16 +132212,16 @@ class FakultasSeeder extends Seeder
     </div>
 
     @push('css')
-        <link rel="stylesheet" href="{{ asset('admin/landing/layanan/kemaha/form.css') }}">
+        <link rel="stylesheet" href="{{ asset('panel/landing/layanan/kemaha/form.css') }}">
     @endpush
 
     @push('js')
-        <script src="{{ asset('admin/landing/layanan/kemaha/form.js') }}" defer></script>
+        <script src="{{ asset('panel/landing/layanan/kemaha/form.js') }}" defer></script>
     @endpush
 </x-dashboard.layout.app>
 </file>
 
-<file path="resources/views/superadmin/konten/layanan/perpus/form.blade.php">
+<file path="resources/views/superpanel/konten/layanan/perpus/form.blade.php">
 @php
     $isEdit = $item->exists;
     $pageTitle = $isEdit ? 'Edit Perpustakaan' : 'Tambah Perpustakaan';
@@ -132630,17 +132630,17 @@ class FakultasSeeder extends Seeder
     </div>
 
     @push('css')
-        <link rel="stylesheet" href="{{ asset('admin/landing/layanan/perpus/form.css') }}">
+        <link rel="stylesheet" href="{{ asset('panel/landing/layanan/perpus/form.css') }}">
     @endpush
 
     @push('js')
-        <script src="{{ asset('admin/landing/layanan/perpus/form.js') }}" defer></script>
+        <script src="{{ asset('panel/landing/layanan/perpus/form.js') }}" defer></script>
     @endpush
 
 </x-dashboard.layout.app>
 </file>
 
-<file path="resources/views/superadmin/konten/pendidikan/beasiswa/index.blade.php">
+<file path="resources/views/superpanel/konten/pendidikan/beasiswa/index.blade.php">
 <x-dashboard.layout.app title="Beasiswa" page-title="Beasiswa">
     <div class="beasiswa-page">
         @include('superadmin.konten.pendidikan.beasiswa.partials.flash')
@@ -132689,16 +132689,16 @@ class FakultasSeeder extends Seeder
     @include('superadmin.konten.pendidikan.beasiswa.modal.confir')
 
     @push('css')
-        <link rel="stylesheet" href="{{ asset('admin/landing/pendidikan/beasiswa/beasiswa.css') }}">
+        <link rel="stylesheet" href="{{ asset('panel/landing/pendidikan/beasiswa/beasiswa.css') }}">
     @endpush
 
     @push('js')
-        <script src="{{ asset('admin/landing/pendidikan/beasiswa/beasiswa.js') }}" defer></script>
+        <script src="{{ asset('panel/landing/pendidikan/beasiswa/beasiswa.js') }}" defer></script>
     @endpush
 </x-dashboard.layout.app>
 </file>
 
-<file path="resources/views/superadmin/konten/pendidikan/program/fakultas/form.blade.php">
+<file path="resources/views/superpanel/konten/pendidikan/program/fakultas/form.blade.php">
 @php
     $isEdit = $item->exists;
     $pageTitle = $isEdit ? 'Edit Fakultas' : 'Tambah Fakultas';
@@ -133029,16 +133029,16 @@ class FakultasSeeder extends Seeder
     </div>
 
     @push('css')
-        <link rel="stylesheet" href="{{ asset('admin/landing/pendidikan/fakultas/form.css') }}">
+        <link rel="stylesheet" href="{{ asset('panel/landing/pendidikan/fakultas/form.css') }}">
     @endpush
 
     @push('js')
-        <script src="{{ asset('admin/landing/pendidikan/fakultas/form.js') }}" defer></script>
+        <script src="{{ asset('panel/landing/pendidikan/fakultas/form.js') }}" defer></script>
     @endpush
 </x-dashboard.layout.app>
 </file>
 
-<file path="resources/views/superadmin/konten/pendidikan/program/prodi/partials/table.blade.php">
+<file path="resources/views/superpanel/konten/pendidikan/program/prodi/partials/table.blade.php">
 <div class="tw">
     <table class="prodi-table">
         <thead>
@@ -133135,7 +133135,7 @@ class FakultasSeeder extends Seeder
 </div>
 </file>
 
-<file path="resources/views/superadmin/konten/profil/pimpinan/form.blade.php">
+<file path="resources/views/superpanel/konten/profil/pimpinan/form.blade.php">
 @php
     $isEdit = $item->exists;
     $pageTitle = $isEdit ? 'Edit Sambutan' : 'Tambah Sambutan';
@@ -133339,16 +133339,16 @@ class FakultasSeeder extends Seeder
     </div>
 
     @push('css')
-        <link rel="stylesheet" href="{{ asset('admin/landing/profil/pimpinan/form.css') }}">
+        <link rel="stylesheet" href="{{ asset('panel/landing/profil/pimpinan/form.css') }}">
     @endpush
 
     @push('js')
-        <script src="{{ asset('admin/landing/profil/pimpinan/form.js') }}" defer></script>
+        <script src="{{ asset('panel/landing/profil/pimpinan/form.js') }}" defer></script>
     @endpush
 </x-dashboard.layout.app>
 </file>
 
-<file path="resources/views/superadmin/konten/profil/sejarah/sejarah.blade.php">
+<file path="resources/views/superpanel/konten/profil/sejarah/sejarah.blade.php">
 <x-dashboard.layout.app title="Sejarah" page-title="Sejarah Kampus">
     <div class="sej-page">
         @include('superadmin.konten.profil.sejarah.partials.flash')
@@ -133396,16 +133396,16 @@ class FakultasSeeder extends Seeder
     @include('superadmin.konten.profil.sejarah.modal.confir')
 
     @push('css')
-        <link rel="stylesheet" href="{{ asset('admin/landing/profil/sejarah/sej.css') }}">
+        <link rel="stylesheet" href="{{ asset('panel/landing/profil/sejarah/sej.css') }}">
     @endpush
 
     @push('js')
-        <script src="{{ asset('admin/landing/profil/sejarah/sej.js') }}" defer></script>
+        <script src="{{ asset('panel/landing/profil/sejarah/sej.js') }}" defer></script>
     @endpush
 </x-dashboard.layout.app>
 </file>
 
-<file path="resources/views/superadmin/konten/profil/visimisi/visimisi.blade.php">
+<file path="resources/views/superpanel/konten/profil/visimisi/visimisi.blade.php">
 <x-dashboard.layout.app title="Visi & Misi" page-title="Visi & Misi">
     <div class="vis-page">
         @include('superadmin.konten.profil.visimisi.partials.flash')
@@ -133455,11 +133455,11 @@ class FakultasSeeder extends Seeder
     @include('superadmin.konten.profil.visimisi.modal.confir')
 
     @push('css')
-        <link rel="stylesheet" href="{{ asset('admin/landing/profil/visi/vis.css') }}">
+        <link rel="stylesheet" href="{{ asset('panel/landing/profil/visi/vis.css') }}">
     @endpush
 
     @push('js')
-        <script src="{{ asset('admin/landing/profil/visi/vis.js') }}" defer></script>
+        <script src="{{ asset('panel/landing/profil/visi/vis.js') }}" defer></script>
     @endpush
 </x-dashboard.layout.app>
 </file>
@@ -133510,7 +133510,7 @@ Route::post('/logout', [LoginController::class, 'destroy'])
     ->name('logout');
 </file>
 
-<file path="app/Http/Controllers/Superadmin/Konten/Pendidikan/AkreditasiController.php">
+<file path="app/Http/Controllers/Superpanel/Konten/Pendidikan/AkreditasiController.php">
 <?php
 
 namespace App\Http\Controllers\Superadmin\Konten\Pendidikan;
@@ -133725,7 +133725,7 @@ class AkreditasiController extends Controller
 }
 </file>
 
-<file path="app/Http/Controllers/Superadmin/Konten/Pendidikan/BeasiswaController.php">
+<file path="app/Http/Controllers/Superpanel/Konten/Pendidikan/BeasiswaController.php">
 <?php
 
 namespace App\Http\Controllers\Superadmin\Konten\Pendidikan;
@@ -134416,11 +134416,11 @@ return new class extends Migration
 </file>
 
 <file path="resources/views/components/dashboard/include/js.blade.php">
-<script src="{{ asset('admin/js/dashboard.js') }}?v={{ filemtime(public_path('admin/js/dashboard.js')) }}" defer>
+<script src="{{ asset('panel/js/dashboard.js') }}?v={{ filemtime(public_path('panel/js/dashboard.js')) }}" defer>
 </script>
 
-<script src="{{ asset('admin/js/auth/logout.js') }}" defer></script>
-<script src="{{ asset('admin/js/topbar/topbar.js') }}" defer></script>
+<script src="{{ asset('panel/js/auth/logout.js') }}" defer></script>
+<script src="{{ asset('panel/js/topbar/topbar.js') }}" defer></script>
 </file>
 
 <file path="resources/views/components/landing/section/layanan/kemaha.blade.php">
@@ -134961,7 +134961,7 @@ return new class extends Migration
 </section>
 </file>
 
-<file path="resources/views/superadmin/konten/informasi/berita/index.blade.php">
+<file path="resources/views/superpanel/konten/informasi/berita/index.blade.php">
 @php
     $total = (int) ($stats['total'] ?? 0);
     $aktif = (int) ($stats['aktif'] ?? 0);
@@ -135263,14 +135263,14 @@ return new class extends Migration
     {{-- @include('superadmin.konten.layanan.fasilitas.modal.confir-modal') --}}
 
     @push('css')
-        <link rel="stylesheet" href="{{ asset('admin/landing/informasi/berita/index.css') }}">
+        <link rel="stylesheet" href="{{ asset('panel/landing/informasi/berita/index.css') }}">
     @endpush
 </x-dashboard.layout.app>
 
 {{-- oke sementara itu dulu, kita lanjut ke menu lainnya mana yang lebih proper secara fungsi juga seperti yang telah saya jelaskan sebelumnya, bisa cek direpository terlebih dahulu --}}
 </file>
 
-<file path="resources/views/superadmin/konten/layanan/fasilitas/form.blade.php">
+<file path="resources/views/superpanel/konten/layanan/fasilitas/form.blade.php">
 @php
     $isEdit = $item->exists;
     $pageTitle = $isEdit ? 'Edit Fasilitas' : 'Tambah Fasilitas';
@@ -135649,16 +135649,16 @@ return new class extends Migration
     </div>
 
     @push('css')
-        <link rel="stylesheet" href="{{ asset('admin/landing/layanan/fasilitas/form.css') }}">
+        <link rel="stylesheet" href="{{ asset('panel/landing/layanan/fasilitas/form.css') }}">
     @endpush
 
     @push('js')
-        <script src="{{ asset('admin/landing/layanan/fasilitas/form.js') }}" defer></script>
+        <script src="{{ asset('panel/landing/layanan/fasilitas/form.js') }}" defer></script>
     @endpush
 </x-dashboard.layout.app>
 </file>
 
-<file path="resources/views/superadmin/konten/layanan/karier/form.blade.php">
+<file path="resources/views/superpanel/konten/layanan/karier/form.blade.php">
 @php
     $isEdit = $item->exists;
     $pageTitle = $isEdit ? 'Edit Pusat Karier' : 'Tambah Pusat Karier';
@@ -136034,16 +136034,16 @@ return new class extends Migration
     </div>
 
     @push('css')
-        <link rel="stylesheet" href="{{ asset('admin/landing/layanan/karir/form.css') }}">
+        <link rel="stylesheet" href="{{ asset('panel/landing/layanan/karir/form.css') }}">
     @endpush
 
     @push('js')
-        <script src="{{ asset('admin/landing/layanan/karir/form.js') }}" defer></script>
+        <script src="{{ asset('panel/landing/layanan/karir/form.js') }}" defer></script>
     @endpush
 </x-dashboard.layout.app>
 </file>
 
-<file path="resources/views/superadmin/konten/profil/sejarah/form.blade.php">
+<file path="resources/views/superpanel/konten/profil/sejarah/form.blade.php">
 @php
     $isEdit = $item->exists;
     $pageTitle = $isEdit ? 'Edit Sejarah' : 'Tambah Sejarah';
@@ -136448,16 +136448,16 @@ return new class extends Migration
     </div>
 
     @push('css')
-        <link rel="stylesheet" href="{{ asset('admin/landing/profil/sejarah/form.css') }}">
+        <link rel="stylesheet" href="{{ asset('panel/landing/profil/sejarah/form.css') }}">
     @endpush
 
     @push('js')
-        <script src="{{ asset('admin/landing/profil/sejarah/form.js') }}" defer></script>
+        <script src="{{ asset('panel/landing/profil/sejarah/form.js') }}" defer></script>
     @endpush
 </x-dashboard.layout.app>
 </file>
 
-<file path="resources/views/superadmin/konten/profil/visimisi/form.blade.php">
+<file path="resources/views/superpanel/konten/profil/visimisi/form.blade.php">
 @php
     $isEdit = $item->exists;
     $pageTitle = $isEdit ? 'Edit Visi dan Misi' : 'Tambah Visi dan Misi';
@@ -136773,11 +136773,11 @@ return new class extends Migration
     </div>
 
     @push('css')
-        <link rel="stylesheet" href="{{ asset('admin/landing/profil/visi/form.css') }}">
+        <link rel="stylesheet" href="{{ asset('panel/landing/profil/visi/form.css') }}">
     @endpush
 
     @push('js')
-        <script src="{{ asset('admin/landing/profil/visi/form.js') }}" defer></script>
+        <script src="{{ asset('panel/landing/profil/visi/form.js') }}" defer></script>
     @endpush
 </x-dashboard.layout.app>
 </file>
@@ -136813,11 +136813,11 @@ return new class extends Migration
             <nav class="nav-menu" aria-label="Navigasi utama">
                 <a class="nav-link {{ request()->routeIs('superadmin.dashboard') ? 'active' : '' }}"
                     href="{{ route('superadmin.dashboard') }}"><span class="nav-icon">▦</span>Dashboard</a>
-                <button class="nav-link nav-toggle {{ request()->is('superadmin/konten*') ? 'active' : '' }}"
+                <button class="nav-link nav-toggle {{ request()->is('superpanel/konten*') ? 'active' : '' }}"
                     data-dropdown-toggle="contentMenu"
-                    aria-expanded="{{ request()->is('superadmin/konten*') ? 'true' : 'false' }}"><span
+                    aria-expanded="{{ request()->is('superpanel/konten*') ? 'true' : 'false' }}"><span
                         class="nav-icon">▤</span>Manajemen Konten <span class="chevron">⌄</span></button>
-                <div class="nav-submenu {{ request()->is('superadmin/konten*') ? 'open' : '' }}" id="contentMenu">
+                <div class="nav-submenu {{ request()->is('superpanel/konten*') ? 'open' : '' }}" id="contentMenu">
                     <a href="{{ route('superadmin.content') }}">Semua Konten</a>
                     <a href="{{ route('superadmin.content') }}#hero">Hero & Banner</a>
                     <a href="{{ route('superadmin.content') }}#berita">Berita & Artikel</a>
@@ -137096,7 +137096,7 @@ class LoginController extends Controller
 }
 </file>
 
-<file path="app/Http/Controllers/Superadmin/Konten/Informasi/BeritaController.php">
+<file path="app/Http/Controllers/Superpanel/Konten/Informasi/BeritaController.php">
 <?php
 
 namespace App\Http\Controllers\Superadmin\Konten\Informasi;
@@ -137387,7 +137387,7 @@ class BeritaController extends Controller
 }
 </file>
 
-<file path="app/Http/Controllers/Superadmin/Konten/Pendidikan/Program/ProdiController.php">
+<file path="app/Http/Controllers/Superpanel/Konten/Pendidikan/Program/ProdiController.php">
 <?php
 
 namespace App\Http\Controllers\Superadmin\Konten\Pendidikan\Program;
@@ -138116,7 +138116,7 @@ class MenuService
 }
 </file>
 
-<file path="public/admin/landing/pendidikan/prodi/form.css">
+<file path="public/panel/landing/pendidikan/prodi/form.css">
 /* ============================================================
    Program Studi Form — Admin UI (2 Kolom + RTE + Live Sidebar)
    ============================================================ */
@@ -139180,7 +139180,7 @@ class MenuService
 }
 </file>
 
-<file path="public/admin/landing/pendidikan/prodi/form.js">
+<file path="public/panel/landing/pendidikan/prodi/form.js">
 (() => {
     const form = document.getElementById("prodiForm");
     if (!form) return;
@@ -141069,7 +141069,7 @@ n .crumb {
 @endpush
 </file>
 
-<file path="resources/views/superadmin/konten/informasi/berita/form.blade.php">
+<file path="resources/views/superpanel/konten/informasi/berita/form.blade.php">
 @php
     $isEdit = $item->exists;
     $pageTitle = $isEdit ? 'Edit Berita' : 'Tambah Berita';
@@ -141457,7 +141457,7 @@ n .crumb {
     </div>
 
     @push('css')
-        <link rel="stylesheet" href="{{ asset('admin/landing/informasi/berita/berita.css') }}">
+        <link rel="stylesheet" href="{{ asset('panel/landing/informasi/berita/berita.css') }}">
     @endpush
     @push('js')
         <script @if (csp_nonce()) nonce="{{ csp_nonce() }}" @endif>
@@ -141472,7 +141472,7 @@ n .crumb {
             beritaPage.dataset.itemUrutan = @json($item->urutan ?? 0);
             beritaPage.dataset.itemUrip = @json($item->urip ?? true);
         </script>
-        <script src="{{ asset('admin/landing/informasi/berita/berita.js') }}"></script>
+        <script src="{{ asset('panel/landing/informasi/berita/berita.js') }}"></script>
     @endpush
 
 </x-dashboard.layout.app>
@@ -142035,7 +142035,7 @@ class Prodi extends Model
     </x-landing.layout.app>
 </file>
 
-<file path="resources/views/superadmin/konten/pendidikan/program/prodi/form.blade.php">
+<file path="resources/views/superpanel/konten/pendidikan/program/prodi/form.blade.php">
 @php
     $isEdit = $item->exists;
     $pageTitle = $isEdit ? 'Edit Program Studi' : 'Tambah Program Studi';
@@ -142551,11 +142551,11 @@ class Prodi extends Model
     </div>
 
     @push('css')
-        <link rel="stylesheet" href="{{ asset('admin/landing/pendidikan/prodi/form.css') }}">
+        <link rel="stylesheet" href="{{ asset('panel/landing/pendidikan/prodi/form.css') }}">
     @endpush
 
     @push('js')
-        <script src="{{ asset('admin/landing/pendidikan/prodi/form.js') }}" defer></script>
+        <script src="{{ asset('panel/landing/pendidikan/prodi/form.js') }}" defer></script>
     @endpush
 </x-dashboard.layout.app>
 </file>
@@ -142576,9 +142576,9 @@ class Prodi extends Model
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>Masuk — {{ config('app.name', 'Universitas Tiara Bunda') }}</title>
 
-    <script src="{{ asset('admin/js/theme-boot.js') }}?v={{ filemtime(public_path('admin/js/theme-boot.js')) }}"></script>
+    <script src="{{ asset('panel/js/theme-boot.js') }}?v={{ filemtime(public_path('panel/js/theme-boot.js')) }}"></script>
 
-    <link rel="stylesheet" href="{{ asset('admin/css/admin.css') }}">
+    <link rel="stylesheet" href="{{ asset('panel/css/admin.css') }}">
     <link rel="icon" href="{{ asset('landing/assets/img/logo.webp') }}">
 </head>
 
@@ -142832,7 +142832,7 @@ class HeaderSecurity
 @endif
 </file>
 
-<file path="resources/views/superadmin/index.blade.php">
+<file path="resources/views/superpanel/index.blade.php">
 <x-dashboard.layout.app title="Dashboard" page-title="Dashboard">
     {{-- Welcome --}}
     <div class="card"
@@ -143089,7 +143089,7 @@ return Application::configure(basePath: dirname(__DIR__))
     <title>{{ $title }} — {{ config('app.name') }}</title>
 
     <meta name="theme-endpoint" content="{{ route('panel.theme.update') }}">
-    <script src="{{ asset('admin/js/theme-boot.js') }}?v={{ filemtime(public_path('admin/js/theme-boot.js')) }}"></script>
+    <script src="{{ asset('panel/js/theme-boot.js') }}?v={{ filemtime(public_path('panel/js/theme-boot.js')) }}"></script>
 
     <x-dashboard.include.css />
     @stack('css')
@@ -144107,7 +144107,7 @@ class LandingController extends Controller
 }
 </file>
 
-<file path="public/admin/css/style.css">
+<file path="public/panel/css/style.css">
 /* Entry point CSS Admin — panggil partials sesuai urutan cascade */
 @import url("./partials/01-tokens.css");
 @import url("./partials/02-base.css");
@@ -144120,7 +144120,7 @@ class LandingController extends Controller
 
 @import url("./logout/logout.css");
 
-/* 2. Beranda & Komponen Global (relatif dari public/admin/css/ ke public/admin/landing/) */
+/* 2. Beranda & Komponen Global (relatif dari public/panel/css/ ke public/panel/landing/) */
 @import url("../landing/popup/popup.css");
 
 @import url("../landing/hero/hero.css");

@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 // use App\Models\User;
 
+use Database\Seeders\Akses\DashboardMenuAccessSeeder;
 use Database\Seeders\Akses\DashboardMenuSeeder;
 use Database\Seeders\Akses\LandingMenuSeeder;
 use Database\Seeders\Auth\UserSeeder;
@@ -43,6 +44,7 @@ class DatabaseSeeder extends Seeder
             UserSeeder::class,
             DashboardMenuSeeder::class,
             LandingMenuSeeder::class,
+            DashboardMenuAccessSeeder::class,
             HeroSeeder::class,
             LokasiSeeder::class,
 

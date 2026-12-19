@@ -421,10 +421,10 @@
     <script type="application/json" id="calEventsData">@json($eventsPayload)</script>
 
     @push('css')
-        <link rel="stylesheet" href="{{ asset('admin/css/user/kalender/calendar.css') }}">
+        <link rel="stylesheet" href="{{ asset('panel/css/user/kalender/calendar.css') }}">
     @endpush
 
     @push('js')
-        <script src="{{ asset('admin/js/user/kalender/calendar.js') }}" defer></script>
+        <script src="{{ asset('panel/js/user/kalender/calendar.js') }}" defer></script>
     @endpush
 </x-dashboard.layout.app>

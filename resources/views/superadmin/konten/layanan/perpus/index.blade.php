@@ -43,10 +43,10 @@
     @include('superadmin.konten.layanan.perpus.modal.confir')
 
     @push('css')
-        <link rel="stylesheet" href="{{ asset('admin/landing/layanan/perpus/prp.css') }}">
+        <link rel="stylesheet" href="{{ asset('panel/landing/layanan/perpus/prp.css') }}">
     @endpush
 
     @push('js')
-        <script src="{{ asset('admin/landing/layanan/perpus/prp.js') }}" defer></script>
+        <script src="{{ asset('panel/landing/layanan/perpus/prp.js') }}" defer></script>
     @endpush
 </x-dashboard.layout.app>

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Superadmin\User;
 
+use App\Auth\UserRole;
 use App\Http\Controllers\Controller;
 use App\Models\User;
 use App\Services\Media\ImageOptimizer;
@@ -21,18 +22,22 @@ class UserManagementController extends Controller
         private readonly ImageOptimizer $imageOptimizer
     ) {}
 
+    /** @var array<string, string> Kompatibilitas konstanta lama, sinkron dengan App\Auth\UserRole */
     public const ROLES = [
-        'superadmin' => 'Super Admin',
-        'admin' => 'Admin Konten',
-        'user' => 'User Biasa',
+        'superadmin'   => 'Super Administrator',
+        'admin_umum'   => 'Admin Umum',
+        'admin_berita' => 'Admin Berita',
+        'admin_lpm'    => 'Admin LPM',
+        'admin_lppm'   => 'Admin LPPM',
+        'user'         => 'Pengguna Umum',
     ];
 
     public function index(): View
     {
         $sessionLifetimeMinutes = (int) config('session.lifetime', 60);
-        $activeThreshold = now()->subMinutes($sessionLifetimeMinutes)->timestamp;
-        $sessionDriver = config('session.driver');
-        $currentUserId = Auth::id();
+        $activeThreshold        = now()->subMinutes($sessionLifetimeMinutes)->timestamp;
+        $sessionDriver          = (string) config('session.driver');
+        $currentUserId          = Auth::id();
 
         $activeSessions = $this->getActiveSessions($sessionDriver, $activeThreshold);
 
@@ -46,15 +51,15 @@ class UserManagementController extends Controller
 
         $users = User::query()
             ->select(['id', 'name', 'email', 'role', 'is_active', 'created_at'])
-            ->orderByRaw("FIELD(role, 'superadmin', 'admin', 'user')")
+            ->orderByRaw(UserRole::sortOrderCaseSql('role'))
             ->orderBy('name')
             ->get()
             ->map(function ($user) use ($activeSessions, $lastLogins, $currentUserId, &$onlineUserIds) {
                 $sess = $activeSessions->get($user->id);
-                $log = $lastLogins->get($user->id);
+                $log  = $lastLogins->get($user->id);
 
                 $isCurrentUser = ($user->id === $currentUserId);
-                $isOnline = ($sess !== null) || $isCurrentUser;
+                $isOnline      = ($sess !== null) || $isCurrentUser;
 
                 if ($isOnline) {
                     $onlineUserIds[] = $user->id;
@@ -90,10 +95,10 @@ class UserManagementController extends Controller
             ->get();
 
         return view('superadmin.user.index', [
-            'users' => $users,
-            'recentLogs' => $recentLogs,
-            'roles' => self::ROLES,
-            'onlineCount' => count(array_unique($onlineUserIds)),
+            'users'           => $users,
+            'recentLogs'      => $recentLogs,
+            'roles'           => UserRole::options(),
+            'onlineCount'     => count(array_unique($onlineUserIds)),
             'todayLoginCount' => DB::table('userloginlogs')
                 ->whereDate('logged_in_at', today())
                 ->count(),
@@ -114,14 +119,14 @@ class UserManagementController extends Controller
                 ->mapWithKeys(fn($row) => [
                     $row->user_id => [
                         'session_count' => (int) $row->session_count,
-                        'last_seen' => (int) $row->last_seen,
+                        'last_seen'     => (int) $row->last_seen,
                     ],
                 ]);
         }
 
         if ($driver === 'file') {
             $sessionPath = config('session.files', storage_path('framework/sessions'));
-            if (!File::isDirectory($sessionPath)) {
+            if (! File::isDirectory($sessionPath)) {
                 return collect();
             }
 
@@ -134,7 +139,7 @@ class UserManagementController extends Controller
 
                 $userId = $this->extractUserIdFromSessionFile($file->getPathname());
                 if ($userId !== null) {
-                    if (!isset($grouped[$userId])) {
+                    if (! isset($grouped[$userId])) {
                         $grouped[$userId] = ['session_count' => 0, 'last_seen' => 0];
                     }
                     $grouped[$userId]['session_count']++;
@@ -161,7 +166,7 @@ class UserManagementController extends Controller
 
         if ($driver === 'file') {
             $sessionPath = config('session.files', storage_path('framework/sessions'));
-            if (!File::isDirectory($sessionPath)) {
+            if (! File::isDirectory($sessionPath)) {
                 return;
             }
 
@@ -182,9 +187,9 @@ class UserManagementController extends Controller
 
         try {
             $payload = config('session.encrypt') ? decrypt($raw) : $raw;
-            $data = @unserialize($payload, ['allowed_classes' => false]);
+            $data    = @unserialize($payload, ['allowed_classes' => false]);
 
-            if (!is_array($data)) {
+            if (! is_array($data)) {
                 return null;
             }
 
@@ -203,23 +208,24 @@ class UserManagementController extends Controller
     public function store(Request $request): RedirectResponse
     {
         $validated = $request->validate([
-            'name' => ['required', 'string', 'max:120'],
-            'email' => ['required', 'string', 'email', 'max:191', 'unique:users,email'],
-            'role' => ['required', Rule::in(array_keys(self::ROLES))],
+            'name'     => ['required', 'string', 'max:120'],
+            'email'    => ['required', 'string', 'email', 'max:191', 'unique:users,email'],
+            'role'     => ['required', Rule::in(array_keys(UserRole::options()))],
             'password' => ['required', 'confirmed', Password::min(8)],
         ], [
-            'name.required' => 'Nama lengkap wajib diisi.',
-            'email.required' => 'Alamat email wajib diisi.',
-            'email.unique' => 'Email tersebut sudah terdaftar.',
-            'role.in' => 'Role yang dipilih tidak valid.',
+            'name.required'      => 'Nama lengkap wajib diisi.',
+            'email.required'     => 'Alamat email wajib diisi.',
+            'email.unique'       => 'Email tersebut sudah terdaftar.',
+            'role.in'            => 'Role yang dipilih tidak valid.',
             'password.confirmed' => 'Konfirmasi kata sandi tidak cocok.',
         ]);
 
-        User::create([
-            'name' => $validated['name'],
-            'email' => strtolower(trim($validated['email'])),
-            'role' => $validated['role'],
-            'password' => $validated['password'],
+        User::query()->create([
+            'name'              => $validated['name'],
+            'email'             => strtolower(trim($validated['email'])),
+            'role'              => $validated['role'],
+            'is_active'         => true,
+            'password'          => $validated['password'],
             'email_verified_at' => now(),
         ]);
 
@@ -229,16 +235,23 @@ class UserManagementController extends Controller
     public function updateRole(Request $request, User $user): RedirectResponse
     {
         $validated = $request->validate([
-            'role' => ['required', Rule::in(array_keys(self::ROLES))],
+            'role' => ['required', Rule::in(array_keys(UserRole::options()))],
         ]);
 
-        if ($user->id === $request->user()->id && $validated['role'] !== 'superadmin') {
-            return back()->with('err', 'Anda tidak dapat menurunkan role Super Admin milik Anda sendiri.');
+        $newRole = UserRole::from($validated['role']);
+
+        if ($user->id === $request->user()->id && $newRole !== UserRole::SUPERADMIN) {
+            return back()->with('err', 'Anda tidak dapat menurunkan role Super Administrator milik Anda sendiri.');
         }
 
-        $user->update(['role' => $validated['role']]);
+        $user->update(['role' => $newRole->value]);
+        $user->flushMenuAccessCache();
 
-        return back()->with('ok', "Role {$user->name} diperbarui menjadi " . self::ROLES[$validated['role']] . '.');
+        if (! $newRole->canAccessPanel()) {
+            $this->terminateUserSessions($user->id);
+        }
+
+        return back()->with('ok', "Role {$user->name} diperbarui menjadi {$newRole->label()}.");
     }
 
     public function resetPassword(Request $request, User $user): RedirectResponse
@@ -270,7 +283,7 @@ class UserManagementController extends Controller
             return back()->with('err', 'Akun yang sedang Anda gunakan tidak dapat dihapus.');
         }
 
-        $name = $user->name;
+        $name        = $user->name;
         $avatarPaths = array_filter([
             $user->profile?->avatar,
             $user->profile?->avatar_thumb,

@@ -13,7 +13,7 @@
 
 <x-dashboard.layout.app :title="$pageTitle" :pageTitle="$pageTitle">
     @push('css')
-        <link rel="stylesheet" href="{{ asset('admin/landing/layanan/akademik/form.css') }}">
+        <link rel="stylesheet" href="{{ asset('panel/landing/layanan/akademik/form.css') }}">
     @endpush
 
     <div class="aka-form-shell">
@@ -248,7 +248,7 @@
     </div>
 
     @push('js')
-        <script src="{{ asset('admin/landing/layanan/akademik/form.js') }}"
+        <script src="{{ asset('panel/landing/layanan/akademik/form.js') }}"
             nonce="{{ request()->attributes->get('csp_nonce') }}" defer></script>
     @endpush
 </x-dashboard.layout.app>

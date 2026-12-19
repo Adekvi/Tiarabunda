@@ -438,6 +438,6 @@
     </div>
 
     @push('js')
-        <script src="{{ asset('admin/landing/popup/form.js') }}" defer></script>
+        <script src="{{ asset('panel/landing/popup/form.js') }}" defer></script>
     @endpush
 </x-dashboard.layout.app>

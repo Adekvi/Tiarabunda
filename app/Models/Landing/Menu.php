@@ -57,11 +57,37 @@ class Menu extends Model
             return $q;
         }
 
-        $tandhas = $user->accessibleMenuSlugs($ability);
+        $ids = $user->accessibleMenuIds($ability);
 
-        return $tandhas === []
+        return $ids === []
             ? $q->whereRaw('1 = 0')
-            : $q->whereIn('tandha', $tandhas);
+            : $q->whereIn('id', $ids);
+    }
+
+    public function scopeAccessibleWithSubmenus(Builder $q, User $user, string $ability = 'can_view'): Builder
+    {
+        if (! $user->canAccessPanel()) {
+            return $q->whereRaw('1 = 0');
+        }
+
+        if ($user->isSuperAdmin()) {
+            return $q->adminPanel()->with('adminSubmenus');
+        }
+
+        $menuIds    = $user->accessibleMenuIds($ability);
+        $submenuIds = $user->accessibleSubmenuIds($ability);
+
+        if ($menuIds === []) {
+            return $q->whereRaw('1 = 0');
+        }
+
+        return $q->adminPanel()
+            ->whereIn('id', $menuIds)
+            ->with([
+                'adminSubmenus' => static fn($sq) => $submenuIds === []
+                    ? $sq->whereRaw('1 = 0')
+                    : $sq->whereIn('id', $submenuIds),
+            ]);
     }
 
     public function submenus(): HasMany

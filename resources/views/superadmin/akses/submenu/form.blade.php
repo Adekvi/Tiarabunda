@@ -226,11 +226,11 @@
         </form>
 
         @push('css')
-            <link rel="stylesheet" href="{{ asset('admin/css/submenu/form.css') }}">
+            <link rel="stylesheet" href="{{ asset('panel/css/submenu/form.css') }}">
         @endpush
 
         @push('js')
-            <script src="{{ asset('admin/js/submenu/form.js') }}" defer></script>
+            <script src="{{ asset('panel/js/submenu/form.js') }}" defer></script>
         @endpush
 
     </div>

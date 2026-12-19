@@ -399,10 +399,10 @@
     </div>
 
     @push('css')
-        <link rel="stylesheet" href="{{ asset('admin/landing/layanan/kemaha/form.css') }}">
+        <link rel="stylesheet" href="{{ asset('panel/landing/layanan/kemaha/form.css') }}">
     @endpush
 
     @push('js')
-        <script src="{{ asset('admin/landing/layanan/kemaha/form.js') }}" defer></script>
+        <script src="{{ asset('panel/landing/layanan/kemaha/form.js') }}" defer></script>
     @endpush
 </x-dashboard.layout.app>

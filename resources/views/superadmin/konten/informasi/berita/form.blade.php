@@ -385,7 +385,7 @@
     </div>
 
     @push('css')
-        <link rel="stylesheet" href="{{ asset('admin/landing/informasi/berita/berita.css') }}">
+        <link rel="stylesheet" href="{{ asset('panel/landing/informasi/berita/berita.css') }}">
     @endpush
     @push('js')
         <script @if (csp_nonce()) nonce="{{ csp_nonce() }}" @endif>
@@ -400,7 +400,7 @@
             beritaPage.dataset.itemUrutan = @json($item->urutan ?? 0);
             beritaPage.dataset.itemUrip = @json($item->urip ?? true);
         </script>
-        <script src="{{ asset('admin/landing/informasi/berita/berita.js') }}"></script>
+        <script src="{{ asset('panel/landing/informasi/berita/berita.js') }}"></script>
     @endpush
 
 </x-dashboard.layout.app>

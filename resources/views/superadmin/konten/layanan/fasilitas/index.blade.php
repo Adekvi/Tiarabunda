@@ -52,10 +52,10 @@
     @include('superadmin.konten.layanan.fasilitas.modal.confir-modal')
 
     @push('css')
-        <link rel="stylesheet" href="{{ asset('admin/landing/layanan/fasilitas/fas.css') }}">
+        <link rel="stylesheet" href="{{ asset('panel/landing/layanan/fasilitas/fas.css') }}">
     @endpush
 
     @push('js')
-        <script src="{{ asset('admin/landing/layanan/fasilitas/modal.js') }}" defer></script>
+        <script src="{{ asset('panel/landing/layanan/fasilitas/modal.js') }}" defer></script>
     @endpush
 </x-dashboard.layout.app>

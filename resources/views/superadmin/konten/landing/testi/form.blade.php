@@ -9,7 +9,7 @@
 <x-dashboard.layout.app :title="$title" :page-title="$title">
 
     @push('css')
-        <link rel="stylesheet" href="{{ asset('admin/landing/testi/form.css') }}">
+        <link rel="stylesheet" href="{{ asset('panel/landing/testi/form.css') }}">
     @endpush
 
     <div id="testimoniFormApp" data-existing-foto="{{ $existingFoto }}"
@@ -337,7 +337,7 @@
     </div>
 
     @push('js')
-        <script src="{{ asset('admin/landing/testi/form.js') }}"
+        <script src="{{ asset('panel/landing/testi/form.js') }}"
             @if ($cspNonce) nonce="{{ $cspNonce }}" @endif defer></script>
     @endpush
 

@@ -2,14 +2,15 @@
 
 namespace App\Http\Controllers\Superadmin\Konten\Landing;
 
+use App\Auth\UserRole;
 use App\Http\Controllers\Controller;
-use App\Http\Controllers\Superadmin\User\UserManagementController;
 use App\Http\Requests\Akses\SubmenuRequest;
 use App\Models\Landing\Menu;
 use App\Models\Landing\Submenu;
 use App\Services\Landing\MenuService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 
 class SubMenuController extends Controller
@@ -19,6 +20,25 @@ class SubMenuController extends Controller
     public function index(Request $request, Menu $menu): RedirectResponse
     {
         return redirect()->route('superadmin.menu.index');
+    }
+
+    public function trashed(Request $request, Menu $menu): View
+    {
+        $items = $menu->submenus()
+            ->onlyTrashed()
+            ->when($request->filled('q'), function ($q) use ($request) {
+                $t = '%' . str_replace(['%', '_'], ['\%', '\_'], $request->string('q')->trim()->toString()) . '%';
+                $q->where('judhul', 'like', $t);
+            })
+            ->orderByDesc('deleted_at')
+            ->paginate(15)
+            ->withQueryString();
+
+        return view('superadmin.akses.menu.index', [
+            'parentMenu' => $menu,
+            'items'      => $items,
+            'trashed'    => true,
+        ]);
     }
 
     public function create(Menu $menu): View
@@ -32,23 +52,28 @@ class SubMenuController extends Controller
                 'tampil_ngarep' => true,
                 'tampil_admin'  => false,
             ]),
-            'assignableRoles' => $this->assignableRoles(),
+            'assignableRoles' => UserRole::managedAdminRoleValues(),
+            'roleLabels'      => UserRole::options(panelOnly: true),
         ]);
     }
 
     public function store(SubmenuRequest $request, Menu $menu): RedirectResponse
     {
         $data  = $request->validated();
-        $roles = $data['roles'] ?? [];
+        $roles = $this->sanitizeRoles($data['roles'] ?? []);
         unset($data['roles']);
 
         $data['menu_id']  = $menu->id;
         $data['blok_isi'] = $this->normalizeBlocks($data['blok_isi'] ?? null);
 
-        $submenu = Submenu::query()->create($data);
-        $submenu->syncRoles($roles);
+        $submenu = DB::transaction(function () use ($data, $roles) {
+            $created = Submenu::query()->create($data);
+            $created->syncRoles($roles);
 
-        $this->menuService->clearCache();
+            return $created;
+        });
+
+        $this->flushMenuCache();
 
         return redirect()
             ->route('superadmin.menu.index')
@@ -59,12 +84,13 @@ class SubMenuController extends Controller
     {
         abort_unless($submenu->menu_id === $menu->id, 404);
 
-        $submenu->load('roleAccesses');
+        $submenu->load('roleAccesses:id,menuable_type,menuable_id,role');
 
         return view('superadmin.akses.submenu.form', [
             'menu'            => $menu,
             'item'            => $submenu,
-            'assignableRoles' => $this->assignableRoles(),
+            'assignableRoles' => UserRole::managedAdminRoleValues(),
+            'roleLabels'      => UserRole::options(panelOnly: true),
         ]);
     }
 
@@ -73,15 +99,17 @@ class SubMenuController extends Controller
         abort_unless($submenu->menu_id === $menu->id, 404);
 
         $data  = $request->validated();
-        $roles = $data['roles'] ?? [];
+        $roles = $this->sanitizeRoles($data['roles'] ?? []);
         unset($data['roles']);
 
         $data['blok_isi'] = $this->normalizeBlocks($data['blok_isi'] ?? null);
 
-        $submenu->update($data);
-        $submenu->syncRoles($roles);
+        DB::transaction(function () use ($submenu, $data, $roles) {
+            $submenu->update($data);
+            $submenu->syncRoles($roles);
+        });
 
-        $this->menuService->clearCache();
+        $this->flushMenuCache();
 
         return redirect()
             ->route('superadmin.menu.index')
@@ -93,8 +121,6 @@ class SubMenuController extends Controller
         abort_unless($submenu->menu_id === $menu->id, 404);
         $submenu->delete();
 
-        $this->menuService->clearCache();
-
         return back()->with('success', 'Submenu dipindahkan ke sampah.');
     }
 
@@ -105,7 +131,6 @@ class SubMenuController extends Controller
             ->findOrFail($id);
 
         $submenu->restore();
-        $this->menuService->clearCache();
 
         return back()->with('success', 'Submenu berhasil dipulihkan.');
     }
@@ -117,15 +142,17 @@ class SubMenuController extends Controller
             ->findOrFail($id);
 
         $submenu->forceDelete();
-        $this->menuService->clearCache();
 
         return back()->with('success', 'Submenu dihapus permanen.');
     }
 
     public function emptyTrash(Menu $menu): RedirectResponse
     {
-        $menu->submenus()->onlyTrashed()->get()->each->forceDelete();
-        $this->menuService->clearCache();
+        DB::transaction(function () use ($menu) {
+            $menu->submenus()->onlyTrashed()->get()->each->forceDelete();
+        });
+
+        $this->flushMenuCache();
 
         return back()->with('success', 'Sampah submenu dikosongkan.');
     }
@@ -146,8 +173,6 @@ class SubMenuController extends Controller
                 : ! $submenu->{$field};
             $submenu->save();
 
-            $this->menuService->clearCache();
-
             return response()->json([
                 'ok'    => true,
                 'field' => $field,
@@ -156,7 +181,6 @@ class SubMenuController extends Controller
         }
 
         $submenu->toggleUrip();
-        $this->menuService->clearCache();
 
         return back()->with('success', $submenu->urip ? 'Submenu diaktifkan.' : 'Submenu dinonaktifkan.');
     }
@@ -175,11 +199,25 @@ class SubMenuController extends Controller
         return null;
     }
 
-    private function assignableRoles(): array
+    /**
+     * @param  mixed  $rawRoles
+     * @return list<string>
+     */
+    private function sanitizeRoles(mixed $rawRoles): array
     {
-        return array_diff(
-            array_keys(UserManagementController::ROLES),
-            ['superadmin']
-        );
+        if (! is_array($rawRoles)) {
+            return [];
+        }
+
+        return array_values(array_intersect(
+            array_map(static fn($r): string => mb_strtolower(trim((string) $r)), $rawRoles),
+            UserRole::managedAdminRoleValues()
+        ));
+    }
+
+    private function flushMenuCache(): void
+    {
+        $this->menuService->bumpNavVersion();
+        $this->menuService->clearCache();
     }
 }

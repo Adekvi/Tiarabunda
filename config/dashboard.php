@@ -61,11 +61,13 @@ return [
                 ],
                 [
                     'label'  => 'Sambutan Rektor',
+                    'tandha' => 'sambutan',
                     'route'  => 'superadmin.pimpinan.index',
                     'active' => 'superadmin.pimpinan.*',
                 ],
                 [
                     'label'  => 'Struktur Organisasi',
+                    'tandha' => 'struktur',
                     'route'  => 'superadmin.struktur.index',
                     'active' => 'superadmin.struktur.*',
                 ],
@@ -84,6 +86,7 @@ return [
             'children' => [
                 [
                     'label'  => 'Fakultas',
+                    'tandha' => 'program-pendidikan',
                     'route'  => 'superadmin.fakultas.index',
                     'active' => 'superadmin.fakultas.*',
                 ],
@@ -163,11 +166,13 @@ return [
             'children' => [
                 [
                     'label'  => 'Berita',
+                    'tandha' => 'berita-terbaru',
                     'route'  => 'superadmin.berita.index',
                     'active' => 'superadmin.berita.*',
                 ],
                 [
                     'label'  => 'Kegiatan',
+                    'tandha' => 'kegiatan-kampus',
                     'route'  => 'superadmin.kegiatan.index',
                     'active' => 'superadmin.kegiatan.*',
                 ],

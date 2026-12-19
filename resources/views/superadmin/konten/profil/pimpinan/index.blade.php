@@ -48,10 +48,10 @@
     @include('superadmin.konten.profil.pimpinan.modal.confir')
 
     @push('css')
-        <link rel="stylesheet" href="{{ asset('admin/landing/profil/pimpinan/pim.css') }}">
+        <link rel="stylesheet" href="{{ asset('panel/landing/profil/pimpinan/pim.css') }}">
     @endpush
 
     @push('js')
-        <script src="{{ asset('admin/landing/profil/pimpinan/pim.js') }}" defer></script>
+        <script src="{{ asset('panel/landing/profil/pimpinan/pim.js') }}" defer></script>
     @endpush
 </x-dashboard.layout.app>

@@ -45,10 +45,10 @@
     @include('superadmin.konten.profil.sejarah.modal.confir')
 
     @push('css')
-        <link rel="stylesheet" href="{{ asset('admin/landing/profil/sejarah/sej.css') }}">
+        <link rel="stylesheet" href="{{ asset('panel/landing/profil/sejarah/sej.css') }}">
     @endpush
 
     @push('js')
-        <script src="{{ asset('admin/landing/profil/sejarah/sej.js') }}" defer></script>
+        <script src="{{ asset('panel/landing/profil/sejarah/sej.js') }}" defer></script>
     @endpush
 </x-dashboard.layout.app>
