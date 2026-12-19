@@ -3,18 +3,32 @@
 @php
     $user = $user ?? auth()->user();
     $initial = strtoupper(mb_substr($user->name ?? 'A', 0, 1));
-    $roleLabel =
-        $user?->role instanceof \App\Auth\UserRole ? $user->role->label() : ucfirst((string) ($user->role ?? 'User'));
+    $roleEnum =
+        $user?->role instanceof \App\Auth\UserRole
+            ? $user->role
+            : \App\Auth\UserRole::tryFrom((string) ($user->role ?? ''));
 
-    $dashboardRoute = $user?->isSuperAdmin() ? 'superadmin.dashboard' : 'admin.dashboard';
+    $roleLabel = $roleEnum?->label() ?? ucfirst((string) ($user->role ?? 'User'));
+    $brandSubtitle = match ($roleEnum) {
+        \App\Auth\UserRole::SUPERADMIN => 'Panel Superadmin',
+        \App\Auth\UserRole::ADMIN_UMUM,
+        \App\Auth\UserRole::ADMIN_BERITA,
+        \App\Auth\UserRole::ADMIN_LPM,
+        \App\Auth\UserRole::ADMIN_LPPM
+            => 'Panel ' . $roleEnum->label(),
+        default => config('dashboard.brand_subtitle', 'Panel Admin'),
+    };
+
+    $dashboardRoute =
+        $roleEnum?->dashboardRoute() ?? ($user?->isSuperAdmin() ? 'superadmin.dashboard' : 'admin.dashboard');
 @endphp
 
 <aside class="side" id="dashboardSidebar" aria-label="Navigasi Utama">
-    <a href="{{ route('superadmin.dashboard') }}" class="brand">
+    <a href="{{ route($dashboardRoute) }}" class="brand">
         <img src="/landing/assets/img/logo.webp" alt="Logo {{ config('app.name') }}">
         <span>
             {{ config('app.name', 'Universitas Tiara Bunda') }}
-            <small>{{ config('dashboard.brand_subtitle', 'Panel Superadmin') }}</small>
+            <small>{{ $brandSubtitle }}</small>
         </span>
     </a>
 

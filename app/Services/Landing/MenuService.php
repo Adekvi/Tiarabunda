@@ -198,7 +198,7 @@ class MenuService
             return $this->pruneEmptySeparators($items);
         });
 
-        return collect($menusArray)->map(fn($item) => $this->decorateNavItem((object) $item));
+        return collect($menusArray)->map(fn($item) => $this->decorateNavItem((object) $item, $bypass));
     }
 
     /**
@@ -263,26 +263,45 @@ class MenuService
         return (bool) ($menu->is_pemisah ?? false) || str_starts_with((string) $menu->tandha, 'sep-');
     }
 
-    private function decorateNavItem(object $item): object
+    private function decorateNavItem(object $item, bool $isSuperAdmin = true): object
     {
         if ($item->type === 'group') {
             $item->children = collect($item->children ?? [])
-                ->map(fn($c) => $this->decorateLink((object) $c));
+                ->map(fn($c) => $this->decorateLink((object) $c, $isSuperAdmin));
             $item->active = $item->children->contains(fn($c) => $c->active);
 
             return $item;
         }
 
         if ($item->type === 'link') {
-            return $this->decorateLink($item);
+            return $this->decorateLink($item, $isSuperAdmin);
         }
 
         return $item;
     }
 
-    private function decorateLink(object $link): object
+    private function resolveRouteName(string $routeName, bool $isSuperAdmin): string
     {
-        $routeName  = (string) ($link->rute ?? '');
+        $routeName = trim($routeName);
+
+        if ($routeName === '' || $isSuperAdmin) {
+            return $routeName;
+        }
+
+        if (str_starts_with($routeName, 'superadmin.')) {
+            $adminCandidate = 'admin.' . substr($routeName, strlen('superadmin.'));
+            if (Route::has($adminCandidate)) {
+                return $adminCandidate;
+            }
+        }
+
+        return $routeName;
+    }
+
+    private function decorateLink(object $link, bool $isSuperAdmin = true): object
+    {
+        $rawRoute   = (string) ($link->rute ?? '');
+        $routeName  = $this->resolveRouteName($rawRoute, $isSuperAdmin);
         $hasRoute   = $routeName !== '' && Route::has($routeName);
         $link->href = $hasRoute ? route($routeName) : '#';
 

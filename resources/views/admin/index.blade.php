@@ -157,9 +157,9 @@
                 <a href="{{ route('admin.faq.index') }}" class="btn"
                     style="justify-content: flex-start; background: transparent; border: 1px solid var(--line); color: var(--ink);">Kelola
                     FAQ</a>
-                <a href="{{ route('admin.users') }}" class="btn"
-                    style="justify-content: flex-start; background: transparent; border: 1px solid var(--line); color: var(--ink);">Manajemen
-                    pengguna</a>
+                <a href="{{ route('admin.account.index') }}" class="btn"
+                    style="justify-content: flex-start; background: transparent; border: 1px solid var(--line); color: var(--ink);">Pengaturan
+                    akun</a>
             </div>
             <p style="margin-top: 16px; font-size: 12px; color: var(--mut);">
                 Data di atas masih mock. Hubungkan ke controller & query DB pada tahap berikutnya.
