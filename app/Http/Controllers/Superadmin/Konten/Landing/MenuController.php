@@ -83,7 +83,7 @@ class MenuController extends Controller
         $this->flushMenuCache();
 
         return redirect()
-            ->route('superadmin.menu.index')
+            ->to(panel_route('menu.index'))
             ->with('success', 'Menu berhasil ditambahkan.');
     }
 
@@ -112,7 +112,7 @@ class MenuController extends Controller
         $this->flushMenuCache();
 
         return redirect()
-            ->route('superadmin.menu.index')
+            ->to(panel_route('menu.index'))
             ->with('success', 'Menu berhasil diperbarui.');
     }
 

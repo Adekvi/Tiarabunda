@@ -134,7 +134,7 @@ class AccountController extends Controller
         }
 
         return redirect()
-            ->route('superadmin.account.index', ['tab' => 'profile'])
+            ->to(panel_route('account.index', ['tab' => 'profile']))
             ->with('ok', 'Informasi profil berhasil diperbarui.');
     }
 
@@ -156,7 +156,7 @@ class AccountController extends Controller
         Auth::logoutOtherDevices($validated['password']);
 
         return redirect()
-            ->route('superadmin.account.index', ['tab' => 'security'])
+            ->to(panel_route('account.index', ['tab' => 'security']))
             ->with('ok', 'Kata sandi berhasil diperbarui dan sesi perangkat lain telah diamankan.');
     }
 }

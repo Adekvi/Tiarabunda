@@ -99,7 +99,7 @@ class LokasiController extends Controller
         Lokasi::create($data);
 
         return redirect()
-            ->route('superadmin.lokasi.index')
+            ->to(panel_route('lokasi.index'))
             ->with('success', 'Data lokasi kampus berhasil ditambahkan.');
     }
 
@@ -127,7 +127,7 @@ class LokasiController extends Controller
         $lokasi->update($data);
 
         return redirect()
-            ->route('superadmin.lokasi.index')
+            ->to(panel_route('lokasi.index'))
             ->with('success', 'Perubahan lokasi kampus berhasil disimpan.');
     }
 
@@ -179,7 +179,7 @@ class LokasiController extends Controller
         }
 
         return redirect()
-            ->route('superadmin.lokasi.trashed')
+            ->to(panel_route('lokasi.trashed'))
             ->with('success', 'Tong sampah lokasi kampus berhasil dikosongkan.');
     }
 

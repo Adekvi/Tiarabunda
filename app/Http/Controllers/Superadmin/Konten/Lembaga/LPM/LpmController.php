@@ -60,7 +60,7 @@ class LpmController extends Controller
         );
 
         return redirect()
-            ->route('superadmin.lpm.index')
+            ->to(panel_route('lpm.index'))
             ->with('success', 'Konten LPM berhasil ditambahkan.');
     }
 
@@ -82,7 +82,7 @@ class LpmController extends Controller
         );
 
         return redirect()
-            ->route('superadmin.lpm.index')
+            ->to(panel_route('lpm.index'))
             ->with('success', 'Perubahan konten LPM berhasil disimpan.');
     }
 
@@ -106,7 +106,7 @@ class LpmController extends Controller
         $lpm->delete();
 
         return redirect()
-            ->route('superadmin.lpm.index')
+            ->to(panel_route('lpm.index'))
             ->with('success', 'Konten LPM dipindahkan ke tempat sampah.');
     }
 
@@ -116,7 +116,7 @@ class LpmController extends Controller
         $item->restore();
 
         return redirect()
-            ->route('superadmin.lpm.trashed')
+            ->to(panel_route('lpm.trashed'))
             ->with('success', 'Konten LPM berhasil dipulihkan.');
     }
 
@@ -125,7 +125,7 @@ class LpmController extends Controller
         $this->service->forceDelete($id);
 
         return redirect()
-            ->route('superadmin.lpm.trashed')
+            ->to(panel_route('lpm.trashed'))
             ->with('success', 'Konten LPM beserta berkas dihapus permanen.');
     }
 
@@ -134,7 +134,7 @@ class LpmController extends Controller
         $deleted = $this->service->emptyTrash();
 
         return redirect()
-            ->route('superadmin.lpm.trashed')
+            ->to(panel_route('lpm.trashed'))
             ->with('success', "{$deleted} konten LPM di tempat sampah dihapus permanen.");
     }
 }

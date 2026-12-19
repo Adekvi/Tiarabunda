@@ -68,13 +68,12 @@ class KemahaController extends Controller
         Kemahasiswaan::query()->create($data);
 
         return redirect()
-            ->route('superadmin.kemaha.index')
+            ->to(panel_route('kemaha.index'))
             ->with('success', 'Konten kemahasiswaan ditambahkan.');
     }
 
     public function edit(Kemahasiswaan $kemaha): View
     {
-        // resource "kemaha" → parameter {kemaha}
         return view('superadmin.konten.layanan.kemaha.form', [
             'item' => $kemaha,
         ]);
@@ -87,7 +86,7 @@ class KemahaController extends Controller
         $kemaha->update($data);
 
         return redirect()
-            ->route('superadmin.kemaha.index')
+            ->to(panel_route('kemaha.index'))
             ->with('success', 'Konten kemahasiswaan diperbarui.');
     }
 
@@ -124,7 +123,7 @@ class KemahaController extends Controller
     {
         Kemahasiswaan::onlyTrashed()->forceDelete();
         return redirect()
-            ->route('superadmin.kemaha.trashed')
+            ->to(panel_route('kemaha.trashed'))
             ->with('success', 'Sampah dikosongkan.');
     }
 

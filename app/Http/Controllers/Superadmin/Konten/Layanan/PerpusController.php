@@ -82,7 +82,7 @@ class PerpusController extends Controller
         $this->landing->forgetPerpus();
 
         return redirect()
-            ->route('superadmin.perpus.index')
+            ->to(panel_route('perpus.index'))
             ->with('success', 'Konten perpustakaan ditambahkan.');
     }
 
@@ -100,7 +100,7 @@ class PerpusController extends Controller
         $perpus->update($data);
         $this->landing->forgetPerpus();
         return redirect()
-            ->route('superadmin.perpus.index')
+            ->to(panel_route('perpus.index'))
             ->with('success', 'Konten perpustakaan diperbarui.');
     }
 
@@ -121,7 +121,9 @@ class PerpusController extends Controller
 
         $this->landing->forgetPerpus();
 
-        return redirect()->route('superadmin.perpus.trashed')->with('success', 'Konten dipulihkan.');
+        return redirect()
+            ->to(panel_route('perpus.trashed'))
+            ->with('success', 'Konten dipulihkan.');
     }
 
     public function forceDelete(int $id): RedirectResponse
@@ -131,7 +133,9 @@ class PerpusController extends Controller
 
         $this->landing->forgetPerpus();
 
-        return redirect()->route('superadmin.perpus.trashed')->with('success', 'Konten dihapus permanen.');
+        return redirect()
+            ->to(panel_route('perpus.trashed'))
+            ->with('success', 'Konten dihapus permanen.');
     }
 
     public function emptyTrash(): RedirectResponse
@@ -140,7 +144,9 @@ class PerpusController extends Controller
 
         $this->landing->forgetPerpus();
 
-        return redirect()->route('superadmin.perpus.trashed')->with('success', 'Semua sampah berhasil dikosongkan.');
+        return redirect()
+            ->to(panel_route('perpus.trashed'))
+            ->with('success', 'Semua sampah berhasil dikosongkan.');
     }
 
     public function destroy(Perpus $perpus): RedirectResponse

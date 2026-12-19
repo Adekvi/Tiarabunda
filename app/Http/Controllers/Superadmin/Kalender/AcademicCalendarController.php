@@ -155,7 +155,7 @@ class AcademicCalendarController extends Controller
         $event->delete();
 
         return redirect()
-            ->route('superadmin.calendar', ['year' => $year, 'month' => $month])
+            ->to(panel_route('calendar', ['year' => $year, 'month' => $month]))
             ->with('ok', 'Agenda "' . $title . '" telah dihapus dari kalender.');
     }
 
@@ -174,13 +174,13 @@ class AcademicCalendarController extends Controller
             );
         } catch (Throwable $e) {
             return redirect()
-                ->route('superadmin.calendar')
+                ->to(panel_route('calendar'))
                 ->withErrors(['file' => $e->getMessage()]);
         }
 
         if ($result['inserted'] === 0 && $result['updated'] === 0) {
             return redirect()
-                ->route('superadmin.calendar')
+                ->to(panel_route('calendar'))
                 ->withErrors($result['errors'] ?: ['file' => 'Tidak ada baris valid yang berhasil diimpor.']);
         }
 
@@ -193,10 +193,10 @@ class AcademicCalendarController extends Controller
         );
 
         $redirect = redirect()
-            ->route('superadmin.calendar', [
+            ->to(panel_route('calendar', [
                 'year' => $targetDate->year,
                 'month' => $targetDate->month,
-            ])
+            ]))
             ->with('ok', $summary);
 
         if ($result['errors'] !== []) {

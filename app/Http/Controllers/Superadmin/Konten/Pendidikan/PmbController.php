@@ -111,7 +111,9 @@ class PmbController extends Controller
 
         $homeService->forgetJalurPmb();
 
-        return redirect()->route('superadmin.pmb.index')->with('success', 'Jalur PMB berhasil ditambahkan.');
+        return redirect()
+            ->to(panel_route('pmb.index'))
+            ->with('success', 'Jalur PMB berhasil ditambahkan.');
     }
 
     public function edit(Pmb $pmb): View
@@ -126,7 +128,9 @@ class PmbController extends Controller
 
         $homeService->forgetJalurPmb();
 
-        return redirect()->route('superadmin.pmb.index')->with('success', 'Jalur PMB diperbarui.');
+        return redirect()
+            ->to(panel_route('pmb.index'))
+            ->with('success', 'Jalur PMB diperbarui.');
     }
 
     public function destroy(Pmb $pmb, LandingHomeService $homeService): RedirectResponse
@@ -134,7 +138,8 @@ class PmbController extends Controller
         $pmb->delete();
         $homeService->forgetJalurPmb();
 
-        return back()->with('success', 'Jalur PMB dipindahkan ke sampah.');
+        return back()
+            ->with('success', 'Jalur PMB dipindahkan ke sampah.');
     }
 
     public function restore(int $id, LandingHomeService $homeService): RedirectResponse
@@ -143,7 +148,8 @@ class PmbController extends Controller
         $pmb->restore();
         $homeService->forgetJalurPmb();
 
-        return back()->with('success', 'Jalur PMB berhasil dipulihkan.');
+        return back()
+            ->with('success', 'Jalur PMB berhasil dipulihkan.');
     }
 
     public function forceDelete(int $id, LandingHomeService $homeService): RedirectResponse
@@ -152,7 +158,8 @@ class PmbController extends Controller
         $pmb->forceDelete();
         $homeService->forgetJalurPmb();
 
-        return back()->with('success', 'Jalur PMB dihapus permanen.');
+        return back()
+            ->with('success', 'Jalur PMB dihapus permanen.');
     }
 
     public function emptyTrash(LandingHomeService $homeService): RedirectResponse
@@ -160,7 +167,8 @@ class PmbController extends Controller
         Pmb::onlyTrashed()->forceDelete();
         $homeService->forgetJalurPmb();
 
-        return back()->with('success', 'Semua sampah berhasil dikosongkan.');
+        return back()
+            ->with('success', 'Semua sampah berhasil dikosongkan.');
     }
 
     public function toggle(Pmb $pmb, LandingHomeService $homeService): RedirectResponse
@@ -174,20 +182,15 @@ class PmbController extends Controller
         );
     }
 
-    /**
-     * Normalisasi data dari FormRequest menjadi atribut model.
-     */
     private function prepareData(array $data, ?int $id = null): array
     {
         $data['tandha']    = filled($data['tandha'] ?? null)
             ? $data['tandha']
             : Str::slug($data['jeneng']);
 
-        // Konversi HTML editor → array baris untuk kolom JSON.
         $data['syarat']    = $this->htmlToList($data['syarat_text']  ?? '');
         $data['langkah']   = $this->htmlToList($data['langkah_text'] ?? '');
 
-        // katrangan disimpan sebagai HTML utuh (sudah tersanitasi di FormRequest).
         $data['katrangan'] = $this->cleanRichText($data['katrangan'] ?? '');
 
         $data['urip']   = (bool) ($data['urip'] ?? true);
@@ -228,10 +231,6 @@ class PmbController extends Controller
             ->values()
             ->all();
     }
-
-    /**
-     * HTML → teks biasa 1 baris (decode entity + rapikan spasi).
-     */
     private function plainText(string $html): string
     {
         $t = html_entity_decode(strip_tags($html), ENT_QUOTES | ENT_HTML5, 'UTF-8');
@@ -239,9 +238,6 @@ class PmbController extends Controller
         return trim($t);
     }
 
-    /**
-     * Bersihkan HTML `katrangan` sebelum disimpan (defense-in-depth).
-     */
     private function cleanRichText(string $html): string
     {
         $html = trim($html);
@@ -252,7 +248,6 @@ class PmbController extends Controller
         $allowed = '<p><br><strong><b><em><i><u><s><strike><ul><ol><li><a><h2><h3><blockquote>';
         $html = strip_tags($html, $allowed);
 
-        // hapus atribut on* & style
         $prev = null;
         while ($prev !== $html) {
             $prev = $html;

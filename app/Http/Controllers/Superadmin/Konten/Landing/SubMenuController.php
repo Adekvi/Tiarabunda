@@ -19,7 +19,8 @@ class SubMenuController extends Controller
 
     public function index(Request $request, Menu $menu): RedirectResponse
     {
-        return redirect()->route('superadmin.menu.index');
+        return redirect()
+            ->to(panel_route('menu.index'));
     }
 
     public function trashed(Request $request, Menu $menu): View
@@ -76,7 +77,8 @@ class SubMenuController extends Controller
         $this->flushMenuCache();
 
         return redirect()
-            ->route('superadmin.menu.index')
+
+
             ->with('success', "Submenu '{$submenu->judhul}' berhasil ditambahkan ke {$menu->judhul}.");
     }
 
@@ -112,7 +114,8 @@ class SubMenuController extends Controller
         $this->flushMenuCache();
 
         return redirect()
-            ->route('superadmin.menu.index')
+
+
             ->with('success', "Submenu '{$submenu->judhul}' berhasil diperbarui.");
     }
 

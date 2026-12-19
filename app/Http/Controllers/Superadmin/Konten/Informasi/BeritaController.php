@@ -117,7 +117,7 @@ class BeritaController extends Controller
             }
 
             $data['path_sampul'] = $stored['path'];
-            $data['path_thumb']  = $stored['thumb']; // null (single file WebP)
+            $data['path_thumb']  = $stored['thumb'];
         }
 
         try {
@@ -131,7 +131,7 @@ class BeritaController extends Controller
         }
 
         return redirect()
-            ->route('superadmin.berita.index')
+            ->to(panel_route('berita.index'))
             ->with('success', 'Berita berhasil ditambahkan.');
     }
 
@@ -194,7 +194,7 @@ class BeritaController extends Controller
         $this->images->delete(...$oldPaths);
 
         return redirect()
-            ->route('superadmin.berita.index')
+            ->to(panel_route('berita.index'))
             ->with('success', 'Berita diperbarui.');
     }
 
@@ -211,7 +211,7 @@ class BeritaController extends Controller
         $item->restore();
 
         return redirect()
-            ->route('superadmin.berita.index', ['status' => 'trashed'])
+            ->to(panel_route('berita.index', ['status' => 'trashed']))
             ->with('success', 'Berita berhasil dipulihkan.');
     }
 

@@ -60,13 +60,12 @@ class KarirController extends Controller
         Karier::query()->create($data);
 
         return redirect()
-            ->route('superadmin.karir.index')
+            ->to(panel_route('karir.index'))
             ->with('success', 'Konten pusat karier ditambahkan.');
     }
 
     public function edit(Karier $karir): View
     {
-        // resource "karir" → {karir}
         return view('superadmin.konten.layanan.karier.form', [
             'item' => $karir,
         ]);
@@ -79,7 +78,7 @@ class KarirController extends Controller
         $karir->update($data);
 
         return redirect()
-            ->route('superadmin.karir.index')
+            ->to(panel_route('karir.index'))
             ->with('success', 'Konten pusat karier diperbarui.');
     }
 

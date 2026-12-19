@@ -57,7 +57,7 @@ class AkademikController extends Controller
         $this->service->create($request->validated(), $request->file('file'));
 
         return redirect()
-            ->route('superadmin.akademik.index')
+            ->to(panel_route('akademik.index'))
             ->with('success', 'Dokumen layanan akademik berhasil ditambahkan.');
     }
 
@@ -75,7 +75,7 @@ class AkademikController extends Controller
         $this->service->update($akademik, $request->validated(), $request->file('file'));
 
         return redirect()
-            ->route('superadmin.akademik.index')
+            ->to(panel_route('akademik.index'))
             ->with('success', 'Perubahan dokumen akademik berhasil disimpan.');
     }
 
@@ -99,7 +99,7 @@ class AkademikController extends Controller
         $akademik->delete();
 
         return redirect()
-            ->route('superadmin.akademik.index')
+            ->to(panel_route('akademik.index'))
             ->with('success', 'Dokumen dipindahkan ke tempat sampah.');
     }
 
@@ -109,7 +109,7 @@ class AkademikController extends Controller
         $item->restore();
 
         return redirect()
-            ->route('superadmin.akademik.trashed')
+            ->to(panel_route('akademik.trashed'))
             ->with('success', 'Dokumen berhasil dipulihkan.');
     }
 
@@ -118,7 +118,7 @@ class AkademikController extends Controller
         $this->service->forceDelete($id);
 
         return redirect()
-            ->route('superadmin.akademik.trashed')
+            ->to(panel_route('akademik.trashed'))
             ->with('success', 'Dokumen dan berkas dihapus permanen.');
     }
 
@@ -127,7 +127,7 @@ class AkademikController extends Controller
         $deleted = $this->service->emptyTrash();
 
         return redirect()
-            ->route('superadmin.akademik.trashed')
+            ->to(panel_route('akademik.trashed'))
             ->with('success', "{$deleted} dokumen di tempat sampah dihapus permanen.");
     }
 }

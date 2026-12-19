@@ -20,7 +20,6 @@ class KegiatanController extends Controller
 
     public function index(Request $request): View
     {
-        // Validasi parameter URL agar query tetap terkendali.
         $filters = $request->validate([
             'q' => ['nullable', 'string', 'max:100'],
             'status' => [
@@ -37,7 +36,6 @@ class KegiatanController extends Controller
         $status = $filters['status'] ?? 'all';
         $perPage = (int) ($filters['per_page'] ?? 10);
 
-        // Query utama.
         $query = Kegiatan::query()
             ->select([
                 'id',
@@ -56,7 +54,6 @@ class KegiatanController extends Controller
                 'deleted_at',
             ]);
 
-        // Filter status dan soft delete.
         if ($status === 'trashed') {
             $query->onlyTrashed();
         } else {
@@ -71,7 +68,6 @@ class KegiatanController extends Controller
                 );
         }
 
-        // Pencarian.
         if ($keyword !== '') {
             $query->where(function (Builder $q) use ($keyword) {
                 $q->where('judhul', 'like', "%{$keyword}%")
@@ -81,7 +77,6 @@ class KegiatanController extends Controller
             });
         }
 
-        // Pengurutan dan pagination.
         $items = $query
             ->orderByDesc('wektu_mulai')
             ->orderBy('urutan')
@@ -89,7 +84,6 @@ class KegiatanController extends Controller
             ->paginate($perPage)
             ->withQueryString();
 
-        // Statistik hanya menghitung data yang belum dihapus.
         $now = now();
 
         $stats = [
@@ -122,7 +116,6 @@ class KegiatanController extends Controller
             'terhapus' => Kegiatan::onlyTrashed()->count(),
         ];
 
-        // Informasi untuk partial.
         $filtered = $keyword !== '' || $status !== 'all';
         $trashed = $status === 'trashed';
 
@@ -165,7 +158,7 @@ class KegiatanController extends Controller
         Kegiatan::query()->create($data);
 
         return redirect()
-            ->route('superadmin.kegiatan.index')
+            ->to(panel_route('kegiatan.index'))
             ->with('success', 'Kegiatan berhasil ditambahkan.');
     }
 
@@ -191,7 +184,7 @@ class KegiatanController extends Controller
         $kegiatan->update($data);
 
         return redirect()
-            ->route('superadmin.kegiatan.index')
+            ->to(panel_route('kegiatan.index'))
             ->with('success', 'Kegiatan diperbarui.');
     }
 
@@ -220,9 +213,9 @@ class KegiatanController extends Controller
         $kegiatan->restore();
 
         return redirect()
-            ->route('superadmin.kegiatan.index', [
+            ->to(panel_route('kegiatan.index', [
                 'status' => 'trashed',
-            ])
+            ]))
             ->with('success', 'Kegiatan berhasil dipulihkan.');
     }
 
@@ -230,7 +223,6 @@ class KegiatanController extends Controller
     {
         $kegiatan = Kegiatan::onlyTrashed()->findOrFail($id);
 
-        // Hapus permanen file jika memang tidak digunakan oleh data lain.
         $this->images->delete(
             $kegiatan->path_sampul,
             $kegiatan->path_thumb
@@ -239,9 +231,9 @@ class KegiatanController extends Controller
         $kegiatan->forceDelete();
 
         return redirect()
-            ->route('superadmin.kegiatan.index', [
+            ->to(panel_route('kegiatan.index', [
                 'status' => 'trashed',
-            ])
+            ]))
             ->with('success', 'Kegiatan dihapus secara permanen.');
     }
 
@@ -257,17 +249,14 @@ class KegiatanController extends Controller
                 'alpha_dash',
                 Rule::unique('kegiatans', 'tandha')->ignore($id),
             ],
-            // 'ringkesan' dan 'isi' dihapus, diganti 'katrangan' sesuai nama kolom tabel
             'katrangan' => ['nullable', 'string'],
 
             'papan' => ['nullable', 'string', 'max:255'],
             'wektu_mulai' => ['nullable', 'date'],
             'wektu_rampung' => ['nullable', 'date', 'after_or_equal:wektu_mulai'],
 
-            // Asumsi path_sampul menerima file (ditangani di luar fungsi ini)
             'path_sampul' => ['nullable', 'image', 'mimes:jpeg,jpg,png,webp', 'max:2048'],
 
-            // urutan adalah unsignedInteger, jadi min: 0
             'urutan' => ['nullable', 'integer', 'min:0'],
         ], [
             'judhul.required' => 'Nama kegiatan wajib diisi.',
@@ -277,7 +266,6 @@ class KegiatanController extends Controller
             'path_sampul.mimes' => 'Format gambar harus jpeg, jpg, png, atau webp.',
         ]);
 
-        // Set nilai default sesuai tabel
         $data['urip'] = $request->boolean('urip', true);
         $data['urutan'] = $data['urutan'] ?? 0;
 

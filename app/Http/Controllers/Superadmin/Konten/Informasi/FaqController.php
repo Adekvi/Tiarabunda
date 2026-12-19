@@ -56,7 +56,14 @@ class FaqController extends Controller
     {
         $items = $this->applyFilters(
             Faq::onlyTrashed()->select([
-                'id', 'pitakon', 'wangsulan', 'urutan', 'urip', 'deleted_at', 'updated_at']),
+                'id',
+                'pitakon',
+                'wangsulan',
+                'urutan',
+                'urip',
+                'deleted_at',
+                'updated_at'
+            ]),
             $request,
             allowStatus: false
         )
@@ -92,7 +99,7 @@ class FaqController extends Controller
         Faq::query()->create($data);
 
         return redirect()
-            ->route('superadmin.faq.index')
+            ->to(panel_route('faq.index'))
             ->with('success', 'FAQ berhasil ditambahkan.');
     }
 
@@ -112,7 +119,7 @@ class FaqController extends Controller
         $faq->update($data);
 
         return redirect()
-            ->route('superadmin.faq.index')
+            ->to(panel_route('faq.index'))
             ->with('success', 'FAQ berhasil diperbarui.');
     }
 

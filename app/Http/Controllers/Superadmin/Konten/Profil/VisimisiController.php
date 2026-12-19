@@ -98,7 +98,7 @@ class VisimisiController extends Controller
         Visimisi::query()->create($data);
 
         return redirect()
-            ->route('superadmin.visimisi.index')
+            ->to(panel_route('visimisi.index'))
             ->with('success', 'Visi/Misi berhasil ditambahkan.');
     }
 
@@ -120,7 +120,7 @@ class VisimisiController extends Controller
         $visimisi->update($data);
 
         return redirect()
-            ->route('superadmin.visimisi.index')
+            ->to(panel_route('visimisi.index'))
             ->with('success', 'Visi/Misi berhasil diperbarui.');
     }
 
@@ -201,7 +201,6 @@ class VisimisiController extends Controller
         return $data;
     }
 
-    /** Satu baris = satu poin misi */
     private function parseDhaptar(?string $text): array
     {
         if (! filled($text)) {

@@ -98,7 +98,7 @@ class PimpinanController extends Controller
         $homeService->forgetPimpinan();
 
         return redirect()
-            ->route('superadmin.pimpinan.index')
+            ->to(panel_route('pimpinan.index'))
             ->with('success', 'Pimpinan berhasil ditambahkan.');
     }
 
@@ -124,7 +124,7 @@ class PimpinanController extends Controller
         $homeService->forgetPimpinan();
 
         return redirect()
-            ->route('superadmin.pimpinan.index')
+            ->to(panel_route('pimpinan.index'))
             ->with('success', 'Pimpinan berhasil diperbarui.');
     }
 
@@ -146,7 +146,7 @@ class PimpinanController extends Controller
         $item->restore();
 
         return redirect()
-            ->route('superadmin.pimpinan.trashed')
+            ->to(panel_route('pimpinan.trashed'))
             ->with('success', 'Pimpinan dipulihkan.');
     }
 
@@ -171,7 +171,7 @@ class PimpinanController extends Controller
         }
 
         return redirect()
-            ->route('superadmin.pimpinan.trashed')
+            ->to(panel_route('pimpinan.trashed'))
             ->with('success', 'Pimpinan dihapus permanen.');
     }
 
@@ -190,7 +190,7 @@ class PimpinanController extends Controller
         });
 
         return redirect()
-            ->route('superadmin.pimpinan.trashed')
+            ->to(panel_route('pimpinan.trashed'))
             ->with('success', "{$count} pimpinan dihapus permanen.");
     }
 

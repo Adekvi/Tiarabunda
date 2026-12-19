@@ -58,7 +58,6 @@ class FasilitasController extends Controller
             ->paginate(10)
             ->withQueryString();
 
-        // 1 query agregat (menggantikan 5 query COUNT terpisah)
         $rawStats = Fasilitas::withTrashed()
             ->selectRaw(
                 "COALESCE(SUM(CASE WHEN deleted_at IS NULL THEN 1 ELSE 0 END), 0) AS total, "
@@ -77,7 +76,6 @@ class FasilitasController extends Controller
             'terhapus'   => (int) ($rawStats->terhapus ?? 0),
         ];
 
-        // 1 query GROUP BY untuk badge jumlah per kategori
         $categoryCounts = Fasilitas::query()
             ->when($trashed, fn($q) => $q->onlyTrashed())
             ->selectRaw('kategori, COUNT(*) as total')
@@ -143,7 +141,7 @@ class FasilitasController extends Controller
         }
 
         return redirect()
-            ->route('superadmin.fasilitas.index')
+            ->to(panel_route('fasilitas.index'))
             ->with('success', 'Fasilitas ditambahkan.');
     }
 
@@ -198,7 +196,7 @@ class FasilitasController extends Controller
         $this->images->delete(...$oldPaths);
 
         return redirect()
-            ->route('superadmin.fasilitas.index')
+            ->to(panel_route('fasilitas.index'))
             ->with('success', 'Fasilitas diperbarui.');
     }
 
@@ -219,7 +217,7 @@ class FasilitasController extends Controller
         $item->restore();
 
         return redirect()
-            ->route('superadmin.fasilitas.trashed')
+            ->to(panel_route('fasilitas.trashed'))
             ->with('success', 'Fasilitas dipulihkan.');
     }
 
@@ -232,7 +230,7 @@ class FasilitasController extends Controller
         $this->images->delete(...$paths);
 
         return redirect()
-            ->route('superadmin.fasilitas.trashed')
+            ->to(panel_route('fasilitas.trashed'))
             ->with('success', 'Fasilitas dihapus permanen.');
     }
 
@@ -275,7 +273,7 @@ class FasilitasController extends Controller
         }
 
         return redirect()
-            ->route('superadmin.fasilitas.trashed')
+            ->to(panel_route('fasilitas.trashed'))
             ->with('success', 'Semua sampah fasilitas dibersihkan.');
     }
 

@@ -114,7 +114,7 @@ class StrukturController extends Controller
         }
 
         return redirect()
-            ->route('superadmin.struktur.index')
+            ->to(panel_route('struktur.index'))
             ->with('success', 'Data struktur organisasi berhasil ditambahkan.');
     }
 
@@ -160,7 +160,7 @@ class StrukturController extends Controller
         }
 
         return redirect()
-            ->route('superadmin.struktur.index')
+            ->to(panel_route('struktur.index'))
             ->with('success', 'Perubahan struktur organisasi berhasil disimpan.');
     }
 
@@ -180,7 +180,7 @@ class StrukturController extends Controller
         $this->flushCache();
 
         return redirect()
-            ->route('superadmin.struktur.index')
+            ->to(panel_route('struktur.index'))
             ->with('success', "Unit \"{$struktur->judhul}\" dipindahkan ke sampah.");
     }
 

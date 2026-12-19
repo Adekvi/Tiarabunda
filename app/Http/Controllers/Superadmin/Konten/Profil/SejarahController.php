@@ -90,7 +90,7 @@ class SejarahController extends Controller
         Sejarah::query()->create($data);
 
         return redirect()
-            ->route('superadmin.sejarah.index')
+            ->to(panel_route('sejarah.index'))
             ->with('success', 'Sejarah berhasil ditambahkan.');
     }
 
@@ -117,7 +117,7 @@ class SejarahController extends Controller
         $sejarah->update($data);
 
         return redirect()
-            ->route('superadmin.sejarah.index')
+            ->to(panel_route('sejarah.index'))
             ->with('success', 'Sejarah berhasil diperbarui.');
     }
 

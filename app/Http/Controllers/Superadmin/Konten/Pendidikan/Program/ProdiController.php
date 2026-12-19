@@ -123,7 +123,7 @@ class ProdiController extends Controller
         $this->programService->clearCache();
 
         return redirect()
-            ->route('superadmin.prodi.index')
+            ->to(panel_route('prodi.index'))
             ->with('success', 'Program studi berhasil ditambahkan.');
     }
 
@@ -173,7 +173,7 @@ class ProdiController extends Controller
         $this->programService->clearCache();
 
         return redirect()
-            ->route('superadmin.prodi.index')
+            ->to(panel_route('prodi.index'))
             ->with('success', 'Program studi diperbarui.');
     }
 
@@ -196,7 +196,7 @@ class ProdiController extends Controller
         $this->programService->clearCache();
 
         return redirect()
-            ->route('superadmin.prodi.trashed')
+            ->to(panel_route('prodi.trashed'))
             ->with('success', 'Program studi dipulihkan.');
     }
 
@@ -216,7 +216,7 @@ class ProdiController extends Controller
         }
 
         return redirect()
-            ->route('superadmin.prodi.trashed')
+            ->to(panel_route('prodi.trashed'))
             ->with('success', 'Program studi dihapus permanen.');
     }
 
@@ -239,7 +239,7 @@ class ProdiController extends Controller
         $this->programService->clearCache();
 
         return redirect()
-            ->route('superadmin.prodi.trashed')
+            ->to(panel_route('prodi.trashed'))
             ->with('success', "{$count} program studi dihapus permanen.");
     }
 

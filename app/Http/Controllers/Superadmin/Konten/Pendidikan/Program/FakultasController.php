@@ -109,7 +109,7 @@ class FakultasController extends Controller
         }
 
         return redirect()
-            ->route('superadmin.fakultas.index')
+            ->to(panel_route('fakultas.index'))
             ->with('success', 'Fakultas berhasil ditambahkan.');
     }
 
@@ -149,7 +149,7 @@ class FakultasController extends Controller
         }
 
         return redirect()
-            ->route('superadmin.fakultas.index')
+            ->to(panel_route('fakultas.index'))
             ->with('success', 'Fakultas berhasil diperbarui.');
     }
 
@@ -172,7 +172,7 @@ class FakultasController extends Controller
         $this->flushCache();
 
         return redirect()
-            ->route('superadmin.fakultas.trashed')
+            ->to(panel_route('fakultas.trashed'))
             ->with('success', 'Fakultas dipulihkan.');
     }
 
@@ -196,7 +196,7 @@ class FakultasController extends Controller
         }
 
         return redirect()
-            ->route('superadmin.fakultas.trashed')
+            ->to(panel_route('fakultas.trashed'))
             ->with('success', 'Fakultas dihapus permanen.');
     }
 
@@ -232,7 +232,7 @@ class FakultasController extends Controller
         }
 
         return redirect()
-            ->route('superadmin.fakultas.trashed')
+            ->to(panel_route('fakultas.trashed'))
             ->with($skipped > 0 ? 'error' : 'success', $msg);
     }
 

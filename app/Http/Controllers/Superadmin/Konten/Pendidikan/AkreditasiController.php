@@ -91,7 +91,7 @@ class AkreditasiController extends Controller
         $service->clearCache();
 
         return redirect()
-            ->route('superadmin.akreditasi.index')
+            ->to(panel_route('akreditasi.index'))
             ->with('success', 'Data akreditasi ditambahkan.');
     }
 
@@ -124,7 +124,7 @@ class AkreditasiController extends Controller
         $service->clearCache();
 
         return redirect()
-            ->route('superadmin.akreditasi.index')
+            ->to(panel_route('akreditasi.index'))
             ->with('success', 'Data akreditasi diperbarui.');
     }
 
@@ -153,7 +153,9 @@ class AkreditasiController extends Controller
         $item->restore();
         $service->clearCache();
 
-        return redirect()->route('superadmin.akreditasi.trashed')->with('success', 'Akreditasi dipulihkan.');
+        return redirect()
+            ->to(panel_route('akreditasi.trashed'))
+            ->with('success', 'Akreditasi dipulihkan.');
     }
 
     public function forceDelete(int $id, ImageOptimizer $optimizer, AkreditasiService $service): RedirectResponse
@@ -163,7 +165,9 @@ class AkreditasiController extends Controller
         $item->forceDelete();
         $service->clearCache();
 
-        return redirect()->route('superadmin.akreditasi.trashed')->with('success', 'Akreditasi dihapus permanen.');
+        return redirect()
+            ->to(panel_route('akreditasi.trashed'))
+            ->with('success', 'Akreditasi dihapus permanen.');
     }
 
     public function emptyTrash(ImageOptimizer $optimizer, AkreditasiService $service): RedirectResponse
@@ -176,7 +180,9 @@ class AkreditasiController extends Controller
         });
         $service->clearCache();
 
-        return redirect()->route('superadmin.akreditasi.trashed')->with('success', "{$count} data dihapus permanen.");
+        return redirect()
+            ->to(panel_route('akreditasi.trashed'))
+            ->with('success', "{$count} data dihapus permanen.");
     }
 
     public function toggle(Akreditasi $akreditasi, AkreditasiService $service): RedirectResponse

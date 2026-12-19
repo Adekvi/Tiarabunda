@@ -98,7 +98,7 @@ class TestiController extends Controller
         Testimoni::create($data);
 
         return redirect()
-            ->route('superadmin.testimoni.index')
+            ->to(panel_route('testimoni.index'))
             ->with('success', 'Testimoni baru berhasil ditambahkan.');
     }
 
@@ -132,7 +132,7 @@ class TestiController extends Controller
         $testimoni->update($data);
 
         return redirect()
-            ->route('superadmin.testimoni.index')
+            ->to(panel_route('testimoni.index'))
             ->with('success', 'Perubahan testimoni berhasil disimpan.');
     }
 
@@ -153,7 +153,7 @@ class TestiController extends Controller
         $testimoni->delete();
 
         return redirect()
-            ->route('superadmin.testimoni.index')
+            ->to(panel_route('testimoni.index'))
             ->with('success', "{$nama} dipindahkan ke tong sampah.");
     }
 
@@ -165,7 +165,7 @@ class TestiController extends Controller
         $nama = $testimoni->nama ?: 'Testimoni #' . $testimoni->id;
 
         return redirect()
-            ->route('superadmin.testimoni.index', ['status' => 'trash'])
+            ->to(panel_route('testimoni.index', ['status' => 'trash']))
             ->with('success', "{$nama} berhasil dipulihkan.");
     }
 
@@ -178,7 +178,7 @@ class TestiController extends Controller
         $testimoni->forceDelete();
 
         return redirect()
-            ->route('superadmin.testimoni.index', ['status' => 'trash'])
+            ->to(panel_route('testimoni.index', ['status' => 'trash']))
             ->with('success', "{$nama} dihapus permanen.");
     }
 

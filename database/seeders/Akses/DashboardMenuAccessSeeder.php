@@ -36,12 +36,12 @@ class DashboardMenuAccessSeeder extends Seeder
                     'profil' => [
                         'sejarah',
                         'visi-misi',
-                        'sambutan-rektor',
-                        'struktur-organisasi',
+                        'sambutan',
+                        'struktur',
                         'akreditasi',
                     ],
                     'pendidikan' => [
-                        'fakultas',
+                        'program-pendidikan',
                         'program-studi',
                     ],
                     'layanan' => [
@@ -54,8 +54,8 @@ class DashboardMenuAccessSeeder extends Seeder
                         'kerjasama',
                     ],
                     'informasi' => [
-                        'berita',
-                        'kegiatan',
+                        'berita-terbaru',
+                        'kegiatan-kampus',
                         'faq',
                     ],
                 ],
@@ -69,7 +69,7 @@ class DashboardMenuAccessSeeder extends Seeder
                 ],
                 'submenus' => [
                     'informasi' => [
-                        'berita',
+                        'berita-terbaru',
                         'faq',
                     ],
                 ],

@@ -66,7 +66,7 @@ class KerjasamaController extends Controller
         );
 
         return redirect()
-            ->route('superadmin.kerjasama.index')
+            ->to(panel_route('kerjasama.index'))
             ->with('success', 'Data kerjasama berhasil ditambahkan.');
     }
 
@@ -89,7 +89,7 @@ class KerjasamaController extends Controller
         );
 
         return redirect()
-            ->route('superadmin.kerjasama.index')
+            ->to(panel_route('kerjasama.index'))
             ->with('success', 'Perubahan data kerjasama berhasil disimpan.');
     }
 
@@ -113,7 +113,7 @@ class KerjasamaController extends Controller
         $kerjasama->delete();
 
         return redirect()
-            ->route('superadmin.kerjasama.index')
+            ->to(panel_route('kerjasama.index'))
             ->with('success', 'Data kerjasama dipindahkan ke tempat sampah.');
     }
 
@@ -123,7 +123,7 @@ class KerjasamaController extends Controller
         $item->restore();
 
         return redirect()
-            ->route('superadmin.kerjasama.trashed')
+            ->to(panel_route('kerjasama.trashed'))
             ->with('success', 'Data kerjasama berhasil dipulihkan.');
     }
 
@@ -132,7 +132,7 @@ class KerjasamaController extends Controller
         $this->service->forceDelete($id);
 
         return redirect()
-            ->route('superadmin.kerjasama.trashed')
+            ->to(panel_route('kerjasama.trashed'))
             ->with('success', 'Data kerjasama beserta berkas dihapus permanen.');
     }
 
@@ -141,7 +141,7 @@ class KerjasamaController extends Controller
         $deleted = $this->service->emptyTrash();
 
         return redirect()
-            ->route('superadmin.kerjasama.trashed')
+            ->to(panel_route('kerjasama.trashed'))
             ->with('success', "{$deleted} data di tempat sampah dihapus permanen.");
     }
 }

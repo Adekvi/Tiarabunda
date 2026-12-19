@@ -97,7 +97,7 @@ class BeasiswaController extends Controller
         Beasiswa::query()->create($data);
 
         return redirect()
-            ->route('superadmin.beasiswa.index')
+            ->to(panel_route('beasiswa.index'))
             ->with('success', 'Beasiswa berhasil ditambahkan.');
     }
 
@@ -115,7 +115,7 @@ class BeasiswaController extends Controller
         $beasiswa->update($data);
 
         return redirect()
-            ->route('superadmin.beasiswa.index')
+            ->to(panel_route('beasiswa.index'))
             ->with('success', 'Beasiswa diperbarui.');
     }
 
@@ -136,7 +136,6 @@ class BeasiswaController extends Controller
         );
     }
 
-    // METHOD UNTUK SAMPAH
     public function restore(int $id): RedirectResponse
     {
         $beasiswa = Beasiswa::onlyTrashed()->findOrFail($id);

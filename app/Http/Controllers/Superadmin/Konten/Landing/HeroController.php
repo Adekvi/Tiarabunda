@@ -183,7 +183,6 @@ class HeroController extends Controller
             ]);
         });
 
-        // Hapus file fisik setelah transaksi database sukses
         if (! empty($filesToDelete)) {
             $this->images->delete(...$filesToDelete);
         }
@@ -191,7 +190,7 @@ class HeroController extends Controller
         $this->landingService->forgetHome();
 
         return redirect()
-            ->route('superadmin.hero.index')
+            ->to(panel_route('hero.index'))
             ->with('success', 'Pengaturan Hero & Slider berhasil diperbarui.');
     }
 }

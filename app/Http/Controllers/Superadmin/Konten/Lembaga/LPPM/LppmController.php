@@ -57,7 +57,7 @@ class LppmController extends Controller
         $this->service->create($request->validated());
 
         return redirect()
-            ->route('superadmin.lppm.index')
+            ->to(panel_route('lppm.index'))
             ->with('success', 'Konten LPPM berhasil ditambahkan.');
     }
 
@@ -75,7 +75,7 @@ class LppmController extends Controller
         $this->service->update($lppm, $request->validated());
 
         return redirect()
-            ->route('superadmin.lppm.index')
+            ->to(panel_route('lppm.index'))
             ->with('success', 'Perubahan konten LPPM berhasil disimpan.');
     }
 
@@ -99,7 +99,7 @@ class LppmController extends Controller
         $lppm->delete();
 
         return redirect()
-            ->route('superadmin.lppm.index')
+            ->to(panel_route('lppm.index'))
             ->with('success', 'Konten LPPM dipindahkan ke tempat sampah.');
     }
 
@@ -109,7 +109,7 @@ class LppmController extends Controller
         $item->restore();
 
         return redirect()
-            ->route('superadmin.lppm.trashed')
+            ->to(panel_route('lppm.trashed'))
             ->with('success', 'Konten LPPM berhasil dipulihkan.');
     }
 
@@ -118,7 +118,7 @@ class LppmController extends Controller
         $this->service->forceDelete($id);
 
         return redirect()
-            ->route('superadmin.lppm.trashed')
+            ->to(panel_route('lppm.trashed'))
             ->with('success', 'Konten LPPM dihapus permanen.');
     }
 
@@ -127,7 +127,7 @@ class LppmController extends Controller
         $deleted = $this->service->emptyTrash();
 
         return redirect()
-            ->route('superadmin.lppm.trashed')
+            ->to(panel_route('lppm.trashed'))
             ->with('success', "{$deleted} konten LPPM di tempat sampah dihapus permanen.");
     }
 }
